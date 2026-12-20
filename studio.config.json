@@ -1,0 +1,80 @@
+{
+  "$comment": "Studio kit settings (studio-kit/README.md). Everything here is public; secrets go in GitHub secrets. Copied from Molten Mill Idle 20.12.2026: ads and purchases are OFF (admob.test=true, no ids) until the game's own AdMob/RevenueCat apps exist.",
+  "id": "glass",
+  "name": "Molten Glass",
+  "fullName": "Molten Glass Idle Tycoon",
+  "storagePrefix": "glass.",
+  "version": "1.0.0",
+  "webPlay": false,
+  "background": "#0b0d12",
+  "intro": true,
+  "game": {
+    "$comment": "build.sh makes index.html from src/ and then runs the kit build on it.",
+    "buildCmd": "",
+    "html": "index.html",
+    "out": "index.html"
+  },
+  "ios": {
+    "bundleId": "app.grane.moltenglass",
+    "deviceFamily": "1",
+    "phoneOrientations": [
+      "Portrait"
+    ],
+    "trackingText": "Your data will be used to show you more relevant ads. The game stays free either way."
+  },
+  "android": {
+    "package": "app.grane.moltenglass",
+    "playLive": false,
+    "orientation": "portrait"
+  },
+  "urlScheme": "moltenglass",
+  "site": {
+    "$comment": "live = where the apps fetch quiet updates of the game (Cloudflare Pages, studio.grane.app/<path>/).",
+    "live": "https://studio.grane.app/glass/",
+    "privacy": "https://studio.grane.app/glass/privacy.html",
+    "legal": "https://studio.grane.app/glass/"
+  },
+  "supabase": {
+    "url": "https://aagsijugicoyvrjpbwfk.supabase.co",
+    "key": "sb_publishable_Kzy-J-6VZMON4a6B-4IOqA_ENuDzXmj"
+  },
+  "revenuecat": {
+    "ios": "",
+    "android": ""
+  },
+  "products": {
+    "$comment": "Store product ids. consumable = can be bought again.",
+    "consumable": [],
+    "oneTime": [
+      "glass_income2x"
+    ]
+  },
+  "admob": {
+    "test": true,
+    "iosAppId": "",
+    "androidAppId": "",
+    "rewardedIos": "",
+    "interstitialIos": "",
+    "rewardedAndroid": "",
+    "interstitialAndroid": ""
+  },
+  "screen": {
+    "$comment": "Phone-sized design units for Studio.screen.zoom(); tinyCover = 'Open your phone to play' on a Z Flip cover screen.",
+    "baseWidth": 430,
+    "baseHeight": 860,
+    "maxZoom": 2.6,
+    "tinyCover": true
+  },
+  "modules": [
+    "intro",
+    "stats",
+    "cloud",
+    "cloud-ui",
+    "flags",
+    "age",
+    "ads",
+    "iap",
+    "live-update"
+  ],
+  "iconBackground": "#180D0A"
+}

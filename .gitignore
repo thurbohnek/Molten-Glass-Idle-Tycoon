@@ -1,0 +1,10 @@
+node_modules/
+*.png
+*.log
+.DS_Store
+game.html
+.studio/
+dist/
+studio-kit/node_modules/
+
+!app-assets/**/*.png
