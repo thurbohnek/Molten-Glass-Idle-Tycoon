@@ -354,7 +354,7 @@ function crnGrab(c,st,x,my,mr){const fut=st==='fut',full=c.load>0,s0=c.state;let
  for(const sg of[-1,1]){const x0=sg<0?x-w/2-gap:x+gap,ww=w/2;g.fillStyle=dk;SK.rr(g,x0,my-h/2,ww,h,2);g.fill();g.fillStyle=col;SK.rr(g,x0+.6,my-h/2+.6,ww-1.2,h-1.8,2);g.fill();
   /* the shell's stiffening ribs and the teeth along the cutting lip */g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=.6;g.beginPath();for(let k=1;k<4;k++){const yy=my-h/2+k*h/4;g.moveTo(x0+1,yy);g.lineTo(x0+ww-1,yy)}g.stroke();
   g.fillStyle='#202226';const lip=sg<0?x0+ww-1:x0;for(let k=0;k<4;k++)g.fillRect(lip,my-h/2+1.5+k*(h-3)/3.4,1,1.6)}
- if(full&&open<.6){for(let i=0;i<7;i++){g.fillStyle=i%2?'#6b3d33':'#4a3a36';SK.circ(g,x+(hsh(i)-.5)*w*.7,my+(hsh(i*3)-.5)*h*.6,1.6+hsh(i*2));g.fill()}}
+ if(full&&open<.6){for(let i=0;i<7;i++){g.fillStyle=i%2?'#d8c595':'#b8a478';SK.circ(g,x+(hsh(i)-.5)*w*.7,my+(hsh(i*3)-.5)*h*.6,1.6+hsh(i*2));g.fill()}}
  /* the head with the closing sheaves and the rods to the shells */g.strokeStyle=fut?'#9fb0bf':'#2a2d31';g.lineWidth=1;g.beginPath();g.moveTo(x-3,my-2);g.lineTo(x-w/2-gap+2,my-h/2+1);g.moveTo(x+3,my-2);g.lineTo(x+w/2+gap-2,my-h/2+1);g.stroke();
  crnBlock(st,x,my-3,8)}
 /* the billet magnet beam: a spreader with three rectangular magnets, the cable to its junction box */

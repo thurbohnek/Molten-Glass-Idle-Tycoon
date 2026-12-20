@@ -418,7 +418,7 @@ function carNums(){const C=CAR,L=C.L,full=L&&L.steel>.05;
  return t_(st)+(full?' · '+tf(L.steel)+' t':'')+' · '+t_('{0} % i bruk',Math.round((C.busy||0)*100))}
 function upNums(u){const l=lv(u.id),mx=l>=u.max,lvT=u.person?t_('Hjelpere {0} av {1}',l,u.max):t_('Nivå {0}/{1}',l,u.max);
  if(mx)return lvT+' · '+t_('MAKS');if(!upOpen(u))return lvT+' · '+t_('låst');const paid=S.paid['u:'+u.id]||0;return lvT+' · '+t_('neste: {0}',upSub(u))+' · '+kr(Math.ceil(upCost(u)-paid))}
-function furnNums(){const E=E_(),st=status('ovn');return Math.round(F.temp)+' °C · '+tf(F.bath)+'/'+fcap()+' t'+(E.type==='conv'?' · '+tf(blowT())+' s':E.type==='hold'?'':' · '+Math.round(MW())+' '+t_(E.pu))+(st&&st.t?' · '+st.t:'')}
+function furnNums(){const E=E_(),st=status('ovn');return gT(F.temp)+' °C · '+tf(F.bath)+'/'+fcap()+' t'+(E.type==='conv'?' · '+tf(blowT())+' s':E.type==='hold'?'':' · '+Math.round(MW())+' '+t_(E.pu))+(st&&st.t?' · '+st.t:'')}
 function infoFor(h){if(!h)return null;const sn=x=>t_(SUPN[x]);
  switch(h.type){
  case'pad':{const d=h.d;if(!d)return null;

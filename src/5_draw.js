@@ -85,7 +85,7 @@ const YC={};
 function drawYard(s){if(FUT()&&s.kind!=='ore'&&futYard(s))return;if(!s.open()||!inView(s.x,s.y,170))return;const n=min(170,Math.round(yardT(s)*(s.kind==='ore'?1.6:2.2))),q=n<20?n:Math.round(n/6)*6;
  let c=YC[s.id];if(!c){c=YC[s.id]={cv:document.createElement('canvas'),n:-1};c.cv.width=440;c.cv.height=520}
  if(c.n!==q){c.n=q;const f=c.cv.getContext('2d');f.setTransform(2,0,0,2,0,0);f.clearRect(0,0,220,260);const ox=110,oy=130;SK.shadow(f,ox+4,oy+6,82*min(1,.35+q/170),104*min(1,.35+q/170),.25);
-  for(let i=0;i<q;i++){const a=hsh(i*2.1+s.x)*TAU,r=Math.sqrt(hsh(i*5.3+s.y))*min(1,.4+q/150),px=ox+Math.cos(a)*80*r,py=oy+Math.sin(a)*106*r,cc=hsh(i*1.7);if(s.kind==='ore'){f.fillStyle=cc>.6?'#4a3a36':cc>.3?'#6b3d33':'#5a4440';SK.circ(f,px,py,3+cc*2.5);f.fill();f.fillStyle='rgba(255,210,190,.18)';SK.circ(f,px-1,py-1,1.2);f.fill()}else SK.chunk(f,px,py,4+cc*6,hsh(i*3.1),SK.SCRAPC[floor(cc*4.99)%5])}}
+  for(let i=0;i<q;i++){const a=hsh(i*2.1+s.x)*TAU,r=Math.sqrt(hsh(i*5.3+s.y))*min(1,.4+q/150),px=ox+Math.cos(a)*80*r,py=oy+Math.sin(a)*106*r,cc=hsh(i*1.7);if(s.kind==='ore'){f.fillStyle=cc>.6?'#b8a478':cc>.3?'#d8c595':'#c9b383';SK.circ(f,px,py,3+cc*2.5);f.fill();f.fillStyle='rgba(255,210,190,.18)';SK.circ(f,px-1,py-1,1.2);f.fill()}else SK.chunk(f,px,py,4+cc*6,hsh(i*3.1),SK.SCRAPC[floor(cc*4.99)%5])}}
  g.drawImage(c.cv,s.x-110,s.y-130,220,260);
  txt(tf(yardT(s))+' t',s.x,s.y+112,10,C.ui,800,'center',3);LOBS.push({x:s.x-26,y:s.y+105,w:52,h:14})}
 /* ---- charging: chargeringskasser (SM), skrapkurv (EAF/UHP), Consteel trough with preheat tunnel ---- */
@@ -436,7 +436,7 @@ function drawRJ(){if(rjGone()||!inView(-368,570,560))return;if(FUT()&&futRJ())re
  const top=el?[RJX-30,RJY-128*OK]:[RJX-24,RJY-300*OK],bot=[POS.skip.x+6,POS.skip.y-18];
  SK.line(g,bot[0]-5,bot[1],top[0]-5,top[1],'#3a3f46',4);SK.line(g,bot[0]+5,bot[1]+3,top[0]+5,top[1]+3,'#3a3f46',4);
  for(let i=1;i<10;i++){const k=i/10;SK.line(g,lerp(bot[0]-5,top[0]-5,k),lerp(bot[1],top[1],k),lerp(bot[0]+5,top[0]+5,k),lerp(bot[1]+3,top[1]+3,k),'#2a2d33',2)}
- {const ph=RM?.5:(RJ.skipT*.3)%2,k=ph<1?ph:2-ph,sx=lerp(bot[0],top[0],k),sy=lerp(bot[1],top[1],k);SK.box(g,sx-9,sy-8,18,14,'#c79a1e','#5a4510',3);if(ph<1){g.fillStyle='#6b3d33';SK.circ(g,sx,sy-5,4);g.fill()}}
+ {const ph=RM?.5:(RJ.skipT*.3)%2,k=ph<1?ph:2-ph,sx=lerp(bot[0],top[0],k),sy=lerp(bot[1],top[1],k);SK.box(g,sx-9,sy-8,18,14,'#c79a1e','#5a4510',3);if(ph<1){g.fillStyle='#d8c595';SK.circ(g,sx,sy-5,4);g.fill()}}
  /* cast house runners: iron to the torpedo, overflow to the pig-casting machine */
  const th=SK2.bfTap(RJX,RJY),runr=[[th[0],th[1]],[-200,604],[-150,640],[-112,668]];
  SK.pipe(g,runr,10,'#3b2b24',T,{flow:RJ.tapping&&!RJ.overflow&&!cl?heat(.95):null,dash:[6,4],speed:40,cap:'butt'});
@@ -615,7 +615,7 @@ function drawStatus(){for(const z of ZONES){if(!zoneShown(z)||!inView(z.x0+120,z
   /* a red chip pulses its frame and dot only: a fading dark chip turned a washed-out grey on the light floor of the future eras */const a=s.lv===2&&!RM?.6+.4*Math.sin(T*5):1;ctx.fillStyle='rgba(16,19,26,.94)';rr(x,y,w,20,10);ctx.fill();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=1.5;rr(x+.5,y+.5,w-1,19,10);ctx.stroke();ctx.fillStyle=col;circ(x+10,y+10,4);ctx.fill();ctx.globalAlpha=1;txt(t,x+16,y+10.5,fs,col,800,'left');LOBS.push({x,y,w,h:20,chip:1})}}
 const GAUGE={x:966,y:356};
 function drawGauge(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))return;ctx.fillStyle='rgba(14,17,23,.92)';rr(x-60,y-22,120,48,10);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;rr(x-60,y-22,120,48,10);ctx.stroke();LOBS.push({x:x-60,y:y-22,w:120,h:48});
- const tc=F.temp>=1600?C.moltenhi:F.temp>=1560?C.molten:C.ui;txt(Math.round(F.temp/5)*5+' °C'/* 5 °C steps: the number does not flicker every frame */,x,y-6,15,tc,800);
+ const tc=F.temp>=1600?C.moltenhi:F.temp>=1560?C.molten:C.ui;txt(Math.round(gT(F.temp)/5)*5+' °C'/* 5 °C steps: the number does not flicker every frame */,x,y-6,15,tc,800);
  const bath=F.state==='tapping'?max(0,F.bath-F.tapAmt*clamp(F.tapT/3,0,1)):F.bath,stt=t_(F.stop?'STOPP':F.state==='ready'?'KLAR':F.state==='tapping'?'v§TAPPER':F.state==='refine'?(ET()==='sm'?'KOKER':ET()==='conv'?'PRØVE':'VARMER'):F.lim?'FORSYNING':F.ch&&ET()==='conv'?'CHARGERER':F.solid>0?(ET()==='conv'?'BLÅSER':'SMELTER'):ET()==='hold'?(F.rate>.05?'FYLLES':'STÅL?'):ET()==='ind'&&F.starve>1.5?'PLATER?':F.waitHM>1.5?'RÅJERN?':'LADER');
  const fb=clamp(bath/cap,0,1),fs=clamp(F.solid/cap,0,1-fb);ctx.fillStyle='#262a32';rr(x-50,y+8,100,9,4);ctx.fill();ctx.fillStyle=C.molten;rr(x-50,y+8,100*fb,9,4);ctx.fill();if(fs>0){ctx.fillStyle=C.steell;ctx.fillRect(x-50+100*fb,y+8,100*fs,9)}
  txt(stt+' · '+Math.round(bath)+'/'+cap+' t',x,y+13,9,'#f4f1ea',800,'center',2.5)/* light text on the bar (was 8 px #111 on #262a32, contrast 1.3:1) */}

@@ -129,13 +129,13 @@ function tutor(){const L=tapLadle();
  if(!rjClosed()&&S.rj.ore<skipCap()*.6&&count(SRCm.ore)>0)return{x:POS.ore.x,y:POS.ore.y,m:t_('Hent malm i <span>malmlageret</span>')};
  if(scrapUse()&&S.chg<chgCap()-1)return{x:POS.y0.x,y:POS.y0.y,m:t_('Hent skrap fra <span>skraphaugen</span>')};
  if(F.state==='tapping')return{m:t_('Tapper stål i øsa!')};
- if(ET()==='conv'){if(F.ch)return{m:t_('Konverteren tippes: skrap og <span>råjern</span> chargeres')};if(F.solid>0)return{m:t_('Konverteren blåser luft gjennom råjernet … <span>{0} °C</span>',Math.round(F.temp))};if(F.state==='refine')return{m:t_('Prøvetaking …')};return{m:t_('Venter på <span>råjern</span> fra masovnen ({0} t klart)',tf(S.hm))}}
+ if(ET()==='conv'){if(F.ch)return{m:t_('Konverteren tippes: skrap og <span>råjern</span> chargeres')};if(F.solid>0)return{m:t_('Konverteren blåser luft gjennom råjernet … <span>{0} °C</span>',gT(F.temp))};if(F.state==='refine')return{m:t_('Prøvetaking …')};return{m:t_('Venter på <span>råjern</span> fra masovnen ({0} t klart)',tf(S.hm))}}
  if(F.state==='ready')return{m:t_('Venter på tom øse')};
  /* (19.12) the holding / induction furnace standing empty says what it waits for (it used to say "melting" at 0 %) */
  if(F.state==='melt'&&F.solid<=1e-6&&ET()==='hold'&&F.waitHM>1.5)return{m:t_('Holdeovnen venter på stål fra anlegget')};
  if(F.state==='melt'&&F.solid<=1e-6&&E_().ch==='plate'&&F.starve>1.5)return{m:t_('Induksjonsovnen venter på jernplater')};
  if(F.state==='melt'&&ET()==='hold')return{m:t_('Holdeovnen fylles … <span>{0} %</span>',Math.floor(min(1,F.bath/fcap())*100))};
- return{m:t_(F.state==='refine'?'Raffinerer … <span>{0} °C</span>':'Ovnen smelter … <span>{0} °C</span>',Math.round(F.temp))}}
+ return{m:t_(F.state==='refine'?'Raffinerer … <span>{0} °C</span>':'Ovnen smelter … <span>{0} °C</span>',gT(F.temp))}}
 const PW=d=>d.kind==='build'||d.kind==='restart'?40:d.kind==='hire'?3:d.kind==='demol'?.6:1;
 /* the goal / bot never suggests tearing down a plant a later era will restart (the LD converter) */
 const keepIt=d=>d.kind==='demol'&&mbFuture(d.u);/* (a plant no later era restarts may be suggested for demolition) */
@@ -203,7 +203,7 @@ function hud(){const mvT=NO_()?fmt(S.money):'$'+fmt(S.money);setT('mv',mvT);{con
  const bad=bottlenecks().length>0;if(lastHud.bad!==bad){lastHud.bad=bad;$('mapBtn').classList.toggle('bad',bad)}
  const E=E_(),cap=fcap();let s,c;
  if(F.stop){s=t_('Slaggpotta er full – ovnen står!');c=C.danger}
- else{const cv=E.type==='conv',pct=Math.floor(min(1,F.bath/cap)*100);s=t_(E.k)+' · '+(F.state==='melt'?(cv?(F.ch?t_('chargerer'):F.solid>0?t_('blåser {0} %',pct):t_(usesHM()?'venter':'venter på råjern')):t_('{0} %',pct)):F.state==='refine'?t_(E.type==='sm'?'raffinerer':'tapper snart'):F.state==='ready'?t_('KLAR'):t_('tapper'))+' · '+Math.round(F.temp)+' °C'+(usesHM()?'':' · '+cap+' t')/* with hot metal shown the line has no room for the size (it is in the furnace's info card) */+(cv?'':' · '+tf(F.rate*60)+' t/min')+(usesHM()?' · '+t_('råjern {0} t',tf(S.hm)):'');
+ else{const cv=E.type==='conv',pct=Math.floor(min(1,F.bath/cap)*100);s=t_(E.k)+' · '+(F.state==='melt'?(cv?(F.ch?t_('chargerer'):F.solid>0?t_('blåser {0} %',pct):t_(usesHM()?'venter':'venter på råjern')):t_('{0} %',pct)):F.state==='refine'?t_(E.type==='sm'?'raffinerer':'tapper snart'):F.state==='ready'?t_('KLAR'):t_('tapper'))+' · '+gT(F.temp)+' °C'+(usesHM()?'':' · '+cap+' t')/* with hot metal shown the line has no room for the size (it is in the furnace's info card) */+(cv?'':' · '+tf(F.rate*60)+' t/min')+(usesHM()?' · '+t_('råjern {0} t',tf(S.hm)):'');
   c=F.lim||F.waitHM>1.5||csLim()?C.danger:F.state==='ready'?C.moltenhi:F.state==='tapping'||F.solid>0?C.molten:C.steel}
  setT('st',s);ordCard();if(lastHud.sc!==c){lastHud.sc=c;$('sdot').style.background=c}
  /* crane button: shown in a zone whose crane you can take over */

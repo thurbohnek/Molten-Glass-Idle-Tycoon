@@ -127,7 +127,11 @@ function choose(){const S=W.S,n=P.stack.length;
  if(W.AUTO&&W.AUTO()){const d=W.CRDESK.furnace;if(W.G.ctl!=='furnace'&&Math.hypot(P.x-d.x,P.y-d.y-30)<40){J.on=false;W.setCtl('furnace')}return W.G.ctl==='furnace'?{x:P.x,y:P.y,tol:999,k:'desk'}:{x:d.x,y:d.y+30,tol:10,k:'desk'}}
  return null}
 let task=null,taskT=0,simT=0,presDone=0;
-function botStep(){simT+=DT;/* like a player: tap a locked pad only when it is the one we came to buy */{const bt=W.buyTarget();if(bt&&Math.hypot(bt.d.x-P.x,bt.d.y-P.y)<20)W.padUnlock()}
+function botStep(){simT+=DT;
+ /* a card over the game (route choice, tips, era cards…): close it like a player tapping it away (the route-choice
+    card after 5 heats stopped the bot for good) – but not the New mill card the bot asked for (fix ported from Molten 7.16.5) */
+ if(W.G.modal&&!(task&&task.k==='pres')){W.closeModal();return}
+/* like a player: tap a locked pad only when it is the one we came to buy */{const bt=W.buyTarget();if(bt&&Math.hypot(bt.d.x-P.x,bt.d.y-P.y)<20)W.padUnlock()}
  if(!task||simT>taskT||Math.hypot(task.x-P.x,task.y-P.y)<task.tol){task=choose();taskT=simT+2}
  if(!task){J.on=false;botIdle+=DT;return}
  if(task.k==='pres'&&Math.hypot(task.x-P.x,task.y-P.y)<task.tol&&W.G.modal){W.doPrestige();W.closeModal();presDone++;task=null;return}

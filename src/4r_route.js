@@ -28,7 +28,7 @@ function setTab(t){mTab=t;for(const b of qa('.mtabs button'))b.setAttribute('ari
 for(const b of qa('.mtabs button'))b.addEventListener('click',()=>{setTab(b.dataset.tab);if(menu.classList.contains('on'))syncMenu()});
 /* the production tab: one card per choice */
 function routeMenu(){const ids=rtList(),nw=rtNew();
- $('mRouteHelp').textContent=ids.length?'You choose where the steel goes. Change it here – some of them also have a green switch in the works.':'Later in the game you can choose where the steel goes – the choices show up here.';
+ $('mRouteHelp').textContent=ids.length?'You choose where the glass goes. Change it here – some of them also have a green switch in the works.':'Later in the game you can choose where the glass goes – the choices show up here.';
  $('mRoute').innerHTML=ids.map(id=>{const r=RTS[id],cur=r.get(),o=r.opts.find(x=>x[0]===cur)||r.opts[0];
   return'<div class="rcard'+(nw[id]?' new':'')+'" data-r="'+id+'"><h3><span>'+r.title()+'</span>'+(nw[id]?'<em>NEW</em>':'')+'</h3><div class="rseg" role="radiogroup" style="grid-template-columns:repeat('+r.opts.length+',1fr)">'+
    r.opts.map((x,i)=>'<button class="mbtn" type="button" role="radio" data-i2="'+i+'" aria-checked="'+(x[0]===cur)+'">'+x[1]+'</button>').join('')+'</div><p>'+o[2]+'</p></div>'}).join('');
@@ -49,6 +49,6 @@ function routeTick(dt){routeLookTick(dt);_rtQ+=dt;_rtT+=dt;if(_rtT<2)return;_rtT
  for(const id of fresh){S.rtSeen[id]=1;rtNew()[id]=1}save();menuDots();
  const nm=fresh.map(id=>'<b>'+RTS[id].title()+'</b>: '+RTS[id].opts.map(o=>o[1]).join(' / ')).join('<br>');
  showModal(fresh.length>1?'You can choose the production route':'New choice: '+RTS[fresh[0]].title(),
-  'You decide where the steel goes.<br>'+nm+'<br><br>Change it any time in the menu under <b>Production</b>'+(fresh.some(id=>SWm[id])?' – or stand on the green switch in the works.':'.'),'Show me',()=>{closeModal();openMenu(true);setTab('prod');
+  'You decide where the glass goes.<br>'+nm+'<br><br>Change it any time in the menu under <b>Production</b>'+(fresh.some(id=>SWm[id])?' – or stand on the green switch in the works.':'.'),'Show me',()=>{closeModal();openMenu(true);setTab('prod');
    setTimeout(()=>{const c=qa('.rcard[data-r="'+fresh[0]+'"]')[0];if(c){c.classList.add('flash');try{c.scrollIntoView({block:'center'})}catch(e){}}},60)});
  $('mdNo').textContent='Later'}

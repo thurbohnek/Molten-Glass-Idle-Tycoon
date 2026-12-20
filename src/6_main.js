@@ -13,7 +13,7 @@ const kitIntroOn=()=>{try{return !!(window.Studio&&Studio.intro&&Studio.intro.ac
 function drawTitle(t){ctx.fillStyle=C.bg;ctx.fillRect(0,0,cssW,cssH);const cx=cssW/2,cy=cssH/2-10,a=clamp(t/.35,0,1)*(1-clamp((t-1.25)/.35,0,1));
  ctx.globalAlpha=a;const fs=min(54,cssW*.13),g=ctx.createRadialGradient(cx,cy,10,cx,cy,cssW*.6);g.addColorStop(0,'rgba(255,122,26,.28)');g.addColorStop(1,'rgba(255,122,26,0)');ctx.fillStyle=g;ctx.fillRect(0,0,cssW,cssH);
  ctx.font=`800 ${fs}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';const lg=ctx.createLinearGradient(0,cy-fs*1.1,0,cy+fs*.4);lg.addColorStop(0,C.moltenhi);lg.addColorStop(1,C.molten);
- ctx.shadowColor='rgba(255,122,26,.7)';ctx.shadowBlur=RM?0:18;ctx.fillStyle=lg;ctx.fillText('MOLTEN',cx,cy-fs*.55);ctx.fillStyle=C.ui;ctx.shadowBlur=0;ctx.fillText('MILL',cx,cy+fs*.45);
+ ctx.shadowColor='rgba(255,122,26,.7)';ctx.shadowBlur=RM?0:18;ctx.fillStyle=lg;ctx.fillText('MOLTEN',cx,cy-fs*.55);ctx.fillStyle='#bfeee2';ctx.shadowBlur=0;ctx.fillText('GLASS',cx,cy+fs*.45);
  ctx.fillStyle=C.hazard;ctx.fillRect(cx-fs*1.3,cy+fs*1.05,fs*2.6,4);
  txt('IDLE · STEEL TYCOON',cx,cy+fs*1.05+22,13,C.uidim,800);txt('© 2026 Studio.grane',cx,cssH-30,11,C.uidim,500);ctx.globalAlpha=1}
 function endIntro(){if(G.mode!=='intro')return;G.mode='play';stage.classList.remove('intro');/* What's new: once per update, only for players who already had a works (new players just mark it as seen) */whatsNew();try{cv.focus({preventScroll:true})}catch(e){}

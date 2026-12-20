@@ -1,4 +1,4 @@
-/* Molten Mill Idle: Steel Tycoon — Copyright (c) 2026 Studio.grane. All rights reserved. */
+/* Molten Glass Idle Tycoon (started from Molten Mill Idle) — Copyright (c) 2026 Studio.grane. All rights reserved. */
 function start(){
 'use strict';
 if(window.__smeltOn)return;window.__smeltOn=1;
@@ -55,6 +55,8 @@ const CUR=()=>NO_()?'kr':'$';
 /* price per tonne, one decimal – same format as the menu price list */
 const krT=v=>NO_()?L1(v)+' kr/t':'$'+L1(v)+'/t';
 const FONT='Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+/* glass melts and is gathered lower than steel is tapped: the engine keeps its numbers, the display shows ≈1110–1450 °C */
+const gT=v=>Math.round(v*.892);
 const L1=v=>dsep((Math.round(v*10)/10).toFixed(1));
 const tf=v=>v>=100?fmt(v):v>=10?L1(v):dsep((Math.round(v*100)/100).toFixed(2));
 

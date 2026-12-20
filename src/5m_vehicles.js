@@ -304,8 +304,8 @@ function oreWagonBake(q,s,A,seed){vShadow(q,-38,-12,80,30,3,.7);
   /* hopper slopes */q.fillStyle='rgba(0,0,0,.35)';q.beginPath();q.moveTo(-36,-11);q.lineTo(-12,-3);q.lineTo(-12,3);q.lineTo(-36,11);q.closePath();q.fill();q.beginPath();q.moveTo(36,-11);q.lineTo(12,-3);q.lineTo(12,3);q.lineTo(36,11);q.closePath();q.fill();
   q.fillStyle='rgba(255,255,255,.08)';for(const x of[-20,0,20])q.fillRect(x-1,-15,2,4),q.fillRect(x-1,11,2,4)}
  vLight(q,-44,-20,92,44);vGrime(q,-44,-20,92,44,A,seed,{rust:1.4,dust:1.2,dc:[150,78,46],film:[[-40,-15,80,30]],box:[[-40,-15,80,30]]})}
-function oreHeapBake(q,seed){const R=dbRng(seed);const gr=q.createRadialGradient(-4,-3,2,0,0,36);gr.addColorStop(0,'#7a4636');gr.addColorStop(1,'#3e2620');q.fillStyle=gr;q.beginPath();q.ellipse(0,0,35,10,0,0,TAU);q.fill();
- for(let i=0;i<60;i++){const a=R()*TAU,rr=Math.sqrt(R()),x=Math.cos(a)*rr*33,y=Math.sin(a)*rr*9,r=1.2+R()*2.4;q.fillStyle=['#6b3d33','#4a3a36','#7d4a38','#5a3028'][floor(R()*4)];SK.circ(q,x,y,r);q.fill();q.fillStyle='rgba(255,220,200,.14)';SK.circ(q,x-r*.35,y-r*.35,r*.4);q.fill()}}
+function oreHeapBake(q,seed){const R=dbRng(seed);const gr=q.createRadialGradient(-4,-3,2,0,0,36);gr.addColorStop(0,'#e2d2a2');gr.addColorStop(1,'#a8925f');q.fillStyle=gr;q.beginPath();q.ellipse(0,0,35,10,0,0,TAU);q.fill();
+ for(let i=0;i<60;i++){const a=R()*TAU,rr=Math.sqrt(R()),x=Math.cos(a)*rr*33,y=Math.sin(a)*rr*9,r=1.2+R()*2.4;q.fillStyle=['#d8c595','#b8a478','#e6d6a8','#a99266'][floor(R()*4)];SK.circ(q,x,y,r);q.fill();q.fillStyle='rgba(255,255,240,.18)';SK.circ(q,x-r*.35,y-r*.35,r*.4);q.fill()}}
 function shunterBake(q,s,A,seed){/* local −37..37 × −17..17, front at +x */vShadow(q,-34,-13,74,32,4,.8);
  for(const x of[-20,20])for(const sd of[-1,1]){if(s===0){q.fillStyle='#1a1410';SK.rr(q,x-6.5,sd*17.5-2.2,13,4.4,1.4);q.fill();q.fillStyle='#7d2a1c';q.fillRect(x-1.2,sd*17.5-2.2,2.4,4.4)}else vTyre(q,x,sd*17.4,10,3.6)}
  if(s===0){q.fillStyle='#1c1c1e';SK.rr(q,-37,-16,72,32,2);q.fill();
@@ -326,7 +326,7 @@ function drawOreTrain(){const y=POS.oreTrainY,cl=rjClosed(),full=yardT(SRCm.ore)
   const spr=vCache('orew|'+i+'|'+s+'|'+A+'|'+sd0,-46,-22,96,48,q=>oreWagonBake(q,s,A,vSeed('orew'+i)));
   if(tip>0){g.fillStyle='rgba(0,0,0,.25)';SK.rr(g,x-38,y-12,80,30,3);g.fill()}
   g.save();g.translate(x,y-tip*14);vBlit(spr,0,0);if(!empty&&tip<.9){g.globalAlpha*=1-tip*.6;if(i%2){g.scale(-1,1)}vBlit(heap,0,-tip*4)}g.restore();
-  if(tip>.2&&i<3){const sx=x,sy=y-20;SK.parts(10,2,i*5,T,(ff,a)=>{g.fillStyle=a>.5?'#6b3d33':'#4a3a36';SK.circ(g,sx+(a-.5)*50,lerp(sy,POS.ore.y+120,ff),3);g.fill()})}}
+  if(tip>.2&&i<3){const sx=x,sy=y-20;SK.parts(10,2,i*5,T,(ff,a)=>{g.fillStyle=a>.5?'#d8c595':'#b8a478';SK.circ(g,sx+(a-.5)*50,lerp(sy,POS.ore.y+120,ff),3);g.fill()})}}
  if(inView(-193,y,60)){const A=vWear('shunt');vBlit(vCache('shunt|'+s+'|'+A+'|'+sd0,-44,-24,90,50,q=>shunterBake(q,s,A,vSeed('shunt'))),-193,y);
   /* (19.12) with the ironworks closed the shunter stands cold: no exhaust, beacon off */if(!cl){if(s===0)vPuffs(-167,y-2,'#d6d2ca',4,3,40,4,12,.4,6);else vPuffs(-195,y,'#8f8b86',2,2.4,20,3,7,.2,4)}if(s>0)vLamp(-158,y-9,1.2,'#ffb020',!cl&&(RM||Math.sin(T*6)>0),.8)}}
 /* ================= the ladle car on its track under the tap ================= */
