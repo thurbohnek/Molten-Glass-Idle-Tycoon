@@ -1,5 +1,24 @@
 # CHANGES – Claude (nyeste øverst)
 
+## 2026-12-21 – hele spillet er gjort om til glassverk, epoke 1–15 (spill-chatten, gren `claude/glass-era1`)
+Åtte agenter bygde hver sin del. `GLASS-KART.md` er fasiten for hva hver plass i motoren er i glassverket. Nye filer lastes etter `5z_glass.js` i denne rekkefølgen:
+- `5za_orders.js`: ordrebok, smelteskive, potteslitasje og skårandel (epoke 1).
+- `5zb_tanks.js`: tankovnene fra 1895 og 1905, batch-tårn, ferdigverksted og kjøletunnel.
+- `5zc_modern.js`: ovnene fra 1927 til 1962, glasskanaler, forherd, flaskemaskin og panelrom.
+- `5zd_lines.js`: planglass, plateglass, herding, glassfiber, veving, isolerruter, skjermglass og dekkglass.
+- `5ze_late.js`: gjenvinning 1977, forvarmer og oksygenovn 1991, helelektrisk hall 2024, neddykket forbrenning 2035, sol-gel 2050.
+- `5zf_future.js`: glassbånd 2060, godsterminal 2070, måneglass 2085, banefiber 2100 og avslutningen.
+- `5zg_works.js`: folk, gulv, vegger, lys, smuss, kjøretøy, taljer og omgivelser for hver epoke. Stiplede soner, gule piler og oransje vester er borte.
+- `5zh_words.js`: ord, Pattern Book, kort for ny ovn, kald reparasjon, skilt og papirlapper. Lyden i `2s_sound.js` er laget på nytt.
+- `5zi_byprod.js`: biproduktområdet med glassknuser, varmtvannskjel og støvfilter (CO₂-fangst fra 2024). Skalamodell i stedet for digital tvilling før 1991.
+
+Etter sammenslåingen:
+- Kartvisningene er lyse, og linjevisningen klemmes ikke lenger bort på lave skjermer (`4m_mapviews.js`, `0_head.html`).
+- Hvert hallskilt tegnes bare én gang (`2_gfx.js`).
+- `eraTexts()` gjelder nå også epoke 8 og senere, og kjøres ikke under lasting.
+- Ny test `tests/glasswordtest.js`: leter etter stålord i alle tekster i alle epoker. `tests/orderstest.js` tester ordreboka.
+- Endrede tester: årstall og navn er oppdatert, og noen tester lukker nå kortet for rutevalg slik en spiller ville gjort. `flowtest6.js` godtar at råvaretilførselen heter «batch».
+
 ## 2026-12-21 – gjennomgang av epoke 1 og lyst tema (spill-chatten, gren `claude/glass-era1`)
 - Lyst tema på HUD, menyer, kart og dialoger (nederst i stilarket i `0_head.html`). Lyse kjøpsruter og navnelapper på banen (`glassTile`, `drawUpPads` i 5z). Kartets farger byttes i `glassMap`.
 - `ERATXT` i 5z: ord som bare gjelder i én epoke, settes inn når epoken starter og tas ut når den er over.

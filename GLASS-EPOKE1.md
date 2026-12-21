@@ -23,8 +23,9 @@ Skisse: `epoke1-kart.html` / `epoke1-kart.png`.
 - sand og skår ligger i hauger, ikke som løse prikker
 - ingen stålord i menyer, kart og statistikk i epoke 1
 
+- ordrebok, smelteskive, potteslitasje og skårmåler (`5za_orders.js`)
+
 **Ikke bygget:**
-- ordrebok, smeltesyklus, potteslitasje og skårmåler
 - plasseringen av bygningene etter `epoke1-kart.html`
 
 ## Svar: skip
