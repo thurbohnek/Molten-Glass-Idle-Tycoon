@@ -237,7 +237,8 @@ function potPt(cx,cy,R,tl){const P=POTZ(R),top=[cx,cy-(P.wall+P.dome*.9)*OK],k=c
 /* ===== the mixing room (era 0, the ironworks plot) =====
    Sand, soda ash and limestone are weighed and mixed cold into "batch". The blast furnace's place holds a low brick mixing room;
    men wheel the batch on planks to the furnace. Nothing glows here. (GLASS-EPOKE1.md) */
-const GB=()=>!FUT()&&era()===0&&!rjEra();
+let tbAs0=0;/* glass hook (b): 5zb sets this while it borrows the hand-era drawings (mixing room, lehr, trays, carriers) for eras 1–2 */
+const GB=()=>!FUT()&&(era()===0||tbAs0>0)&&!rjEra();
 const BATCH='#e4ddca',BATCH2='#c9c1aa';
 /* falling batch: a short curtain of pale powder from (x0,y0) to (x1,y1) */
 function batchFall(x0,y0,x1,y1,w){if(!inView((x0+x1)/2,(y0+y1)/2,120))return;w=w==null?1:w;
@@ -261,9 +262,9 @@ function batchHouse(g,cx,cy,t,o){o=o||{};const run=o.run||0,x0=cx-BH.w/2,x1=cx+B
  g.fillStyle='#3a4048';g.fillRect(cx-40,yt-H+(BH.d+4)/2-6,80,10);g.fillStyle='#2a2e34';for(let x=cx-36;x<cx+40;x+=6)g.fillRect(x,yt-H+(BH.d+4)/2-5,2.5,8);
  if(run>0)SK.parts(4,.9,23,t,(f,a)=>{g.fillStyle=`rgba(236,230,214,${.22*(1-f)*run})`;SK.circ(g,cx+(a-.5)*70,yt-H+(BH.d+4)/2-8-f*26,3+f*8);g.fill()})}
 const BHtop=()=>[RJX-46,RJY+BH.d/2-BH.h*OK-30],BHdoor=()=>[RJX+BH.w/2-26,RJY+BH.d/2];
-{const BF0=SK2.blastFurnace;SK2.blastFurnace=function(g,cx,cy,t,o){if(FUT()||era()!==0)return BF0(g,cx,cy,t,o);batchHouse(g,cx,cy,t,o)}}
+{const BF0=SK2.blastFurnace;SK2.blastFurnace=function(g,cx,cy,t,o){if(!G0())/* glass hook (b) */return BF0(g,cx,cy,t,o);batchHouse(g,cx,cy,t,o)}}
 /* sand washers instead of hot-blast stoves: a long wooden trough; water runs through, a man rakes the sand against it so clay and iron wash away */
-{const CW0=SK2.cowper;SK2.cowper=function(g,x,y,t,blast,on){if(FUT()||rjEra()||era()!==0)return CW0(g,x,y,t,blast,on);
+{const CW0=SK2.cowper;SK2.cowper=function(g,x,y,t,blast,on){if(rjEra()||!G0())/* glass hook (b) */return CW0(g,x,y,t,blast,on);
  SK.shadow(g,x+4,y+6,32,12,.3);g.fillStyle='#4a3526';SK.rr(g,x-29,y-20,58,30,3);g.fill();
  g.fillStyle=on?'#3f6f78':'#4a5a5c';SK.rr(g,x-25,y-16,50,22,2);g.fill();
  for(let i=0;i<9;i++){g.fillStyle=i%2?'#d8c595':'#bba878';g.fillRect(x-22+hsh(i+x)*20,y-12+hsh(i*7+x)*16,2.4,1.6)}/* sand on the bottom */
@@ -362,7 +363,7 @@ drawCoke=function(){const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,u=rjSupCap
    in an iron mould at his feet, and a carrier takes the bottles to the lehr. There is no overhead crane. So in era 0: no molten
    streams, no spark particles, no arc bolts; the pot crane is not drawn (its runway is not baked); the "ladle" is a tray of
    bottles, carried by two carriers. */
-const G0=()=>!FUT()&&era()===0;
+const G0=()=>!FUT()&&(era()===0||tbAs0>0);/* glass hook (b) */
 {const S0=stream;stream=function(x0,y0,x1,y1,w){if(G0())return;return S0(x0,y0,x1,y1,w)}}
 {const SP0=spark;spark=function(x,y,n,sp,c,life,up){if(G0())return;return SP0(x,y,n,sp,c,life,up)}}
 {const B0=bolt;bolt=function(x,y,len){if(G0())return;return B0(x,y,len)}}
@@ -592,7 +593,7 @@ Object.assign(EN,{'SKIP':'SCALE','skipet':'the scale','Større skip':'Bigger sca
    Drawn from scratch: taller and slimmer than the engine's round men. The player is the manager: bowler hat, dark frock coat,
    waistcoat and watch chain. The hands work in collarless shirts with rolled sleeves, a waistcoat, a neckerchief in the colour
    of their job, and a cap; foremen wear a brown coat and a bowler. */
-{const DP0=drawPerson;drawPerson=function(a,x,y,bob,sw,vest,helmet){if(FUT()||era()>1)return DP0(a,x,y,bob,sw,vest,helmet);
+{const DP0=drawPerson;drawPerson=function(a,x,y,bob,sw,vest,helmet){if(FUT()||era()>1&&!tbAs0)/* glass hook (b) */return DP0(a,x,y,bob,sw,vest,helmet);
  const q=ctx,L=personLook(a),carry=a.stack&&a.stack.length>0,f=personFace(a),side=f==='l'||f==='r',d=f==='l'?-1:1,back=f==='u',mgr=a===P,boss=!!a.boss,coat=mgr||boss,kk=L.k|0;
  const cc=mgr?'#26303a':boss?'#5b4632':null,shirt=['#e6dcc6','#d8d2c2','#cfc6b0','#dcd6cc'][kk%4],wc=['#4b4338','#3f4640','#54463a'][kk%3],trou=mgr?'#4a4a4e':['#4a4238','#3c3a38','#544a3c'][(kk+1)%3];
  const ty=y-27-bob,hipY=y-12-bob*.5,hy=y-34-bob,bw=side?11:16;
@@ -716,7 +717,7 @@ function eraTexts(){const e=FUT()?99:era();if(e===eraTxt)return;eraTxt=e;while(e
  for(const k in D.en)set(EN,k,D.en[k]);
  for(const gr in D.ix)for(const k in D.ix[gr]){const o=IX[gr]&&IX[gr][k],v=D.ix[gr][k];if(!o)continue;if(v.length>1){set(o,2,v[0]);set(o,3,v[1])}else set(o,1,v[0])}}
 {const HD0=hud;hud=function(...a){eraTexts();return HD0(...a)}}
-eraTexts();
+/* glass hook (b): no eraTexts() call here – later files still set base words, and a call now would put the old ones back when the era ends */
 /* the people are hands, not helpers, in every era */
 {const e=(o,k,v)=>{if(o&&o[k])o[k][1]=v},H=IX.hire,U=IX.up;e(U,'hspeed','All hands walk faster.');e(U,'hcap','All hands carry more per trip.');
  e(H,'rj','Sand carriers take sand from the sand heap to the scale, and washed sand to despatch.');e(H,'skrap','Cullet carriers take cullet from the heap to the furnace.');
