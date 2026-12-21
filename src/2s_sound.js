@@ -69,7 +69,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
  const A={};for(const k in AMBV)A[k]={e:0,p:0,f:0,w:0};
  const put=(k,x,y,lv,f,R)=>{if(!(lv>0))return 0;const[a,p]=ambAt(x,y,R),v=lv*a;if(v<.002)return v;const q=A[k];q.e+=v*v;q.p+=p*v;q.f+=(f||0)*v;q.w+=v;return v};
  /* --- furnace (melt shop) --- */
- {const typ=ET(),arc=typ==='eaf'?arcVis():typ==='conv'?(convBlow()?F.arc||0:0):F.arc||0,x=F.x,y=F.y;/* (19.12) quiet while the arc furnace waits or charges and while the converter stands waiting (5_draw arcVis/convBlow) */
+ {const typ=ET(),arc=typ==='eaf'?(F.stop?0:.55+.45*min(1,F.arc||0))/* (glass) a tank furnace burns day and night, a little stronger while it melts */:typ==='conv'?(convBlow()?F.arc||0:0):F.arc||0,x=F.x,y=F.y;/* (19.12) quiet while the arc furnace waits or charges and while the converter stands waiting (5_draw arcVis/convBlow) */
   if(typ==='eaf'){/* gas burners in a tank furnace, and from the boosted furnace on a little transformer hum */put('roar',x,y,arc*.8,280,1.1);put('crack',x,y,arc*.6,0,1.1);put('hum',x,y,arc*(e>=4?.55:.25),c===2?900:300,1.1)}
   else if(typ==='conv'&&e===0){/* (glass) the pot furnace: a low, steady coal fire, no blow */if(!F.stop)put('roar',x,y,F.state==='melt'||F.state==='refine'?.45:.25,220,1.2)}
   else if(typ==='conv'){/* a tank furnace burns all the time: a steady gas flame, a finer hiss from the oxygen burners (era 7) */const b=F.stop?0:.45+.2*arc;put('roar',x,y,b,e===7?420:300,1.3);put('hiss',x,y,b*(e===7?.35:.12),3000,1.1)}

@@ -6,5 +6,5 @@ const seen=(e,secs,setup)=>{H.store.clear();const W=H.boot();W.S.money=1e15;W.S.
 {/* era 3: furnace power far above what the scrap side delivers */const c=seen(3,240,W=>{W.setLv('kalk',20);W.setLv('o2',20);W.setLv('power',12);W.hire('ovn',2);W.hire('skrap',2)});
  console.log('  era 3:',JSON.stringify(c));ok(Object.keys(c).some(k=>/skrap/.test(k)),'era 3: the scrap side shows as the bottleneck')}
 for(const e of [8,10]){const c=seen(e,240,W=>W.setLv('operator',1));console.log('  era '+e+':',JSON.stringify(c));
- ok(Object.keys(c).some(k=>/strenger|strands/i.test(k)),'era '+e+': the strands show as the bottleneck');ok(!Object.keys(c).some(k=>/^ovn: .*øse$/.test(k)),'era '+e+': not just "ladle"')}
+ ok(Object.keys(c).some(k=>/strenger|strands|ribbon width|sheet lanes/i.test(k)),'era '+e+': the strands show as the bottleneck');ok(!Object.keys(c).some(k=>/^ovn: .*øse$/.test(k)),'era '+e+': not just "ladle"')}
 console.log(bad?'FAIL '+bad:'PASS');process.exitCode=bad?1:0;

@@ -59,7 +59,7 @@ const hwEN={
  'STÅL?':'GLASS?',
  'HYDROGEN-DRI':'RECYCLING PLANT',
  'Hydrogen-DRI':'High-cullet furnace',
- 'DRI-BÅNDOVN':'HIGH-CULLET FURNACE',
+ 'DRI-BÅNDOVN':'HIGH-CULLET TANK',
  'kart§DRI-BÅNDOVN':'HIGH-CULLET',
  'Hydrogen-DRI-anlegg':'Recycling plant',
  'Elektrolyse lager hydrogen som reduserer jernmalmpellets til DRI. Varm DRI mates inn i båndovnen.':'Old bottles from bottle banks are sorted by colour, crushed and washed. The clean cullet goes back into the furnace.',

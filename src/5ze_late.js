@@ -14,7 +14,7 @@ MBU.esf.n='bygg§Elektrisk smelteovn';
 Object.assign(EN,{
  /* --- era 6: the recycling plant --- */
  'HYDROGEN-DRI':'RECYCLING PLANT','Hydrogen-DRI':'High-cullet furnace','fase§Hydrogen-DRI':'Recycling plant','Hydrogen-DRI-anlegg':'Recycling plant',
- 'DRI-BÅNDOVN':'HIGH-CULLET FURNACE','kart§DRI-BÅNDOVN':'HIGH CULLET',
+ 'DRI-BÅNDOVN':'HIGH-CULLET TANK','kart§DRI-BÅNDOVN':'HIGH CULLET',
  'Elektrolyse lager hydrogen som reduserer jernmalmpellets til DRI. Varm DRI mates inn i båndovnen.':'Lorries bring glass from the bottle banks. It is sorted by colour, crushed and washed, and the clean cullet goes by belt to the furnace.',
  'Elektrolysører':'Sorting machines','H₂-lager':'Sorted-glass bunkers','Større fjellhall':'Bigger cullet bays','Større sjaktovn':'Bigger crusher & washer','Pellettilførsel':'Bottle-bank lorries','DRI-bånd':'Faster cullet belt',
  'DRI-operatør':'Recycling operator','DRI-andel':'Cullet share','Pellettype':'Bottles','sw§Masovn':'Mixed','sw§DR-grad':'Clear','Masovnspellets':'Mixed colours','DR-pellets':'Clear only','Masovnspellets (billigere)':'Mixed colours (cheaper)',
