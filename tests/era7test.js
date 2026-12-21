@@ -13,7 +13,7 @@ const stand=(W,d,s)=>{const P=W.P;W.G.padsArmed=true;d.lock=false;W.G.go=null;fo
  W.build('esf');ok(W.era()===6&&W.B_('esf'),'ESF built – still era 6 until the converter runs');
  ok(W.status('esf').t===W.t_('Venter på LD-konverteren'),'the ESF waits for the LD converter');
  ok(W.restartOK('ld')&&W.payable(r)&&W.cost(r)===W.dfl(W.MBU.ld.rc)&&W.padName(r)===W.t_('Start igjen'),'Restart unlocked by the era that needs it (cost '+W.cost(r)+')');
- const pg=W.phaseGoal();ok(pg&&/LD \(BOF\) converter/.test(pg.m),'the goal points to the restart: '+pg.m);
+ const pg=W.phaseGoal();ok(pg&&pg.m.includes(W.t_('LD-konverter')),'the goal points to the restart: '+pg.m);
  maxAll(W);W.hire('dri',3);for(const st in W.HIRE)W.hire(st,W.HIRE[st].costs.length);{const W3=W;for(const u of['bess','sm','rj','eaf','uhp'])if(W3.mbOn(u))W3.demolish(u)}maxAll(W);ok(W.recommend().d===r,'with the plant built out (old plants torn down), the restart is the recommended buy');const plot=W.S.mb.ld.p;stand(W,r,12);
  ok(W.era()===7&&W.S.mb.ld.st==='run'&&W.ET()==='conv','standing on Restart starts era 7 – the LD converter runs again');
  ok(W.S.mb.cs&&W.S.mb.cs.st==='mb','the conveyor-fed furnace is mothballed on a reserve plot ('+(W.S.mb.cs&&W.S.mb.cs.p)+', the LD left '+plot+')');
@@ -29,7 +29,7 @@ const stand=(W,d,s)=>{const P=W.P;W.G.padsArmed=true;d.lock=false;W.G.go=null;fo
  run(W,20);W.save();const W2=H.boot();ok(W2.era()===7&&W2.S.mb.ld.st==='run'&&W2.S.mb.cs.st==='mb'&&W2.POS.torpX0===W2.ESFG.tapX,'save/load keeps era 7, the running LD and the torpedo line');
  let ex=0;const h1=W2.S.heats;for(let i=0;i<30*90;i++){try{W2.update(DT);if(i%30===0)W2.draw()}catch(e){ex++;if(ex<2)console.log(e.stack)}}ok(ex===0&&W2.S.heats>h1,'runs on after the reload ('+(W2.S.heats-h1)+' heats)')}
 /* bottlenecks in era 7 */
-for(const[tag,lvs,want]of[['ESF power',{esfmw:0},/Bottleneck: furnace power/],['torpedo cars',{etorp:0,etorpn:0,torp:0},/Bottleneck: torpedo cars/]]){const W=fresh();W.toEra(7);maxAll(W);for(const k in lvs)W.setLv(k,lvs[k]);run(W,180);
+for(const[tag,lvs,want]of[['ESF power',{esfmw:0},/Bottleneck: heat plates/],['torpedo cars',{etorp:0,etorpn:0,torp:0},/Bottleneck: batch wagons/]]){const W=fresh();W.toEra(7);maxAll(W);for(const k in lvs)W.setLv(k,lvs[k]);run(W,180);
  const st=W.status('esf');ok(st&&st.lv===2&&want.test(st.t)&&W.ESF.hmShort>.5,tag+' held back → converter waits for hot metal, ESF says '+(st&&st.t))}
 {const W=fresh();W.toEra(7);maxAll(W);W.setLv('elyz',0);run(W,180);const st=W.status('dri');ok(st&&st.lv===2&&st.t===W.t_('Flaskehals: elektrolyse')&&W.status('esf').t===W.t_('Venter på DRI'),'DRI short → the DRI plant shows electrolysis, the ESF waits for DRI')}
 /* demolished LD: Rebuild in the melt shop */
