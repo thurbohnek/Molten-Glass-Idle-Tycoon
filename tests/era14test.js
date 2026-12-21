@@ -5,7 +5,8 @@
 // usage: node tests/era14test.js
 const H=require('./harness6.js');const DT=1/30;let bad=0;const ok=(c,m)=>{console.log((c?'ok  ':'FAIL')+' '+m);if(!c)bad++};
 const fresh=()=>{H.store.clear();const W=H.boot();W.S.heats=99;W.S.st.slagT=999;W.S.money=1e14;W.S.endSeen=0;return W};
-const run=(W,s)=>{for(let i=0;i<s/DT;i++)W.update(DT)};
+/* a card that opens by itself (the route choice comes ~15 s after a new era) is closed like a player would: the ending waits for it */
+const run=(W,s)=>{for(let i=0;i<s/DT;i++){if(W.G.modal)W.closeModal();W.update(DT)}};
 const maxAll=W=>{for(let k=0;k<2;k++)for(const u of W.UP)if(W.upOpen(u))W.setLv(u.id,u.max);for(const st in W.HIRE)W.hire(st,W.HIRE[st].costs.length)};
 const stand=(W,d,s)=>{const P=W.P,x=d.x,y=d.y;W.G.padsArmed=true;d.lock=false;W.G.go=null;for(let i=0;i<s/DT;i++){P.x=x;P.y=y;P.vx=P.vy=0;W.update(DT)}};
 const reach=(W,x,y)=>{W.rebuildNav();const f=W.field(W.START.x,W.START.y),NC=20,GW=Math.ceil((W.WW-W.WX0)/NC);for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){const i=Math.floor((x-W.WX0)/NC)+di,j=Math.floor(y/NC)+dj;if(i>=0&&j>=0&&i<GW&&f[j*GW+i]>=0)return true}return false};

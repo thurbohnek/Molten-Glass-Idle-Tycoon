@@ -59,18 +59,18 @@ const run=(W,sec,f)=>{for(let i=0;i<Math.round(sec/DT);i++){W.update(DT);if(f)f(
  W5.setLv('pass',1);const g1=W5.greenK(),v1=W5.val(it);ok(g1>1&&v1>v0,'the passport adds a green premium (×'+g1.toFixed(3)+')');
  W5.setLv('co2',3);ok(W5.co2t()<c5&&W5.greenK()>g1,'CO₂ capture lowers CO₂/t ('+W5.co2t().toFixed(2)+') and raises the premium (×'+W5.greenK().toFixed(3)+')');
  W5.setLv('endless',1);ok(W5.co2t()<c5-.27,'the endless line (no reheating furnace) lowers it too');
- W5.syncMenu();ok(/CO₂/.test(W5.S&&global.document.getElementById('stats').innerHTML),'CO₂ per tonne is shown in the stats');
- const pinfo=W5.infoFor({type:'pile',o:W5.SRCm.p_rebar});ok(pinfo&&/CO₂/.test(pinfo.n),'the product bubble shows CO₂/t and the green price: '+(pinfo&&pinfo.n))}
+ W5.syncMenu();ok(/Furnace: /.test(global.document.getElementById('stats').innerHTML)&&/Green price: /.test(global.document.getElementById('stats').innerHTML)&&!/CO₂|steel/i.test(global.document.getElementById('stats').innerHTML),'the stats show the furnace and the green price, no CO₂ per tonne of the old metal');
+ const pinfo=W5.infoFor({type:'pile',o:W5.SRCm.p_rebar});ok(pinfo&&/Green price ×\d/.test(pinfo.n),'the product bubble shows the green price: '+(pinfo&&pinfo.n))}
 
 /* ---------- 5. construction-site orders ---------- */
 {const W=setup('kai',{endless:1,elspd:10,loop:2});run(W,90);const S=W.S;
- W.P3.ordT=0;W.update(DT);ok(!!S.ord&&S.ord.q.straight>0,'an order appears: '+JSON.stringify(S.ord&&S.ord.q));
+ if(W.G.modal)W.closeModal();/* (the route-choice card, not the order) */W.P3.ordT=0;W.update(DT);ok(!!S.ord&&S.ord.q.straight>0,'an order appears: '+JSON.stringify(S.ord&&S.ord.q));
  W.ordCard();const card=global.document.getElementById('ord');ok(card.classList.contains('on')&&/#/.test(card.innerHTML),'the order card is shown');
  ok(!W.G.modal,'the order does not open a modal (never blocks)');
  const m0=S.money,b=S.ord.bonus;for(const c of W.OCK)if(S.ord.q[c]!=null)W.ordSold({k:{straight:'rebar',bent:'bent',mesh:'mesh',cage:'cage'}[c],t:S.ord.q[c]});W.update(DT);
  ok(S.ord&&S.ord.done===1&&S.money-m0>=b*.99,'a filled order pays its bonus ('+W.kr(b)+', money +'+W.kr(S.money-m0)+', done '+(S.ord&&S.ord.done)+')');ok(S.st.ord===1,'delivered orders are counted');
  run(W,8);ok(!S.ord,'the delivered card goes away');
- W.P3.ordT=0;W.update(DT);ok(!!S.ord,'a new order comes later');const m1=S.money,h1=S.heats;S.ord.left=.01;W.update(DT);ok(S.ord.done===2,'an order runs out');
+ if(W.G.modal)W.closeModal();/* (the route-choice card, not the order) */W.P3.ordT=0;W.update(DT);ok(!!S.ord,'a new order comes later');const m1=S.money,h1=S.heats;S.ord.left=.01;W.update(DT);ok(S.ord.done===2,'an order runs out');
  run(W,60);ok(S.heats>h1&&S.money>m1,'the plant keeps running and earning during and after an order (heats '+h1+' → '+S.heats+')')}
 
 /* ---------- 6. scrap sorting ---------- */
