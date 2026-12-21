@@ -1,5 +1,6 @@
 <title>Molten Glass Idle Tycoon</title>
 <!-- Molten Glass Idle Tycoon. Copyright (c) 2026 Studio.grane. All rights reserved. Unauthorized copying, modification or distribution is prohibited. -->
+<meta name="description" content="Run your own glassworks: mix the batch, melt it, blow bottles, draw sheet glass and rebuild the furnace through the ages.">
 <meta name="author" content="Studio.grane">
 <meta name="copyright" content="© 2026 Studio.grane. All rights reserved.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -264,7 +265,7 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 @keyframes bxp{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(31,122,114,.35)}}
 </style>
 <div id="app"><div id="stage" class="intro">
-  <canvas id="c" tabindex="0" aria-label="Molten Mill spillområde. Dra eller bruk piltaster for å gå. Gå på rutene for å kjøpe. Trykk på ting for en forklaring." data-ia="Molten Mill spillområde. Dra eller bruk piltaster for å gå. Gå på rutene for å kjøpe. Trykk på ting for en forklaring."></canvas>
+  <canvas id="c" tabindex="0" aria-label="Molten Glass play area. Drag or use the arrow keys to walk. Stand on the glass tiles to buy. Tap things to read about them." data-ia="Molten Mill spillområde. Dra eller bruk piltaster for å gå. Gå på rutene for å kjøpe. Trykk på ting for en forklaring."></canvas>
   <div class="hud">
     <div class="chip" id="money"><span class="coin"></span><b id="mv">0</b><small id="cur" hidden>kr</small></div>
     <div class="chip heat" id="phase"><span id="cv">Fase 1</span><b id="pv">Blokkstøping</b><span class="bar"><i id="lvb"></i></span></div>
@@ -295,7 +296,7 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
     <div id="prices" class="plist"></div>
     </div>
     <div class="mpane" data-pane="pads" hidden>
-    <h2>Buy pads – what they mean</h2>
+    <h2>What the tiles mean</h2>
     <div id="mPadList"></div>
     </div>
     <div class="mpane" data-pane="inc" hidden>

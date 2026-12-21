@@ -12,7 +12,9 @@ await p.addInitScript(l=>{try{localStorage.setItem('glass.lang',l)}catch(e){}},L
 fs.writeFileSync(require('path').join(require('os').tmpdir(),'info_page.html'),'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">'+fs.readFileSync(FILE,'utf8')+'</body></html>');
 await p.goto('file://'+require('path').join(require('os').tmpdir(),'info_page.html'));await p.waitForTimeout(700);
 await p.evaluate(()=>{const W=window.__smelt;W.endIntro();W.S.moved=true;W.S.heats=99;W.build('strang');W.setLv('kanal',1);W.setLv('hette',1);W.setLv('kalk',2);W.setLv('o2',2);W.hire('skrap',1);
- W.addPile({k:'ingot',t:2,q:1});W.S.money=0;for(let i=0;i<600;i++)W.update(1/60)});
+ W.addPile({k:'ingot',t:2,q:1});W.S.money=0;for(let i=0;i<600;i++)W.update(1/60);W.hideEraCard()/* the new-furnace card would take the first press */});await p.waitForTimeout(3500);/* the fogged glass is wiped */
+ /* the offer to choose a production route comes about 15 s into an era and would take the presses: wait for it, close it with its own button */
+ {let on=false;for(let i=0;i<60&&!on;i++){on=await p.evaluate(()=>{const W=window.__smelt;for(let k=0;k<30;k++)W.update(1/60);return document.getElementById('modal').classList.contains('on')});await p.waitForTimeout(50)}if(on){await p.click('#mdNo');await p.waitForTimeout(200)}}
 ok(await p.evaluate(()=>window.__smelt.LANG==='en'&&localStorage.getItem('glass.lang')===null),LANG+': English only – a saved language ('+LANG+') is ignored and removed');
 /* place the camera on a world point (player parked nearby, off pads and rings), return page coords of the point */
 const aim=async(wx,wy,px,py)=>{await p.evaluate(([wx,wy,px,py])=>{const W=window.__smelt;W.P.stack=[];W.P.x=px;W.P.y=py;W.P.vx=W.P.vy=0;W.cam.x=px;W.cam.y=py},[wx,wy,px,py]);await p.waitForTimeout(250);
@@ -72,6 +74,6 @@ for(let [lab,type,wx,wy,px,py] of O){let[x,y]=await aim(wx,wy,px,py);
 /* English only: the menu has no language switch, and the DOM text is English */
 {await p.click('#menuBtn');await p.waitForTimeout(200);
  const m=await p.evaluate(()=>({sw:!!document.getElementById('mLangNo')||!!document.getElementById('mLangEn'),map:document.querySelector('#mapBtn span').textContent,lang:document.documentElement.lang,txt:document.getElementById('menu').textContent}));
- ok(!m.sw&&m.map==='MAP'&&m.lang==='en'&&!/Språk|Lyd|Vibrasjon/.test(m.txt),LANG+': no language switch in the menu, English DOM text (map button "'+m.map+'")');await p.click('#menuBtn')}
+ ok(!m.sw&&m.map==='PLAN'&&m.lang==='en'&&!/Språk|Lyd|Vibrasjon/.test(m.txt),LANG+': no language switch in the menu, English DOM text (map button "'+m.map+'")');await p.click('#menuBtn')}
 ok(errs.length===0,LANG+': no page errors '+JSON.stringify(errs.slice(0,3)));await ctx.close()}
 await b.close();console.log(bad?'FAIL '+bad:'PASS');process.exitCode=bad?1:0})();

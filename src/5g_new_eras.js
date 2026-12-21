@@ -267,7 +267,7 @@ function neDrawUnder(){if(!NE_ON||!bandOn())return;const g=ctx;
  for(const z of ZONES){if(!z.ne||!zoneShown(z)||!inView((z.x0+z.x1)/2,(z.y0+z.y1)/2,(z.x1-z.x0)/2+(z.y1-z.y0)/2))continue;const built=zoneBuilt(z),w=z.x1-z.x0,h=z.y1-z.y0;
   /* the same white glazed wall with a glowing inner line as every plot of the works above (5e futZoneBake) */
   if(!(typeof futZoneBake==='function'&&futZoneBake(g,z))){g.fillStyle=built?rgba(z.col,.07):'rgba(40,55,70,.05)';SK.rr(g,z.x0,z.y0,w,h,16);g.fill()}
-  const p=zonePlate0(z),pw=plateW(p);SK.box(g,p.x,p.y,pw,p.h,p.col,null,10);g.font=`800 11px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#111';g.fillText(p.t,p.x+pw/2,p.y+p.h/2+.5)}
+  const p=zonePlate0(z),pw=plateW(p);hwSign(g,p,pw)/* glass hook (h) */}
  /* Earth's edge: a glazed railing; below it the space area (or nothing until the spaceport stands) */
  if(inView(1400,NEG.edge,3200)){const ex0=max(VX0,WX0),ex1=min(VX1,WW);g.fillStyle='#d9e2e8';g.fillRect(ex0,WHMAX-24,ex1-ex0,24);g.fillStyle='rgba(255,255,255,.9)';g.fillRect(ex0,WHMAX-24,ex1-ex0,2);
   g.fillStyle='#9fb0bb';g.fillRect(ex0,WHMAX-2,ex1-ex0,2);for(let x=ceil48(ex0);x<ex1;x+=96){g.fillStyle=NC_.teal;g.fillRect(x,WHMAX-21,6,2)}}
@@ -435,8 +435,8 @@ function neGlow(){if(!NE_ON||!bandOn())return;const L=NEG.L;
  if(B_('ast')&&NE.ast.r>.01&&NE.ast.heat>.45){glowC(A.st.x,A.st.y,80,C.molten,.3*NE.ast.heat);if(NE.ast.r>.05)glowC(A.x,A.y,A.r+60,'#ff7a5a',.06)}
  glowC(M.earth.x,M.earth.y,M.earth.r*1.6,'#6fc0ff',.12)}
 /* ---------- name plates in the space area (over everything; the plots on Earth have theirs on the floor) ---------- */
-function neDrawOver(){if(!NE_ON||!spaceOn())return;const tag=(x,y,t,col,sub)=>{if(!inView(x+120,y,300))return;ctx.font=`800 11px ${FONT}`;const w=ctx.measureText(t).width+18;SK.box(ctx,x,y,w,20,col,null,10);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#111';ctx.fillText(t,x+w/2,y+10.5);
-  if(sub){ctx.font=`700 11px ${FONT}`;const w2=ctx.measureText(sub).width+14;ctx.fillStyle='rgba(16,19,26,.9)';SK.rr(ctx,x+w+6,y,w2,20,7);ctx.fill();ctx.fillStyle=C.ui;ctx.fillText(sub,x+w+6+w2/2,y+10.5)}LOBS.push({x,y,w:w+300,h:20})};
+function neDrawOver(){if(!NE_ON||!spaceOn())return;const tag=(x,y,t,col,sub)=>{if(!inView(x+120,y,300))return;ctx.font=`800 11px ${FONT}`;const w=ctx.measureText(t).width+18;hwSign(ctx,{t,x,y,h:20,col},w);/* glass hook (h) */
+  if(sub){ctx.font=`700 11px ${FONT}`;const w2=ctx.measureText(sub).width+14;hwTag(ctx,x+w+6,y,w2,20);/* glass hook (h) */ctx.fillStyle=INK;ctx.fillText(sub,x+w+6+w2/2,y+10.5)}LOBS.push({x,y,w:w+300,h:20})};
  const nb=nextBuild(),M=NEG.moon,A=NEG.ast;
  tag(M.x0+40,NEG.sy0+30,B_('moon')?t_('MÅNEBASE')+' · '+(NO_()?'384 000':'384,000')+' km':t_('TOMT')+' · '+t_('MÅNEBASE'),B_('moon')?'#dfe5f0':'#7d8590',B_('moon')?neStatus('moon').t:nb&&nb.id==='moon'?t_('neste · {0}',kr(nb.cost)):'');
  if(B_('moon'))tag(1700,NEG.sy0+30,B_('ast')?t_('ASTEROIDERAFFINERI'):t_('TOMT')+' · '+t_('ASTEROIDERAFFINERI'),B_('ast')?'#ffb86b':'#7d8590',B_('ast')?neStatus('ast').t:nb&&nb.id==='ast'?t_('neste · {0}',kr(nb.cost)):'')}
