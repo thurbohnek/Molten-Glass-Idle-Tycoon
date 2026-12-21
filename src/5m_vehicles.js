@@ -13,7 +13,7 @@ function vCache(key,x0,y0,w,h,fn){let c=VCC.get(key);if(c)return c;if(VCC.size>4
  const q=c.getContext('2d');if(q&&q.setTransform){q.setTransform(VK,0,0,VK,-x0*VK,-y0*VK);try{fn(q)}catch(e){}}c.x0=x0;c.y0=y0;c.w=w;c.h=h;VCC.set(key,c);return c}
 function vBlit(c,x,y){try{g.drawImage(c,x+c.x0,y+c.y0,c.w,c.h)}catch(e){}}
 /* style bucket: 0 steam age, 1 mid-century, 2 modern diesel, 3 electric (2030s) */
-const vSty=()=>{const e=era();return e<=1?0:e<=3?1:e<=5?2:3};
+const vSty=()=>{const e=era();return e<=2?0:e<=4?1:e<=7?2:3/* glass hook (g) */};
 const vSeed=k=>floor(drand('veh|'+k)*4294967296)|0;
 /* wear 0..1, quantized to 5 steps: the era's dirt × this vehicle's own age */
 const vWear=k=>Math.round(clamp((.16+.84*dirt())*(.45+1.1*drand('vehA|'+k)),0,1)*4)/4;

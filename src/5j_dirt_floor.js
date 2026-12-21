@@ -256,7 +256,7 @@ function dfDraw(){const sd=dirtSeed();if(sd!==DF.seed){DF.seed=sd;DF.atl=null;df
  DF.st.bake+=performance.now()-tb;dfEvict();
  const vis=[];for(let cj=cj0;cj<=cj1;cj++)for(let ci=ci0;ci<=ci1;ci++){let e=dfGet(ci,cj,lod)[1];if(!e)for(const l of[1,.5,1.5,.25]){if(l===lod)continue;e=dfGet(ci,cj,l)[1];if(e)break}if(e){e.used=DF.frame;vis.push(e)}}
  /* draw at whole device pixels: neighbouring chunks share their edges exactly (no seams) */
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=true;
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=typeof wgDirtA==='function'?wgDirtA():1/* glass hook (g) */;ctx.imageSmoothingEnabled=true;
  for(const e of vis){const wx=GX0+e.ci*CW,wy=e.cj*CW,X0=Math.round(tr.a*wx+tr.e),Y0=Math.round(tr.d*wy+tr.f),X1=Math.round(tr.a*(wx+CW)+tr.e),Y1=Math.round(tr.d*(wy+CW)+tr.f);
   if(X1>X0&&Y1>Y0)ctx.drawImage(e.cv,X0,Y0,X1-X0,Y1-Y0)}
  ctx.restore()}

@@ -593,7 +593,7 @@ Object.assign(EN,{'SKIP':'SCALE','skipet':'the scale','Større skip':'Bigger sca
    Drawn from scratch: taller and slimmer than the engine's round men. The player is the manager: bowler hat, dark frock coat,
    waistcoat and watch chain. The hands work in collarless shirts with rolled sleeves, a waistcoat, a neckerchief in the colour
    of their job, and a cap; foremen wear a brown coat and a bowler. */
-{const DP0=drawPerson;drawPerson=function(a,x,y,bob,sw,vest,helmet){if(FUT()||era()>1&&!tbAs0)/* glass hook (b) */return DP0(a,x,y,bob,sw,vest,helmet);
+{const DP0=drawPerson;drawPerson=function(a,x,y,bob,sw,vest,helmet){if(FUT()||era()>2&&!tbAs0)/* glass hook (b, g) */return DP0(a,x,y,bob,sw,vest,helmet);
  const q=ctx,L=personLook(a),carry=a.stack&&a.stack.length>0,f=personFace(a),side=f==='l'||f==='r',d=f==='l'?-1:1,back=f==='u',mgr=a===P,boss=!!a.boss,coat=mgr||boss,kk=L.k|0;
  const cc=mgr?'#26303a':boss?'#5b4632':null,shirt=['#e6dcc6','#d8d2c2','#cfc6b0','#dcd6cc'][kk%4],wc=['#4b4338','#3f4640','#54463a'][kk%3],trou=mgr?'#4a4a4e':['#4a4238','#3c3a38','#544a3c'][(kk+1)%3];
  const ty=y-27-bob,hipY=y-12-bob*.5,hy=y-34-bob,bw=side?11:16;
@@ -660,11 +660,11 @@ function sandCart(q,x,y,dir,load,tip){q.save();q.translate(x,y);q.scale(dir,1);
   const m=gPer('cart'+i,dir>0?'r':'l',0),go=!RM&&!full&&tip<=0;m.moving=false;drawPerson(m,x+dir*68,yy+12,go?Math.abs(Math.sin(T*7))*1.2:0,go?Math.sin(T*7)*3:0,'#7a5a3a',false)}}}
 
 /* ===== the hands' bench (eras 0–1): a plank bench and a water barrel where the men wait, no control desk with screens ===== */
-{const DK0=desk;desk=function(x,y,lab,on,arm,n){if(FUT()||era()>1)return DK0(x,y,lab,on,arm,n);if(!inView(x,y,80))return;const hw=max(24,((n||1)*SEAT+14)/2);
+{const DK0=desk;desk=function(x,y,lab,on,arm,n){if(FUT()||era()>2/* glass hook (g) */)return DK0(x,y,lab,on,arm,n);if(!inView(x,y,80))return;const hw=max(24,((n||1)*SEAT+14)/2);
  shadow(x+2,y+3,hw+4,6,.3);for(const s of[-1,1]){ctx.fillStyle='#3d2a1a';ctx.fillRect(x+s*(hw-5)-2,y-14,4,15)}ctx.fillStyle='#6f5236';rr(x-hw,y-18,2*hw,9,1.5);ctx.fill();ctx.fillStyle='#8a6a48';ctx.fillRect(x-hw+1,y-17,2*hw-2,2.6);ctx.fillStyle='rgba(40,26,14,.45)';ctx.fillRect(x-hw,y-13.4,2*hw,.8);
  const bx=x+hw+11;shadow(bx+1,y,8,4,.3);ctx.fillStyle='#6a4a2e';rr(bx-7,y-19,14,19,4);ctx.fill();ctx.fillStyle='#2f3136';ctx.fillRect(bx-7,y-15,14,1.8);ctx.fillRect(bx-7,y-6,14,1.8);ctx.fillStyle='#8fb7bd';ctx.beginPath();ctx.ellipse(bx,y-18.4,5.4,2,0,0,TAU);ctx.fill();
  LOBS.push({x:x-hw,y:y-20,w:2*hw+20,h:24})}}
-{const DS0=drawSeated;drawSeated=function(h,col){if(FUT()||era()>1)return DS0(h,col);const x=h.x,y=h.y+8,face=h.face,mv=h.moving;h.face='d';h.moving=false;
+{const DS0=drawSeated;drawSeated=function(h,col){if(FUT()||era()>2/* glass hook (g) */)return DS0(h,col);const x=h.x,y=h.y+8,face=h.face,mv=h.moving;h.face='d';h.moving=false;
  ctx.save();ctx.beginPath();ctx.rect(x-30,y-70,60,58);ctx.clip();drawPerson(h,x,y,0,0,col,false);ctx.restore();h.face=face;h.moving=mv;
  const tr=['#4a4238','#3c3a38','#544a3c'][((personLook(h).k|0)%3+1)%3];for(const s of[-1,1]){ctx.fillStyle=mix(tr,'#ffffff',.08);rr(x+s*4-2.8,y-13,5.6,5,2);ctx.fill();ctx.fillStyle=tr;ctx.fillRect(x+s*4-2.3,y-9,4.6,8);ctx.fillStyle='#1f1814';rr(x+s*4-2.8,y-2,5.6,3.8,1.6);ctx.fill()}}}
 
