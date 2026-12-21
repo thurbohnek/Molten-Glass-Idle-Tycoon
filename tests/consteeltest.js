@@ -62,7 +62,7 @@ function max1(v){return Math.max(1e-9,v)}
  const pts={charge:[200,C.y],conveyor:[40,C.y],seal:[(C.xc+C.xs)/2,C.y],tunnel:[520,C.y+10],inj:[520,C.y-C.hw-12],duct:[C.dx,450],filter:[250,150],car:[C.xt+10,C.y],door:[W.POS.F.x,W.POS.F.y+110],robot:[W.TROBP.x,W.TROBP.y]};
  for(const lang of['en','no']){W.setLang(lang);for(const id in pts){const h=W.hitInfo(...pts[id]),i=h&&W.infoFor(h);ok(h&&h.type==='cs'&&h.id===id&&i&&i.t&&i.d.length>40&&(lang==='no'||!/[æøåÆØÅ]/.test(i.t+i.d+i.n)),lang+' bubble '+id+': '+(i?i.t+' | '+i.n:'none'))}
   const hp=W.hitInfo(W.POS.pot.x,W.POS.pot.y),ip=W.infoFor(hp);ok(ip&&ip.t===(lang==='en'?'Slag pit':'Slagg-grop'),lang+' slag pit bubble: '+(ip&&ip.t));
-  const c=W.CRm.skrap,hc=W.infoFor({type:'crane',c});ok(hc&&hc.t===(lang==='en'?'Charging crane':'Chargeringskran'),lang+' crane bubble: '+(hc&&hc.t));
+  const c=W.CRm.skrap,hc=W.infoFor({type:'crane',c});ok(hc&&hc.t===(lang==='en'?'Cullet hoist':'Chargeringskran'),lang+' crane bubble: '+(hc&&hc.t));
   const fu=W.infoFor({type:'furnace'});ok(fu&&/45/.test(fu.d),lang+' furnace bubble explains the hot heel')}
  W.setLang('en');ok(W.I18N_MISS.size===0,'no untranslated strings: '+JSON.stringify([...W.I18N_MISS].slice(0,5)))}
 /* ---------- 6. earlier eras keep their layout ---------- */
