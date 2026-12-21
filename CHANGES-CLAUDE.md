@@ -1,5 +1,20 @@
 # CHANGES – Claude (nyeste øverst)
 
+## 2026-12-21 – research med seks agenter og ny plan (spill-chatten, gren `claude/glass-era1`)
+- `GLASS-FORSKNING.md`: faktagrunnlag for alle ledd. Hvert punkt har kilde og er merket kildesjekket, ikke sjekket eller framtid. Leddene:
+  - råvarer
+  - ovn
+  - hulglass
+  - planglass
+  - spesialglass
+  - kjøling, pakking, frakt, gjenvinning og arbeidsfolk
+- `GLASS-PLAN.md` er skrevet på nytt:
+  - alle ledd, med hvordan de blir i spillet
+  - 15 epoker fra 1885 til 2090; plasma og maglev er tatt ut
+  - produktlinjer, rutevalg og mekanikker fra ekte glassverk
+  - navn, endringer i motoren, rekkefølge og spørsmål til Ørjan
+- `GLASS-EPOKE1.md` og `epoke1-kart.html`: skissen av epoke 1 (ingen skip, trillebår, vekt og blandegulv).
+
 ## 2026-12-21 – fire realisme-punkter i epoke 1 (spill-chatten, gren `claude/glass-era1`)
 - Damplastebilen er byttet til hest og vogn med flaskekasser, uten damp (`truckBake`, `truckAxles`, `vPuffs`, `drawTruckV` i 5z).
 - Varselstriper er fjernet i epoke 1 (`hazardBar` i 2_gfx.js).
