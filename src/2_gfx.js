@@ -500,12 +500,12 @@ function bakeOn(f,oy){const r=seeded(7);f.setTransform(FS,0,0,FS,-WX0*FS,-oy*FS)
  if(lv('malmkran')&&!rjClosed())crnRunway(f,'malm');
  if(B_('vv')&&(lv('magkran')||AUTO()))crnRunway(f,'mag');
  /* furnace platform + slag yard */
- f.fillStyle='rgba(0,0,0,.18)';if(ET()!=='sm')f.beginPath(),f.arc(POS.F.x,POS.F.y,150,0,TAU),f.fill();else SK.rr(f,676,404,250,394,14),f.fill();
+ f.fillStyle='rgba(0,0,0,.18)';if(mcPlat(f));/* glass hook (c) */else if(ET()!=='sm')f.beginPath(),f.arc(POS.F.x,POS.F.y,150,0,TAU),f.fill();else SK.rr(f,676,404,250,394,14),f.fill();
  if(slagOn()){const p=POS.slagp;f.fillStyle='#2b2826';f.beginPath();f.ellipse(p.x,p.y,84,56,0,0,TAU);f.fill();for(let i=0;i<120;i++){const a=r()*TAU,d=Math.sqrt(r());f.fillStyle=r()<.5?'rgba(90,86,80,.5)':'rgba(0,0,0,.35)';f.fillRect(p.x+Math.cos(a)*d*80,p.y+Math.sin(a)*d*52,3,3)}}
  /* ladle car rails: before the automated melt shop a short track from the tap down to the ladle parking. From then on the
     ladle car runs in a fenced track bed (hazard edges, buffer stops) from under the tap past the ladle furnace to the empty-ladle
     stand; the old parking spots become two spare ladle stands on a fenced plate. */
- if(carOn()){const y=POS.tap.y,x0=POS.rail.x0,x1=POS.rail.x1,p0=POS.park[0],p1=POS.park[1];
+ if(mcTrack(f));/* glass hook (c) */else if(carOn()){const y=POS.tap.y,x0=POS.rail.x0,x1=POS.rail.x1,p0=POS.park[0],p1=POS.park[1];
   f.fillStyle='#24272d';f.fillRect(p0.x-28,y+30,56,p1.y+30-(y+30));f.strokeStyle='#f5c518';f.lineWidth=2;f.setLineDash([6,5]);f.strokeRect(p0.x-27,y+31,54,p1.y+28-(y+31));f.setLineDash([]);
   for(const p of[p0,p1]){f.fillStyle='#3a3f47';f.fillRect(p.x-24,p.y-27,8,54);f.fillRect(p.x+16,p.y-27,8,54);f.fillStyle='#1b1d21';f.fillRect(p.x-16,p.y-4,32,8)}
   f.fillStyle='#17191d';f.fillRect(x0,y-30,x1-x0,60);f.fillStyle='#202329';f.fillRect(x0,y-24,x1-x0,48);
