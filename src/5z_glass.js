@@ -716,7 +716,7 @@ function eraTexts(){const e=FUT()?99:era();if(e===eraTxt)return;eraTxt=e;while(e
  for(const k in D.en)set(EN,k,D.en[k]);
  for(const gr in D.ix)for(const k in D.ix[gr]){const o=IX[gr]&&IX[gr][k],v=D.ix[gr][k];if(!o)continue;if(v.length>1){set(o,2,v[0]);set(o,3,v[1])}else set(o,1,v[0])}}
 {const HD0=hud;hud=function(...a){eraTexts();return HD0(...a)}}
-eraTexts();
+eraTexts();eraTxt=-1;/* glass hook (a): words the later files (5za-5zh) add to ERATXT are put in on the first frame */
 /* the people are hands, not helpers, in every era */
 {const e=(o,k,v)=>{if(o&&o[k])o[k][1]=v},H=IX.hire,U=IX.up;e(U,'hspeed','All hands walk faster.');e(U,'hcap','All hands carry more per trip.');
  e(H,'rj','Sand carriers take sand from the sand heap to the scale, and washed sand to despatch.');e(H,'skrap','Cullet carriers take cullet from the heap to the furnace.');
