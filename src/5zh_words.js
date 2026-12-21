@@ -997,7 +997,7 @@ drawStatus=function(){for(const z of ZONES){if(!zoneShown(z)||!inView(z.x0+120,z
   hwTag(ctx,x,y,w,20,bad?'#b8402c':'#c98a2a',bad?'#f8ddd4':'#fdf3dc');ctx.globalAlpha=bad&&!RM?.6+.4*Math.sin(T*5):1;ctx.fillStyle=bad?'#b8402c':'#d98a1c';circ(x+9,y+10,3.6);ctx.fill();ctx.globalAlpha=1;
   txt(L.t,x+16,y+10.5,L.fs,bad?'#8c2c1c':'#5a3f10',800,'left');LOBS.push({x,y,w,h:20,chip:1})}};
 /* the furnace card: heat, what it is doing, and how full it is (a small glass tube filled with molten glass) */
-drawGauge=function(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))return;LOBS.push({x:x-60,y:y-22,w:120,h:48});
+oaGauge0=function(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))return;LOBS.push({x:x-60,y:y-22,w:120,h:48});
  ctx.fillStyle='rgba(0,0,0,.32)';rr(x-58,y-19,120,48,6);ctx.fill();ctx.fillStyle='#1f5a56';rr(x-60,y-22,120,48,6);ctx.fill();ctx.fillStyle='#fbf8ec';rr(x-57.5,y-19.5,115,43,4.5);ctx.fill();
  const bath=F.state==='tapping'?max(0,F.bath-F.tapAmt*clamp(F.tapT/3,0,1)):F.bath,stt=t_(F.stop?'STOPP':F.state==='ready'?'KLAR':F.state==='tapping'?'v§TAPPER':F.state==='refine'?(ET()==='sm'?'KOKER':ET()==='conv'?'PRØVE':'VARMER'):F.lim?'FORSYNING':F.ch&&ET()==='conv'?'CHARGERER':F.solid>0?(ET()==='conv'?'BLÅSER':'SMELTER'):ET()==='hold'?(F.rate>.05?'FYLLES':'STÅL?'):ET()==='ind'&&F.starve>1.5?'PLATER?':F.waitHM>1.5?'RÅJERN?':'LADER');
  txt(Math.round(gT(F.temp)/5)*5+' °C',x,y-9.5,14,F.temp>=1560?'#a8480f':INK,800);txt(stt+' · '+Math.round(bath)+'/'+cap+' t',x,y+4,9,F.stop?'#b8402c':F.state==='ready'?'#22704a':INKD,800);

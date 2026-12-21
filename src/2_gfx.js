@@ -535,7 +535,7 @@ function bakeOn(f,oy){const r=seeded(7);f.setTransform(FS,0,0,FS,-WX0*FS,-oy*FS)
  if(FUT())futFloorTop(f);
  flowBake(f);/* (5h) the material flow line: painted on the floor, under every machine, pad and name plate */
  /* zone name plates */
- f.textBaseline='middle';for(const z of ZONES){if(!zoneShown(z))continue;const p=zonePlate0(z),w=plateW(p,f);hwSign(f,p,w)/* glass hook (h) */}
+ f.textBaseline='middle';/* glass hook (h): the signs are drawn live only (drawStatus), so a sign that moves clear of the goal bar is not seen twice */
 }
 
 /* Phase 5 floor: sleepers + rails of tracks A and B (vertical in the corridor, then east to the melt shop), buffer stops at the

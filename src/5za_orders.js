@@ -175,9 +175,10 @@ function oaDial(){const gx=GAUGE.x,gy=GAUGE.y,x=gx+OD.x,y=gy+OD.y-2,r=OD.r,[p,f,
  const q=S.pw;txt(q.c?'Pot cracked':'Pot wear',tx,gy+8,8.5,q.c?'#b8402c':INKD,800,'left');oaBar(tx,gy+13,52,q.c?1:q.w,q.c?'#b8402c':oaCol(q.w));
  oaCullRow(tx,gy+27,52)}
 function oaCullRow(tx,y,w){const m=oaCullMax(),v=oaCullet();txt('Cullet '+Math.round(v*100)+' %',tx,y,8.5,INKD,800,'left');oaBar(tx,y+5,w,clamp(v/max(.01,m),0,1),'#3aa097')}
-{const D0=drawGauge;drawGauge=function(){const on=inView(GAUGE.x,GAUGE.y,90);
+let oaGauge0=drawGauge;/* the plain furnace card: 5zh_words.js puts its own here */
+{drawGauge=function(){const on=inView(GAUGE.x,GAUGE.y,90);
   if(oaPots()&&!FUT()){if(on)oaDial();oaPotTag();return}
-  D0();/* the tank furnaces of 1895 and 1905: only the cullet gauge, under the engine's box */
+  oaGauge0();/* the tank furnaces of 1895 and 1905: only the cullet gauge, under the engine's box */
   if(oaCullOn()&&on){const x=GAUGE.x,y=GAUGE.y;oaPanel(x-60,y+27,120,25);oaCullRow(x-52,y+34,104)}}}
 /* where the gauges are, for tap and hold */
 function oaHit(wx,wy){const x=wx-GAUGE.x,y=wy-GAUGE.y,o=id=>({type:'oa',key:'oa:'+id,id,x:GAUGE.x,y:GAUGE.y});if(G.mode!=='play')return null;

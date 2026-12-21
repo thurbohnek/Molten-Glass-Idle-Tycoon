@@ -390,7 +390,7 @@ const mcWave=(s,on)=>on?.55+(RM?0:.12*Math.sin(T*.9+s*1.7)+.05*Math.sin(T*4.1+s)
 while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=v}
 /* names that are also read in the eras before (goals, building pads, the plan) */
 Object.assign(EN,{
- 'Lysbueovn':'Gob-feeder tank furnace','Omlegging':'Rebuild','Omlegging: lysbueovn':'Rebuild: gob-feeder tank furnace',
+ 'Lysbueovn':'Gob-feeder tank furnace','Omlegging':'Gob-feeder tank','Omlegging: lysbueovn':'Rebuild: gob-feeder tank furnace',
  'Råjernsverket legges ned. Stålet lages av skrap i lysbueovn.':'The mixing room closes and an automatic batch plant takes over. Drops of glass, called gobs, fall from the new furnace straight into the bottle machine.',
  'UHP-ovn':'Boosted tank furnace','UHP-lysbueovn':'Boosted tank furnace','Vannkjølte paneler, stor trafo, O₂-lanser og kullinjeksjon.':'Rods of molybdenum send electric current through the glass itself and help the flames: more glass from the same furnace.',
  'Båndchargering':'Float furnace','Båndchargert ovn':'Float furnace','Kontinuerlig chargering med forvarmingstunnel og flat bad.':'A long furnace with flames from both sides in turn. Batch and cullet come in on a belt as an even blanket, and the glass leaves through a canal.',
