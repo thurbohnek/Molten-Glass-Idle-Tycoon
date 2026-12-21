@@ -3,13 +3,13 @@
    A fixed set of shared voices, built once per AudioContext (ambInit, called from initAudio) – no nodes are made per frame.
    About 14 times a second ambTick gathers the running machines near the camera centre; each continuous voice takes its gain,
    filter and pan from the sources of its kind (loudness falls with distance from the camera centre, pan by screen x).
-   Short sounds (mill stands, steam puffs, crane bells, clanks, footsteps) are envelopes scheduled on their own shared voice.
-   Era character: up to 1910 steam, bells and clanks; 1960–2035 electric hum, buzzers and beeps; from 2040 (era 8) quieter,
-   cleaner sine tones. Everything runs through AMB.bus (the menu's Ambience switch, ducked under modals, the map and the menu)
+   Short sounds (glass clinks, blowing puffs, machine beats, footsteps) are envelopes scheduled on their own shared voice.
+   Era character (glass): the early works are a low coal fire, breath in the blowpipes and bottles that touch; from the bottle
+   machine (era 2) a soft machine beat and gas burners; from era 8 quieter, cleaner sine tones. No arcs, clangs or crane bells. Everything runs through AMB.bus (the menu's Ambience switch, ducked under modals, the map and the menu)
    into the master gain AU.m (Sound on/off); the whole context is suspended while the app is hidden (6_main). */
 const AMB={bus:null,v:null,acc:0,last:0,cr:{},ec:-1,stP:null,stH:new WeakMap(),hT:0,ev:{},mill:-1,puff:0,log:null,nodes:0};
 /* base level of each continuous voice at full strength (before AU.m 0.7) */
-const AMBV={roar:.085,crack:.055,hum:.05,rumble:.11,hiss:.022,whine:.016};
+const AMBV={roar:.085,crack:.03,hum:.036,rumble:.085,hiss:.02,whine:.01};
 function ambInit(ac){try{
  const bus=ac.createGain();bus.gain.value=S.ambOff?0:1;bus.connect(AU.m);AMB.bus=bus;
  const pan=g=>{if(ac.createStereoPanner){const p=ac.createStereoPanner();g.connect(p);p.connect(bus);return p}g.connect(bus);return null};
@@ -39,11 +39,14 @@ function ambEra(){const e=era(),c=e>=8?2:e>=2?1:0;if(c===AMB.ec)return c;AMB.ec=
 function ambHit(k,p,peak,dec,f,q,ft,dl){const v=AMB.v[k],ac=AU.ac,t=ac.currentTime+(dl||0);if(!dl&&t-v.t<.05)return;v.t=t;
  try{const g=v.g.gain;g.cancelScheduledValues(t);g.setTargetAtTime(peak,t,.003);g.setTargetAtTime(0,t+.01,dec);
   if(ft&&v.fl.type!==ft)v.fl.type=ft;if(f)v.fl.frequency.setValueAtTime(f,t);if(q)v.fl.Q.setValueAtTime(q,t);if(v.pn)v.pn.pan.setValueAtTime(p,t)}catch(e){}}
+/* glass touching glass: two high, short sine partials, softly; n = 1 or 2 touches */
+function ambClink(p,pk,n){const B=AMB.v.bell,t=AU.ac.currentTime,f=2300+Math.random()*900;try{B.o[0].type='sine';B.o[0].frequency.setValueAtTime(f,t);B.o[1].frequency.setValueAtTime(f*1.73,t);B.fl.frequency.setValueAtTime(6000,t)}catch(e){}
+ ambHit('bell',p,pk,.055);if(n>1||Math.random()<.35)ambHit('bell',p,pk*.6,.05,0,0,0,.13)}
 /* the camera is the listener: 0…1 by distance, and a pan by screen position */
 function ambAt(x,y,R){const vw=cssW/zoom,d=hyp(x-cam.x,y-cam.y),r=(R||1)*(420+.45*vw),a=clamp(1-d/r,0,1);return[a*a,clamp((x-cam.x)/(vw*.5),-1,1)*.55]}
 /* nearest point of a polyline to the camera */
 function ambNear(p){let bx=p[0][0],by=p[0][1],bd=1e18;for(let i=1;i<p.length;i++){const ax=p[i-1][0],ay=p[i-1][1],dx=p[i][0]-ax,dy=p[i][1]-ay,l=dx*dx+dy*dy,t=l?clamp(((cam.x-ax)*dx+(cam.y-ay)*dy)/l,0,1):0,x=ax+dx*t,y=ay+dy*t,d=(x-cam.x)**2+(y-cam.y)**2;if(d<bd){bd=d;bx=x;by=y}}return[bx,by]}
-/* steel underfoot: the chequer-plate walkway over the ladle-car rails, the tapping platform */
+/* an iron plate underfoot: the crossing over the rails, the working floor at the furnace */
 function ambMetal(x,y){return(carOn()&&x>POS.rail.w0&&x<POS.rail.w1&&Math.abs(y-CY)<30)||hyp(x-POS.tapPad.x,y-POS.tapPad.y)<44}
 /* footsteps: two per walk cycle (the worker's legs swing with sin(walk)), checked every frame */
 function ambSteps(c){const V=AMB.v;if(!V)return;
@@ -67,13 +70,13 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
  const put=(k,x,y,lv,f,R)=>{if(!(lv>0))return 0;const[a,p]=ambAt(x,y,R),v=lv*a;if(v<.002)return v;const q=A[k];q.e+=v*v;q.p+=p*v;q.f+=(f||0)*v;q.w+=v;return v};
  /* --- furnace (melt shop) --- */
  {const typ=ET(),arc=typ==='eaf'?arcVis():typ==='conv'?(convBlow()?F.arc||0:0):F.arc||0,x=F.x,y=F.y;/* (19.12) quiet while the arc furnace waits or charges and while the converter stands waiting (5_draw arcVis/convBlow) */
-  if(typ==='eaf'){put('crack',x,y,arc,0,1.1);put('hum',x,y,arc*.9,c===2?900:420,1.1);put('roar',x,y,arc*.5,300,1.1)}
+  if(typ==='eaf'){/* gas burners in a tank furnace, and from the boosted furnace on a little transformer hum */put('roar',x,y,arc*.8,280,1.1);put('crack',x,y,arc*.6,0,1.1);put('hum',x,y,arc*(e>=4?.55:.25),c===2?900:300,1.1)}
   else if(typ==='conv'&&e===0){/* (glass) the pot furnace: a low, steady coal fire, no blow */if(!F.stop)put('roar',x,y,F.state==='melt'||F.state==='refine'?.45:.25,220,1.2)}
-  else if(typ==='conv'){/* the blow: a hard roar (with sparks) */const b=arc*.85;put('roar',x,y,b,680,1.3);put('hiss',x,y,b*.45,3000,1.1)}
+  else if(typ==='conv'){/* a tank furnace burns all the time: a steady gas flame, a finer hiss from the oxygen burners (era 7) */const b=F.stop?0:.45+.2*arc;put('roar',x,y,b,e===7?420:300,1.3);put('hiss',x,y,b*(e===7?.35:.12),3000,1.1)}
   else if(typ==='sm'){/* the regenerative burner: a whoosh that swells as the flame reverses */const b=(F.state==='tapping'?.3:F.arc>0||F.state==='refine'?.85:.5)*(.75+.25*Math.sin(T*.7));put('roar',x,y,b,260,1.2)}
   else if(!F.stop){/* induction / holding furnace: a clean electric hum */put('hum',x,y,arc>0||F.state==='refine'?.8:.35,c===2?1200:900,1)}}
  /* --- ironworks and the hydrogen-era plants --- */
- if(!rjClosed()&&RJ.rate>0){put('roar',POS.rjF.x,POS.rjF.y,.7,220,1.2);put('hiss',POS.rjF.x+60,POS.rjF.y-120,.35,1800,.8)}
+ if(!rjClosed()&&RJ.rate>0){/* the mixing room: shovels in dry sand (a slow swish), later the rumble of the rotary mixer */const sw=.5+.5*Math.sin(T*3.4);if(rjEra())put('rumble',POS.rjF.x,POS.rjF.y,.6,120,1.1);put('hiss',POS.rjF.x,POS.rjF.y,rjEra()?.3:.55*sw*sw,1500,.9)}
  if(e===7&&ESF.rate>0){put('hum',ESFG.x0/2+ESFG.x1/2,ESFG.cy,.8,500,1.1);put('crack',ESFG.x0/2+ESFG.x1/2,ESFG.cy,.35,0,1)}
  if(DRI.rate>0){put('roar',P4G.shaft.x,P4G.shaft.y,.4,420,1);put('hum',(P4G.hall.x0+P4G.hall.x1)/2,(P4G.hall.y0+P4G.hall.y1)/2,.6,700,1)}
  if(MOE.rate>0){const g=P5G.moe;put('hum',(g.hx0+g.hx1)/2,(g.hy0+g.hy1)/2,.75,600,1.1)}
@@ -83,23 +86,26 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
  for(const[p,on]of ROLLS){if(!on())continue;const[x,y]=ambNear(p);let busy=0;for(const m of movers)if(m.p===p){busy=1;break}put('rumble',x,y,.3+.5*busy,150,.8)}
  if(CS()&&CSB.v>0){const[x,y]=ambNear([[CSG.x0,CSG.y],[CSG.xf,CSG.y]]);put('rumble',x,y,.65,130,1)}
  if(DRI.rate>0){const[x,y]=ambNear(P4G.gal);put('rumble',x,y,.4,170,.8)}
- /* --- caster: spray-chamber hiss and the withdrawal rolls; the quench line hisses too --- */
- if(B_('strang')&&CAST.on){put('hiss',1514,828,.85,4600,1);put('rumble',1542,828,.3,120,.7)}
+ /* --- sheet line: soft air coolers and the drawing rollers; the air jets of the toughening line --- */
+ if(B_('strang')&&CAST.on){put('hiss',1514,828,.3,2400,1);put('rumble',1542,828,.3,120,.7)}
  if(NODE.tc&&NODE.tc.on()&&NODE.tc.cur)put('hiss',POS.tc.x,POS.tc.y,.6,3400,.9);
- /* --- rolling mill: motor hum while a bar is in, a thump as it enters each stand --- */
- {const n=NODE.vv;if(n&&n.on()&&n.cur){put('hum',POS.vv.x,POS.vv.y,.45,c===2?700:300,1);const s=floor(n.p*6);if(s!==AMB.mill){AMB.mill=s;if(s>=0&&s<6){const sx=2340+s*90,[a,p]=ambAt(sx,600,1.1);if(a>.03)ambHit('thump',p,(c===2?.08:.15)*a,.07,c===0?220:170,1.2,'lowpass')}}}else AMB.mill=-1}
+ /* --- plate works: a grinding wheel, a slow swish of sand and water on glass --- */
+ {const n=NODE.vv;if(n&&n.on()&&n.cur){const k=.5+.5*Math.sin(T*2.6);put('hum',POS.vv.x,POS.vv.y,.4,c===2?700:260,1);put('hiss',POS.vv.x,POS.vv.y,.25+.4*k,1700,1)}}
+ /* --- the bottle shop and its machines (hits on shared voices, never more than a few a second) --- */
+ {const by=era()===0?F.y:POS.pit.y,bx=era()===0?F.x+130:POS.pit.x,work=e===0?F.state==='tapping':F.state==='tapping'||PIT.state!=='idle',[a,p]=ambAt(bx,by,1);
+  if(a>.03&&work){
+   if(e<=1){/* breath in the blowpipe: a soft puff, now and then a bottle touching another */
+    if(T-(AMB.ev.puff||-9)>1.5+.7*hsh(floor(T))){AMB.ev.puff=T;ambHit('thump',p,.05*a,.16,520,.9,'bandpass')}}
+   else{/* the bottle machine: an even, soft beat with a breath of air after it; quicker with each machine */const d=e===2?1.1:e<8?.62:.8;
+    if(T-(AMB.ev.beat||-9)>=d){AMB.ev.beat=T;ambHit('thump',p,(c===2?.035:.06)*a,.05,c===2?210:130,1,'lowpass');ambHit('hstep',p,.012*a,.07,2600,.8,null,d*.45)}}}
+  if(a>.03&&T-(AMB.ev.clink||-9)>(work?1.1:4)+2.4*hsh(floor(T*1.7))){AMB.ev.clink=T;ambClink(p,.02*a*(c===2?.6:1),1)}}
  /* --- cooling fans (wire-rod bed, Consteel off-gas fan) and the floor sweeper --- */
  if(B_('stel')&&stelRun())put('hiss',2900,150,lv('stelmor')?.7:.45,900,.9);
  if(CS())put('hiss',128,212,.35+.4*(CSB.gasK||0),700,.8);
  if(SWEEP.on&&SWEEP.z){put('hiss',SWEEP.x,SWEEP.y,.6,2600,.7);put('rumble',SWEEP.x,SWEEP.y,.3,200,.7)}
- /* --- cranes: travel motors while they move; a bell (steam age) or a travel beep (electric age) as they go --- */
- {let bell=null;for(const cr of CRANES){if(!cr.built())continue;const o=AMB.cr[cr.id],v=o?hyp(cr.x-o.x,cr.y-o.y)/max(.02,tdt):0;AMB.cr[cr.id]={x:cr.x,y:cr.y};
-   if(v<8){if(o)o.mv=0;continue}AMB.cr[cr.id].mv=(o&&o.mv||0)+tdt;
-   const k=min(1,v/140),a=put('whine',cr.x,cr.y,k*(c===2?.6:1),c===0?120+v*.9:c===2?320+v*1.4:220+v*2.2,1);if(c===0)put('rumble',cr.x,cr.y,k*.4,110,.9);
-   if(a>.08&&(!bell||a>bell.a))bell={a,x:cr.x,y:cr.y,mv:AMB.cr[cr.id].mv}}
-  if(bell&&c<2&&T-(AMB.ev.bell||-9)>(c===0?3.2:1.4)){AMB.ev.bell=T;const[,p]=ambAt(bell.x,bell.y);const B=V.bell;
-   try{const f=c===0?1180:1900;B.o[0].frequency.setValueAtTime(f,t);B.o[1].frequency.setValueAtTime(c===0?f*2.76:f*2,t);B.fl.frequency.setValueAtTime(c===0?5000:2600,t)}catch(e){}
-   if(c===0)ambHit('bell',p,.04*bell.a,.3);else{ambHit('bell',p,.022*bell.a,.035);ambHit('bell',p,.022*bell.a,.035,0,0,0,.16)}}}
+ /* --- eras 0–2: men with barrows (a quiet wheel on planks); later loaders and lifters with a soft motor --- */
+ for(const cr of CRANES){if(!cr.built())continue;const o=AMB.cr[cr.id],v=o?hyp(cr.x-o.x,cr.y-o.y)/max(.02,tdt):0;AMB.cr[cr.id]={x:cr.x,y:cr.y};if(v<8)continue;
+   const k=min(1,v/140);if(e<3)put('rumble',cr.x,cr.y,k*.22,140,.8);else put('whine',cr.x,cr.y,k*(c===2?.6:.8),c===2?320+v*1.4:200+v*1.4,1)}
  /* --- trucks, the train, the ship, the feeder truck: engines while they drive (idling quietly while loading); steam puffs on the
     old train. Positions as drawn in 5_draw (drawTruckV/H, drawTrain, drawShip, drawFeeder): the engine end of each --- */
  {const veh=(v,x,y,R,idle)=>put('rumble',x,y,v.drive>0?.85:idle,c===2?200:110,R);
@@ -112,8 +118,6 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
   if(FEED.t>=0){const q=FEEDP[FEED.to];if(q){const t=FEED.t,tOut=feedEnd()-FEED_OUT,mv=t<FEED_IN||t>tOut,dx=t<FEED_IN?(1-ease(t/FEED_IN))*360:t>tOut?ease((t-tOut)/FEED_OUT)*360:0;veh({drive:mv?1:0},q.x+dx,q.y,.9,.3)}}}
  /* --- Phase 6 (5g_new_eras, 2060→2100): clean synth layers --- */
  if(NE_ON&&B_('strip'))ambNE(put,c);
- /* --- the steam age: now and then a clank from the shop floor near a working furnace --- */
- if(c===0&&(ET()==='conv'?convBlow():F.arc>0)&&Math.random()<tdt*.25){const[a,p]=ambAt(F.x+rnd(-200,200),F.y+rnd(-150,150));if(a>.05)ambHit('thump',p,.06*a,.05,900+Math.random()*500,4,'bandpass')}
  /* --- set the voices: energy sum of the sources (capped), the pan and filter of the strongest ones --- */
  const fut=c===2?.6:1,log=AMB.log?{t:+T.toFixed(2),x:Math.round(cam.x),y:Math.round(cam.y)}:null;
  for(const k in AMBV){const q=A[k],v=V[k];let g=q.w>0?AMBV[k]*min(1,Math.sqrt(q.e))*(k==='hum'||k==='whine'?1:fut):0;
@@ -124,13 +128,13 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
 /* Phase 6: strip casting + endless rolling, maglev terminal, spaceport launches, Moon base, asteroid refinery, solar mirrors
    (geometry NEG and state NE in 5g_new_eras.js; the space plants are heard when the camera looks at them, or at their hologram tables) */
 function ambNE(put,c){const L=NEG.L,y=L.y,SL=NE.strip,k=SL.heat||0;
- /* the strip line: induction tundish hum, the belt caster's rumble, laminar-cooling hiss, a soft clean beat from the in-line stands */
+ /* the strip line: induction tundish hum, the belt caster's rumble, laminar-cooling hiss, a soft clean beat from the thinning rolls */
  const run=SL.r>.05;put('hum',L.mel.x,y,.35+.45*k,1100,1);if(run){put('rumble',...ambNear([[L.cas0,y],[L.cas1,y]]),.25+.4*k,170,.9);put('hiss',...ambNear([[L.cool0,y],[L.cool1,y]]),.2+.4*k,5200,.9)}
  if(B_('eroll')&&SL.r>0){const[sx,sy]=ambNear([[L.st0,y],[L.st1,y]]);put('hum',sx,sy,.4,700,.9);if(T-(AMB.ev.st||-9)>.42){AMB.ev.st=T;const[a,p]=ambAt(sx,sy,.9);if(a>.03)ambHit('thump',p,.06*a,.06,150,1.1,'lowpass')}}
  /* coils riding to the sea on the rail car (era 11) or whooshing through the feeder tube (era 12+) */
  {let best=null,bd=1e18;for(const cl of SL.coils){if(cl.t<1.6)continue;const q=nePath(cl),d=(q.x-cam.x)**2+(q.y-cam.y)**2;if(d<bd){bd=d;best=q}}if(best){if(best.tube)put('hiss',best.x,best.y,.5,2600,.8);else put('rumble',best.x,best.y,.5,140,.8)}}
  /* maglev terminal: the hall hums; pods whoosh east through the export tube */
- if(B_('mag')){const h=NEG.hall;put('hum',(h.x0+h.x1)/2,(h.y0+h.y1)/2,VEH.mag.drive>0?.6:.3,900,1);for(const pd of NE.pods)put('hiss',pd.x,NEG.etube,.8,1800,.9)}
+ if(B_('mag')){const h=NEG.hall;put('hum',(h.x0+h.x1)/2,(h.y0+h.y1)/2,VEH.mag.drive>0?.85:.45,900,1);for(const pd of NE.pods)put('hiss',pd.x,NEG.etube,.8,1800,.9)}
  /* spaceport: a launch roars and rumbles over the whole band, a landing a bit less */
  if(B_('lpad')){const P0=NEG.pad,ev=NE.port.ev;put('hum',NEG.tower.x,NEG.tower.y,.2,1300,.8);
   if(ev){const u=clamp(ev.t/4.2,0,1),lv0=ev.k==='up'?(u<.15?u/.15:1-u)*1:(1-u)*.6;put('roar',P0.x,P0.y,lv0,ev.k==='up'?170:260,1.8);put('rumble',P0.x,P0.y,lv0,90,1.8)}
@@ -138,7 +142,7 @@ function ambNE(put,c){const L=NEG.L,y=L.y,SL=NE.strip,k=SL.heat||0;
   const M=NEG.moon,A=NEG.ast;for(const f of NE.flights){const u=ease(clamp(f.t/f.d,0,1)),mo=f.src==='moon',sx=mo?M.lpad.x:A.st.x+60,sy=mo?M.lpad.y-110:A.st.y-60,cx=mo?1300:1900,cy=mo?2700:2560,ex=NEG.pad.x,ey=WHMAX+10,w=1-u;
    put('roar',w*w*sx+2*w*u*cx+u*u*ex,w*w*sy+2*w*u*cy+u*u*ey,.45,420,1.1)}}
  /* Moon base: reactors hum, excavators grind (on the lunar vista); a quiet hum at its hologram table on Earth */
- if(B_('moon')){const M=NEG.moon,m=NE.moon;put('hum',M.reac.x0+M.reac.dx,M.reac.y,.3+.4*(m.heat||0),1000,1.2);if(m.dig>0)put('rumble',M.pit.x,M.pit.y,.4,120,1);put('hum',NEG.holoM.x,NEG.holoM.y,.25,1600,.7)}
+ if(B_('moon')){const M=NEG.moon,m=NE.moon;put('hum',M.reac.x0+M.reac.dx,M.reac.y,.4+.4*(m.heat||0),1000,1.2);if(m.dig>0)put('rumble',M.pit.x,M.pit.y,.4,120,1);put('hum',NEG.holoM.x,NEG.holoM.y,.35,1600,.7)}
  /* asteroid refinery: cutting lasers sing, induction melters hum; the solar mirror array shimmers */
  if(B_('ast')){const A=NEG.ast,a=NE.ast;if(a.r>.05)put('whine',A.x,A.y,.7,1400,1.2);put('hum',A.x,A.y,.3+.4*(a.heat||0),1200,1.2);put('hum',NEG.holoA.x,NEG.holoA.y,.25,1600,.7);
   if(B_('smir'))put('hiss',A.mir.x,A.mir.y,.35,7000,1.2)}}

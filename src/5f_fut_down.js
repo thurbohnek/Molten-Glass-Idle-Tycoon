@@ -143,7 +143,7 @@ function fdCastTech(n,nOn){if(!B_('strang')||!AUTO()||!inView(1540,830,340))retu
   const tp=robotArm(rx,ry,a1,a2,18,16,'#eef3f6','grind',!!gb);if(gb&&!RM)SK.parts(8,4,9,T,(f,a,b)=>{g.fillStyle=`rgba(${200+55*a|0},250,255,${1-f})`;SK.circ(g,tp[0]+(a-.5)*14*f,tp[1]+(b-.2)*14*f,1+1.2*(1-f));g.fill()})}
  /* superheat tag above the tundish (same tag as before) */
  {const st=shState(),col=st==='ok'?C.good:st==='hot'?C.danger:'#7fb8ff',t=t_('ΔT {0} °C',Math.round(CAST.sh)),x=(TD.x0+TD.x1)/2,y=TD.y0-50;ctx.font=`800 9px ${FONT}`;const w=ctx.measureText(t).width+12;
-  ctx.fillStyle='rgba(16,19,26,.9)';rr(x-w/2,y-7,w,14,7);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.2;rr(x-w/2+.5,y-6.5,w-1,13,7);ctx.stroke();txt(t,x,y+.5,9,col,800);LOBS.push({x:x-w/2,y:y-7,w,h:14})}}
+  hwTag(ctx,x-w/2,y-7,w,14,col);/* glass hook (h) */txt(t,x,y+.5,9,INK,800);LOBS.push({x:x-w/2,y:y-7,w,h:14})}}
 
 /* ================= rolling mill: reheating tunnel, stands, cooling bed ================= */
 function futGjv(){if(!B_('vv')||!inView(POS.gjv.x,POS.gjv.y,200))return true;const x0=2035,x1=2275,y0=520,h=160,walk=lv('bjelke')>0,busy=!!NODE.gjv.cur;
