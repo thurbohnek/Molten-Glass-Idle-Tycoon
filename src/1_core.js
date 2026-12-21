@@ -207,27 +207,27 @@ const KNAME={scrap:'skrap',ore:'malm',pig:'masseljern',slag:'slagg',elek:'elektr
    type conv = converter (charge råjern + skrap, blow, tilt to tap), sm = open hearth, eaf = arc furnace.
    hm = [min, max] share of hot metal (råjern) in the charge; the rest is scrap. Time compressed. ---------- */
 const ERA=[
- {n:'Bessemer-konverter',k:'BESSEMER',yr:1880,type:'conv',cap:10,blow:9,ref:1,ch:'conv',req:[],fb:.7,elek:0,slag:0,heel:0,tap:'mouth',pu:'s blåsing',tt:'≈20 min',hm:[.9,1]},
- {n:'Siemens-Martin-ovn',k:'SM-OVN',yr:1910,type:'sm',cap:16,P:34,E:1000,ref:4,ch:'box',req:['kalk'],fb:.7,elek:0,slag:0,heel:0,tap:'hole',pu:'MW gass',tt:'≈8 t',hm:[.35,.6]},
- {n:'LD-konverter',k:'LD-KONVERTER',yr:1960,type:'conv',cap:30,blow:9,ref:1,ch:'conv',req:['kalk','o2'],fb:.6,elek:0,slag:7,heel:0,tap:'mouth',pu:'s blåsing',tt:'≈40 min',hm:[.75,.85]},
- {n:'Lysbueovn',k:'LYSBUEOVN',yr:1975,type:'eaf',cap:40,P:52,E:600,ref:3,ch:'bucket',cd:3,req:['kalk','o2'],fb:.6,elek:22,slag:6,heel:0,tap:'spout',pu:'MVA',tt:'≈2 t',hm:[0,0]},
- {n:'UHP-lysbueovn',k:'UHP-LYSBUEOVN',yr:1985,cap:60,type:'eaf',P:85,E:420,ref:2.5,ch:'bucket',cd:1.6,req:['kalk','o2','kull'],fb:.45,elek:45,slag:12,heel:.08,tap:'ebt',pu:'MVA',tt:'<60 min',hm:[0,0]},
- {n:'Båndchargert ovn',k:'BÅNDOVN',yr:1995,cap:90,type:'eaf',P:120,E:340,ref:1,ch:'belt',req:['kalk','o2','kull'],fb:.45,elek:75,slag:22,heel:.45,tap:'ebt',pu:'MVA',tt:'≈40 min',hm:[0,0]},
+ {n:'Bessemer-konverter',k:'BESSEMER',yr:1885,type:'conv',cap:10,blow:9,ref:1,ch:'conv',req:[],fb:.7,elek:0,slag:0,heel:0,tap:'mouth',pu:'s blåsing',tt:'≈20 min',hm:[.9,1]},
+ {n:'Siemens-Martin-ovn',k:'SM-OVN',yr:1895,type:'sm',cap:16,P:34,E:1000,ref:4,ch:'box',req:['kalk'],fb:.7,elek:0,slag:0,heel:0,tap:'hole',pu:'MW gass',tt:'≈8 t',hm:[.35,.6]},
+ {n:'LD-konverter',k:'LD-KONVERTER',yr:1905,type:'conv',cap:30,blow:9,ref:1,ch:'conv',req:['kalk','o2'],fb:.6,elek:0,slag:7,heel:0,tap:'mouth',pu:'s blåsing',tt:'≈40 min',hm:[.75,.85]},
+ {n:'Lysbueovn',k:'LYSBUEOVN',yr:1927,type:'eaf',cap:40,P:52,E:600,ref:3,ch:'bucket',cd:3,req:['kalk','o2'],fb:.6,elek:22,slag:6,heel:0,tap:'spout',pu:'MVA',tt:'≈2 t',hm:[0,0]},
+ {n:'UHP-lysbueovn',k:'UHP-LYSBUEOVN',yr:1955,cap:60,type:'eaf',P:85,E:420,ref:2.5,ch:'bucket',cd:1.6,req:['kalk','o2','kull'],fb:.45,elek:45,slag:12,heel:.08,tap:'ebt',pu:'MVA',tt:'<60 min',hm:[0,0]},
+ {n:'Båndchargert ovn',k:'BÅNDOVN',yr:1962,cap:90,type:'eaf',P:120,E:340,ref:1,ch:'belt',req:['kalk','o2','kull'],fb:.45,elek:75,slag:22,heel:.45,tap:'ebt',pu:'MVA',tt:'≈40 min',hm:[0,0]},
  /* Phase 4: the same conveyor-fed arc furnace, now also fed hot direct-reduced iron (DRI) from the hydrogen shaft furnace */
- {n:'Hydrogen-DRI',k:'DRI-BÅNDOVN',yr:2030,cap:90,type:'eaf',P:140,E:340,ref:1,ch:'belt',req:['kalk','o2','kull'],fb:.45,elek:75,slag:22,heel:.45,tap:'ebt',pu:'MVA',tt:'≈40 min',hm:[0,0],gate:'h2'},
+ {n:'Hydrogen-DRI',k:'DRI-BÅNDOVN',yr:1977,cap:90,type:'eaf',P:140,E:340,ref:1,ch:'belt',req:['kalk','o2','kull'],fb:.45,elek:75,slag:22,heel:.45,tap:'ebt',pu:'MVA',tt:'≈40 min',hm:[0,0],gate:'h2'},
  /* the electric smelting furnace melts DRI to green hot metal; the restarted LD converter refines it with some scrap */
- {n:'Elektrisk smelteovn',k:'LD-KONVERTER',yr:2035,type:'conv',cap:48,blow:12,ref:1,ch:'conv',req:['kalk','o2'],fb:.6,elek:0,slag:22,heel:0,tap:'mouth',pu:'s blåsing',tt:'≈40 min',hm:[.6,.85],needs:['ld'],gate:'esf'},
+ {n:'Elektrisk smelteovn',k:'LD-KONVERTER',yr:1991,type:'conv',cap:48,blow:12,ref:1,ch:'conv',req:['kalk','o2'],fb:.6,elek:0,slag:22,heel:0,tap:'mouth',pu:'s blåsing',tt:'≈40 min',hm:[.6,.85],needs:['ld'],gate:'esf'},
  /* Phase 5: liquid steel comes from the new plant by transfer car and is poured into an induction holding furnace in the melt
     shop, which taps it into the casting ladles (eras 8–9). In era 10 the same furnace melts the iron plates from the tank house. */
- {n:'Smelteelektrolyse',k:'HOLDEOVN',yr:2040,type:'hold',cap:48,P:0,E:0,ref:.6,ch:'none',req:[],fb:.6,elek:0,slag:0,heel:0,tap:'ind',pu:'MW',tt:'≈6 s',hm:[0,0],gate:'hold'},
- {n:'Hydrogenplasma',k:'HOLDEOVN',yr:2045,type:'hold',cap:48,P:0,E:0,ref:.6,ch:'none',req:[],fb:.6,elek:0,slag:0,heel:0,tap:'ind',pu:'MW',tt:'≈6 s',hm:[0,0],needs:['dri'],gate:'pls'},
+ {n:'Smelteelektrolyse',k:'HOLDEOVN',yr:2024,type:'hold',cap:48,P:0,E:0,ref:.6,ch:'none',req:[],fb:.6,elek:0,slag:0,heel:0,tap:'ind',pu:'MW',tt:'≈6 s',hm:[0,0],gate:'hold'},
+ {n:'Hydrogenplasma',k:'HOLDEOVN',yr:2035,type:'hold',cap:48,P:0,E:0,ref:.6,ch:'none',req:[],fb:.6,elek:0,slag:0,heel:0,tap:'ind',pu:'MW',tt:'≈6 s',hm:[0,0],needs:['dri'],gate:'pls'},
  {n:'Kald elektrolyse',k:'INDUKSJONSOVN',yr:2050,type:'ind',cap:90,P:320,E:550,ref:1,ch:'plate',req:[],fb:.45,elek:0,slag:0,heel:.45,tap:'ind',pu:'MW',tt:'≈40 min',hm:[0,0],gate:'ind'},
  /* Phase 6 (5g_new_eras.js): the melt shop keeps the induction furnace; each era adds a new line or outlet beside it */
  ...[['Båndstøping',2060,'strip'],['Maglev-frakt',2070,'mag'],['Månebase',2085,'moon'],['Asteroideraffineri',2100,'ast']].map(([n,yr,gate])=>({n,k:'INDUKSJONSOVN',yr,type:'ind',cap:90,P:320,E:550,ref:1,ch:'plate',req:[],fb:.45,elek:0,slag:0,heel:.45,tap:'ind',pu:'MW',tt:'≈40 min',hm:[0,0],gate}))];
 ERA.forEach(e=>{e.needs=e.needs||[]});
 const SUPC={kalk:.7,o2:1.4,kull:5},SUPN={kalk:'kalk/dolo',o2:'oksygen',kull:'kull',koks:'koks',cowper:'cowpere'};
 /* råjernsovn on its own plot: coke blast furnace → electric pig-iron furnace (Søderberg electrodes, closed top) */
-const RJE=[{n:'Koksmasovn',k:'MASOVN',yr:1880,rate:.24},{n:'Elektrisk råjernsovn',k:'EL-RÅJERNSOVN',yr:1965,rate:.75}];
+const RJE=[{n:'Koksmasovn',k:'MASOVN',yr:1885,rate:.24},{n:'Elektrisk råjernsovn',k:'EL-RÅJERNSOVN',yr:1915,rate:.75}];
 /* the year the works are in: set by the steel furnace era (the electric smelter arrives in between) */
 const year=()=>max(E_().yr,rjEra()&&!rjClosed()?RJE[1].yr:0);
 const RJSUPC={koks:.2,cowper:.2};

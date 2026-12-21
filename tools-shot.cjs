@@ -1,0 +1,7 @@
+// node shot.js <index.html> <outprefix> '[[name,era,x,y,zoom,"code using W",waitms],…]'  era -1 = keep. All shots go into <outprefix>.png side by side.
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
+(async()=>{const [,,file,out,js]=process.argv;const b=await chromium.launch();const W0=430,H0=760;const p=await b.newPage({viewport:{width:W0,height:H0}});const er=[];p.on('pageerror',e=>er.push(e.message+' @ '+(e.stack||'').split('\n')[1]));
+await p.goto('file://'+path.resolve(file));await p.waitForTimeout(900);await p.evaluate(()=>{const W=window.__smelt;W.endIntro();W.closeModal()});await p.waitForTimeout(300);
+const shots=JSON.parse(js),names=[];for(const [n,e,x,y,z,fn,w] of shots){await p.evaluate(([e,x,y,z,fn])=>{const W=window.__smelt;W.closeModal();if(e>=0&&W.era()<e){W.toEra(e);for(const s in W.HIRE)try{W.hire(s,2)}catch(q){}}const c=document.getElementById('eracard');if(c)c.classList.remove('on');W.P.x=x;W.P.y=y+60;W.cam.x=x;W.cam.y=y;W.setZoom(z);if(fn)(new Function('W',fn))(W)},[e,x,y,z,fn||'']);
+await p.waitForTimeout(w||1500);const f=out+'_'+n+'.png';await p.screenshot({path:f});names.push(f)}
+await b.close();require('child_process').execFileSync('python3',['-c',"import sys\nfrom PIL import Image\ni=[Image.open(f) for f in sys.argv[2:]]\nm=Image.new('RGB',(sum(a.width for a in i),i[0].height));x=0\nfor a in i:\n m.paste(a,(x,0));x+=a.width\nm.save(sys.argv[1])",out+'.png',...names]);console.log('wrote',out+'.png','page errors:',er.length,er.slice(0,3).join(' || '))})();
