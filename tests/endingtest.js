@@ -5,7 +5,8 @@
 const H=require('./harness6.js');const DT=1/30;let bad=0;const ok=(c,m)=>{console.log((c?'ok  ':'FAIL')+' '+m);if(!c)bad++};
 const fresh=()=>{H.store.clear();const W=H.boot();W.S.heats=99;W.S.st.slagT=999;W.S.money=1e14;W.G.mode='play';return W};
 const maxAll=W=>{for(let k=0;k<2;k++)for(const u of W.UP)if(W.upOpen(u))W.setLv(u.id,u.max);for(const st in W.HIRE)W.hire(st,W.HIRE[st].costs.length)};
-const run=(W,s)=>{for(let i=0;i<s/DT;i++)W.update(DT)};
+/* a card that opens by itself (the route choice comes ~15 s after a new era) is closed like a player would: the ending waits for it */
+const run=(W,s)=>{for(let i=0;i<s/DT;i++){if(W.G.modal)W.closeModal();W.update(DT)}};
 {const W=fresh();W.toEra(9);run(W,60);ok(!W.endDone()&&!W.END.on&&!W.S.endSeen,'era 9: no ending')}
 {const W=fresh();W.toEra(10);maxAll(W);run(W,60);ok(!W.endDone()&&!W.END.on&&!W.S.endSeen,'era 10 (2050) is no longer the end: strip casting is next')}
 {const W=fresh();W.toEra(14);maxAll(W);run(W,60);ok(W.era()===14&&!W.endDone()&&!W.END.on&&!W.S.endSeen,'era 14 before the solar mirror array: no ending')}
