@@ -2,6 +2,8 @@
 // built station either produces or shows a visible reason (status chip, level ≥ 1) for why it waits.
 const H=require('./harness6.js');const DT=1/30;
 const W0=H.boot();const B=W0.BUILDS.map(b=>b.id);delete global.__smeltOn;
+/* SHARD=i/n runs every n-th state only (the states are independent, each boots its own game): run the n shards side by side */
+const[SI,SN]=(process.env.SHARD||'0/1').split('/').map(Number);let sk=0;
 const LEGS=['varm','magkran','rullkob','ktrans'];
 let states=0,problems=[],checks=0;
 function setup(W,ph,o){const S=W.S;S.heats=999;S.st.slagT=999;if(ph)W.build(B[ph-1]);
@@ -13,6 +15,7 @@ const STN=['rj','skrap','ovn','lf','blokk','strang','gjv','vv','tc','stel','nett
 const outKey={rj:'o:rj',skrap:'f:skrap>ovn',ovn:'tap',lf:null,blokk:'o:blokk',strang:'o:strang',gjv:'o:gjv',vv:'o:vv',tc:'o:tc',stel:'o:stel',nett:'o:nett',kob:'o:kob'};
 for(let ph=0;ph<=B.length;ph++)for(const help of[0,1])for(const legs of[0,1])for(const cast of['auto','blokk','strang'])for(const mix of['begge','vals','arm']){
  H.store.clear();const W=H.boot();if(cast!=='auto'&&!(ph>=3))continue;if(mix!=='begge'&&!W.BUILDS.slice(0,ph).some(b=>b.id==='stel')){delete global.__smeltOn;continue}
+ if(sk++%SN!==SI){delete global.__smeltOn;continue}
  setup(W,ph,{help,legs,cast,mix});states++;
  const done={};let lfSeen=0;
  for(let k=0;k<30*240;k++){W.update(DT);if(W.LADLES.some(l=>l.state==='lf'))lfSeen=1;if(k%15===0){for(const id of STN){const key=outKey[id];if(key&&W.RT.acc[key]>0)done[id]=1}}if(k%30===0)W.draw()}

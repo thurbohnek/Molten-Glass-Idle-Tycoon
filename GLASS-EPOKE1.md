@@ -1,7 +1,28 @@
-# Epoke 1 på nytt: flaskeverket rundt 1885 (plan, ikke bygget)
+# Epoke 1 på nytt: flaskeverket rundt 1885 (delvis bygget)
 
 Ørjan 21.12: «Fantes skip? Rutene er for likt molten. Vi må følge hvordan ting var. Ikke gjenbruk navn. Nye figurer, ny bakke og tekst.»
 Skisse: `epoke1-kart.html` / `epoke1-kart.png`.
+
+## Status 21.12
+**Bygget:**
+- vekt og trillebårer i stedet for skip, heis og grabbkraner
+- lavt blanderom med lufting i stedet for blandehus med heis
+- sodaskur med tønner og trillebår i stedet for transportbånd
+- jordgulv og lave murer i stedet for betong og stiplede linjer
+- tråkket sti med hjulspor i stedet for gule piler
+- mørkt verk med lys fra ovn, kjøletunnel, åpninger og lamper
+- bare voksne menn i tekstene
+- batchen kjøres på trillebår over planker til ovnen, uten skinner og vogner
+- sanden kommer med hestekjerrer på en kjerrevei, uten damptog
+- plassene er glasslinser i messing i stedet for gule og svarte ringer (alle epoker før framtida)
+- nye figurer i epoke 1 og 2: bestyrer med bowlerhatt, arbeidere med vest, skjorte og halstørkle
+- benk med vanntønne i stedet for operatørpult med skjermer (epoke 1 og 2)
+- navn: Furnace/Campaign, Hands, Sand carrier, Cullet carrier, Furnace man og DESPATCH
+
+**Ikke bygget:**
+- ordrebok, smeltesyklus, potteslitasje og skårmåler
+- plasseringen av bygningene etter `epoke1-kart.html`
+- lys menydrakt (`GLASS-TEMA.md`): menyer, HUD og kjøpsruter ser fortsatt ut som i Molten
 
 ## Svar: skip
 Nei. Skipheis (vogn i en skråbane opp på toppen) er masovnsteknikk. Ingen kilde viser skip i et glassverk.
@@ -32,7 +53,7 @@ Skipen, kranene, skinnevognene for batch og «batch house» med heishus skal der
 | Gule chevroner på stiplet linje | Hjulspor og fotspor i bakken |
 | Grått betonggulv med sprekker | Tråkket jord og grus ute, flagstein inne i kjeglen, plankegolv i skurene |
 | Gule/svarte plasser og SALE-ring | Glasslinser (se `GLASS-TEMA.md`); salget heter **Order book** ved **Despatch yard** |
-| Oransje vest og hjelm | Skjorte, vest og skyggelue; guttene mindre; spilleren er bestyrer med bowlerhatt |
+| Oransje vest og hjelm | Skjorte, vest og skyggelue, bare voksne menn; spilleren er bestyrer med bowlerhatt |
 | «Phase 1 · Level 1», «helper», «SKIP 10/20 t» | «Furnace I · Campaign 1», yrkesnavn (wheeler, mixer, gatherer, snapper …), «SCALE 10/20 t» |
 | Molten-oppgaveteksten «Fetch … from the … pit» | Egne tekster i verkets språk |
 

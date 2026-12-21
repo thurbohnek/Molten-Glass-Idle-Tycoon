@@ -106,7 +106,7 @@ I spillet:
 
 ### F. Forming av hulglass (flasker, krukker, pærer)
 Historien [K]:
-- **1885:** blåseverkstedet (shop): 2 blåsere, gaffer og 4 gutter. Formen åpnes med fotpedal, og gafferen sitter i stol ved glory hole. Ca. én flaske per 20 s.
+- **1885:** blåseverkstedet (shop): 2 blåsere, gaffer og 4 hjelpere (i virkeligheten gutter, i spillet voksne). Formen åpnes med fotpedal, og gafferen sitter i stol ved glory hole. Ca. én flaske per 20 s.
 - **1894–1910:** halvautomater, kalt «No Boy».
 - **1903/1905:** automatisk flaskemaskin. Et roterende hjul suger opp glasset.
 - **1913–20-årene:** dråpemater.
@@ -119,10 +119,10 @@ Framtid:
 - 3D-printet glass [F, forskning]
 
 I spillet:
-- Shop-stasjon der hjelperne er yrkene: gatherer, blower, gaffer, snapper og carrying-in boy.
+- Shop-stasjon der hjelperne er yrkene: gatherer, blower, gaffer, snapper og carrier.
 - Maskinene tar over plassene én etter én.
 - Spilleren går fra formann til ingeniør.
-- **Bevegelse:** gutter løper, formen klapper igjen, gafferen dreier flasken. Senere snurrer hjulet, dråper faller som oransje piller, og seksjonene går i takt.
+- **Bevegelse:** bærere går fram og tilbake, formen klapper igjen, gafferen dreier flasken. Senere snurrer hjulet, dråper faller som oransje piller, og seksjonene går i takt.
 
 ### G. Planglass (egen gren)
 Historien [K]:
@@ -215,20 +215,17 @@ Framtid:
   - blower
   - gaffer
   - snapper
-  - carrying-in boy
+  - carrier
   - lehr tender
   - sorter
   - packer
   - box-maker
   - wicker worker
 - **Senere yrker:** machine operator (1920-tallet), control-room operator og engineer (i dag).
-- **Barnearbeid:**
-  - Vises som historie, men belønnes **aldri**.
-  - Lover (1867/1878 og amerikanske delstatslover) og maskinen (1913) fjerner guttene.
-  - En hendelse forteller hva som skjedde. [K]
+- **Ingen barnearbeid i spillet (Ørjan, 21.12).** Alle jobber gjøres av voksne menn, og det kommer ingen hendelse om barn.
 - **Fagforeninger:** 1878 og 1890-tallet er hendelser. De gir høyere lønn og færre lærlinger. [K]
 - **Klær:**
-  - 1885: skyggelue, skjorte uten krage, bukseseler og lærforkle. Gutter i knebukser. [U, fra foto]
+  - 1885: skyggelue, skjorte uten krage, bukseseler og lærforkle. [U, fra foto]
   - Ovnsmenn: gaas på hatten [K], tresko (1981) [K].
   - I dag: varmedress og hørselvern. [U]
 
@@ -240,7 +237,7 @@ Framtid:
 |---|---|---|---|---|
 | 0 | 1885 | **Pot furnace in a glass cone** – kull, teasers | Trillebår og blandegulv, blåseverksted, murovn → kjøletunnel, kanal / hest og vogn | K |
 | 1 | 1895 | **Regenerative tank** – gassgeneratorer, rundt arbeidskammer med «boots» | Potterommet blir ildfast lager, sidespor | K |
-| 2 | 1905 | **Machine tank** – roterende pott for flaskemaskinen | Gutteplassene forsvinner (hendelse 1913), pappesker | K |
+| 2 | 1905 | **Machine tank** – roterende pott for flaskemaskinen | Håndplassene forsvinner (hendelse 1913), pappesker | K |
 | 3 | 1927 | **Gob-feeder tank** + IS-maskin | Mekanisk batchanlegg, nettbelte i kjøletunnelen, selen i stedet for mangan (1915) | K (årstall omstridt) |
 | 4 | 1955 | **Electric-boosted tank** (molybden 1952) | 6 seksjoner (1954), kontrollapparat, naturlig soda | K |
 | 5 | 1962 | **Float furnace** (1959) | Floatlinja åpner, herding og laminering | K |
@@ -262,7 +259,7 @@ Dette er endret fra den forrige planen:
 
 | Epoke | Bygg og bakke | Figurer | Hva gløder |
 |---|---|---|---|
-| 0 | Murkjegle, treskur med skifertak, kanalkai. Svart slaggjord og grus, flagstein i kjeglen | Skyggelue, vest, lærforkle, gutter | Arbeidshull, glory holes |
+| 0 | Murkjegle, treskur med skifertak, kanalkai. Svart slaggjord og grus, flagstein i kjeglen | Skyggelue, vest, lærforkle | Arbeidshull, glory holes |
 | 1–2 | Generatorhus, sidespor, treskur med takventiler | Som over, pluss maskinpassere | Arbeidshull, generatorfyr |
 | 3–4 | Stålhaller med sagtak, murpipe, siloer | Kjeledress | Dråpene, munnen på kjøletunnelen |
 | 5–8 | Lang floathall, rentrom for skjermglass | Hjelm, varmedress, rentromsdrakt | Floatbåndet, trekketårnet |
@@ -322,7 +319,7 @@ Molten-bryteren «hot metal → sale» utgår, fordi det ikke var vanlig å selg
 8. **Hendelser:**
    - 1851: stor ordre på ruter (Crystal Palace)
    - 1878 og 1890-tallet: fagforeninger
-   - 1913: maskinen erstatter guttene
+   - 1913: maskinen tar over håndarbeidet
    - 1915: mangan stopper
    - 1959: float
    - 1977: glasscontainere
@@ -355,7 +352,7 @@ Molten-bryteren «hot metal → sale» utgår, fordi det ikke var vanlig å selg
 ## 9. Endringer i motoren (risiko)
 1. **Batchkjeden går i alle epoker**, mens Molten legger den ned. Det berører `closeRJ`, `rjEra` og flowtest.
 2. **Nytt kart (`POS`) per epoke.** Flowtest sjekker alle stasjoner, så kartet endres i små steg.
-3. **Nye figurer:** spiller, hjelpere og gutter.
+3. **Nye figurer:** spiller og hjelpere.
 4. **Nye bryterverdier** i `RTS` og nye lagringsfelt, fortsatt med prefikset `glass.`.
 5. **Ordrebok** i stedet for salgsringen. Krever ny logikk.
 6. **En test for hver ny mekanikk.**
@@ -372,9 +369,19 @@ Molten-bryteren «hot metal → sale» utgår, fordi det ikke var vanlig å selg
 5. Epoke 6–14.
 6. Ordrebok og hendelser.
 
-## 11. Dette bestemmer Ørjan
-1. Rekkefølgen på epoker og produktlinjer (kapittel 3 og 4).
-2. Barnearbeid: vises med gutter som bærer slik det var, eller bare nevnes i tekst?
-3. Planglass: egen gren (rutevalg) eller produktlinje?
-4. Salg: ordrebok (ny mekanikk) eller enklere salg som i dag?
-5. Tema: lyst eller mørkt?
+## 11. Besluttet (Ørjan, 21.12)
+1. **Rekkefølgen:** Claude velger det som gir best spilling. Epokene står som i kapittel 3. Produktlinjene kommer i årstallsrekkefølge, men spres slik at hver fase får noe nytt å bygge.
+2. **Ingen barnearbeid.** Alle jobbene gjøres av voksne menn. Yrkene får voksne navn:
+   - **carrier** (i stedet for carrying-in boy)
+   - **mould man**
+   - **servitor**
+
+   Det kommer ingen gutte-hendelser. Hendelsen i 1913 handler om at maskinen tar over håndarbeidet, ikke om barn.
+3. **Planglass blir en produktlinje,** så lenge det ikke går på bekostning av realismen. Floatlinja kommer først etter 1959 og får sin egen hall.
+4. **Ordrebok** i stedet for salgsringen.
+5. **Lyst tema på menyer og paneler.** Selve verket følger tida:
+   - **Epoke 0–2:** mørkt. Kjeglen og skurene er lyst opp av ovnsglød, dagslys fra åpninger og noen få lamper. Det er røyk, sot og skitne gulv.
+   - **Epoke 3–4:** elektrisk lys i stålhallene. Hallene er renere, men fortsatt grå.
+   - **Epoke 5–8:** lyse haller med lysstoffrør. Gulvene har malte felt, og det er rentrom for skjermglass.
+   - **Epoke 9 og videre:** helt opplyst og rent, med LED og store vindusflater.
+   - Utviklingen skjer gradvis, med renslighet og lys som en del av fremgangen.

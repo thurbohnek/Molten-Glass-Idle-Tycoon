@@ -855,6 +855,7 @@ function draw(){
  for(const c of CRANES)drawCraneBridge(c);
  for(const h of helpers)if(!FUT()&&inCab(h)){/* (no cab on the future gantry robots) – the crane driver in the cab under the bridge end (5m) */crnDriver(postCrane(h.r),ROUTES[h.r].col)}
  ctx.restore();
+ try{darkPass()}catch(e){}/* (glass, 5z) dark works in the early eras, lit step by step */
  /* glow pass */
  PLB=null;try{const gb=$('goal'),r=gb&&gb.offsetParent?gb.getBoundingClientRect():null,c=cv.getBoundingClientRect();if(r&&r.height>0&&getComputedStyle(gb).visibility!=='hidden'&&+getComputedStyle(gb).opacity>.1)PLB={y:cam.y+(r.bottom-c.top+6-cssH/2)/zoom,y0:cam.y+(r.top-c.top-cssH/2)/zoom,x0:cam.x+(r.left-c.left-cssW/2)/zoom,x1:cam.x+(r.right-c.left-cssW/2)/zoom}}catch(e){}
  DIRT_W=0;/* 5k: no dirt on the overlay pass */ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();ctx.translate(cssW/2,cssH/2);/* overlay text (labels, pads, gauges, status) does not shake with the scene */ctx.scale(zoom,zoom);ctx.translate(-cam.x,-cam.y);

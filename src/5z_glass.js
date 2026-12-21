@@ -2,22 +2,22 @@
    The engine, the tables and the Norwegian dictionary keys are kept as they were. This file (loaded after 5b_info.js, before the
    money and main files) puts the glassworks on top:
      · English texts: EN values for the dictionary keys, IX (tap-to-explain) texts, the route-choice options;
-     · drawings: the pot furnace, the batch house, sand dryers, batch carts, soda ash, cullet, sand, bagged batch, bottles, the glass cone, the lehr.
+     · drawings: the pot furnace, the mixing room, sand dryers, batch carts, soda ash, cullet, sand, bagged batch, bottles, the glass cone, the lehr.
    Done so far: era 0 (the pot furnace, 1880) and everything seen before the first build. The later eras still show the steel
    content until they are converted, era by era. */
 
 /* ===== texts: era 0 and the general ones ===== */
 Object.assign(EN,{
  /* start card, phases, the works */
- '{0}. Du overtar et lite jernverk: en koksmasovn og en Bessemer-konverter.':'{0}. You take over a small glassworks: a batch house and a pot furnace in a brick glass cone, where the glassblowers gather the glass on their pipes.',
+ '{0}. Du overtar et lite jernverk: en koksmasovn og en Bessemer-konverter.':'{0}. You take over a small glassworks: a mixing room and a pot furnace in a brick glass cone, where the glassblowers gather the glass on their pipes.',
  'Bær malm og skrap, stå på rutene for å kjøpe oppgraderinger og ansette hjelpere.':'Carry sand and cullet, stand on the pads to buy upgrades and hire helpers.',
  'Bygg verket ut gjennom over to hundre år med stålproduksjon – fra 1880 til Månen og asteroidene.':'Grow the works through more than two centuries of glassmaking – from the glassblower’s pipe to fibre optics, screen glass and space.',
- 'fase§Masovn og Bessemer':'Batch & Pot Furnace','Masovn og Bessemer':'Batch house & pot furnace','Fase 1: Masovn og Bessemer-konverter':'Phase 1: Batch house and pot furnace',
+ 'fase§Masovn og Bessemer':'Batch & Pot Furnace','Masovn og Bessemer':'Mixing room & pot furnace','Fase 1: Masovn og Bessemer-konverter':'Phase 1: Mixing room and pot furnace',
  'Verksnivå {0}! Bonus +{1}':'Works level {0}! Bonus +{1}',
  'Mens du var borte tjente verket <b>{0}</b>.<br>Se en kort video for å doble det?':'While you were away the glassworks earned <b>{0}</b>.<br>Watch a short video to double it?',
  'Charger':'Melts','Stål støpt':'Glass made','Verk nr. {0}':'Glassworks no. {0}','Ditt stålverk':'Your glassworks',
  'Nytt verk':'New Works','Nytt verk! Inntekt ×{0}':'New Works! Income ×{0}','Startbonus fra forrige verk: +{0}':'Starting bonus from your previous works: +{0}',
- 'Nytt verk! Nå starter du helt fra malmen: masovn, torpedovogner og Bessemer-konverter.':'New Works! You start again from the sand: batch house, batch carts and a pot furnace.',
+ 'Nytt verk! Nå starter du helt fra malmen: masovn, torpedovogner og Bessemer-konverter.':'New Works! You start again from the sand: mixing room, batch carts and a pot furnace.',
  'Start et nytt verk og få <b>+{0} ekspertise</b>: all inntekt blir ×{1}.':'Start a new works and get <b>+{0} expertise</b>: all income becomes ×{1}.',
  'Tjen {0} totalt for å starte et nytt verk.':'Earn {0} in total to start a new works.',
  'Mål: <span>Nytt verk</span> er klart':'Goal: <span>New Works</span> is ready','Mål: tjen {0} → <span>Nytt verk</span>':'Goal: earn {0} → <span>New Works</span>',
@@ -27,21 +27,21 @@ Object.assign(EN,{
  'Molten Mill spillområde. Dra eller bruk piltaster for å gå. Gå på rutene for å kjøpe. Trykk på ting for en forklaring.':'Molten Glass play area. Drag or use the arrow keys to walk. Stand on the pads to buy. Tap things for an explanation.',
  'Oppgrader ovnen for å lage mer stål.':'Upgrade the furnace to make more glass.','Flytende stål':'Liquid glass','{0} t/min stål':'{0} t/min of glass',
  /* zones */
- 'FORSYNING · RÅJERN':'SUPPLY · BATCH','RÅJERNSVERK':'BATCH HOUSE','MASOVN':'BATCH HOUSE','SKRAPPLASS':'CULLET YARD','SMELTEVERK':'FURNACE HALL','STÅLVERK':'FURNACE HALL',
+ 'FORSYNING · RÅJERN':'SUPPLY · BATCH','RÅJERNSVERK':'BATCH YARD','MASOVN':'MIXING ROOM','SKRAPPLASS':'CULLET YARD','SMELTEVERK':'FURNACE HALL','STÅLVERK':'FURNACE HALL',
  'BLOKKSTØPING':'LEHR','ØSEOVN':'FINISHING','SM-OVN':'TANK FURNACE','BESSEMER':'POT FURNACE',
- 'Stålverk':'Furnace hall','Koksmasovn':'Batch house','Bessemer-konverter':'Pot furnace','Siemens-Martin-ovn':'Regenerative tank furnace','SM-ovn':'Tank furnace','Øseovn':'Finishing shop',
- /* the batch house (sand + soda ash + limestone → batch) */
+ 'Stålverk':'Furnace hall','Koksmasovn':'Mixing room','Bessemer-konverter':'Pot furnace','Siemens-Martin-ovn':'Regenerative tank furnace','SM-ovn':'Tank furnace','Øseovn':'Finishing shop',
+ /* the mixing room (sand + soda ash + limestone → batch) */
  'MALM':'SAND','SKIP':'SKIP','KOKS KJØPES INN':'SODA ASH IS BOUGHT IN','KALDBLÅST':'NO DRYER','RÅJERN':'BATCH','RÅJERN?':'BATCH?',
  'malm':'sand','koks':'soda ash','cowpere':'sand dryers','Råjern':'Batch','Masseljern':'Bagged batch','masseljern':'bagged batch','Malmlager':'Sand pit',
  'Koksverk':'Soda store','Cowpere':'Sand dryers','Sinterverk':'Sand washer','Pelletverk':'Batch mixer','{0} → {1} % jern':'{0} → {1}% glass',
- 'Større masovn':'Bigger batch house','Malmtilførsel':'Sand carts','Malmkran':'Sand crane','Større skip':'Bigger skip','Malmhjelper':'Sand helper',
+ 'Større masovn':'Bigger mixing room','Malmtilførsel':'Sand carts','Malmkran':'Sand crane','Større skip':'Bigger skip','Malmhjelper':'Sand helper',
  'Større torpedovogn':'Bigger batch cart','Ekstra torpedovogn':'Extra batch cart','Torpedovogner':'Batch carts','+{0} % råjern':'+{0}% batch','+{0} % malm':'+{0}% sand',
  'skipet':'the skip','Hent {0} fra malmlageret':'Fetch {0} from the sand pit','Hent malm i <span>malmlageret</span>':'Fetch sand from the <span>sand pit</span>',
- 'Legg malmen i <span>skipet</span> – den går opp i masovnen':'Put the sand in the <span>skip</span> – it is hoisted up into the batch house',
- 'Venter på <span>råjern</span> fra masovnen ({0} t klart)':'Waiting for <span>batch</span> from the batch house ({0} t ready)',
+ 'Legg malmen i <span>skipet</span> – den går opp i masovnen':'Put the sand in the <span>skip</span> – it is hoisted up into the mixing room',
+ 'Venter på <span>råjern</span> fra masovnen ({0} t klart)':'Waiting for <span>batch</span> from the mixing room ({0} t ready)',
  '{0} t/min råjern':'{0} t/min batch','råjern {0} t':'batch {0} t','Venter på råjern':'Waiting for batch','Venter på torpedovogn':'Waiting for a batch cart',
  'Torpedovogna kommer':'The batch cart is on its way','Overskudd støpes til masseljern':'Surplus batch is bagged','Råjern → stålverket':'Batch → furnace hall',
- 'Masovnen mangler malm':'The batch house is out of sand','Venter på malm':'Waiting for sand','Flaskehals: masovnen':'Bottleneck: the batch house','Flaskehals: malm til ovnen':'Bottleneck: sand to the batch house',
+ 'Masovnen mangler malm':'The mixing room is out of sand','Venter på malm':'Waiting for sand','Flaskehals: masovnen':'Bottleneck: the mixing room','Flaskehals: malm til ovnen':'Bottleneck: sand to the mixing room',
  /* the cullet yard */
  'SKRAP':'CULLET','SKRAPHAUG 2':'CULLET HEAP 2','skrap':'cullet','skrapkassa':'cullet box','Legg skrapet i <span>{0}</span>':'Put the cullet in the <span>{0}</span>',
  'Hent {0} fra skraphaugen':'Fetch {0} from the cullet heap','Skrapkassa er full (litt kjøleskrap)':'Cullet box full – little cullet needed',
@@ -83,14 +83,14 @@ ERA[0].tt='≈16 t';
  e(U,'refine','Less time from a melted batch to glass that is ready to gather: the bubbles rise out (fining) faster.');
  e(U,'operator','A gatherer at the bench next to GATHER. They gather every melt for you, so you don’t have to walk there.');
  e(U,'ladle','One more bottle tray. While one tray is at the lehr, the next can fill at the bottle shop.');
- e(U,'rjsize','A bigger batch house mixes more sand, soda ash and limestone into batch per minute.');
+ e(U,'rjsize','A bigger mixing room mixes more sand, soda ash and limestone into batch per minute.');
  e(U,'malmtog','More sand wagons to the sand pit: it refills faster and holds more.');
  e(U,'malmkran','A grab crane moves sand from the sand pit to the skip by itself. Each level gives a bigger grab and a faster crane.');
- e(U,'skip','A steam hoist lifts the sand in the skip up to the top floor of the batch house. A bigger skip holds more sand.');
- e(U,'torp','Batch carts take the mixed batch from the batch house to the furnace hall. A bigger cart takes more per trip and runs a little faster.');
+ e(U,'skip','A steam hoist lifts the sand in the skip up to the top floor of the mixing room. A bigger skip holds more sand.');
+ e(U,'torp','Batch carts take the mixed batch from the mixing room to the furnace hall. A bigger cart takes more per trip and runs a little faster.');
  e(U,'torpn','One more batch cart, so one can fill while another empties at the furnace hall.');
  e(U,'koks','Soda ash makes the sand melt at a much lower heat. It is bought in by the sack and mixed into the batch.');
- e(U,'cowper','Sand dryers: coal-fired stoves with iron pans that dry the wet sand. Dry sand mixes evenly, so the batch house makes more batch.');
+ e(U,'cowper','Sand dryers: coal-fired stoves with iron pans that dry the wet sand. Dry sand mixes evenly, so the mixing room makes more batch.');
  e(U,'sinter','A sand washer, and later a batch mixer, cleans the sand and mixes the batch evenly, so more good glass comes out of every tonne of sand.');
  e(U,'kokup','More moulds on the blowing bench, so a full pot can be blown in one go.');
  e(U,'kokbig','Bigger moulds: every piece holds more glass.');
@@ -103,8 +103,8 @@ ERA[0].tt='≈16 t';
  e(H,'skrap','Cullet helpers carry cullet from the heap to the charging box.');
  e(H,'blokk','Glassblowers set moulds on the bench, carry blowpipes, mould paste and hot moulds, and sell the blown glass.');
  const Z=IX.zone;
- e(Z,'rjsup','Supplies for the batch house: the soda ash store and the sand dryers. The batch house can’t mix faster than its supplies.');
- e(Z,'rj','The batch house: sand, soda ash and limestone are weighed and mixed cold into batch, which goes by cart to the furnace hall. Any surplus is bagged and sold.');
+ e(Z,'rjsup','Supplies for the mixing room: the soda ash store and the sand dryers. The mixing room can’t mix faster than its supplies.');
+ e(Z,'rj','The mixing room: sand, soda ash and limestone are weighed and mixed cold into batch, which goes by cart to the furnace hall. Any surplus is bagged and sold.');
  e(Z,'skrap','The cullet yard: broken glass is taken from the heaps to the charging box next to the furnace. Cullet melts easier than raw sand.');
  e(Z,'sup','Supply plants for the glass furnace: limestone, and later oxygen and gas. The furnace never melts faster than the weakest plant delivers.');
  e(Z,'ovn','The furnace hall: batch and cullet melt into liquid glass at about 1450 °C. The furnace type changes through the game.');
@@ -120,12 +120,12 @@ ERA[0].tt='≈16 t';
  e(K,'hette','Mould paste: a coating that lets the glass come out of the mould smooth.');
  e(K,'ingot','Blown glass: jugs, bottles and bowls blown by hand. Once the bottle machine is built, hand-blown pieces become art glass with a higher price.');
  IX.era[0][1]='The pot furnace: a round brick furnace with clay pots of glass inside and a fire below. It stands in the middle of a brick glass cone, which is both its chimney and the workshop. Batch and cullet are shovelled into the pots; the glass melts and fines; then the bottle shop gathers it through the glory holes on their pipes and blows the bottles in iron moulds.';
- IX.rje[0][1]='The batch house: a steam hoist lifts the sand to the top floor, where it is mixed with soda ash and limestone. The cold batch comes down a chute into carts for the furnace hall.';
+ IX.rje[0][1]='The mixing room: a steam hoist lifts the sand to the top floor, where it is mixed with soda ash and limestone. The cold batch comes down a chute into carts for the furnace hall.';
  e(IX.drop,'conv','Cullet box: broken glass for the furnace. The pot furnace takes only a little cullet; later furnaces take much more.');
  const R=IX.ring;
  e4(R,'tap','GATHER','Stand here when the glass is ready: the bottle shop gathers it from the pots and blows the bottles onto the tray.');
- e4(R,'skip','Skip','The skip is hoisted up into the batch house. Drop sand here.');
- e4(R,'rjsale','Sale at the batch house','Bagged batch is sold here.');
+ e4(R,'skip','Skip','The skip is hoisted up into the mixing room. Drop sand here.');
+ e4(R,'rjsale','Sale at the mixing room','Bagged batch is sold here.');
  e4(R,'plate','Blowing bench','Put moulds here, plus blowpipes and mould paste. The glassblowers blow the glass into the moulds.');
  e4(R,'koklag','Mould store','Cold moulds are taken from here to the bench. Hot moulds come back here to cool.');
  e4(R,'y0','Cullet heap','Refilled by cullet deliveries. Pick up cullet here.');
@@ -136,19 +136,19 @@ ERA[0].tt='≈16 t';
  e4(R,'kokv','Hot moulds','Moulds straight from the bench. Carry them to the mould store to cool.');
  e(IX.sw,'rjsw','Switch: the batch goes to the furnace hall, or it is bagged for sale. Stand on it to flip.');
  const M=IX.misc;
- e4(M,'torp','Batch cart','An iron tipping cart that takes the batch from the batch house to the furnace hall.');
- e4(M,'ladle','Bottle tray','A wooden tray for the hot bottles. The taking-in boys carry it from the bottle shop to the lehr.');
+ e4(M,'torp','Batch cart','An iron tipping cart that takes the batch from the mixing room to the furnace hall.');
+ e4(M,'ladle','Bottle tray','A wooden tray for the hot bottles. The carriers carry it from the bottle shop to the lehr.');
  e4(M,'hmL','Batch box','The batch carts tip into this box. It is pushed to the furnace and the batch is shovelled into the pots.');
  e4(M,'pigm','Bagging','Batch that the furnace hall does not need is bagged here and sold.');
- e4(M,'train','Sand train','The sand train tips quartz sand into the sand pit.');
+ e4(M,'train','Sand carts','Horse carts bring quartz sand from the pit and tip it at the sand heap.');
  e4(M,'tapdesk','Gatherer’s bench','The gatherer sits here and gathers the glass for you when it is ready.');
  e4(M,'prestige','New Works','Start a new glassworks from scratch and earn expertise that raises all income for good.');
  const CR=IX.crane;
  e(CR,'skrap','An overhead crane with a grab that fetches cullet by itself.');
  e(CR,'malm','A grab crane that moves sand to the skip by itself.');
- e(CR,'ose','The taking-in boys carry the trays of hot bottles from the bottle shop to the lehr, and the empty trays back.')}
+ e(CR,'ose','The carriers carry the trays of hot bottles from the bottle shop to the lehr, and the empty trays back.')}
 /* the crane and the ladle get their titles from the dictionary */
-Object.assign(EN,{'Øsekran':'Pot crane','Støpeøse':'Glass pot','Malmtog':'Sand train','Lastebil':'Truck'});
+Object.assign(EN,{'Øsekran':'Pot crane','Støpeøse':'Glass pot','Malmtog':'Sand carts','Lastebil':'Truck'});
 
 /* route choice: where the batch goes */
 RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the pot furnace and is melted into glass.'],[0,'Sale','The batch is bagged and sold.']];
@@ -234,9 +234,9 @@ function potPt(cx,cy,R,tl){const P=POTZ(R),top=[cx,cy-(P.wall+P.dome*.9)*OK],k=c
  SK2.converter=function(g,cx,cy,R,t,o){if(FUT()||o&&o.ld)return C0(g,cx,cy,R,t,o);const mb=!(cx===F.x&&cy===F.y);potFurnace(g,cx,cy,R,t,Object.assign({},o,{cold:mb}))};
  SK2.convPt=function(cx,cy,R,tl,s){if(era()===0&&cx===F.x&&cy===F.y&&s>1)return potPt(cx,cy,R,tl);return P0(cx,cy,R,tl,s)}}
 
-/* ===== the batch house (era 0, the ironworks plot) =====
+/* ===== the mixing room (era 0, the ironworks plot) =====
    1880: sand, soda ash and limestone are mixed cold into "batch" and shovelled into the pots. The blast furnace's place holds a
-   brick batch house; a steam hoist lifts the sand in a skip to the top floor; the batch comes down a wooden chute into iron batch
+   brick mixing room; a steam hoist lifts the sand in a skip to the top floor; the batch comes down a wooden chute into iron batch
    carts that take it to the furnace hall. Nothing glows here. (GLASS-REALISME.md) */
 const GB=()=>!FUT()&&era()===0&&!rjEra();
 const BATCH='#e4ddca',BATCH2='#c9c1aa';
@@ -244,13 +244,13 @@ const BATCH='#e4ddca',BATCH2='#c9c1aa';
 function batchFall(x0,y0,x1,y1,w){if(!inView((x0+x1)/2,(y0+y1)/2,120))return;w=w==null?1:w;
  for(let i=0;i<14;i++){const ph=((RM?i/14:T*1.6+i/14)%1),x=lerp(x0,x1,ph)+(hsh(i*3.1)-.5)*6*w,y=lerp(y0,y1,ph)+ph*ph*6;g.fillStyle=i%2?BATCH:BATCH2;g.globalAlpha=.85*(1-ph*.4);SK.circ(g,x,y,1.4+1.2*w);g.fill()}
  g.globalAlpha=1;g.fillStyle='rgba(235,230,215,.18)';SK.circ(g,x1,y1,8*w);g.fill()}
-const BH={w:156,d:92,h:118};/* footprint width, depth and wall height (world units; heights are scaled by OK) */
+const BH={w:156,d:92,h:64};/* (one storey: the mixing room is a shed with a floor, not a tower) *//* footprint width, depth and wall height (world units; heights are scaled by OK) */
 function batchHouse(g,cx,cy,t,o){o=o||{};const run=o.run||0,x0=cx-BH.w/2,x1=cx+BH.w/2,yb=cy+BH.d/2,yt=cy-BH.d/2,H=BH.h*OK;
  SK.shadow(g,cx+10,yb+4,BH.w*.6,22,.32);
  /* front wall: brick, two rows of arched windows, the big chute door on the east */
  const gw=g.createLinearGradient(0,yb-H,0,yb);gw.addColorStop(0,'#a8613f');gw.addColorStop(1,'#7e4630');g.fillStyle=gw;g.fillRect(x0,yb-H,BH.w,H);
  g.fillStyle='rgba(50,24,16,.28)';for(let y=yb-H+5,k=0;y<yb;y+=5,k++){g.fillRect(x0,y,BH.w,.7);for(let x=x0+(k%2?6:0);x<x1;x+=12)g.fillRect(x,y-5,.7,5)}
- for(let r=0;r<2;r++)for(let i=0;i<5;i++){const wx=x0+16+i*27,wy=yb-H*(r?.42:.8);if(r&&i===4)continue;g.fillStyle='#e8dcc4';g.fillRect(wx-6,wy-1,12,12);g.beginPath();g.arc(wx,wy,6,PI,TAU);g.fill();
+ for(let r=0;r<1;r++)for(let i=0;i<4;i++){const wx=x0+16+i*27,wy=yb-H*.62;g.fillStyle='#e8dcc4';g.fillRect(wx-6,wy-1,12,12);g.beginPath();g.arc(wx,wy,6,PI,TAU);g.fill();
   g.fillStyle='#2b3138';g.fillRect(wx-4.6,wy,9.2,10);g.beginPath();g.arc(wx,wy,4.6,PI,TAU);g.fill();g.fillStyle='rgba(180,200,210,.25)';g.fillRect(wx-4,wy-2,3,8)}
  const dx=x1-26;g.fillStyle='#e8dcc4';g.fillRect(dx-13,yb-34,26,34);g.fillStyle='#1c1814';g.fillRect(dx-10,yb-31,20,31);
  if(o.tapping){g.fillStyle='rgba(228,221,202,.5)';g.fillRect(dx-10,yb-12,20,12)}
@@ -258,15 +258,12 @@ function batchHouse(g,cx,cy,t,o){o=o||{};const run=o.run||0,x0=cx-BH.w/2,x1=cx+B
  g.fillStyle='#4f5660';g.fillRect(x0-4,yt-H,BH.w+8,BH.d+4);g.fillStyle='#5d6570';g.fillRect(x0-4,yt-H,BH.w+8,(BH.d+4)/2);
  g.strokeStyle='rgba(0,0,0,.22)';g.lineWidth=.8;for(let y=yt-H+6;y<yb-H+4;y+=6){g.beginPath();g.moveTo(x0-4,y);g.lineTo(x1+4,y);g.stroke()}
  g.fillStyle='#3a4048';g.fillRect(x0-4,yt-H+(BH.d+4)/2-1.5,BH.w+8,3);
- /* the hoist house on the west end of the roof, where the skip comes up */
- const hx=cx-46,hw=40,hh=46*OK;g.fillStyle='#8a4b34';g.fillRect(hx-hw/2,yb-H-hh,hw,hh+2);g.fillStyle='rgba(50,24,16,.3)';for(let y=yb-H-hh+5;y<yb-H;y+=5)g.fillRect(hx-hw/2,y,hw,.7);
- g.fillStyle='#4f5660';g.fillRect(hx-hw/2-3,yt-H-hh+18,hw+6,BH.d*.45);g.fillStyle='#1c1814';g.fillRect(hx-8,yb-H-hh+6,16,14);
- /* the steam hoist engine's stack */
- const sx=hx+hw/2+10,sy=yb-H-hh+4;g.fillStyle='#3a3d43';g.fillRect(sx-3,sy-34,6,40);g.fillStyle='#22252a';g.fillRect(sx-4.5,sy-36,9,4);
- if(run>0)SK.parts(5,.6,17,t,(f,a)=>{g.fillStyle=`rgba(225,225,228,${.3*(1-f)*run})`;SK.circ(g,sx+(a-.5)*8+f*14,sy-38-f*44,4+f*10);g.fill()})}
+ /* a louvred ventilator along the ridge: the dust of the mixing floor goes out here */
+ g.fillStyle='#3a4048';g.fillRect(cx-40,yt-H+(BH.d+4)/2-6,80,10);g.fillStyle='#2a2e34';for(let x=cx-36;x<cx+40;x+=6)g.fillRect(x,yt-H+(BH.d+4)/2-5,2.5,8);
+ if(run>0)SK.parts(4,.9,23,t,(f,a)=>{g.fillStyle=`rgba(236,230,214,${.22*(1-f)*run})`;SK.circ(g,cx+(a-.5)*70,yt-H+(BH.d+4)/2-8-f*26,3+f*8);g.fill()})}
 const BHtop=()=>[RJX-46,RJY+BH.d/2-BH.h*OK-30],BHdoor=()=>[RJX+BH.w/2-26,RJY+BH.d/2];
 {const BF0=SK2.blastFurnace;SK2.blastFurnace=function(g,cx,cy,t,o){if(FUT()||era()!==0)return BF0(g,cx,cy,t,o);batchHouse(g,cx,cy,t,o)}}
-/* sand washers instead of hot-blast stoves: a long wooden trough; water runs through, a boy rakes the sand against it so clay and iron wash away */
+/* sand washers instead of hot-blast stoves: a long wooden trough; water runs through, a man rakes the sand against it so clay and iron wash away */
 {const CW0=SK2.cowper;SK2.cowper=function(g,x,y,t,blast,on){if(FUT()||rjEra()||era()!==0)return CW0(g,x,y,t,blast,on);
  SK.shadow(g,x+4,y+6,32,12,.3);g.fillStyle='#4a3526';SK.rr(g,x-29,y-20,58,30,3);g.fill();
  g.fillStyle=on?'#3f6f78':'#4a5a5c';SK.rr(g,x-25,y-16,50,22,2);g.fill();
@@ -281,26 +278,30 @@ const BHtop=()=>[RJX-46,RJY+BH.d/2-BH.h*OK-30],BHdoor=()=>[RJX+BH.w/2-26,RJY+BH.
 /* the ironworks plot as a whole in era 0: no dust catcher, no gas mains, no glowing runners, no pig-casting machine */
 {const RJ0=drawRJ;drawRJ=function(){if(!GB())return RJ0();if(rjGone()||!inView(-368,570,560))return;const cl=rjClosed(),run=rjRun();
  drawOreTrain();drawCoke();drawCowpers();
- /* the skip incline up to the hoist house */
- const top=BHtop(),bot=[POS.skip.x+6,POS.skip.y-18];
- SK.line(g,bot[0]-5,bot[1],top[0]-5,top[1],'#3a3f46',4);SK.line(g,bot[0]+5,bot[1]+3,top[0]+5,top[1]+3,'#3a3f46',4);
- for(let i=1;i<10;i++){const k=i/10;SK.line(g,lerp(bot[0]-5,top[0]-5,k),lerp(bot[1],top[1],k),lerp(bot[0]+5,top[0]+5,k),lerp(bot[1]+3,top[1]+3,k),'#2a2d33',2)}
- {const ph=RM?.5:(RJ.skipT*.3)%2,k=ph<1?ph:2-ph,sx=lerp(bot[0],top[0],k),sy=lerp(bot[1],top[1],k);SK.box(g,sx-9,sy-8,18,14,'#5a5e66','#22252a',3);if(ph<1){g.fillStyle='#d8c595';SK.circ(g,sx,sy-5,4);g.fill()}}
+ /* the weigh beam: every barrow of sand is weighed, then wheeled in at the west door of the mixing room (PSM 1889) */
+ weighBeam(g,POS.skip.x,POS.skip.y-66,S.rj.ore/max(1,skipCap()));
+ {const wd=[RJX-BH.w/2-6,RJY+BH.d/2-12],sc=[POS.skip.x+30,POS.skip.y-56];plankWay(g,sc,wd);
+  const ph=RM?.3:(RJ.skipT*.25)%2,k=ph<1?ph:2-ph,on=run>0&&S.rj.ore>0;if(on||RM)barrowMan('wh0',lerp(sc[0],wd[0],k),lerp(sc[1],wd[1],k),ph<1?Math.atan2(wd[1]-sc[1],wd[0]-sc[0]):Math.atan2(sc[1]-wd[1],sc[0]-wd[0]),ph<1?BATCH2:null)}
  /* the wooden batch chute from the door to the cart track, and the bagging chute to the sale */
  const d=BHdoor(),ch=[[d[0],d[1]],[-200,604],[-150,640],[-112,668]];
  SK.pipe(g,ch,10,'#6a5238',T,{flow:RJ.tapping&&!RJ.overflow&&!cl?BATCH:null,dash:[3,3],speed:22,cap:'butt'});
  SK.pipe(g,[[-150,640],[-40,640]],8,'#6a5238',T,{flow:RJ.overflow>0&&!cl?BATCH:null,dash:[3,3],speed:22,cap:'butt'});
  SK2.blastFurnace(g,RJX,RJY,T,{run,tapping:RJ.tapping});
  /* bagging: a belt carries filled sacks down to the sale */
- {const x=-40,y0=640,y1=900,mv=RJ.overflow>0&&!cl;g.fillStyle='#2a2d33';g.fillRect(x-10,y0,20,y1-y0);g.fillStyle='#3a3f46';g.fillRect(x-8,y0,16,y1-y0);
-  const off=mv&&!RM?(T*24)%30:0;if(mv||RJ.pig>0)for(let y=y0+8+off;y<y1-6;y+=30)drawPig(x,y,.62);
-  SK.box(g,x-16,y0-10,32,14,'#6a5238','#2a1e14',2)}
+ {const x=-40,y0=640,y1=900,mv=RJ.overflow>0&&!cl;plankWay(g,[x,y0],[x,y1]);/* (1885: no belts – a man wheels the sacks down a plank way) */
+  if(mv){const ph=RM?.3:(T*.22)%2,k=ph<1?ph:2-ph;barrowMan('wsack',x,lerp(y0,y1,k),ph<1?PI/2:-PI/2,ph<1?'#b89a6a':null)}
+  for(let i=0;i<min(6,RJ.pig|0);i++)drawPig(x+24+(i%2)*14,y1-14-floor(i/2)*10,.62)}
  if(cl){g.save();const z0=ZN.rjsup,z1=ZN.rj;g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(z0.x0,z0.y0,z0.x1-z0.x0,z1.y1-z0.y0);g.globalCompositeOperation='source-over';g.fillStyle='rgba(18,20,24,.42)';g.fillRect(z0.x0,z0.y0,z0.x1-z0.x0,z1.y1-z0.y0);g.restore();g.globalAlpha=.85;SK.box(g,RJX-60,RJY-40,120,28,'rgba(16,19,26,.9)','rgba(255,255,255,.2)',8);txt(t_('NEDLAGT'),RJX,RJY-26,14,C.uidim,800);g.globalAlpha=1}
  if(!cl){const t=t_('SKIP')+' '+tf(S.rj.ore)+'/'+skipCap()+' t';ctx.font=`800 10px ${FONT}`;const w=ctx.measureText(t).width+10;LBL.push({k:'skip',x:POS.skip.x-w/2,y:POS.skip.y+44,w,h:15,pr:1,ax:POS.skip.x,f:(lx,ly)=>txt(t,lx+w/2,ly+7,10,RJ.starve>1.5?C.danger:C.ui,800,'center',3)})}}}
 
 /* the soda works: white soda ash instead of black coke */
 drawCoke=function(){const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,u=rjSupCap('koks')>0?clamp(rate('s:koks')/(rjSupCap('koks')*60),0,1):0;
  if(!n){for(let i=0;i<26;i++){g.fillStyle=i%2?'#e9e6dc':'#cfcabd';SK.circ(g,-660+hsh(i)*90,170+hsh(i*3)*44,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('koks',t_('KOKS KJØPES INN'),-616,232,8.5,C.uidim)}
+ if(G0()){/* 1885: soda ash comes in casks and is kept in a wooden shed; a man wheels it to the mixing room (no belts yet) */
+  for(let i=0;i<3;i++){if(i>=n)continue;const x=-690+i*52,y=214;SK.shadow(g,x+3,y+14,26,9,.3);g.fillStyle='#6a5238';SK.rr(g,x-24,y-22,48,40,2);g.fill();g.fillStyle='#4f5660';g.fillRect(x-26,y-30,52,14);
+   g.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<5;k++)g.fillRect(x-24+k*10,y-16,.8,34);for(let k=0;k<3;k++){g.fillStyle='#8a6a48';SK.circ(g,x-14+k*14,y+4,6);g.fill();g.fillStyle='#e9e6dc';SK.circ(g,x-14+k*14,y+4,4);g.fill()}}
+  if(n&&u>.01&&!rjClosed()){const a=[-616,262],b=[RJX-BH.w/2-6,RJY+BH.d/2-30];plankWay(g,a,b);const ph=RM?.3:(T*.18)%2,k=ph<1?ph:2-ph;barrowMan('wsoda',lerp(a[0],b[0],k),lerp(a[1],b[1],k),ph<1?Math.atan2(b[1]-a[1],b[0]-a[0]):Math.atan2(a[1]-b[1],a[0]-b[0]),ph<1?'#efece2':null)}
+  return}
  for(let i=0;i<3;i++){if(i>=n)continue;const x=-690+i*52;SK2.cyl(g,x,214,22,0,80,'#bdb8ab','#f2efe6',26);SK2.cap(g,x,214-80*OK,22,'#d9d5ca')}
  const items=(g2,L,w2,tt)=>{if(!n||u<.01)return;const nn=max(6,floor(L/16));for(let i=0;i<nn;i++){const p=((RM?i/nn:tt*.08*(.4+u)*140/L+i/nn)%1)*L;g2.fillStyle=i%2?'#f4f1e8':'#cfcabd';SK.circ(g2,p,(hsh(i)-.5)*w2*.5,2.2);g2.fill()}};
  const cs=rjRun()>0?16+50*u:0;SK.belt(g,-540,224,-540,640,10,T,{trestle:true,speed:cs,items});SK.belt(g,-540,640,-500,664,10,T,{speed:cs,items})};
@@ -336,7 +337,7 @@ drawCoke=function(){const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,u=rjSupCap
  /* the cullet goes in the same way: a box pushed to the hole, no crane */
  drawConvCharge=function(){if(!GB())return CC0();const c=F.ch;if(!c||ET()!=='conv')return;const k=c.t/c.dur,[mx,my]=convMouth();
   if(c.s>0&&k>.1&&k<.5){const kk=(k-.1)/.4,mv=ease(min(1,kk*2)),bx=lerp(POS.drop.x+84,mx-36,mv),by=lerp(POS.drop.y,my+10,mv);
-   SK.box(g,bx-28,by-14,56,28,'#4a5058','#1b1e22',3);if(kk<.7)for(let q=0;q<8;q++)SK.chunk(g,bx-20+(q%4)*13,by-6+floor(q/4)*11,4,hsh(q),SK.SCRAPC[q%5]);
+   const an=Math.atan2(my+10-POS.drop.y,mx-36-POS.drop.x-84);barrowMan('wcull',bx-14,by,an,null,mv>=1);cullBarrow(bx-14+Math.cos(an)*14,by+Math.sin(an)*14,an,kk<.7?1:0);
    if(kk>.55)SK.parts(10,2.5,5,T,(ff,a)=>SK.chunk(g,lerp(bx+20,mx,ff)+(a-.5)*10,lerp(by,my,ff),3,a,SK.SCRAPC[floor(a*4.99)%5]))}}}
 
 
@@ -357,18 +358,18 @@ drawCoke=function(){const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,u=rjSupCap
  q.fillStyle='rgba(255,248,225,.35)';q.beginPath();q.ellipse(-3,-2.5,24,3.2,0,0,TAU);q.fill();
  for(let i=0;i<220;i++){const a=R()*TAU,rr=Math.sqrt(R()),x=Math.cos(a)*rr*33,y=Math.sin(a)*rr*9;q.fillStyle=['#f3e7c4','#d8c595','#b8a478','#e6d6a8'][floor(R()*4)];q.fillRect(x,y,.7,.7)}}}
 
-/* ===== era 0: the glass cone, the bottle shop at the glory holes, the taking-in boys (GLASS-REALISME.md) =====
+/* ===== era 0: the glass cone, the bottle shop at the glory holes, the carriers (GLASS-REALISME.md) =====
    Nothing is poured in a pot-furnace glasshouse: the gatherer takes glass from the pot on his pipe, the blower blows the bottle
-   in an iron mould at his feet, and a boy carries the bottles to the lehr. There is no overhead crane. So in era 0: no molten
+   in an iron mould at his feet, and a carrier takes the bottles to the lehr. There is no overhead crane. So in era 0: no molten
    streams, no spark particles, no arc bolts; the pot crane is not drawn (its runway is not baked); the "ladle" is a tray of
-   bottles, carried by two boys. */
+   bottles, carried by two carriers. */
 const G0=()=>!FUT()&&era()===0;
 {const S0=stream;stream=function(x0,y0,x1,y1,w){if(G0())return;return S0(x0,y0,x1,y1,w)}}
 {const SP0=spark;spark=function(x,y,n,sp,c,life,up){if(G0())return;return SP0(x,y,n,sp,c,life,up)}}
 {const B0=bolt;bolt=function(x,y,len){if(G0())return;return B0(x,y,len)}}
 {const CB0=drawCraneBridge;drawCraneBridge=function(c){if(G0()&&c.id==='ose')return;return CB0(c)}}
 {const CR0=crnRunway;crnRunway=function(f,id,st){if(G0()&&id==='ose'&&!st)return;return CR0(f,id,st)}}
-Object.assign(EN,{'ØSEKRAN':'TAKING-IN','Øsekran':'Taking-in boys','Venter på øsekranen':'Waiting for the taking-in boys','Øsekrana kommer':'The taking-in boys are coming',
+Object.assign(EN,{'ØSEKRAN':'TAKING-IN','Øsekran':'Carriers','Venter på øsekranen':'Waiting for the carriers','Øsekrana kommer':'The carriers are coming',
  'Ekstra øse':'Extra tray','Støpeøse':'Bottle tray','Tapper stål i øsa!':'Bottles onto the tray!'});
 
 /* a small actor for drawPerson (5_draw.js): fixed look, facing and "carrying" pose */
@@ -384,7 +385,7 @@ function glassTray(g,x,y,f,hot){g.fillStyle='rgba(0,0,0,.3)';SK.rr(g,x-27,y-15,5
  glassTray(g,L.x,L.y-(car?10:0),f,hot);
  if(L.steel>.05&&L.state!=='filling'){const t=tf(L.steel)+' t';ctx.font=`800 11px ${FONT}`;const w=ctx.measureText(t).width+8;LBL.push({k:'L'+L.i,x:L.x-w/2,y:L.y-50,w,h:16,pr:0,f:(lx,ly)=>txt(t,lx+w/2,ly+8,11,C.ui,800,'center',3)})}}}
 
-/* the bottle shop ("chair") at the east glory hole: a gatherer at the hole, the blower over the mould, a boy taking the bottles to
+/* the bottle shop ("chair") at the east glory hole: a gatherer at the hole, the blower over the mould, a carrier taking the bottles to
    the tray. They work while the glass is being taken out (the engine's tap) and stand by otherwise. */
 function bottleShop(){if(!G0()||F.stop||!inView(F.x+130,F.y,160))return;const R=convR(),P=POTZ(R),hx=F.x+P.rad*1.02,hy=F.y-P.wall*.58*OK,work=F.state==='tapping',t=RM?0:T;
  const cyc=work?(t*.5)%1:0;
@@ -470,17 +471,17 @@ function lehrPan(g,x,y,S,fill,hot,o){o=o||{};const w=S*2,h=S*1.5;g.fillStyle='rg
 Object.assign(EN,{
  'PLATE':'LEHR','bunnplata':'the lehr','KOKILLER · {0} klare':'PANS · {0} ready','{0} varme':'{0} hot',
  'Støpeblokk':'Bottles','støpeblokker':'bottles','{0} støpeblokker':'{0} bottles','Hent <span>støpeblokkene</span>':'Pick up the <span>bottles</span>',
- 'Blokkhjelper':'Lehr boy','Blokkene størkner …':'Annealing …','Støper':'Loading','Stigstøper':'Loading',
+ 'Blokkhjelper':'Lehr man','Blokkene størkner …':'Annealing …','Støper':'Loading','Stigstøper':'Loading',
  'Stigstøping: stålet stiger i kokillene!':'The bottles go onto the pans in the lehr!','Strippekranen løfter av kokillene':'The pans reach the cold end – bottles off',
  'Murer kanaler …':'Firing the lehr …','Kanalstein klar':'Lehr fired','Ben i kanalene: −{0} %':'Cracked in the lehr: −{0}%',
  'Raskere størkning':'Faster annealing','Kanalsteinlager':'Lehr coal','Varmholdsmasse':'Packing straw','KANALSTEIN':'LEHR COAL','HETTEPULVER':'STRAW',
- 'Flere kokiller':'More pans','Større kokiller':'Bigger pans','Raskere kokillekran':'Faster lehr boys','Raskere oppsett':'Faster firing','Mindre kapp':'Fewer breakages',
+ 'Flere kokiller':'More pans','Større kokiller':'Bigger pans','Raskere kokillekran':'Faster lehr men','Raskere oppsett':'Faster firing','Mindre kapp':'Fewer breakages',
  'Mangler kokiller!':'No pans!','Flaskehals: blokkstøping':'Bottleneck: the lehr'});
 {const e=(o,k,v)=>{if(o[k])o[k][1]=v},e4=(o,k,t,d)=>{if(o[k]){o[k][2]=t;o[k][3]=d}};
  const U=IX.up;e(U,'kokup','More iron pans for the lehr, so a whole tray of bottles goes through at once.');e(U,'kokbig','Bigger pans: each takes more bottles.');
- e(U,'solid','A longer, better-fired lehr: the bottles are annealed faster and the lehr is free sooner.');e(U,'kran2','The lehr boys carry empty and hot pans faster.');
+ e(U,'solid','A longer, better-fired lehr: the bottles are annealed faster and the lehr is free sooner.');e(U,'kran2','The lehr men carry empty and hot pans faster.');
  e(U,'kanal','A store of coal for the lehr fire: the lehr is fired much faster, and fewer bottles crack.');e(U,'hette','Straw to pack the bottles in: fewer break on the way, more good bottles to sell.');
- e(IX.hire,'blokk','Lehr boys set pans in the lehr, carry coal, straw and hot pans, and sell the bottles.');
+ e(IX.hire,'blokk','Lehr men set pans in the lehr, carry coal, straw and hot pans, and sell the bottles.');
  e(IX.zone,'blokk','The lehr: a long brick tunnel fired at one end. The bottles go through on iron pans and cool slowly, so they do not crack.');
  const K=IX.kind;e(K,'kokk','Lehr pans: shallow iron trays that carry the bottles through the lehr.');e(K,'kokv','Hot pans from the cold end of the lehr. They cool on the rack before they are used again.');
  e(K,'kanal','Lehr coal: fuel for the lehr fire.');e(K,'hette','Packing straw: the bottles are packed in it so they do not break.');
@@ -527,14 +528,187 @@ Object.assign(EN,{'Cowpere':'Sand washers','cowpere':'sand washers','KALDBLÅST'
  e(IX.up,'cowper','Sand washers: water troughs that wash the clay and iron out of the sand. Clean sand gives more good batch.');
  e(IX.up,'sinter','A weighing room, and later a batch mixer: every batch is weighed to the recipe and mixed evenly, so more good glass comes out of every tonne of sand.');
  e(IX.up,'hette','Wooden crates with partitions to pack the bottles in: fewer break on the way, more good bottles to sell.');
- e(IX.zone,'rjsup','Supplies for the batch house: the soda ash store and the sand washers. The batch house can’t mix faster than its supplies.');
- e(IX.zone,'rj','The batch house: washed sand, soda ash and limestone are weighed and mixed cold into batch, which goes by cart to the furnace hall. When the furnace hall needs no more, washed sand is sold.');
+ e(IX.zone,'rjsup','Supplies for the mixing room: the soda ash store and the sand washers. The mixing room can’t mix faster than its supplies.');
+ e(IX.zone,'rj','The mixing room: washed sand, soda ash and limestone are weighed and mixed cold into batch, which goes by cart to the furnace hall. When the furnace hall needs no more, washed sand is sold.');
  e(IX.kind,'pig','Washed sand: clean glass sand that the furnace hall does not need, sold by the sack.');
  e(IX.kind,'hette','Packing crates: wooden crates with partitions for the bottles.');
  e4(IX.ring,'st_hette','Packing crates','Stacks of crates. Carry them to the lehr.');
- e4(IX.ring,'rjsale','Sale at the batch house','Washed sand is sold here.');
+ e4(IX.ring,'rjsale','Sale at the mixing room','Washed sand is sold here.');
  e4(IX.misc,'pigm','Bagging','Washed sand that the furnace hall does not need is bagged here and sold.');
  e(IX.sw,'rjsw','Switch: the batch goes to the furnace hall, or the washed sand is bagged for sale. Stand on it to flip.')}
 RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the pot furnace and is melted into glass.'],[0,'Sale','The washed sand is bagged and sold.']];
 /* packing crates instead of straw bales (the hot-top item) */
 {const DS1=drawSack;drawSack=function(x,y,sc,kk,col){if(!G0()||col!==C.hette)return DS1(x,y,sc,kk,col);ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);bottleCrate(ctx,-11,-7,22,13);ctx.restore()}}
+
+/* ===== era 0: barrows and the weigh beam instead of the skip and the grab cranes (PSM Dec 1889: "large wooden wheelbarrows come
+   and go, stopping long enough only to have their weight taken") ===== */
+function plankWay(g,a,b){const L=hyp(b[0]-a[0],b[1]-a[1]),an=Math.atan2(b[1]-a[1],b[0]-a[0]);g.save();g.translate(a[0],a[1]);g.rotate(an);
+ g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,-8,L,18);for(let x=0;x<L;x+=26){g.fillStyle=(x/26)%2?'#8a6a48':'#7d5e3e';g.fillRect(x,-9,25,16);g.fillStyle='rgba(40,26,14,.4)';g.fillRect(x+24,-9,1,16);g.fillRect(x,-3,25,.6);g.fillRect(x,3,25,.6)}g.restore()}
+function weighBeam(g,x,y,fill){SK.shadow(g,x+3,y+16,30,10,.28);
+ g.fillStyle='#5a4a3a';SK.rr(g,x-28,y-8,56,30,2);g.fill();g.fillStyle='#4a3c2e';for(let i=0;i<5;i++)g.fillRect(x-26+i*11,y-6,10,26);/* the platform */
+ g.fillStyle='#2a2d33';g.fillRect(x+22,y-30,5,40);g.fillRect(x-4,y-30,34,4);/* post and beam */
+ const tilt=(RM?.5:fill)*4-2;g.save();g.translate(x+24,y-28);g.rotate(tilt*.04);g.fillStyle='#3a3d43';g.fillRect(-30,-1.5,40,3);g.fillStyle='#22252a';SK.circ(g,-24,2,3);g.fill();g.restore();
+ g.fillStyle='#c9a35a';SK.circ(g,x+24,y-28,2);g.fill();
+ if(fill>0){g.fillStyle=BATCH2;for(let i=0;i<min(9,Math.ceil(fill*9));i++){SK.circ(g,x-16+(i%3)*9,y+2+floor(i/3)*6,4);g.fill()}}}
+function barrowTop(g,x,y,an,load){g.save();g.translate(x,y);g.rotate(an);
+ g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(2,4,16,9,0,0,TAU);g.fill();
+ g.strokeStyle='#5a4028';g.lineWidth=2;g.beginPath();g.moveTo(-18,-6);g.lineTo(10,-4);g.moveTo(-18,6);g.lineTo(10,4);g.stroke();/* handles */
+ g.fillStyle='#8a6a48';g.beginPath();g.moveTo(-10,-8);g.lineTo(8,-6);g.lineTo(13,0);g.lineTo(8,6);g.lineTo(-10,8);g.closePath();g.fill();
+ g.strokeStyle='#5a4028';g.lineWidth=1;g.stroke();if(load){g.fillStyle=load;g.beginPath();g.ellipse(0,0,8,5.5,0,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.25)';SK.circ(g,-2,-2,2.5);g.fill()}
+ g.fillStyle='#2a2d33';g.fillRect(13,-1.6,6,3.2);g.restore()}
+const BARP={};
+function barrowMan(k,x,y,an,load,still){const c=Math.cos(an),sn=Math.sin(an),face=Math.abs(c)>Math.abs(sn)?(c>0?'r':'l'):(sn>0?'d':'u');
+ barrowTop(g,x+c*14,y+sn*14,an,load);const a=gPer(k,face,0);still=still||RM;a.moving=false;drawPerson(a,x-c*19,y+3-sn*(sn>0?14:20),still?0:Math.abs(Math.sin(T*8))*1.2,still?0:Math.sin(T*8)*3,'#5a4a3a',false)}
+/* the sand and cullet "cranes" are gangs of wheelers in era 0: no bridge, no runway, a man with a barrow where the trolley was */
+{const CB1=drawCraneBridge;drawCraneBridge=function(c){if(!(G0()&&(c.id==='malm'||c.id==='skrap')))return CB1(c);if(!c.built()||!inView(c.x,c.y,80))return;
+ const p=BARP[c.id]||(BARP[c.id]={x:c.x,y:c.y,a:0});const dx=c.x-p.x,dy=c.y-p.y;if(hyp(dx,dy)>.4)p.a=Math.atan2(dy,dx);p.x=c.x;p.y=c.y;
+ barrowMan('wb'+c.id,c.x,c.y+10,p.a,c.load>0?(c.id==='malm'?'#d8c595':'#9fd3c4'):null)}}
+{const CR2=crnRunway;crnRunway=function(f,id,st){if(G0()&&(id==='malm'||id==='skrap')&&!st)return;return CR2(f,id,st)}}
+Object.assign(EN,{'SKIP':'SCALE','skipet':'the scale','Større skip':'Bigger scale','Malmkran':'Sand wheelers','Skrapkran':'Cullet wheelers','MALMKRAN':'WHEELERS','SKRAPKRAN':'WHEELERS',
+ 'Legg malmen i <span>skipet</span> – den går opp i masovnen':'Tip the sand on the <span>scale</span> – it is weighed and wheeled into the mixing room'});
+{const e=(o,k,v)=>{if(o&&o[k])o[k][1]=v},e4=(o,k,t,d)=>{if(o&&o[k]){o[k][2]=t;o[k][3]=d}};
+ e(IX.up,'malmkran','Wheelers: men with wooden barrows who take sand from the sand heap to the scale by themselves. Each level is one more barrow and a quicker man.');
+ e(IX.up,'skip','The weigh beam: every barrow is weighed before it goes into the mixing room. A bigger scale takes more sand at a time.');
+ e4(IX.ring,'skip','Scale','Every barrow of sand is weighed here, then wheeled into the mixing room. Tip sand here.');
+ e4(IX.ring,'ore','Sand heap','Sand from the pit nearby is tipped here. Wheel it to the scale.');
+ e(IX.crane,'malm','Wheelers take sand to the scale by themselves.');e(IX.crane,'skrap','Wheelers take cullet from the heap to the furnace by themselves.')}
+
+/* ===== glass lens pads (eras 0–7; the future eras have their own) =====
+   A ground-glass lens in a brass rim instead of the black and yellow ring. What the place holds stands in the lens as glass:
+   nearly empty = dull red, filling = amber, full = clear green. */
+{const PR0=padRing;padRing=function(x,y,r,label,glow,fill,col){if(FUT())return PR0(x,y,r,label,glow,fill,col);if(!inView(x,y,r+10))return;const c=ctx,ri=r-5;
+ c.fillStyle='rgba(0,0,0,.32)';circ(x+2,y+4,r);c.fill();
+ c.fillStyle='#5f4a26';circ(x,y,r);c.fill();c.strokeStyle='#d9b871';c.lineWidth=1.6;circ(x,y,r-1.4);c.stroke();c.strokeStyle='#8f713a';c.lineWidth=1.2;circ(x,y,r-3.6);c.stroke();
+ const b=col?mix(col,'#16302e',.62):'#1c3a37';c.fillStyle=glow?mix(b,C.molten,glow):b;circ(x,y,ri);c.fill();
+ c.save();circ(x,y,ri);c.clip();
+ if(fill!=null&&fill>0){const f=clamp(fill,0,1),h=ri*2*f,top=y+ri-h,k=fill>=1?'#5fbf9a':fill<.25?'#c2553a':'#e39a3c';c.fillStyle=rgba(k,.5);c.beginPath();c.moveTo(x-ri,y+ri);c.lineTo(x-ri,top);
+  const w=RM||f>=1?0:1.6;for(let i=0;i<=8;i++)c.lineTo(x-ri+ri*i/4,top+Math.sin(T*2+i*1.1)*w);c.lineTo(x+ri,y+ri);c.fill();c.fillStyle=rgba('#ffffff',.22);if(f<1)c.fillRect(x-ri,top-.6,ri*2,1.4)}
+ /* thick glass: a dark lower edge, a soft shine at the upper left and a small spark of light opposite */
+ c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=5;c.beginPath();c.arc(x,y,ri-1,.25*PI,.95*PI);c.stroke();
+ c.strokeStyle='rgba(225,255,246,.42)';c.lineWidth=3;c.lineCap='round';c.beginPath();c.arc(x,y,ri-5,1.08*PI,1.42*PI);c.stroke();c.strokeStyle='rgba(225,255,246,.2)';c.lineWidth=2;c.beginPath();c.arc(x,y,ri-5,.12*PI,.26*PI);c.stroke();c.lineCap='butt';
+ c.restore();
+ if(label){const n=label.length;txt(label,x,y+1,n>8?8.5:n>7?9.5:n>5?10.5:13,'#f6f1e2',800)}LOBS.push({x:x-r,y:y-r,w:2*r,h:2*r,ring:1})}}
+
+/* ===== the people of the early works (eras 0–1) =====
+   Drawn from scratch: taller and slimmer than the engine's round men. The player is the manager: bowler hat, dark frock coat,
+   waistcoat and watch chain. The hands work in collarless shirts with rolled sleeves, a waistcoat, a neckerchief in the colour
+   of their job, and a cap; foremen wear a brown coat and a bowler. */
+{const DP0=drawPerson;drawPerson=function(a,x,y,bob,sw,vest,helmet){if(FUT()||era()>1)return DP0(a,x,y,bob,sw,vest,helmet);
+ const q=ctx,L=personLook(a),carry=a.stack&&a.stack.length>0,f=personFace(a),side=f==='l'||f==='r',d=f==='l'?-1:1,back=f==='u',mgr=a===P,boss=!!a.boss,coat=mgr||boss,kk=L.k|0;
+ const cc=mgr?'#26303a':boss?'#5b4632':null,shirt=['#e6dcc6','#d8d2c2','#cfc6b0','#dcd6cc'][kk%4],wc=['#4b4338','#3f4640','#54463a'][kk%3],trou=mgr?'#4a4a4e':['#4a4238','#3c3a38','#544a3c'][(kk+1)%3];
+ const ty=y-27-bob,hipY=y-12-bob*.5,hy=y-34-bob,bw=side?11:16;
+ shadow(x,y+3,12,6,.35);
+ /* long legs from the hip, boots */
+ const leg=(ox,lift)=>{q.fillStyle=trou;rr(x+ox-2.4,hipY-1,4.8,y-hipY+2+min(0,lift),1.8);q.fill();q.fillStyle='#1f1814';const by=y+min(0,lift);if(side)rr(x+ox-2.6+(d>0?0:-2),by-.5,7.2,3.8,1.6);else rr(x+ox-2.8,by-.5,5.6,3.8,1.6);q.fill()};
+ if(side){leg(sw*.8*d,0);leg(-sw*.8*d,0)}else{leg(-4,-Math.max(0,sw)*.8);leg(4,-Math.max(0,-sw)*.8)}
+ /* an arm: shoulder to hand, the sleeve rolled up to the elbow on the hands */
+ const arm=(sx,ex,ey)=>{const sy=ty+3.5,mx=(sx+ex)/2,my=(sy+ey)/2;q.lineCap='round';q.lineWidth=4.6;q.strokeStyle=coat?mix(cc,'#000000',.12):shirt;q.beginPath();q.moveTo(sx,sy);q.lineTo(coat?ex:mx,coat?ey-1:my);q.stroke();
+  if(!coat){q.lineWidth=3.6;q.strokeStyle=L.skin;q.beginPath();q.moveTo(mx,my);q.lineTo(ex,ey);q.stroke()}q.lineCap='butt';q.fillStyle=L.skin;circ(ex,ey,2.3);q.fill()};
+ const aS=sw*1.1;if(side)arm(x-d,carry?x+d*7:x-d+aS*d,carry?ty+7:ty+14);
+ /* body */
+ if(coat){q.fillStyle=cc;q.beginPath();q.moveTo(x-bw/2+1,ty);q.lineTo(x+bw/2-1,ty);q.lineTo(x+bw/2,hipY-1);q.lineTo(x+bw/2+1.5,hipY+5);q.lineTo(x-bw/2-1.5,hipY+5);q.lineTo(x-bw/2,hipY-1);q.closePath();q.fill();
+  if(back){q.fillStyle='rgba(0,0,0,.3)';q.fillRect(x-.5,hipY-3,1,8);q.fillStyle='#c9a35a';circ(x-2.6,hipY-3,.8);q.fill();circ(x+2.6,hipY-3,.8);q.fill()}
+  else if(!side){q.fillStyle='#f3efe4';q.beginPath();q.moveTo(x-3.4,ty);q.lineTo(x+3.4,ty);q.lineTo(x,ty+7);q.fill();q.fillStyle=mgr?'#7c2f2a':'#2f3a2e';q.fillRect(x-1,ty+1,2,5);q.fillStyle=mgr?'#6b5a3a':'#3d342a';q.beginPath();q.moveTo(x-3.4,ty+4);q.lineTo(x,ty+7.5);q.lineTo(x+3.4,ty+4);q.lineTo(x+2.6,hipY-1);q.lineTo(x-2.6,hipY-1);q.fill();
+   q.strokeStyle='#e2bf6e';q.lineWidth=.9;q.beginPath();q.moveTo(x-2.4,ty+10);q.quadraticCurveTo(x,ty+13,x+2.6,ty+9.6);q.stroke()}
+  else{q.fillStyle='#f3efe4';q.fillRect(x+d*3-.8,ty,1.8,3)}
+  q.fillStyle='rgba(255,255,255,.1)';q.fillRect(x-bw/2+1,ty+1,2,hipY-ty-2)}
+ else{q.fillStyle=shirt;rr(x-bw/2,ty,bw,hipY-ty+2,4);q.fill();q.fillStyle=wc;
+  if(back||side)rr(x-bw/2+(side?1:1.4),ty+.6,bw-(side?2:2.8),hipY-ty,3),q.fill();else{q.beginPath();q.moveTo(x-bw/2+1.4,ty+.6);q.lineTo(x-2,ty+.6);q.lineTo(x,ty+7);q.lineTo(x+2,ty+.6);q.lineTo(x+bw/2-1.4,ty+.6);q.lineTo(x+bw/2-1.4,hipY);q.lineTo(x-bw/2+1.4,hipY);q.fill();q.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<3;i++)q.fillRect(x-.5,ty+8+i*2.4,1,1)}
+  q.fillStyle='rgba(0,0,0,.35)';q.fillRect(x-bw/2,hipY-1,bw,1.6);
+  /* the neckerchief: the colour of the job */q.fillStyle=vest;if(back||side)rr(x-4,ty-1.4,8,3,1.4),q.fill();else{q.beginPath();q.moveTo(x-4.6,ty-1.2);q.lineTo(x+4.6,ty-1.2);q.lineTo(x,ty+5);q.fill()}}
+ if(side)arm(x+d,carry?x+d*9:x+d-aS*d,carry?ty+6:ty+14);
+ else if(carry){arm(x-bw/2,x-6,ty+4);arm(x+bw/2,x+6,ty+4)}else{arm(x-bw/2,x-bw/2-1.6,ty+14+aS*.4);arm(x+bw/2,x+bw/2+1.6,ty+14-aS*.4)}
+ if(boss&&!back&&!carry){q.fillStyle='#f1e9d4';rr(x+(side?d*6:7)-2,ty+9,7,8,1);q.fill();q.fillStyle='rgba(60,40,20,.6)';for(let i=0;i<3;i++)q.fillRect(x+(side?d*6:7)-.6,ty+11+i*1.8,4,.7)}
+ /* head: hair, face, moustache */
+ q.fillStyle=L.skin;q.fillRect(x-1.8,hy+4,3.6,4);q.beginPath();q.ellipse(x,hy,5,5.8,0,0,TAU);q.fill();const hair=['#3a2a20','#5a4632','#7a5a38','#8c8478'][kk%4];
+ if(back){q.fillStyle=hair;q.beginPath();q.ellipse(x,hy-.4,5.1,5.2,0,0,TAU);q.fill()}
+ else if(side){q.fillStyle=hair;q.beginPath();q.ellipse(x-d*2.6,hy-.6,2.7,4,0,0,TAU);q.fill();q.fillStyle=L.skin;circ(x+d*5,hy+.8,1.2);q.fill();q.fillStyle='#1f1a16';circ(x+d*2.8,hy-.4,.85);q.fill();if(mgr||kk%2){q.fillStyle=hair;rr(x+d*3.4-1.7,hy+2,3.4,1.4,.7);q.fill()}}
+ else{q.fillStyle='#1f1a16';circ(x-1.9,hy-.3,.85);q.fill();circ(x+1.9,hy-.3,.85);q.fill();if(mgr||kk%2){q.fillStyle=hair;q.beginPath();q.ellipse(x-1.6,hy+2.6,2,.9,.25,0,TAU);q.ellipse(x+1.6,hy+2.6,2,.9,-.25,0,TAU);q.fill()}}
+ /* hats */
+ if(coat){const hc=mgr?'#17191d':'#4a3a2a';q.fillStyle=hc;q.beginPath();q.ellipse(x,hy-3.4,8,2.2,0,0,TAU);q.fill();q.beginPath();q.moveTo(x-5.3,hy-3.6);q.bezierCurveTo(x-5.6,hy-12.4,x+5.6,hy-12.4,x+5.3,hy-3.6);q.fill();q.fillStyle=mgr?'#6b5a3a':'#2c2219';q.fillRect(x-5.3,hy-5.8,10.6,1.6);q.fillStyle='rgba(255,255,255,.22)';q.beginPath();q.ellipse(x-2,hy-8.2,1.3,1.8,.4,0,TAU);q.fill()}
+ else if(kk%4!==3){const hc=['#6b6256','#3f3b38','#7a6448'][kk%3];q.fillStyle=hc;q.beginPath();q.ellipse(x-(side?d:0),hy-4.6,6.4,3.4,0,0,TAU);q.fill();q.fillStyle=mix(hc,'#000000',.3);if(!back){q.beginPath();q.ellipse(x+(side?d*4.4:0),hy-2.8,side?3.4:4.8,1.2,0,0,TAU);q.fill()}}
+ else{q.fillStyle=hair;q.beginPath();q.ellipse(x,hy-3.4,5.2,3,0,0,TAU);q.fill()}/* bareheaded: hot work */
+}}
+
+/* ===== the batch road (era 0): men with barrows on planks from the mixing room to the furnace, no carts on rails ===== */
+{const TO1=drawTorps;drawTorps=function(){if(!GB())return TO1();G.torpPour=null;if(rjClosed()||!inView(220,700,700))return;
+ for(const t of TORPS){const onA=t.st==='go'||t.st==='pour'||(t.st==='fill'&&fillQ()[0]===t&&Math.abs(t.x-POS.torpX0)<3),y=onA?POS.torpA:POS.torpB;if(!inView(t.x,y,70))continue;
+  const p=BARP['t'+t.i]||(BARP['t'+t.i]={x:t.x,on:0});p.on=Math.abs(t.x-p.x)>.02?8:Math.max(0,p.on-1);p.x=t.x;const mv=p.on>0,left=t.st==='back',k=t.load/max(1,torpCap()),n=2;
+  /* two men and two barrows to a load, one behind the other */
+  for(let i=0;i<n;i++){const bx=t.x+(left?-1:1)*(20-i*48),load=k>i/n+.01?BATCH:null;barrowMan('bt'+t.i+i,bx,y,left?PI:0,load,!mv)}
+  if(t.st==='pour'&&t.pouring)G.torpPour=[t.x+42,y-8];
+  if(t.load>.5){const s=tf(t.load)+' t';ctx.font=`800 10px ${FONT}`;const w=ctx.measureText(s).width+8;LBL.push({k:'tp'+t.i,x:t.x-w/2,y:y-62,w,h:15,pr:0,ax:t.x,f:(lx,ly)=>txt(s,lx+w/2,ly+7,10,C.ui,800,'center',3)})}}
+ const tc=castTorp();if(tc&&RJ.tapping&&!RJ.overflow)batchFall(-112,668,tc.x+30,POS.torpA-4,1)}}
+
+/* ===== the sand road (era 0): horse carts from the sand pit tip at the heap and go back for more, no train ===== */
+function sandCart(q,x,y,dir,load,tip){q.save();q.translate(x,y);q.scale(dir,1);
+ SK.shadow(q,2,5,44,12,.28);q.strokeStyle='#5a4028';q.lineWidth=2;for(const s of[-1,1]){q.beginPath();q.moveTo(6,s*8);q.lineTo(40,s*6);q.stroke()}
+ horseTop(q,12,0,46,'#6b4a32');
+ for(const s of[-1,1]){q.fillStyle='#2a2019';SK.rr(q,-27,s*15-2,22,4,2);q.fill();q.fillStyle='#8a6a48';q.fillRect(-18,s*15-1,4,2)}
+ q.save();q.translate(-tip*9,0);q.fillStyle='#6f5236';SK.rr(q,-36,-13,40,26,2);q.fill();q.fillStyle='#8a6a48';q.fillRect(-33,-10,34,20);q.fillStyle='rgba(40,26,14,.4)';for(let i=1;i<4;i++)q.fillRect(-33,-10+i*5,34,.8);
+ if(load>0){q.fillStyle='#c9b383';q.beginPath();q.ellipse(-16-tip*6,0,15*(.4+.6*load),8.5*(.4+.6*load),0,0,TAU);q.fill();q.fillStyle='#e2d2a6';q.beginPath();q.ellipse(-18-tip*6,-2,8*load,4*load,0,0,TAU);q.fill()}q.restore();q.restore()}
+{const OT0=drawOreTrain;drawOreTrain=function(){if(!G0())return OT0();const y=POS.oreTrainY,cl=rjClosed(),full=yardT(SRCm.ore)>=oreYardCap()-1,x0=WXL0+40,x1=POS.ore.x+36;if(!inView((x0+x1)/2,y,(x1-x0)/2+80))return;
+ if(cl)return;
+ for(let i=0;i<2;i++){/* 12 s a round: in along the upper lane, tip, turn, back along the lower lane; they wait loaded when the heap is full */
+  const c=full?(i?.2:.4):((RJ.trainT/12+i*.5)%1);let x,yy,dir,load=1,tip=0;
+  if(c<.4){const k=c/.4;x=lerp(x0,x1,k);yy=y-9;dir=1}
+  else if(c<.58){x=x1;yy=y-9;dir=1;const k=(c-.4)/.18;tip=full?0:Math.sin(PI*k);load=full?1:1-k}
+  else{const k=(c-.58)/.42;x=lerp(x1,x0,ease(k));yy=y+12;dir=-1;load=0}
+  if(tip>.15){const sx=x-40;SK.parts(10,2,i*5,T,(ff,a)=>{g.fillStyle=a>.5?'#d8c595':'#b8a478';SK.circ(g,sx+(a-.5)*26,lerp(yy,POS.ore.y+(POS.ore.y>y?-90:90),ff),2.6);g.fill()})}
+  sandCart(g,x,yy,dir,load,tip);
+  /* the carter walks at the horse's head */
+  const m=gPer('cart'+i,dir>0?'r':'l',0),go=!RM&&!full&&tip<=0;m.moving=false;drawPerson(m,x+dir*68,yy+12,go?Math.abs(Math.sin(T*7))*1.2:0,go?Math.sin(T*7)*3:0,'#7a5a3a',false)}}}
+
+/* ===== the hands' bench (eras 0–1): a plank bench and a water barrel where the men wait, no control desk with screens ===== */
+{const DK0=desk;desk=function(x,y,lab,on,arm,n){if(FUT()||era()>1)return DK0(x,y,lab,on,arm,n);if(!inView(x,y,80))return;const hw=max(24,((n||1)*SEAT+14)/2);
+ shadow(x+2,y+3,hw+4,6,.3);for(const s of[-1,1]){ctx.fillStyle='#3d2a1a';ctx.fillRect(x+s*(hw-5)-2,y-14,4,15)}ctx.fillStyle='#6f5236';rr(x-hw,y-18,2*hw,9,1.5);ctx.fill();ctx.fillStyle='#8a6a48';ctx.fillRect(x-hw+1,y-17,2*hw-2,2.6);ctx.fillStyle='rgba(40,26,14,.45)';ctx.fillRect(x-hw,y-13.4,2*hw,.8);
+ const bx=x+hw+11;shadow(bx+1,y,8,4,.3);ctx.fillStyle='#6a4a2e';rr(bx-7,y-19,14,19,4);ctx.fill();ctx.fillStyle='#2f3136';ctx.fillRect(bx-7,y-15,14,1.8);ctx.fillRect(bx-7,y-6,14,1.8);ctx.fillStyle='#8fb7bd';ctx.beginPath();ctx.ellipse(bx,y-18.4,5.4,2,0,0,TAU);ctx.fill();
+ LOBS.push({x:x-hw,y:y-20,w:2*hw+20,h:24})}}
+{const DS0=drawSeated;drawSeated=function(h,col){if(FUT()||era()>1)return DS0(h,col);const x=h.x,y=h.y+8,face=h.face,mv=h.moving;h.face='d';h.moving=false;
+ ctx.save();ctx.beginPath();ctx.rect(x-30,y-70,60,58);ctx.clip();drawPerson(h,x,y,0,0,col,false);ctx.restore();h.face=face;h.moving=mv;
+ const tr=['#4a4238','#3c3a38','#544a3c'][((personLook(h).k|0)%3+1)%3];for(const s of[-1,1]){ctx.fillStyle=mix(tr,'#ffffff',.08);rr(x+s*4-2.8,y-13,5.6,5,2);ctx.fill();ctx.fillStyle=tr;ctx.fillRect(x+s*4-2.3,y-9,4.6,8);ctx.fillStyle='#1f1814';rr(x+s*4-2.8,y-2,5.6,3.8,1.6);ctx.fill()}}}
+
+/* ===== the cullet barrow (era 0) at the heap, no box on rails ===== */
+{const CH0=drawCharge;drawCharge=function(){if(!(G0()&&E_().ch==='conv'))return CH0();const cx=POS.drop.x,cy=POS.drop.y;if(!inView(cx+90,cy,140))return;
+ const k=clamp(S.chg/chgCap(),0,1),out=F.ch&&F.ch.s>0&&F.ch.t/F.ch.dur>.1&&F.ch.t/F.ch.dur<.5;if(out)return;
+ for(let i=0;i<2;i++)cullBarrow(cx+76,cy-13+i*27,0,clamp(k*2-i,0,1))}}
+function cullBarrow(x,y,an,f){barrowTop(g,x,y,an,null);const c=Math.cos(an),s=Math.sin(an);for(let q=0,n=Math.round(f*9);q<n;q++){const a=(q%3-1)*5.2,b=(floor(q/3)-1)*3.6;SK.chunk(g,x+a*c-b*s,y+a*s+b*c,2.8,hsh(q),['#5fae93','#a9d6c4','#6f9fb8','#b98240'][q%4])}}
+
+/* names of the trade instead of the engine's words */
+Object.assign(EN,{'Fase {0} · Nivå {1}':'Furnace {0} · Campaign {1}','Fase {0} · ny stasjon':'Stage {0} · new station','Fase 1: Masovn og Bessemer-konverter':'Furnace 1: Mixing room and pot furnace',
+ 'SALG':'DESPATCH','SALG 2':'DESPATCH 2','Malmhjelper':'Sand carrier','Skraphjelper':'Cullet carrier','Ovnshjelper':'Furnace man',
+ 'Hjelpere {0} av {1}':'Hands {0} of {1}','Hjelpere':'Hands','Hjelperfart':'Pace of the hands','Hjelperkapasitet':'Load per man','Hjelpere leverer til':'The hands deliver to',
+ 'Malmhjelperne får nye jobber · +{0} tilbake':'The sand carriers get new jobs · +{0} refunded',
+ 'Bær malm og skrap, stå på rutene for å kjøpe oppgraderinger og ansette hjelpere.':'Carry sand and cullet, stand on the pads to buy upgrades and take on hands.'});
+
+/* ===== light and dark by era (Ørjan 21.12: dark like it was, lit up step by step as the works move indoors and get cleaner) =====
+   Eras 0–2: the cone and the sheds are dark – lit by the furnace mouths, the glory holes, the lehr fire, daylight through the
+   cone's arches and a few oil lamps. The yard outside is daylight under coal smoke. Era 3–4: electric lamps (less dark).
+   From era 5: bright halls (no overlay). Drawn in screen space after the world and before the glow pass, so the glows sit on
+   top of the dark; upgrade pads, labels and the HUD come later and are never darkened, the floor rings get their own light. */
+const DARK_IN=['ovn','lf','blokk','strang'],DARKK=[.62,.55,.48,.3,.16];
+let DKC=null;
+function darkPass(){if(FUT()||END.on)return;const e=era(),k=DARKK[e];if(!k)return;
+ const W=cssW,H=cssH;if(!DKC)DKC=document.createElement('canvas');const pw=Math.ceil(W*dpr*.5),ph=Math.ceil(H*dpr*.5);if(DKC.width!==pw||DKC.height!==ph){DKC.width=pw;DKC.height=ph}
+ const q=DKC.getContext('2d'),s=pw/W,sx=x=>((x-cam.x)*zoom+W/2)*s,sy=y=>((y-cam.y)*zoom+H/2)*s,sr=r=>r*zoom*s;
+ q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,pw,ph);
+ /* outdoors: coal smoke over the yard; indoors: the dark of the cone and the sheds */
+ q.fillStyle=`rgba(14,10,6,${(k*.28).toFixed(3)})`;q.fillRect(0,0,pw,ph);
+ q.fillStyle=`rgba(10,7,4,${(k*.72).toFixed(3)})`;for(const z of ZONES){if(DARK_IN.indexOf(z.id)<0)continue;if(z.b&&!B_(z.b))continue;q.fillRect(sx(z.x0),sy(z.y0),sr(z.x1-z.x0),sr(z.y1-z.y0))}
+ q.globalCompositeOperation='destination-out';
+ const hole=(x,y,r,a)=>{if(!(a>0))return;const X=sx(x),Y=sy(y),R=sr(r);if(X<-R||Y<-R||X>pw+R||Y>ph+R)return;const gr=q.createRadialGradient(X,Y,0,X,Y,R);gr.addColorStop(0,`rgba(0,0,0,${min(1,a)})`);gr.addColorStop(.55,`rgba(0,0,0,${min(1,a)*.55})`);gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(X-R,Y-R,R*2,R*2)};
+ const fl=RM?1:.92+.08*Math.sin(T*7.3)*Math.sin(T*3.1),on=!F.stop;
+ if(on){hole(F.x,F.y,e<=2?330:420,.95*fl);hole(F.x+150,F.y-20,150,.7*fl)}/* the furnace and the glory holes of the shop */
+ if(e<=2){hole(F.x-232,F.y,150,.55);hole(F.x+232,F.y+40,130,.5)}/* daylight through the arches of the cone */
+ if(B_('lf'))hole(POS.lf.x,POS.lf.y,140,.6*fl);
+ {const x0=POS.pit.x+LH.x0;hole(x0+20,POS.pit.y,170,.75*fl);hole(POS.pit.x,POS.pit.y,220,.35)}/* the lehr fire, then the tunnel */
+ /* oil lamps (3–4: electric lamps on the stanchions, brighter and more of them) */
+ const lamps=e<=2?[[700,420],[900,1000],[1400,120],[1700,460]]:[[620,400],[800,400],[980,400],[620,900],[800,900],[980,900],[1400,140],[1600,140],[1400,420],[1600,420]];
+ for(const[x,y]of lamps)hole(x,y,e<=2?70:150,e<=2?.7:.85);
+ /* the floor rings are drawn with the world: keep the light on every place the player has to walk to */
+ const ring=[POS.tapPad,POS.plate,POS.drop];if(!rjClosed())ring.push(POS.skip);if(TGm.rjsale.open())ring.push(POS.rjsale);ring.push(POS.bil1);if(slagOn())ring.push(POS.slagp);
+ for(const r of ring)if(r)hole(r.x,r.y,92,1);
+ hole(P.x,P.y,e<=2?80:100,.6);/* and around the player */
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.drawImage(DKC,0,0,pw,ph,0,0,W*dpr,H*dpr);
+ if(e<=2&&on){/* the warm cast of the fire on the floor of the cone */ctx.globalCompositeOperation='soft-light';const X=sx(F.x)/s*dpr,Y=sy(F.y)/s*dpr,R=330*zoom*dpr;const gr=ctx.createRadialGradient(X,Y,0,X,Y,R);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=gr;ctx.fillRect(X-R,Y-R,R*2,R*2)}
+ ctx.restore()}

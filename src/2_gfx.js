@@ -460,28 +460,32 @@ function bakeFloor(){const W0=(WW-WX0)*FS,H0=WHM*FS;if(fc.width!==W0||fc.height!
  if(WH>WHM)bakeOn(fc2.getContext('2d'),WHM)}
 /* the same floor is baked into the main canvas and (Phase 5) the column canvas below y 1560 */
 function bakeOn(f,oy){const r=seeded(7);f.setTransform(FS,0,0,FS,-WX0*FS,-oy*FS);
- f.fillStyle='#373c44';f.fillRect(WX0,0,WW-WX0,WH);
- f.strokeStyle='rgba(0,0,0,.2)';f.lineWidth=1;f.beginPath();for(let x=24-48*34;x<WW;x+=48){f.moveTo(x+.5,0);f.lineTo(x+.5,WH)}for(let y=24;y<WH;y+=48){f.moveTo(0,y+.5);f.lineTo(WW,y+.5)}f.stroke();
+ const yard=GLASSYARD();/* (glass, eras 0–2: a works yard of trodden earth and cinders, no concrete slabs) */
+ f.fillStyle=yard?'#3b3229':'#373c44';f.fillRect(WX0,0,WW-WX0,WH);
+ if(yard){const ry=seeded(19);for(let i=0;i<9000;i++){const x=WX0+ry()*(WW-WX0),y=ry()*WH,c=ry();f.fillStyle=c<.45?'rgba(20,16,12,.35)':c<.8?'rgba(90,76,60,.28)':'rgba(140,128,110,.18)';f.fillRect(x,y,1+ry()*2.2,1+ry()*2.2)}}
+ else{f.strokeStyle='rgba(0,0,0,.2)';f.lineWidth=1;f.beginPath();for(let x=24-48*34;x<WW;x+=48){f.moveTo(x+.5,0);f.lineTo(x+.5,WH)}for(let y=24;y<WH;y+=48){f.moveTo(0,y+.5);f.lineTo(WW,y+.5)}f.stroke()}
  for(let i=0;i<620;i++){const x=WXL0+r()*(WW-WXL0),y=r()*WH,rad=3+r()*18;f.fillStyle=r()>.5?'rgba(0,0,0,.06)':'rgba(255,255,255,.025)';f.beginPath();f.arc(x,y,rad,0,TAU);f.fill()}
  if(WXL<WXL0){const r2=seeded(11);for(let i=0;i<110;i++){const x=WX0+r2()*(WXL0-WX0),y=r2()*WH,rad=3+r2()*18;f.fillStyle=r2()>.5?'rgba(0,0,0,.06)':'rgba(255,255,255,.025)';f.beginPath();f.arc(x,y,rad,0,TAU);f.fill()}}
  if(FUT())futFloor(f,oy);/* the future look (5e) */
  /* zones: tinted floor + dashed border (plates are drawn on top later) */
  flowSync();const KO=clrKO();/* (5h) the flow line's route, and where a cleared site's trees must not stand */
  for(const z of ZONES){if(!zoneShown(z))continue;if(zoneClr(z)){clrBake(f,z,KO);continue}if(FUT()&&futZoneBake(f,z))continue;const built=zoneBuilt(z),w=z.x1-z.x0,h=z.y1-z.y0;
-  f.fillStyle=z.rj&&rjClosed()?'rgba(0,0,0,.16)':built?rgba(z.col,z.sup?.08:.075):'rgba(0,0,0,.12)';SK.rr(f,z.x0,z.y0,w,h,16);f.fill();
+  f.fillStyle=yard?(built?'rgba(0,0,0,.08)':'rgba(0,0,0,.14)'):z.rj&&rjClosed()?'rgba(0,0,0,.16)':built?rgba(z.col,z.sup?.08:.075):'rgba(0,0,0,.12)';if(yard)f.fillRect(z.x0,z.y0,w,h);else{SK.rr(f,z.x0,z.y0,w,h,16);f.fill()}
+  if(yard){/* a low brick wall or a fence round each part of the works instead of a painted dashed line */f.strokeStyle=built?'rgba(24,16,10,.55)':'rgba(24,16,10,.3)';f.lineWidth=4;f.strokeRect(z.x0+2,z.y0+2,w-4,h-4);f.strokeStyle=built?'rgba(150,90,60,.35)':'rgba(150,120,100,.15)';f.lineWidth=1.2;f.strokeRect(z.x0+4,z.y0+4,w-8,h-8);continue}
   f.setLineDash(built?[10,7]:[6,8]);f.strokeStyle=built?rgba(z.col,.7):z.rj?'rgba(244,241,234,.18)':'rgba(244,241,234,.28)';f.lineWidth=2;SK.rr(f,z.x0+1,z.y0+1,w-2,h-2,16);f.stroke();f.setLineDash([])}
  /* scrap yards (bays with low walls) */
- for(const[id,p]of[['y0',POS.y0],['y1',POS.y1]]){const on=id==='y0'||lv('yard2');f.fillStyle=on?'#2e3238':'rgba(46,50,56,.45)';SK.rr(f,p.x-96,p.y-122,192,244,10);f.fill();f.strokeStyle='#1b1e23';f.lineWidth=5;f.strokeRect(p.x-96,p.y-122,192,244);
+ for(const[id,p]of[['y0',POS.y0],['y1',POS.y1]]){const on=id==='y0'||lv('yard2');f.fillStyle=on?(yard?'#2c251e':'#2e3238'):'rgba(46,50,56,.45)';SK.rr(f,p.x-96,p.y-122,192,244,10);f.fill();f.strokeStyle=yard?'#4a3424':'#1b1e23';f.lineWidth=5;f.strokeRect(p.x-96,p.y-122,192,244);
   if(!on){f.font=`800 12px ${FONT}`;f.textAlign='center';f.fillStyle='rgba(244,241,234,.3)';f.fillText(t_('SKRAPHAUG 2'),p.x,p.y)}}
  /* råjernsverk floor: ore bay, ore-train track, cast house, skip pit, torpedo tracks to the steel plant */
- {const cl=rjClosed(),p=POS.ore,gn=rjGone();if(!gn){f.fillStyle=cl?'rgba(46,50,56,.55)':'#2e3238';SK.rr(f,p.x-96,p.y-122,192,244,10);f.fill();f.strokeStyle='#1b1e23';f.lineWidth=5;f.strokeRect(p.x-96,p.y-122,192,244);
-  const ty=POS.oreTrainY;f.fillStyle='#2b2826';f.fillRect(WXL0+10,ty-20,640,40);for(let x=WXL0+14;x<WXL0+650;x+=16){f.fillStyle='#4a3f36';f.fillRect(x,ty-17,7,34)}f.fillStyle=cl?'#5a4a40':C.rail;f.fillRect(WXL0+10,ty-11,640,4);f.fillRect(WXL0+10,ty+7,640,4);
+ {const cl=rjClosed(),p=POS.ore,gn=rjGone();if(!gn){f.fillStyle=cl?'rgba(46,50,56,.55)':yard?'#2c251e':'#2e3238';SK.rr(f,p.x-96,p.y-122,192,244,10);f.fill();f.strokeStyle=yard?'#4a3424':'#1b1e23';f.lineWidth=5;f.strokeRect(p.x-96,p.y-122,192,244);
+  const ty=POS.oreTrainY;if(yard&&era()===0){/* the sand road: a cart track with wheel ruts, no rails */f.fillStyle='#4a3f31';SK.rr(f,WXL0+10,ty-26,640,56,8);f.fill();f.fillStyle='rgba(24,16,10,.4)';for(const o of[-24,5,-3,27])f.fillRect(WXL0+10,ty+o-1.5,640,3);f.fillStyle='rgba(200,180,140,.12)';for(let x=WXL0+16;x<WXL0+640;x+=9)f.fillRect(x,ty-20+hsh(x)*44,3,2)}
+  else{f.fillStyle='#2b2826';f.fillRect(WXL0+10,ty-20,640,40);for(let x=WXL0+14;x<WXL0+650;x+=16){f.fillStyle='#4a3f36';f.fillRect(x,ty-17,7,34)}f.fillStyle=cl?'#5a4a40':C.rail;f.fillRect(WXL0+10,ty-11,640,4);f.fillRect(WXL0+10,ty+7,640,4);}
   f.fillStyle='rgba(0,0,0,.2)';SK.rr(f,-236,590,200,70,8);f.fill();f.fillStyle='rgba(0,0,0,.25)';SK.rr(f,POS.skip.x-54,POS.skip.y-48,108,96,10);f.fill()}
   const rail=(y,x0,x1)=>{f.fillStyle='#2b2620';for(let x=x0;x<x1;x+=8)f.fillRect(x,y-13,3.4,26);f.fillStyle=cl?'#5a4e44':'#7d7064';f.fillRect(x0,y-9,x1-x0,2.6);f.fillRect(x0,y+7,x1-x0,2.6)};
   /* Consteel: the old torpedo tracks are gone, the line's foundation runs through the yard */
   /* Phase 4 (era 7): the torpedo line runs again, from the electric smelting furnace's taphole across the old ironworks */
   if(era()===7){rail(POS.torpA,ESFG.tapX-80,POS.torpX1+70);rail(POS.torpB,ESFG.tapX+60,POS.torpX1-60)}else if(era()>=8){}
-  else if(era()<5){if(!gn){rail(POS.torpA,-340,POS.torpX1+70);rail(POS.torpB,-340,POS.torpX1-60);
+  else if(era()<5){if(!gn){if(yard&&era()===0&&!cl){plankWay(f,[-340,POS.torpA+3],[POS.torpX1+70,POS.torpA+3]);plankWay(f,[-340,POS.torpB+3],[POS.torpX1-60,POS.torpB+3])}else{rail(POS.torpA,-340,POS.torpX1+70);rail(POS.torpB,-340,POS.torpX1-60)}
   if(cl){f.fillStyle='rgba(55,60,68,.55)';f.fillRect(-340,POS.torpA-16,POS.torpX1+410,54)}}}
   else{f.fillStyle='rgba(0,0,0,.22)';f.fillRect(20,CSG.y-34,CSG.xf-20,68);f.fillStyle='rgba(0,0,0,.18)';SK.rr(f,SLAGP.x-60,SLAGP.y-50,120,104,10);f.fill()}}
  /* Phase 4: pellet yard bed, the siding the pellet trains come in on, the furnace platform and slag bay of the ESF */

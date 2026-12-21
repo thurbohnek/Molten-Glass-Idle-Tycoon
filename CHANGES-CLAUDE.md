@@ -1,5 +1,19 @@
 # CHANGES – Claude (nyeste øverst)
 
+## 2026-12-21 – epoke 1 etter den nye planen, del 2 (spill-chatten, gren `claude/glass-era1`)
+- Plassene er glasslinser i messingring (`padRing` i 5z).
+- Nye figurer i epoke 1 og 2 (`drawPerson` i 5z). Operatørpulten er byttet til en benk (`desk`, `drawSeated`).
+- Batch på trillebår over planker (`drawTorps`), hestekjerrer med sand (`drawOreTrain`), skår på trillebår (`drawCharge`). Skinnene er borte fra gulvet i epoke 1 (`bakeOn` i 2_gfx).
+- Navn: Furnace/Campaign, Hands, DESPATCH og yrkesnavn i stedet for Phase/Level, Helpers og SALE.
+
+## 2026-12-21 – epoke 1 etter den nye planen, del 1 (spill-chatten, gren `claude/glass-era1`)
+- Ørjans beslutninger er skrevet inn i `GLASS-PLAN.md`, kapittel 11.
+- Skip, heis, grabbkraner og transportbånd er ute av epoke 1. Inn kommer vekt, trillebårmenn, lavt blanderom og sodaskur.
+- Epoke 0–2: jordgulv, lave murer og tråkket sti i stedet for betong, stiplede linjer og gule piler (`GLASSYARD` i 5h, `bakeOn` i 2_gfx).
+- Verket er mørkt i de første epokene og lysere for hver epoke fram til epoke 5 (`darkPass` i 5z, kalt fra `draw`).
+- Ingen gutter i tekstene lenger, bare voksne menn.
+- `tests/flowtest6.js`: `SHARD=i/n` deler tilstandene så testen kan kjøres i flere deler samtidig. Uten `SHARD` er den som før.
+
 ## 2026-12-21 – research med seks agenter og ny plan (spill-chatten, gren `claude/glass-era1`)
 - `GLASS-FORSKNING.md`: faktagrunnlag for alle ledd. Hvert punkt har kilde og er merket kildesjekket, ikke sjekket eller framtid. Leddene:
   - råvarer

@@ -23,6 +23,8 @@
    4. The reserve row fills in time order where it can: Bessemer at the left (mbp4), then open hearth (mbp3), LD and later
       the conveyor-fed furnace (mbp2), arc furnace (mbp0), UHP (mbp1). A plant keeps a plot it already has (saves are not
       moved); when its own plot is taken it falls back to the first free one. ---------- */
+/* (glass) the hand eras: a works yard, not a painted factory floor */
+function GLASSYARD(){try{return!FUT()&&era()<=2}catch(e){return false}}
 const MBPREF={bess:'mbp4',sm:'mbp3',ld:'mbp2',cs:'mbp2',eaf:'mbp0',uhp:'mbp1'};
 const mbTaken=p=>MBK.some(k=>S.mb[k]&&S.mb[k].st==='mb'&&S.mb[k].p===p);
 function mbPlot(k){const q=MBPREF[k];return q&&!mbTaken(q)?q:freePlot()}
@@ -125,6 +127,13 @@ function flowStroke(g,clip){const fut=FUT()&&FUTOK;g.save();if(clip){g.beginPath
  g.lineCap='round';g.lineJoin='round';
  for(const f of FLOW.paths){const w=f.m?1:.7;g.beginPath();f.p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));
   if(fut){g.strokeStyle='rgba(60,205,240,.16)';g.lineWidth=22*w;g.stroke();g.strokeStyle='rgba(21,151,192,.55)';g.lineWidth=3*w;g.stroke();g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.1;g.stroke()}
+  else if(GLASSYARD()){/* (glass, eras 0–2) no painted line: a trodden path with two barrow ruts and boot prints pointing the way */
+   g.strokeStyle='rgba(40,28,18,.16)';g.lineWidth=26*w;g.stroke();g.strokeStyle='rgba(40,28,18,.12)';g.lineWidth=16*w;g.stroke();
+   for(const o of[-5,5]){g.beginPath();let first=1;for(let d=0;d<=f.L;d+=6){const q=flowAt(f,Math.min(d,f.L-.01));if(!q)continue;const x=q.x-Math.sin(q.a)*o,y=q.y+Math.cos(q.a)*o;first?g.moveTo(x,y):g.lineTo(x,y);first=0}
+    g.strokeStyle='rgba(30,20,12,.32)';g.lineWidth=1.6;g.stroke()}
+   g.fillStyle='rgba(30,20,12,.3)';for(let d=20;d<f.L-10;d+=f.m?38:48){const q=flowAt(f,d);if(!q)continue;for(const[o,dd]of[[-2.6,0],[2.6,9]]){const p=flowAt(f,Math.min(d+dd,f.L-.01))||q;
+    g.save();g.translate(p.x-Math.sin(p.a)*o,p.y+Math.cos(p.a)*o);g.rotate(p.a);g.beginPath();g.ellipse(0,0,3.4,1.6,0,0,TAU);g.fill();g.beginPath();g.ellipse(-4.4,0,1.5,1.3,0,0,TAU);g.fill();g.restore()}}
+   continue}
   else{g.strokeStyle='rgba(245,197,24,.09)';g.lineWidth=24*w;g.stroke();g.setLineDash([2,10]);g.strokeStyle='rgba(245,197,24,.3)';g.lineWidth=2;g.stroke();g.setLineDash([])}
   g.beginPath();flowChev(g,f,f.m?46:56,f.m?8:6);g.strokeStyle=fut?'rgba(21,151,192,.85)':'rgba(245,197,24,.8)';g.lineWidth=f.m?3.4:2.4;g.stroke()}
  g.restore()}
