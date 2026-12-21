@@ -19,10 +19,13 @@ Skisse: `epoke1-kart.html` / `epoke1-kart.png`.
 - benk med vanntønne i stedet for operatørpult med skjermer (epoke 1 og 2)
 - navn: Furnace/Campaign, Hands, Sand carrier, Cullet carrier, Furnace man og DESPATCH
 
+- lys menydrakt: HUD, menyer, kart, kjøpsruter og navnelapper (`GLASS-TEMA.md`)
+- sand og skår ligger i hauger, ikke som løse prikker
+- ingen stålord i menyer, kart og statistikk i epoke 1
+
 **Ikke bygget:**
 - ordrebok, smeltesyklus, potteslitasje og skårmåler
 - plasseringen av bygningene etter `epoke1-kart.html`
-- lys menydrakt (`GLASS-TEMA.md`): menyer, HUD og kjøpsruter ser fortsatt ut som i Molten
 
 ## Svar: skip
 Nei. Skipheis (vogn i en skråbane opp på toppen) er masovnsteknikk. Ingen kilde viser skip i et glassverk.

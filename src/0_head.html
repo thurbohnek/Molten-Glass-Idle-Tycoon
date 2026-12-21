@@ -224,6 +224,44 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 .pk{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 #menu .pk canvas{position:static;inset:auto;display:block;width:64px;height:64px;touch-action:auto}.pk b{display:block;font-size:13px;margin-bottom:2px}.pk span{font-size:11.5px;color:var(--uidim);line-height:1.35}
 .pknote{font-size:11.5px;color:var(--uidim);line-height:1.4;margin:8px 0 4px}
+/* what is not open yet stays a surprise */
+.plist .lk,.prow .lv .lk{display:none}.prow:has(.lv):not(:has(.lv>:not(.lk))){display:none}
+/* ===== the glass theme (GLASS-TEMA.md): light menus – cream paper and frosted glass, bottle green, amber, serif headings =====
+   The canvas reads its palette from :root, so the light colours are set on the panels only, not on :root. */
+:root{--hazard:#f0ae45;--coin:#f3c56a}
+.chip,#goal,#menu,#menuBtn,#mapBtn,#craneBtn,#toast,#ord,#modal .box,#mapov,#info,#eracard,#enCard,#bxBtn{
+ --ui:#1f3236;--uidim:#53686a;--hazard:#1f7a72;--good:#2f8a5f;--danger:#b8402c;--coin:#9a5f0c;--focus:#e08a1e;--panel:rgba(246,241,228,.93);--panel2:rgba(249,245,234,.97);--line:rgba(31,50,54,.16);--serif:Georgia,'Iowan Old Style','Palatino Linotype','Noto Serif',serif;color:var(--ui)}
+.chip,#goal,#menuBtn,#mapBtn,#craneBtn,#toast,#ord,#info,#bxBtn{background:linear-gradient(170deg,rgba(255,255,252,.97),rgba(233,238,226,.93));border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(8,14,14,.38),inset 0 1px 0 #fff,inset 0 -2px 4px rgba(47,143,136,.16)}
+.chip{border-radius:14px}#stat{border-radius:10px}
+.coin{background:radial-gradient(circle at 34% 28%,#fff 0 13%,rgba(255,255,255,0) 16%),conic-gradient(from 40deg,#2f8f88 0 24%,#8fd8ca 0 38%,#e3a33c 0 54%,#2f8f88 0 78%,#2f5fa8 0);box-shadow:inset -1px -2px 3px rgba(0,0,0,.35)}
+.heat span#cv{font-family:var(--serif);font-style:italic;font-weight:400;font-size:10.5px}
+.heat .bar,#gbar,.mvbar,#ord .ob{background:rgba(31,50,54,.14)}
+.heat .bar i,#gbar i{background:linear-gradient(90deg,#d9701c,#f3b54a)}
+#menuBtn,#mapBtn{border-radius:14px;color:var(--ui)}#mapBtn{color:#fff;background:linear-gradient(170deg,#3aa097,#1b6a63);border-color:rgba(255,255,255,.55)}
+#mapBtn i{box-shadow:0 0 0 2px #fff}#menuBtn.new::after,.mtabs button.new::after{box-shadow:0 0 0 2px #fbf8ee}
+#goal{border-radius:12px}#toast{border:0;border-left:5px solid #e3a33c;border-radius:12px;font-family:var(--serif);font-weight:700}#toast.big{border-color:var(--good)}
+#menu,#modal .box,#eracard,#enCard,#mapov{background:linear-gradient(#fbf8ee,#ece4d0)}
+#menu{border:1px solid #fff;border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.5)}
+#menu h2,#modal h2,.mtop h2,.mpanel h3,.rcard h3,#mBoost h3,#eracard b,#enCard>b,#info b{font-family:var(--serif);font-weight:700}
+#menu h2{border-bottom:1px solid var(--line);padding-bottom:4px}
+.mrow,.pk{border-bottom-color:var(--line)}.prow{border-top-color:var(--line)}
+.mtabs{background:#fbf8ee;border-bottom-color:var(--line)}
+.mtabs button,.mbtn,.mzoom button{background:linear-gradient(#fff,#e8eee4);border:1px solid rgba(31,50,54,.22);color:var(--ui);box-shadow:inset 0 1px 0 #fff}
+.mtabs button[aria-selected="true"],.seg .mbtn[aria-pressed="true"],.mbtn.go,#craneBtn.on,#bxBtn.on{background:linear-gradient(170deg,#3aa097,#1b6a63);color:#fff;border-color:transparent;box-shadow:none}#bxBtn.on small{color:#fff}
+.mbtn[aria-pressed="true"],.dest .mbtn[aria-checked="true"],.rseg .mbtn[aria-checked="true"]{background:linear-gradient(170deg,#48a87c,#2a7a55);color:#fff;border-color:transparent;box-shadow:none}
+.mbtn.warn{background:transparent;color:var(--danger);border-color:rgba(184,64,44,.5)}.mbtn.warnf{background:var(--danger);color:#fff}
+#modal{background:rgba(20,28,28,.55)}#modal .box,#eracard,#enCard{border:1px solid #fff;border-top:5px solid #1f7a72;border-radius:14px}
+#eracard small,#enCard small{color:var(--hazard)}#enNew{background:#1f7a72!important;color:#fff!important;border-color:#1f7a72!important}
+#info{border:1px solid #fff;border-top:4px solid #1f7a72;border-radius:12px}
+#ord{border:1px solid rgba(217,112,28,.6)}#ord .oh{color:#a4500f}#ord .ob i{background:#d9701c}
+.rcard,.mvrow,.mvcard,.mvtile,.mhint{background:rgba(255,255,255,.7);border-color:var(--line)}
+.mvcard.bad,.mvtile.bad{background:#f8ddd4;border-color:var(--danger)}.mvcard.amb,.mvtile.amb{border-color:#e3a33c}.mvcard.ok{border-color:var(--good)}
+.rcard.new{border-color:var(--hazard);box-shadow:0 0 0 2px rgba(31,122,114,.22)}.rcard h3 em{background:var(--hazard);color:#fff}
+.mscroll,.malt{background:#f4eedd;border-color:var(--line)}.mpanel{background:#fdfaf1;border-color:var(--line)}.util{background:rgba(31,50,54,.14)}
+.mpanel .flag,.flag{color:#fff}.flag.amb{background:#e3a33c;color:#2a1c06}.msum .mnote{color:#6b7c7a}
+#mBoost{background:#fdf3dc;border-color:#e3a33c}#mBoost .bt{color:#a4500f}
+@keyframes rflash{0%{box-shadow:0 0 0 4px rgba(31,122,114,.7)}100%{box-shadow:0 0 0 0 rgba(31,122,114,0)}}
+@keyframes bxp{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(31,122,114,.35)}}
 </style>
 <div id="app"><div id="stage" class="intro">
   <canvas id="c" tabindex="0" aria-label="Molten Mill spillområde. Dra eller bruk piltaster for å gå. Gå på rutene for å kjøpe. Trykk på ting for en forklaring." data-ia="Molten Mill spillområde. Dra eller bruk piltaster for å gå. Gå på rutene for å kjøpe. Trykk på ting for en forklaring."></canvas>

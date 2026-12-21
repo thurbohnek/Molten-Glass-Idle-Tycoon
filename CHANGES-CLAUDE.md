@@ -1,5 +1,12 @@
 # CHANGES – Claude (nyeste øverst)
 
+## 2026-12-21 – gjennomgang av epoke 1 og lyst tema (spill-chatten, gren `claude/glass-era1`)
+- Lyst tema på HUD, menyer, kart og dialoger (nederst i stilarket i `0_head.html`). Lyse kjøpsruter og navnelapper på banen (`glassTile`, `drawUpPads` i 5z). Kartets farger byttes i `glassMap`.
+- `ERATXT` i 5z: ord som bare gjelder i én epoke, settes inn når epoken starter og tas ut når den er over.
+- Rettet tekster som fortsatt beskrev skip, dampheis, gripekran og jernvogner.
+- Stålnavn er borte fra kart, prisliste og statistikk i epoke 1. Varer og oppgraderinger som ikke er åpne ennå, vises ikke i prislista og kartpanelet.
+- Sand og skår tegnes som hauger (`drawYard`).
+
 ## 2026-12-21 – epoke 1 etter den nye planen, del 2 (spill-chatten, gren `claude/glass-era1`)
 - Plassene er glasslinser i messingring (`padRing` i 5z).
 - Nye figurer i epoke 1 og 2 (`drawPerson` i 5z). Operatørpulten er byttet til en benk (`desk`, `drawSeated`).

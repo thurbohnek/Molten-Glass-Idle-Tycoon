@@ -1,4 +1,6 @@
-# Nytt visuelt tema – konsept (forslag, ikke bygget)
+# Nytt visuelt tema – konsept
+
+**Status 21.12:** bygget: lyse paneler, glasskule som penger, serif i overskrifter, Works Plan, glasslinser og kjøpsruter av glass med lysglimt. Ikke bygget: Pattern Book, New Furnace-overgangen, Cold repair, varmeflimmer og nye lyder.
 
 Mål: et eget spill med en egen identitet. Strukturen og kjernen i Molten beholdes: bæring, plasser, hjelpere, epoker, rutevalg, inntekt mens borte og 2×. Alt man ser og leser skal være nytt.
 Prøve: `tema-prove.html` / `tema-prove.png` (statisk mockup, ikke spillet).

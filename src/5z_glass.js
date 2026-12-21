@@ -3,8 +3,8 @@
    money and main files) puts the glassworks on top:
      · English texts: EN values for the dictionary keys, IX (tap-to-explain) texts, the route-choice options;
      · drawings: the pot furnace, the mixing room, sand dryers, batch carts, soda ash, cullet, sand, bagged batch, bottles, the glass cone, the lehr.
-   Done so far: era 0 (the pot furnace, 1880) and everything seen before the first build. The later eras still show the steel
-   content until they are converted, era by era. */
+   Done so far: era 0 (the pot furnace) and everything seen before the first build. The later eras still show the steel content
+   until they are converted, era by era. Later blocks in this file override earlier ones; words true in one era only are in ERATXT. */
 
 /* ===== texts: era 0 and the general ones ===== */
 Object.assign(EN,{
@@ -17,7 +17,7 @@ Object.assign(EN,{
  'Mens du var borte tjente verket <b>{0}</b>.<br>Se en kort video for å doble det?':'While you were away the glassworks earned <b>{0}</b>.<br>Watch a short video to double it?',
  'Charger':'Melts','Stål støpt':'Glass made','Verk nr. {0}':'Glassworks no. {0}','Ditt stålverk':'Your glassworks',
  'Nytt verk':'New Works','Nytt verk! Inntekt ×{0}':'New Works! Income ×{0}','Startbonus fra forrige verk: +{0}':'Starting bonus from your previous works: +{0}',
- 'Nytt verk! Nå starter du helt fra malmen: masovn, torpedovogner og Bessemer-konverter.':'New Works! You start again from the sand: mixing room, batch carts and a pot furnace.',
+ 'Nytt verk! Nå starter du helt fra malmen: masovn, torpedovogner og Bessemer-konverter.':'New Works! You start again from the sand: mixing room, barrows and a pot furnace.',
  'Start et nytt verk og få <b>+{0} ekspertise</b>: all inntekt blir ×{1}.':'Start a new works and get <b>+{0} expertise</b>: all income becomes ×{1}.',
  'Tjen {0} totalt for å starte et nytt verk.':'Earn {0} in total to start a new works.',
  'Mål: <span>Nytt verk</span> er klart':'Goal: <span>New Works</span> is ready','Mål: tjen {0} → <span>Nytt verk</span>':'Goal: earn {0} → <span>New Works</span>',
@@ -235,9 +235,8 @@ function potPt(cx,cy,R,tl){const P=POTZ(R),top=[cx,cy-(P.wall+P.dome*.9)*OK],k=c
  SK2.convPt=function(cx,cy,R,tl,s){if(era()===0&&cx===F.x&&cy===F.y&&s>1)return potPt(cx,cy,R,tl);return P0(cx,cy,R,tl,s)}}
 
 /* ===== the mixing room (era 0, the ironworks plot) =====
-   1880: sand, soda ash and limestone are mixed cold into "batch" and shovelled into the pots. The blast furnace's place holds a
-   brick mixing room; a steam hoist lifts the sand in a skip to the top floor; the batch comes down a wooden chute into iron batch
-   carts that take it to the furnace hall. Nothing glows here. (GLASS-REALISME.md) */
+   Sand, soda ash and limestone are weighed and mixed cold into "batch". The blast furnace's place holds a low brick mixing room;
+   men wheel the batch on planks to the furnace. Nothing glows here. (GLASS-EPOKE1.md) */
 const GB=()=>!FUT()&&era()===0&&!rjEra();
 const BATCH='#e4ddca',BATCH2='#c9c1aa';
 /* falling batch: a short curtain of pale powder from (x0,y0) to (x1,y1) */
@@ -681,6 +680,48 @@ Object.assign(EN,{'Fase {0} · Nivå {1}':'Furnace {0} · Campaign {1}','Fase {0
  'Malmhjelperne får nye jobber · +{0} tilbake':'The sand carriers get new jobs · +{0} refunded',
  'Bær malm og skrap, stå på rutene for å kjøpe oppgraderinger og ansette hjelpere.':'Carry sand and cullet, stand on the pads to buy upgrades and take on hands.'});
 
+/* ===== heaps: sand and cullet lie in a real heap, not as loose dots (eras 0–7) ===== */
+{const HPC={},DY0=drawYard;drawYard=function(s){if(FUT())return DY0(s);if(!s.open()||!inView(s.x,s.y,170))return;const ore=s.kind==='ore',t=yardT(s),q=t<=.05?0:Math.max(1,Math.round(26*Math.sqrt(min(1,t/90))));
+ let c=HPC[s.id];if(!c){c=HPC[s.id]={cv:document.createElement('canvas'),q:-1};c.cv.width=440;c.cv.height=520}
+ if(c.q!==q){c.q=q;const f=c.cv.getContext('2d');f.setTransform(2,0,0,2,0,0);f.clearRect(0,0,220,260);if(q){const k=q/26,rx=30+60*k,ry=26+58*k,ox=110,oy=146,top=oy-ry*.55;
+  SK.shadow(f,ox+5,oy+8,rx*1.05,ry*.95,.35);
+  const edge=n=>{f.beginPath();for(let i=0;i<=40;i++){const a=i/40*TAU,r=n*(1+.07*Math.sin(a*3+s.x)+.05*Math.sin(a*7+s.y));f.lineTo(ox+Math.cos(a)*rx*r,lerp(oy,top,1-n)+Math.sin(a)*ry*r)}f.closePath()};
+  const C5=ore?['#8f7a50','#a89062','#c2aa78','#d8c495','#eadbb4']:['#2f5a4c','#3d7462','#4f8f78','#69aa92','#8cc6b0'];
+  for(let i=0;i<5;i++){f.fillStyle=C5[i];edge(1-i*.2);f.fill()}
+  /* light from the upper left, shade on the lower right */
+  f.save();edge(1);f.clip();const gr=f.createLinearGradient(ox-rx,oy-ry,ox+rx,oy+ry);gr.addColorStop(0,'rgba(255,245,215,.22)');gr.addColorStop(.5,'rgba(255,245,215,0)');gr.addColorStop(1,'rgba(20,12,6,.42)');f.fillStyle=gr;f.fillRect(0,0,220,260);
+  const n=Math.round((ore?420:230)*(.3+.7*k));for(let i=0;i<n;i++){const a=hsh(i*2.1+s.x)*TAU,r=Math.sqrt(hsh(i*5.3+s.y)),px=ox+Math.cos(a)*rx*r,py=oy+Math.sin(a)*ry*r-ry*.28*(1-r),h=hsh(i*1.7);
+   if(ore){f.fillStyle=h>.5?'rgba(255,240,200,.35)':'rgba(90,68,36,.35)';f.fillRect(px,py,1.3,1)}
+   else SK.chunk(f,px,py,2.4+h*2.6,hsh(i*3.1),h<.62?'#5fae93':h<.8?'#a9d6c4':h<.92?'#b98240':'#6f9fb8')}
+  f.restore();
+  if(ore){f.strokeStyle='rgba(90,68,36,.28)';f.lineWidth=1;for(let i=0;i<6;i++){const a=.35+i*.45;f.beginPath();f.moveTo(ox+Math.cos(a)*rx*.25,top+ry*.2+Math.sin(a)*ry*.2);f.lineTo(ox+Math.cos(a)*rx*.8,oy+Math.sin(a)*ry*.8);f.stroke()}}}}
+ g.drawImage(c.cv,s.x-110,s.y-130,220,260);
+ txt(tf(t)+' t',s.x,s.y+112,10,C.ui,800,'center',3);LOBS.push({x:s.x-26,y:s.y+105,w:52,h:14})}}
+
+/* ===== words that belong to one era =====
+   The engine has one dictionary for all eras. ERATXT[e] holds the words that are only true in era e; they are put in when that
+   era starts and taken out again when it ends. en: dictionary values, ix: tap-to-explain texts by group ([text] or [title, text]). */
+const ERATXT={0:{en:{'Torpedovogner':'Batch barrows','Større torpedovogn':'Bigger barrows','Ekstra torpedovogn':'Extra pair of wheelers','Torpedovogna kommer':'The batch is being wheeled in','Venter på torpedovogn':'Waiting for the wheelers','malmkran':'sand wheelers','lastebil':'wagon','lastebilen':'the wagon','Leveres nå til {0} · ×{1} lastebilprisen':'Delivering to the {0} now · ×{1} the wagon price','Priser per tonn (lastebil)':'Prices per tonne (wagon)'},
+ ix:{up:{kran:['Wheelers: men with wooden barrows who take cullet from the heap to the furnace by themselves. Each level is a bigger load and a quicker man.'],
+   charge:['More barrows of cullet standing ready at the furnace.'],malmtog:['More horse carts from the sand pit: the heap refills faster and holds more.'],
+   torp:['Two men wheel the mixed batch on planks from the mixing room to the furnace. Bigger barrows take more per trip and run a little faster.'],torpn:['One more pair of wheelers, so one pair can load while the other empties at the furnace.'],
+   koks:['Soda ash makes the sand melt at a much lower heat. It is bought in by the cask and mixed into the batch.']},
+  rje:{0:['The mixing room: sand, soda ash and limestone are weighed, spread on the floor and turned with shovels until the batch is even. Men wheel it to the furnace.']},
+  zone:{rj:['The mixing room: washed sand, soda ash and limestone are weighed and mixed cold into batch, which is wheeled to the furnace. When the furnace needs no more, washed sand is sold.'],
+   salg1:['Despatch: the horse wagon buys everything you bring. Money from your hands is stacked next to it.']},
+  misc:{torp:['Batch barrows','Wooden barrows that take the batch on planks from the mixing room to the furnace.'],hmL:['Batch box','The barrows tip into this box. It is pushed to the furnace and the batch is shovelled into the pots.'],desk:['Bench','Hands who are not needed wait here, and go back to work when there is something to carry.']}}}};
+let eraTxt=-1;const eraTxtOld=[];
+function eraTexts(){const e=FUT()?99:era();if(e===eraTxt)return;eraTxt=e;while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=v}const D=ERATXT[e];if(!D)return;
+ const set=(o,k,v)=>{if(o&&o[k]!==undefined){eraTxtOld.push([o,k,o[k]]);o[k]=v}};
+ for(const k in D.en)set(EN,k,D.en[k]);
+ for(const gr in D.ix)for(const k in D.ix[gr]){const o=IX[gr]&&IX[gr][k],v=D.ix[gr][k];if(!o)continue;if(v.length>1){set(o,2,v[0]);set(o,3,v[1])}else set(o,1,v[0])}}
+{const HD0=hud;hud=function(...a){eraTexts();return HD0(...a)}}
+eraTexts();
+/* the people are hands, not helpers, in every era */
+{const e=(o,k,v)=>{if(o&&o[k])o[k][1]=v},H=IX.hire,U=IX.up;e(U,'hspeed','All hands walk faster.');e(U,'hcap','All hands carry more per trip.');
+ e(H,'rj','Sand carriers take sand from the sand heap to the scale, and washed sand to despatch.');e(H,'skrap','Cullet carriers take cullet from the heap to the furnace.');
+ for(const k in H)if(Array.isArray(H[k])&&typeof H[k][1]==='string')H[k][1]=H[k][1].replace(/\bhelpers\b/g,'hands')}
+
 /* ===== light and dark by era (Ørjan 21.12: dark like it was, lit up step by step as the works move indoors and get cleaner) =====
    Eras 0–2: the cone and the sheds are dark – lit by the furnace mouths, the glory holes, the lehr fire, daylight through the
    cone's arches and a few oil lamps. The yard outside is daylight under coal smoke. Era 3–4: electric lamps (less dark).
@@ -712,3 +753,81 @@ function darkPass(){if(FUT()||END.on)return;const e=era(),k=DARKK[e];if(!k)retur
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.drawImage(DKC,0,0,pw,ph,0,0,W*dpr,H*dpr);
  if(e<=2&&on){/* the warm cast of the fire on the floor of the cone */ctx.globalCompositeOperation='soft-light';const X=sx(F.x)/s*dpr,Y=sy(F.y)/s*dpr,R=330*zoom*dpr;const gr=ctx.createRadialGradient(X,Y,0,X,Y,R);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=gr;ctx.fillRect(X-R,Y-R,R*2,R*2)}
  ctx.restore()}
+
+/* ===== the glass theme on the canvas and the map: light tiles instead of dark dashed squares ===== */
+const INK='#1f3236',INKD='#53686a',TEAL='#1f7a72',AMBR='#b8660c';
+/* the Works Plan: the map keeps its shapes, its dark palette is exchanged for ink on cream */
+const MAPC={'#f4f1ea':INK,'#a7adb7':'#53686a','#1b2029':'#fffdf6','#151a22':'#e4eee8','#14161b':'#ddd6c4','#6b7079':'#7b8782','#7d8590':'#7f918d','#ffcf33':'#c07a16','#2a1414':'#f8ddd4','#ff6b5a':'#b8402c','#5fd38d':'#2b7d55','#1a0b08':'#ffffff','#c9ced6':'#53686a','#f5c518':'#e3a33c'};
+function glassMap(h){return h.replace(/#(?:[0-9a-f]{6})\b/g,c=>MAPC[c]||c).replace(/rgba\((?:244,241,234|255,255,255),/g,'rgba(31,50,54,').replace(/stroke="#000" stroke-opacity="\.45"/g,'stroke="#1f3236" stroke-opacity=".25"')}
+/* one buy tile. o: s size, rd corner, kind (bld, pres, urg), aff can be bought, pl pulse 0–1 or -1, paid 0–1, gl glint 0–1 or -1 */
+function glassTile(q,o){const s=o.s,rd=o.rd,R=(x,y,w,h,r)=>{q.beginPath();q.roundRect?q.roundRect(x,y,w,h,r):q.rect(x,y,w,h)};
+ q.fillStyle='rgba(0,0,0,.34)';R(-s+2,-s+4,2*s,2*s,rd);q.fill();
+ const c=o.urg?['#fdeee8','#f0c3b4']:o.bld?['#eef6fd','#b7d3ea']:o.pres?['#fff6dc','#f0d08a']:['#fffef8','#d6e3da'],gr=q.createLinearGradient(-s,-s,s,s);gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);q.fillStyle=gr;R(-s,-s,2*s,2*s,rd);q.fill();
+ q.save();R(-s,-s,2*s,2*s,rd);q.clip();
+ if(o.paid>0){const y=s-2*s*min(1,o.paid),g2=q.createLinearGradient(0,y,0,s);g2.addColorStop(0,'#ffd98a');g2.addColorStop(1,'#f09a34');q.fillStyle=g2;q.fillRect(-s,y,2*s,s-y);q.fillStyle='rgba(255,255,255,.7)';q.fillRect(-s,y-.7,2*s,1.6)}
+ q.fillStyle='rgba(255,255,255,.55)';q.beginPath();q.moveTo(-s,-s);q.lineTo(-s*.1,-s);q.lineTo(-s,s*.1);q.fill();
+ if(o.gl>=0){const x=lerp(-2.2*s,2.2*s,o.gl);q.fillStyle='rgba(255,255,255,.75)';q.beginPath();q.moveTo(x,-s);q.lineTo(x+s*.35,-s);q.lineTo(x-s*.35,s);q.lineTo(x-s*.7,s);q.fill()}
+ q.restore();
+ const rim=o.urg?'#b8402c':o.aff?'#e08a1e':o.bld?'#4f86b8':'#8fa39c';q.strokeStyle=rim;q.lineWidth=o.urg||o.aff?3:2;R(-s,-s,2*s,2*s,rd);q.stroke();q.strokeStyle='rgba(255,255,255,.8)';q.lineWidth=1;R(-s+2,-s+2,2*s-4,2*s-4,max(1,rd-2));q.stroke();
+ if(o.pl>=0){q.strokeStyle=rgba('#ffb84a',.3+.45*o.pl);q.lineWidth=2.5;const e=3+2.5*o.pl;R(-s-e,-s-e,2*s+2*e,2*s+2*e,rd+e);q.stroke()}
+ if(o.urg){q.fillStyle='#b8402c';q.beginPath();q.arc(s-2,-s+2,6.5,0,TAU);q.fill();q.fillStyle='#fff';q.fillRect(s-3,-s-1.5,2,5);q.fillRect(s-3,-s+4.5,2,2)}}
+function glassMax(q,s){const R=()=>{q.beginPath();q.roundRect?q.roundRect(-s,-s,2*s,2*s,s*.55):q.rect(-s,-s,2*s,2*s)};q.fillStyle='rgba(196,228,212,.82)';R();q.fill();q.strokeStyle='#2f8a5f';q.lineWidth=1.8;R();q.stroke();q.lineWidth=2.4;q.lineCap='round';q.beginPath();q.moveTo(-s*.45,0);q.lineTo(-s*.12,s*.32);q.lineTo(s*.5,-s*.38);q.stroke();q.lineCap='butt'}
+/* the tile's picture: the engine's icons with the theme's ink; hire and build drawn here */
+function handsIcon(q,n,l,col){for(let i=0;i<n;i++){const hx=(i-(n-1)/2)*12,on=i<l;q.fillStyle=on?mix(col,INK,.25):'rgba(31,50,54,.18)';q.beginPath();q.arc(hx,-3,3.3,0,TAU);q.fill();q.beginPath();q.ellipse(hx,-5.2,4.4,1.5,0,0,TAU);q.fill();q.beginPath();q.moveTo(hx-4.6,8);q.quadraticCurveTo(hx-4.6,1,hx,1);q.quadraticCurveTo(hx+4.6,1,hx+4.6,8);q.fill()}}
+function buildIcon(q){q.strokeStyle='#2f5f94';q.lineWidth=2;q.lineJoin='round';q.beginPath();q.moveTo(-10,8);q.lineTo(-10,-1);q.lineTo(-4,-5);q.lineTo(-4,-1);q.lineTo(2,-5);q.lineTo(2,8);q.closePath();q.stroke();q.beginPath();q.moveTo(8,-7);q.lineTo(8,1);q.moveTo(4,-3);q.lineTo(12,-3);q.stroke()}
+{const IC0=icon;icon=function(d,x,y){ctx.save();ctx.translate(x,y);if(d.kind==='hire'){handsIcon(ctx,d.h.costs.length,lv(d.h.id),d.h.col);ctx.restore();return}if(d.kind==='build'){buildIcon(ctx);ctx.restore();return}ctx.restore();
+ const h=C.hazard;C.hazard=TEAL;try{IC0(d,x,y)}finally{C.hazard=h}}}
+drawRowLab=function(L,lx,ly,urg,maks){ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly+2,L.w,L.h,4);ctx.fill();ctx.fillStyle=urg?'#f8ddd4':maks?'rgba(226,232,220,.88)':'#f8f3e4';rr(lx,ly,L.w,L.h,4);ctx.fill();ctx.strokeStyle=urg?'#b8402c':'rgba(31,50,54,.28)';ctx.lineWidth=urg?1.5:.8;rr(lx+.5,ly+.5,L.w-1,L.h-1,4);ctx.stroke();
+ let y=ly+3.5+(L.fs+1)/2;for(const t of L.lines){txt(t,lx+L.w/2,y,L.fs,maks?INKD:INK,800);y+=L.fs+1}txt(L.sub,lx+L.w/2,y-(L.fs+1)/2+L.sf/2+1.5,L.sf,maks?'#2b7d55':urg?'#9c3322':INKD,maks?800:600)};
+drawUpPads=function(){layoutPads();for(const d of PADS){const maks=padMaks(d);if(!maks&&!vis(d)||!inView(d.x,d.y,90))continue;const pres=d.kind==='prestige',bld=d.kind==='build',row=d.kind==='up'||d.kind==='hire',L=padLab(d);
+ if(maks){ctx.save();ctx.translate(d.x,d.y);glassMax(ctx,16);ctx.restore();LOBS.push({x:d.x-16,y:d.y-16,w:32,h:32});LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:1,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,false,true)});continue}
+ const c=cost(d),paid=S.paid[paidKey(d)]||0,pr=pres?0:paid/max(1,c),lockR=d.kind==='restart'&&!restartOK(d.u),aff=pres?presGain()>0:lockR?false:S.money+paid>=c,urg=padUrgent(d),s=bld?34:row?24:30;
+ ctx.save();ctx.translate(d.x,d.y);
+ /* a tile you can buy: a soft amber halo and a glint of light that crosses the glass; everything else stands still */
+ const gp=(T*.45+hsh(d.x+d.y))%1.8;glassTile(ctx,{s,rd:row?8:11,urg,bld,pres,aff,paid:pr,pl:aff?RM?.5:.5+.5*Math.sin(T*4):-1,gl:aff&&!RM&&gp<1?gp:-1});
+ if(d.lock&&aff){ctx.globalAlpha=RM?1:.8+.2*Math.sin(T*6);txt(t_('NESTE'),0,row?-7:-8,row?10:11,'#2b7d55',800);ctx.globalAlpha=1}
+ else if(row){ctx.save();ctx.translate(0,-7);ctx.scale(.8,.8);icon(d,0,0);ctx.restore()}else icon(d,0,-8);
+ const ct=lockR?t_('LÅST'):kr(Math.ceil(c-paid)),cl=ct.length-(NO_()?3:0);
+ txt(pres?(aff?t_('KLAR'):'—'):ct,0,row?12:16,row?(cl>5?8.5:10):(cl>6?10:12),aff&&pr<.3?AMBR:INK,800);ctx.restore();
+ LOBS.push({x:d.x-s,y:d.y-s,w:2*s,h:2*s});
+ if(row)LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,urg,false)});
+ else LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:d.x,f:(lx,ly)=>{ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly+2,L.w,28,5);ctx.fill();ctx.fillStyle=bld?'#e6f0f8':'#f8f3e4';rr(lx,ly,L.w,28,5);ctx.fill();ctx.strokeStyle='rgba(31,50,54,.28)';ctx.lineWidth=.8;rr(lx+.5,ly+.5,L.w-1,27,5);ctx.stroke();txt(L.nm,lx+L.w/2,ly+9,11,INK,800);txt(L.sub,lx+L.w/2,ly+21,9,bld?'#2f5f94':INKD,600)}})}};
+/* zoomed far out: the same tiles as small glass squares, those close together shown as one */
+drawPadDots=function(){const Z=15/zoom,pu=RM?1:.93+.07*Math.sin(T*3),L=[];
+ for(const d of PADS){if(d.x<-9000||!vis(d)||!payable(d))continue;let c;try{c=cost(d)}catch(e){continue}const paid=S.paid[paidKey(d)]||0;if(!(c<=S.money+paid+.01)||!inView(d.x,d.y,Z*3))continue;
+  let m=null;for(const o of L)if(Math.abs(o.x-d.x)<Z*2.1&&Math.abs(o.y-d.y)<Z*2.1){m=o;break}if(m){m.n++;if(c<m.c){m.c=c;m.k=d.kind}}else L.push({x:d.x,y:d.y,c,k:d.kind,n:1})}
+ for(const o of L){ctx.save();ctx.translate(o.x,o.y);ctx.scale(Z*pu/24,Z*pu/24);glassTile(ctx,{s:24,rd:8,bld:o.k==='build',aff:1,paid:0,pl:-1,gl:-1});ctx.save();ctx.translate(0,-7);
+  if(o.k==='build')buildIcon(ctx);else if(o.k==='hire')handsIcon(ctx,1,1,TEAL);else{ctx.strokeStyle=TEAL;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8,4);ctx.lineTo(0,-5);ctx.lineTo(8,4);ctx.stroke();ctx.lineCap='butt'}ctx.restore();
+  txt(kr(o.c),0,12,10,AMBR,800);if(o.n>1){ctx.fillStyle=TEAL;circ(21,-21,10);ctx.fill();txt('+'+(o.n-1),21,-20.5,11,'#fff',800)}ctx.restore()}
+ G.padDots=L.length;if(L.length&&!G.zoHint&&G.mode==='play'){G.zoHint=1;toast(t_('Zoom inn for å se og kjøpe oppgraderinger'))}};
+/* the pad guide in the menu, with the new looks */
+pkDraw=function(cv,o){const dpr=min(2,window.devicePixelRatio||1),W=64;cv.width=W*dpr;cv.height=W*dpr;const q=cv.getContext('2d');q.scale(dpr,dpr);q.translate(W/2,W/2);
+ const X=(t,x,y,f,c)=>{q.font='800 '+f+'px '+FONT;q.fillStyle=c;q.textAlign='center';q.textBaseline='middle';q.fillText(t,x,y)};if(o.maks){glassMax(q,14);return}
+ const s=o.s||22;glassTile(q,{s,rd:o.row?8:10,urg:o.urg,bld:o.bld,pres:o.pres,aff:o.aff,paid:o.paid||0,pl:o.ring?.6:-1,gl:o.ring?.62:-1});q.save();q.translate(0,-6);q.strokeStyle=q.fillStyle=TEAL;q.lineWidth=2.2;q.lineCap='round';q.lineJoin='round';
+ if(o.next)X('NEXT',0,0,9.5,'#2b7d55');else if(o.hire){q.scale(.8,.8);handsIcon(q,3,1,'#e84d3a')}else if(o.bld)buildIcon(q);
+ else if(o.pres){q.beginPath();for(let i=0;i<10;i++){const a=-PI/2+i*PI/5,r=i%2?4.5:10;q.lineTo(Math.cos(a)*r,Math.sin(a)*r)}q.closePath();q.fill()}
+ else if(o.rst){q.beginPath();q.arc(0,1,7,-PI/2+.7,-PI/2-.7+TAU);q.moveTo(0,-8);q.lineTo(0,1);q.stroke()}
+ else if(o.dem){q.beginPath();q.moveTo(-9,-9);q.lineTo(3,-2);q.stroke();q.beginPath();q.arc(5,0,6,0,TAU);q.fill()}
+ else{q.beginPath();q.moveTo(-8,-6);q.lineTo(-2,0);q.lineTo(-8,6);q.moveTo(1,-6);q.lineTo(7,0);q.lineTo(1,6);q.stroke()}q.restore();
+ if(o.plus){q.fillStyle=TEAL;q.beginPath();q.arc(s-2,-s+1,9,0,TAU);q.fill();X('+2',s-2,-s+1.5,9,'#fff')}
+ const pt=o.price==null?(o.next?'$1.2K':'$850'):o.price;if(pt)X(pt,0,11,pt.length>5?9:10.5,o.aff?AMBR:INK)};
+{const W2=[['Not enough money yet','A clear tile with a grey rim. You can still stop on it: the money you have goes in and is kept (the molten glass rises).'],
+ ['You can buy it','An amber rim, a soft glow and a glint of light across the glass. Stop on the tile and stand still to buy.'],
+ ['Partly paid','Molten glass fills the tile as you pay. The price shows what is left. It stays paid when you walk off – come back to pay the rest.'],
+ ['Bottleneck – buy this first','A red tile with a ! in the corner (its name tag is red too): this upgrade fixes what is holding the works back right now.'],null,
+ ['Take on a hand','Filled figures are hands you have, pale ones are free places.'],['Build something new','A blue tile with a small works on it: builds a new station or plant.'],
+ ['New works','A golden tile with a star. READY when you can start over with a bonus, — when not yet.'],
+ ['Restart a mothballed plant','LOCKED: a later furnace needs it first.'],null,['Finished','A small green glass tile with a check mark: nothing more to buy there.'],null];
+ W2.forEach((w,i)=>{if(w&&PK[i]){PK[i][1]=w[0];PK[i][2]=w[1]}})}
+{const PM0=padKeyMenu;padKeyMenu=function(){PM0();const n=document.querySelector('#mPadList .pknote');if(n)n.textContent='What moves: only a tile you can buy glows and glints, and NEXT blinks softly. A tile that stands still cannot be bought yet.'}
+ for(const b of qa('.mtabs button[data-tab="pads"]'))b.addEventListener('click',()=>padKeyMenu())}
+Object.assign(EN,{'KART':'PLAN','Kart':'Works Plan'});
+
+/* names on the Works Plan, in the price list and in the figures */
+Object.assign(EN,{'kart§MASOVN':'MIXING ROOM','kart§BESSEMER':'POT FURNACE','kart§SM':'TANK FURN.','Skrapplass':'Cullet yard','Blokkstøping':'Lehr','Råjernsovn':'Mixing room','Råjern (flytende)':'Batch','Malm':'Sand','Skrap':'Cullet',
+ 'Skrap smeltet':'Cullet melted','Charger tappet':'Melts gathered','Støpeblokker':'Bottles','Blokk':'Bottles','Utbytte blokk':'Good bottles',
+ 'Én flis per stasjon, i samme rekkefølge som stålet går. Stolpen viser hvor mye av kapasiteten som brukes.':'One tile per station, in the order the glass goes. The bar shows how much of its capacity is used.',
+ 'Hallene ligger der de står i verket. Fargen viser tilstanden, linjene viser hvor stålet går, og prikken er deg.':'The halls are where they stand in the works. The colour shows their state, the lines show where the glass goes, and the dot is you.',
+ 'Elva er stålet gjennom linja: jo bredere, jo mer går gjennom. Der den blir smal, er flaskehalsen.':'The river is the glass through the line: the wider, the more goes through. Where it narrows is the bottleneck.'});
+/* the figures in the first era: only what the works makes then (the engine's list has billets, rebar and CO₂ per tonne of steel) */
+function glassStats(K,m,pc,pd,st){return K('Spilletid',m>=60?t_('{0} t {1} min',floor(m/60),m%60):m+' min')+'<br>'+K('Ovn',year()+' · '+t_(E_().n))+'<br>'+K('Råjern',t_('{0} t laget',fmt(S.st.hm||0)))+'<br>'+K('Charger tappet',fmt(S.heats))+' · '+K('Skrap smeltet',fmt(st.scrap)+' t')+'<br>'+K('Støpeblokker',fmt(pd.ingot||0))+' · '+K('Utbytte blokk',pc(Math.round((1-crop(lv('hette')))/(1+RUNNER)*100)))+'<br>'+K('Solgt',fmt(st.sold))+' '+t_('stk')+' · '+K('Inntekt',kr(S.rate*60,'/min'))+'<br>'+K('Tjent totalt',kr(S.life))+'<br>'+K('Nytt verk',S.pres.n)+' · '+K('Ekspertise',S.pres.pts)+' (×'+L1(1+.5*S.pres.pts)+')'+ctStats()}
