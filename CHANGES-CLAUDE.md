@@ -1,5 +1,10 @@
 # CHANGES – Claude (nyeste øverst)
 
+## 2026-12-21 – epoke 1 pusset (spill-chatten, gren `claude/glass-era1`)
+- Blåsebenken (blokkplassen, epoke 0–2): tregulv med steinkant, marmorbord (marver) i midten, blåserør ut til formene og en glødende glassklump som bæres ut. Formene er hengslede jernformer med rund flaskehulrom. Når de åpnes, kommer flaska ut. Formstativet er et trestativ uten rust.
+- Gnister i epoke 0: ingen gnistregn fra pottovnen. I stedet kommer noen få langsomme gløder fra glory holes og toppen, og litt ved uttak, på benken og ved frittovnen. Senere epoker har fortsatt stålgnistene.
+- Sandtoget: trevognene har lyst sandstøv i stedet for rust og rødt malmstøv, og lasta er finkornet sand.
+
 ## 2026-12-20 – glass-epoke 1 (spill-chatten, gren `claude/glass-era1`)
 - `GLASS-PLAN.md`: plan for hva epoker, stasjoner, produkter og materialer blir (stål → glass).
 - Ny `src/5z_glass.js` (lagt inn i `build.sh` etter `5b_info.js`): engelske glasstekster for epoke 1 (startkort, soner, oppgraderinger, hjelpere, info-tekster, rutevalg), og glasstegninger: pottovn (bikubeovn med glory holes) i stedet for Bessemer, frittovn i stedet for masovn, vedovner i stedet for cowpere, frittvogn, leirpotte i stedet for øse, sandhaug, sodaaske, skårhaug (cullet) og flasker i blåsehallen.
