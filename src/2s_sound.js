@@ -68,7 +68,8 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
  /* --- furnace (melt shop) --- */
  {const typ=ET(),arc=typ==='eaf'?arcVis():typ==='conv'?(convBlow()?F.arc||0:0):F.arc||0,x=F.x,y=F.y;/* (19.12) quiet while the arc furnace waits or charges and while the converter stands waiting (5_draw arcVis/convBlow) */
   if(typ==='eaf'){put('crack',x,y,arc,0,1.1);put('hum',x,y,arc*.9,c===2?900:420,1.1);put('roar',x,y,arc*.5,300,1.1)}
-  else if(typ==='conv'){/* the blow: a hard roar (Bessemer rougher, with sparks) */const b=arc*(e===0?1:.85);put('roar',x,y,b,e===0?520:680,1.3);put('hiss',x,y,b*.45,3000,1.1);if(e===0)put('crack',x,y,b*.35,0,1)}
+  else if(typ==='conv'&&e===0){/* (glass) the pot furnace: a low, steady coal fire, no blow */if(!F.stop)put('roar',x,y,F.state==='melt'||F.state==='refine'?.45:.25,220,1.2)}
+  else if(typ==='conv'){/* the blow: a hard roar (with sparks) */const b=arc*.85;put('roar',x,y,b,680,1.3);put('hiss',x,y,b*.45,3000,1.1)}
   else if(typ==='sm'){/* the regenerative burner: a whoosh that swells as the flame reverses */const b=(F.state==='tapping'?.3:F.arc>0||F.state==='refine'?.85:.5)*(.75+.25*Math.sin(T*.7));put('roar',x,y,b,260,1.2)}
   else if(!F.stop){/* induction / holding furnace: a clean electric hum */put('hum',x,y,arc>0||F.state==='refine'?.8:.35,c===2?1200:900,1)}}
  /* --- ironworks and the hydrogen-era plants --- */

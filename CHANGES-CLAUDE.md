@@ -1,5 +1,24 @@
 # CHANGES – Claude (nyeste øverst)
 
+## 2026-12-21 – epoke 1 bygget om etter research (spill-chatten, gren `claude/glass-era1`)
+- `GLASS-PLAN.md`: ny tidslinje sjekket mot kilder:
+  - 0: pottovn 1880
+  - 1: regenerativ tankovn 1895
+  - 2: flaskemaskin 1905
+  - 3: dråpemater/seksjonsmaskin 1925
+  - 5: float 1960
+  - 6: oxy-fuel 1990
+  - 7: hydrogen 2030 …
+- Ny tabell for hva epoke 0 blir, og hvorfor.
+- `GLASS-REALISME.md`: status, kilder og det som gjenstår.
+- Blanderom i stedet for frittovnen: murbygning med dampheis for sanden, trerenne, kalde batchvogner og en batchkasse som skyves til ovnen (ingen kran, ingen glød). Sandtørkere i stedet for vedovner. Sekket batch selges i stedet for glasurfritte.
+- Pottovnen står i en glasskjegle (murfoten tegnes i gulvet). Ved uttak arbeider et flaskelag ved glory hole (samler, blåser over jernform, marver). Øsa er nå et brett med flasker som to gutter bærer til kjøletunnelen. Øsekranen tegnes ikke i epoke 0.
+- Kjøletunnel (lehr) i stedet for blåsebenken: fyrt ende, jernpanner som går gjennom, flaskene kjøles fra varme til grønne. Kokiller → panner, kanalstein → kull, hettepulver → halm. Pannestativet er i tre.
+- Epoke 0 har ingen gnistpartikler, glødestrømmer eller lysbuer. Ovnen gir bare noen få gløder fra pipa, og lyden er en lav kullflamme. Glorien rundt varme flasker er dempet.
+- Rettet feil: varme flasker ble tegnet svarte (`rgba()` på `mix()`-farge).
+- Tester: `bottest6`- og `flowtest6`-sjekkene godtar/sjekker «batch».
+- Blåsebenken fra tidligere i dag er fjernet.
+
 ## 2026-12-21 – epoke 1 pusset (spill-chatten, gren `claude/glass-era1`)
 - Blåsebenken (blokkplassen, epoke 0–2): tregulv med steinkant, marmorbord (marver) i midten, blåserør ut til formene og en glødende glassklump som bæres ut. Formene er hengslede jernformer med rund flaskehulrom. Når de åpnes, kommer flaska ut. Formstativet er et trestativ uten rust.
 - Gnister i epoke 0: ingen gnistregn fra pottovnen. I stedet kommer noen få langsomme gløder fra glory holes og toppen, og litt ved uttak, på benken og ved frittovnen. Senere epoker har fortsatt stålgnistene.

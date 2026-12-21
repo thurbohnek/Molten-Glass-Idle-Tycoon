@@ -3,59 +3,61 @@
 Motoren beholdes som den er: bæring, plasser, hjelpere, epoker, rutevalg, inntekt mens borte og 2×-videoer.
 Bare innholdet byttes: navn, tekster, farger og tegninger. Spillnavnene står på engelsk, som i spillet.
 
-## De fem tidsaldrene (spillets 15 ovns-epoker)
+**Regel (Ørjan, 21.12):** alt skal være realistisk, både hvordan glasset lages og hvordan ting ser ut. Ingenting fra stålverket gjenbrukes hvis det ikke gir mening i et glassverk. Hver epoke sjekkes mot kilder før den lages. Kildene og det som er sjekket, står i `GLASS-REALISME.md`.
 
-| Alder | Epoke i motoren (Molten) | Glass-epoke | År |
-|---|---|---|---|
-| **1. Glassblåseren** | 0 Bessemer-konverter | **Pot furnace** – glassblåsere med pipe, en kuppelovn med glory holes | 1880 |
-| **2. Kullovnen** | 1 Siemens-Martin-ovn | **Coal-fired tank furnace** – regenerativ kullfyrt kar-ovn | 1900 |
-| | 2 LD-konverter | **Gas tank furnace** – generatorgass, større og raskere kar | 1920 |
-| **3. Flaskemaskinen** | 3 Lysbueovn (Omlegging: råjernsverket legges ned) | **Electric melter** – frittovnen legges ned, råstoffet mates rett i ovnen | 1950 |
-| **4. Floatglass** | 4 UHP-lysbueovn | **Float furnace** – stor smelteovn for floatlinja | 1960 |
-| | 5 Båndchargert ovn | **Oxy-fuel furnace** – oksygenbrennere, forvarmet skår og råstoff på bånd | 1995 |
-| **5. Fiber og skjermglass** | 6 Hydrogen-DRI | **Hydrogen-fired furnace** | 2030 |
-| | 7 Elektrisk smelteovn + LD | **Hybrid electric furnace** | 2035 |
-| | 8 Smelteelektrolyse | **Plasma melter** | 2040 |
-| | 9 Hydrogenplasma | **Microwave melter** | 2045 |
-| | 10 Kald elektrolyse | **Sol-gel glass** (glass laget kaldt av væske) | 2050 |
-| (framtid) | 11 Båndstøping | **Ultra-thin glass line** (bøyelig skjermglass) | 2060 |
-| | 12 Maglev-frakt | **Maglev freight** (beholdes) | 2070 |
-| | 13 Månebase | **Lunar glassworks** (regolitt smeltes til glass) | 2085 |
-| | 14 Asteroideraffineri | **Orbital fibre plant** (fiber trukket i vektløshet) | 2100 |
+## Tidslinja (spillets 15 ovns-epoker)
 
-Inndelingen kan justeres. Antall epoker og byggerekkefølgen står fast, fordi motoren og tempoet hviler på dem.
+Epokene i motoren er ovnstyper. Produktlinjene (flaskemaskin, vindusglass, fiber, skjermglass) er bygg som kommer i sin egen rekkefølge.
 
-## Stasjoner (soner)
+| # | Molten | Glass-epoke | År | Kilde / status |
+|---|---|---|---|---|
+| 0 | Bessemer | **Pot furnace** i glasskjegle – blåsere ved glory holes, kullfyring | 1880 | sjekket |
+| 1 | Siemens-Martin | **Regenerative tank furnace** – gassgeneratorer og regeneratorer, kontinuerlig kar (patent 1872, vanlig i USA fra 1890-tallet) | 1895 | sjekket |
+| 2 | LD | **Machine-fed tank** – den første automatiske flaskemaskinen (1903) | 1905 | sjekket |
+| 3 | Lysbueovn (Omlegging) | **Gob-feeder tank** – dråpemater og seksjonsmaskin (første 6-seksjons i 1925). Det håndmatede blanderommet legges ned, og et mekanisk blandeanlegg tar over | 1925 | delvis sjekket (dråpematerens år mangler) |
+| 4 | UHP-lysbueovn | **Electric-boosted tank** – elektroder i karet i tillegg til fyring | 1950 | ikke sjekket |
+| 5 | Båndovn | **Float furnace** – glass på smeltet tinn (kunngjort 1959) | 1960 | sjekket |
+| 6 | Hydrogen-DRI | **Oxy-fuel furnace** – rent oksygen i stedet for luft, mange omlegginger 1990–2000 | 1990 | sjekket |
+| 7 | El. smelteovn + LD | **Hydrogen-fired furnace** – første forsøk 2021–2023 | 2030 | sjekket (forsøk), resten framtid |
+| 8 | Smelteelektrolyse | **Hybrid electric furnace** | 2035 | framtid |
+| 9 | Hydrogenplasma | **All-electric melter** (finnes i liten skala i dag) | 2040 | delvis sjekket |
+| 10 | Kald elektrolyse | **Plasma melter** | 2050 | framtid |
+| 11 | Båndstøping | **Ultra-thin glass line** (bøyelig skjermglass) | 2060 | framtid |
+| 12 | Maglev-frakt | **Maglev freight** | 2070 | framtid |
+| 13 | Månebase | **Lunar glassworks** (regolitt smeltes til glass) | 2085 | framtid |
+| 14 | Asteroideraffineri | **Orbital fibre plant** | 2100 | framtid |
 
-| Molten | Glass | Hva skjer |
+Produktlinjene og årstallene deres:
+- Flaskemaskin 1903, seksjonsmaskin 1925.
+- Trukket vindusglass tidlig på 1900-tallet.
+- Float 1959.
+- Lavtapsfiber 1970.
+- Skjermglass trukket i luft (1960-tallet, i stor skala til LCD fra 2000-tallet). Herdet dekkglass til mobiler er ikke sjekket ennå.
+
+## Epoke 0 (1880) – slik den lages nå
+
+| Motoren (Molten) | Glassverket | Hvorfor |
 |---|---|---|
-| Forsyning · råjern (koksverk, cowpere) | **SUPPLY · FRIT** (Soda works, Wood kilns) | Soda kjøpes inn, ved til fyringen |
-| Råjernsverk (masovn, skip, torpedovogn) | **FRIT KILN** (kiln, hopper, frit cart) | Sand bæres til hopperen og blir **frit** (forsmeltet glassråstoff), som kjøres med vogn til smelteovnen |
-| Skrapplass | **CULLET YARD** | Skår (knust glass) bæres til ovnen |
-| Forsyning · ovn (kalk, oksygen, kull) | **SUPPLY · FURNACE** (Limestone, Oxygen, Gas firing) | |
-| Smelteverk / ovn | **FURNACE HALL** | Ovnen smelter frit og skår, glasset klarnes, gatherer henter glass |
-| Øseovn | **COLOUR ROOM** | Farge- og klaringsmidler, bedre kvalitet og pris |
-| Blokkstøping (kokiller) | **GLASSBLOWING** (blow moulds) | Blåst glass. Etter flaskemaskinen blir dette **art glass** med tillegg i pris |
-| Stranggjuting | **BOTTLE MACHINE** | Flasker, 97 % utbytte |
-| Gjennomvarming + valseverk | **SHEET DRAWING + WINDOW LINE** | Vindusglass |
-| Bråkjøling | **TEMPERING** | Herdet glass |
-| Valstråd | **FIBRE DRAW TOWER** | Glassfiber på spoler |
-| Nettverk | **CABLE PLANT** | Fiberoptisk kabel |
-| Klipp og bøy | **LENS WORKS** | Linser |
-| Utlasting (tog + kai) | **SHIPPING** (rail + harbour) | |
-| Endeløs linje | **FLOAT LINE** | Glass flyter på smeltet tinn, rett til floatglass |
-| Støpeteknikk | **FORMING TECH** | |
-| Biprodukter | **BY-PRODUCTS** | Varmegjenvinning, skår i retur, CO₂-fangst |
-| Robotceller | **SCREEN GLASS CELLS** | Herdet skjermglass til mobiler |
-| Fase 4–6-tomtene | hydrogen, hybrid og plasma, ultratynt glass, Månen, bane | |
+| Råjernsverk: masovn, skip, torpedovogn | **Blanderom** (batch house): sand heises opp, blandes med soda og kalk, og den kalde blandingen (batch) kjøres i vogn til ovnen | Råvarene ble blandet kalde og måket inn i pottene |
+| Koksverk | **Sodalager**, der soda kjøpes inn | Soda var en innkjøpt kjemikalie |
+| Cowpere | **Sandtørker** | Våt sand må tørkes før blanding (spillforenkling, ikke kildesjekket) |
+| Masseljern (overskudd selges) | **Sekket batch** som selges til andre glasshytter | Spillforenkling, ikke kildesjekket |
+| Skrapplass | **Skårplass** (cullet) | Skår var 25–50 % av blandingen |
+| Bessemer-konverter | **Pottovn** midt i en **glasskjegle** | Den engelske glasskjegla: ovnen i midten, blåserne på en ring rundt |
+| Tapping i øse | **Blåsing ved hullene i ovnen**: blåserne henter glass på rør og blåser flasker i jernformer. Flaskene settes på et brett | Glass ble hentet på rør, ikke tappet |
+| Øsekran med øse | **Bærebrett** med varme flasker, båret av «taking-in boys» til kjøletunnelen. Ingen kran | Egne gutter bar flaskene til kjøleovnen |
+| Øseovn (bygges senere) | **Finishing**: flaskehalsen varmes igjen og formes med verktøy | Egen jobb i flaskelaget (ikke kildesjekket ennå) |
+| Blokkstøping med kokiller | **Kjøletunnel** (lehr) med jernpanner som går gjennom | Fra 1880-tallet gikk glasset gjennom en kjøletunnel |
+| Kanalstein, hettepulver | **Kull til kjøletunnelen**, **halm** til pakking | Spillforenkling |
+| Gnister | Ingen gnistregn, bare røyk fra kullfyringa | Glass gnistrer ikke |
 
-## Produkter
+## Produkter (foreløpig)
 
 | Molten | Glass |
 |---|---|
-| Masseljern | **Glaze frit** (overskudd av frit som selges) |
-| Støpeblokk | **Blown glass** (senere **art glass**) |
-| Emne | **Bottles** |
+| Masseljern | **Bagged batch** |
+| Støpeblokk | **Bottles** (håndblåst; senere **art glass**) |
+| Emne | **Machine bottles** |
 | Armeringsstål | **Window glass** |
 | Bråkjølt armering | **Tempered glass** |
 | Valstråd | **Glass fibre** |
@@ -63,24 +65,13 @@ Inndelingen kan justeres. Antall epoker og byggerekkefølgen står fast, fordi m
 | Bøyd armering | **Lenses** |
 | Endeløs armering | **Float glass** |
 | Armeringskurv | **Screen glass** |
-| Slagg | **Dross** |
 
-## Råvarer og ting som bæres
-
-skrap → **cullet** (skår), malm → **sand**, koks → **soda ash**, cowpere → **wood kilns** (ved),
-kalk → **limestone**, råjern → **frit**, torpedovogn → **frit cart**, øse → **glass pot**,
-kokiller → **blow moulds**, tapping → **gathering** (gatherer = den som henter glass fra ovnen), charge → **melt**.
-
-## Utseende
-
-- Ovner, glød, flytende masse og gnister brukes om igjen, men med glassfarger: varmt glass er gull-oransje, avkjølt glass er sjøgrønt, klart, ravfarget eller blått.
-- Tegningene byttes epoke for epoke: kuppelovn med glory holes, frittovn som murt kjegle (glass cone), skår i grønt, klart og rav, sandhauger og flasker.
-- Smeltetemperaturen vises som glass (ca. 1100–1450 °C).
+Senere epoker og stasjoner sjekkes og planlegges på nytt én for én, før de lages.
 
 ## Rekkefølge
 
-1. **Epoke 1** (Pot furnace, 1880) gjort spillbar: tekster, farger og tegninger for alt man ser før første bygg. ← denne grenen
-2. Epoke 2–3 (kull- og gassovn, fargerom, flaskemaskin).
-3. Vindu, herding, fiber, kabel, linser og floatlinja.
+1. **Epoke 0** (1880), realistisk versjon. ← denne grenen
+2. Epoke 1–2: regenerativ tankovn og flaskemaskinen. Sjekkes mot kilder først.
+3. Vindusglass, herding, fiber, kabel og floatlinja.
 4. Framtidsepokene og slutten.
 5. Ikon, butikkbilder og What's New (felles chat).

@@ -11,7 +11,10 @@ Planen fra 20.12 (`GLASS-PLAN.md`) og første versjon av epoke 1 bygde på det C
 - **Støpt speilglass:** her ble potta faktisk løftet ut av ovnen med kran, tippet over et stort jernbord, og glasset ble valset flatt. Deretter gikk det inn i en kjøleovn. Pottene rommet omtrent 1,5 tonn.
 - **Flaskemaskinen:** den første helautomatiske kom i 1903 og laget opptil 240 flasker i minuttet.
 
-## Det som er feil i epoke 1 nå
+## Status 21.12 (kveld): epoke 1 er bygget om
+Punkt 1–7 og 9 under er rettet i spillet. Punkt 8 er rettet i `GLASS-PLAN.md`. Se «Gjenstår» nederst.
+
+## Det som var feil i første versjon
 1. **Frittovnen** (i stedet for masovnen) med frittvogner som frakter glødende fritte til ovnen: dette fantes ikke slik. Råvarene ble blandet kalde og måket inn.
 2. **Potta som kranen frakter til benken og heller ut:** feil for blåst glass. Pottene står i ovnen, og blåserne henter glasset på rør. Kran og potte gir bare mening for støpt speilglass.
 3. **Blåsebenken med 12 former rundt et bord:** oppdiktet. Blåserne står ved hvert sitt hull i ovnsveggen med formen ved føttene og marveren ved siden av.
@@ -29,6 +32,13 @@ Planen fra 20.12 (`GLASS-PLAN.md`) og første versjon av epoke 1 bygde på det C
 - Kran, potte og støpebord, men bare for **støpt speilglass**.
 - Valseverket som valsing av glass og senere floatlinje. Stranga som flaskemaskin, men først fra 1903.
 
+## Gjenstår i epoke 1 (ikke sjekket eller ikke rettet)
+- Kraner for skår og sand: tegnes fortsatt som traverskraner med grabb. Dampkraner fantes, men grabb i 1880 er ikke sjekket.
+- Chargeringskassa for skår står på skinner med gul-svarte varselstriper. Striper er ikke tidsriktig.
+- Sandtørkere, sekket batch og kull/halm til kjøletunnelen er spillforenklinger som ikke er kildesjekket.
+- «Finishing» (halsen formes etter blåsing) er hentet fra egen kunnskap, ikke kildesjekket. Det kommer med øseovn-bygget.
+- Lastebilen er en damplastebil. Det burde nok være hest og vogn i 1880.
+
 ## Kilder
 - Univ. of Toledo: «Batch, Blow, and Boys: The Glass Industry in the United States, 1820s–1900» – https://www.utoledo.edu/library/canaday/services/exhibits/oi/OIExhibit/Batch,Blow.htm
 - Wikipedia: 19th century glassmaking in the United States – https://en.wikipedia.org/wiki/19th_century_glassmaking_in_the_United_States
@@ -39,4 +49,13 @@ Planen fra 20.12 (`GLASS-PLAN.md`) og første versjon av epoke 1 bygde på det C
 - Scientific American: The Manufacture of Plate Glass in England and the United States – https://www.scientificamerican.com/article/the-manufacture-of-plate-glass-in-e/
 - Wikipedia: Polished plate glass – https://en.wikipedia.org/wiki/Polished_plate_glass
 - ASME Landmark #86: Owens AR Bottle Machine – https://www.asme.org/about-asme/engineering-history/landmarks/86-owens-ar-bottle-machine
-- Ikke sjekket ennå: floatglass (1959, tinnbad), fiberoptikk og skjermglass – må undersøkes før de epokene lages.
+- Pilkington: Invention of Float Glass – https://www.pilkington.com/en-gb/uk/about/heritage/invention-of-float-glass
+- Wikipedia: Fourcault process – https://en.wikipedia.org/wiki/Fourcault_process
+- Emhart Glass: history (seksjonsmaskin 1925) – https://emhartglass.com/history
+- Optica OPN: The breakthrough birth of low-loss fiber optics (1970) – https://optica-opn.org/home/articles/volume_31/march_2020/features/the_breakthrough_birth_of_low-loss_fiber_optics
+- Corning: Fusion Draw Process (skjermglass) – https://www.corning.com/in/en/products/display-glass/our-legacy/fusion-for-the-future.html
+- British Glass: Development of oxy-fuel technology – https://www.britglass.org.uk/knowledge-base/digital-library-and-information-services/development-oxy-fuel-technology-glass
+- ACEEE (2001): Oxy-Fuel Firing for the Glass Industry – https://www.aceee.org/files/proceedings/2001/data/papers/SS01_Panel1_Paper33.pdf
+- The Chemical Engineer: Trial successfully produces glass using hydrogen power – https://www.thechemicalengineer.com/news/trial-successfully-produces-glass-using-hydrogen-power/
+- Schneider Electric: Green Glass white paper (elektrisk smelting, patent 1907) – https://download.schneider-electric.com/doc/Green_Glass_White_Paper/998-22650035_Green%20Glass%20White%20Paper_QA2.pdf
+- Ikke sjekket ennå: herdet dekkglass til mobiler, dråpematerens år, elektrisk tilleggsoppvarming på 1950-tallet.
