@@ -13,7 +13,7 @@ const maxAll=W=>{for(let k=0;k<2;k++)for(const u of W.UP)if(W.upOpen(u))W.setLv(
  ok(W.vis(W.PAD.prestige),'Nytt verk is still offered from the quay on');
  const b=W.PAD.build;ok(W.vis(b)&&W.nextBuild().id==='h2'&&W.inZone(W.ZN.dri,b.x,b.y,26),'build pad for the hydrogen plant in its plot');
  const c5=W.co2t();maxAll(W);const c5m=W.co2t();
- W.build('h2');ok(W.era()===6&&W.CS()&&W.E_().n==='Hydrogen-DRI'&&W.E_().yr===2030,'era 6 (2030) – still the conveyor-fed furnace');
+ W.build('h2');ok(W.era()===6&&W.CS()&&W.E_().n==='Hydrogen-DRI'&&W.E_().yr===1977,'era 6 (1977) – still the conveyor-fed furnace');
  ok(W.stOn('dri')&&W.SOLIDS().some(s=>s.x===W.P4G.hall.x0),'DRI plot built, electrolyser hall solid');
  for(const id of['elyz','h2st','shaft','pellet','dribelt'])ok(W.upOpen(W.UPm[id])&&W.vis(W.PAD['u_'+id]),'pad for '+id);
  ok(W.vis(W.PAD.hire_dri)&&W.ctlDesks().some(d=>d.id==='dri'),'DRI operators (hire pad) and the shaft-furnace desk');

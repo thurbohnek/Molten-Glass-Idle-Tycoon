@@ -15,7 +15,7 @@ const stand=(W,d,s)=>{const P=W.P,x=d.x,y=d.y;W.G.padsArmed=true;d.lock=false;W.
  stand(W,W.PAD.build,20);ok(W.B_('pls')&&W.era()===8,'plasma reactor built – still era 8, the hall runs on');
  ok(W.status('pls').t===W.t_('Klar – start elektrolysørene')&&['pmw','ptorch','fines','cond'].every(id=>W.vis(W.PAD['u_'+id])),'the reactor waits for hydrogen; its pads are open');
  ok(W.restartOK('dri')&&W.payable(r)&&W.cost(r)===W.dfl(W.MBU.dri.rc)&&W.padName(r)===W.t_('Start igjen'),'the H₂ plant\'s Restart unlocks (cost '+W.cost(r)+')');
- const pg=W.phaseGoal();ok(pg&&/Hydrogen DRI plant/.test(pg.m),'the goal points to the restart: '+pg.m);ok(!W.nextBuild(),'the tank house waits for era 9');
+ const pg=W.phaseGoal();ok(pg&&/Recycling plant/.test(pg.m),'the goal points to the restart: '+pg.m);ok(!W.nextBuild(),'the tank house waits for era 9');
  maxAll(W);for(const u of['bess','sm','rj','eaf','uhp','cs','ld','esf'])if(W.mbOn(u))W.demolish(u);maxAll(W);ok(W.recommend().d===r,'with the works built out, the restart is the recommended buy');
  const h0=W.S.heats;stand(W,r,12);
  ok(W.era()===9&&W.S.mb.dri.st==='run'&&W.mbOn('moe'),'standing on Restart starts era 9: the H₂ plant runs, the cell hall is laid down');

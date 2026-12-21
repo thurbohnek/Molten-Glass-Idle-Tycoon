@@ -712,7 +712,7 @@ const ERATXT={0:{en:{'Torpedovogner':'Batch barrows','Større torpedovogn':'Bigg
    salg1:['Despatch: the horse wagon buys everything you bring. Money from your hands is stacked next to it.']},
   misc:{torp:['Batch barrows','Wooden barrows that take the batch on planks from the mixing room to the furnace.'],hmL:['Batch box','The barrows tip into this box. It is pushed to the furnace and the batch is shovelled into the pots.'],desk:['Bench','Hands who are not needed wait here, and go back to work when there is something to carry.']}}}};
 let eraTxt=-1;const eraTxtOld=[];
-function eraTexts(){const e=FUT()?99:era();if(e===eraTxt)return;eraTxt=e;while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=v}const D=ERATXT[e];if(!D)return;
+function eraTexts(){const e=era();/* glass hook (e) */if(e===eraTxt)return;eraTxt=e;while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=v}const D=ERATXT[e];if(!D)return;
  const set=(o,k,v)=>{if(o&&o[k]!==undefined){eraTxtOld.push([o,k,o[k]]);o[k]=v}};
  for(const k in D.en)set(EN,k,D.en[k]);
  for(const gr in D.ix)for(const k in D.ix[gr]){const o=IX[gr]&&IX[gr][k],v=D.ix[gr][k];if(!o)continue;if(v.length>1){set(o,2,v[0]);set(o,3,v[1])}else set(o,1,v[0])}}
