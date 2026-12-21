@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme mockup – glass</title>
+<style>
+:root{--sky:#1d3a3f;--floor:#c9b89a;--floor2:#bba886;--brick:#a5573c;--ink:#1f3236;--teal:#2f8f88;--teal2:#7fcfc0;--amber:#e3a33c;--cobalt:#2f5fa8;--cream:#f6efe1;--frost:rgba(240,250,248,.62);--frostb:rgba(255,255,255,.75)}
+body{margin:0;background:#222;font-family:Georgia,'Iowan Old Style',serif;display:flex;gap:24px;padding:24px;flex-wrap:wrap}
+.phone{width:390px;height:780px;position:relative;overflow:hidden;border-radius:28px;box-shadow:0 10px 40px #0008;
+ background:
+  radial-gradient(circle at 62% 44%,rgba(255,170,80,.55),rgba(255,140,60,0) 32%),
+  repeating-linear-gradient(0deg,transparent 0 38px,rgba(90,70,50,.25) 38px 40px),
+  repeating-linear-gradient(90deg,transparent 0 58px,rgba(90,70,50,.18) 58px 60px),
+  linear-gradient(#cdbd9f,#b9a684)}
+.cone{position:absolute;left:120px;top:250px;width:250px;height:250px;border-radius:50%;border:14px solid var(--brick);box-shadow:inset 0 0 0 4px #7d3e2a,0 6px 0 #0003}
+.furn{position:absolute;left:190px;top:320px;width:110px;height:110px;border-radius:50%;background:radial-gradient(#ffd98a,#ff9a3c 40%,#a5573c 41%,#7d3e2a 70%);box-shadow:0 0 50px 10px rgba(255,160,60,.6)}
+.shimmer{position:absolute;left:200px;top:260px;width:90px;height:70px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 6px,rgba(255,255,255,.12) 6px 9px);filter:blur(1.5px);animation:sh 1.6s ease-in-out infinite alternate}
+@keyframes sh{from{transform:skewX(-6deg) translateY(4px)}to{transform:skewX(6deg) translateY(-6px)}}
+/* HUD: frosted glass */
+.hud{position:absolute;left:12px;right:12px;top:14px;display:flex;gap:8px;align-items:center}
+.glass{background:var(--frost);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--frostb);border-radius:16px;box-shadow:0 4px 14px rgba(20,40,40,.25),inset 0 1px 0 #fff;color:var(--ink)}
+.money{padding:8px 14px;font-size:22px;font-weight:700;display:flex;gap:8px;align-items:center}
+.marble{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,transparent 13%),conic-gradient(from 40deg,var(--teal) 0 25%,var(--teal2) 0 40%,var(--amber) 0 55%,var(--teal) 0 80%,var(--cobalt) 0);box-shadow:inset 0 -2px 3px rgba(0,0,0,.3)}
+.phase{flex:1;padding:6px 12px}.phase small{display:block;font:italic 11px Georgia,serif;color:#476}.phase b{font-size:15px}
+.menu{width:42px;height:42px;display:grid;place-items:center;font-size:20px}
+.goal{position:absolute;left:30px;right:30px;top:76px;padding:8px 12px;text-align:center;font-size:14px}
+.goal em{color:var(--teal);font-style:normal;font-weight:700}
+/* pad: a glass lens that fills with molten glass */
+.pad{position:absolute;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.9) 0 8%,rgba(255,255,255,0) 22%),radial-gradient(rgba(220,245,240,.55),rgba(120,200,190,.35));
+ border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 5px rgba(47,143,136,.45),0 8px 12px rgba(0,0,0,.25);overflow:hidden;color:var(--ink);text-align:center}
+.pad .fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ffcf7a,#ff9a3c);opacity:.75}
+.pad .fill:before{content:'';position:absolute;left:-10%;right:-10%;top:-6px;height:12px;border-radius:50%;background:#ffe2a8}
+.pad span{position:relative;font-weight:700;font-size:17px}.pad small{position:relative;display:block;font:italic 11px Georgia,serif}
+.glint{position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);animation:gl 3.2s ease-in-out infinite}
+@keyframes gl{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.chip{position:absolute;padding:4px 10px;font-size:12px;border-radius:12px}
+.bottom{position:absolute;left:12px;right:12px;bottom:14px;padding:8px 12px;font-size:13px;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.bub{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);animation:up 3s linear infinite}
+@keyframes up{from{transform:translateY(0);opacity:.9}to{transform:translateY(-60px);opacity:0}}
+/* panel: the pattern book */
+.book{width:390px;height:780px;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(#e9dfc9,#d9cbb0);box-shadow:0 10px 40px #0008;color:var(--ink)}
+.book h1{margin:0;padding:26px 22px 4px;font-size:26px;font-weight:400;letter-spacing:.5px}
+.book .sub{padding:0 22px 14px;font-style:italic;color:#5a6a66;border-bottom:1px solid #b9a988}
+.card{margin:12px 16px;padding:12px;display:flex;gap:12px;align-items:center;border-radius:14px}
+.ico{width:54px;height:54px;border-radius:12px;background:linear-gradient(160deg,#fff8,#9fd9cf88);border:1px solid #fff;display:grid;place-items:center;font-size:26px}
+.card b{display:block;font-size:16px}.card i{font-size:12px;color:#556}
+.buy{margin-left:auto;padding:8px 12px;border-radius:12px;background:var(--teal);color:#fff;font:700 14px Georgia,serif;display:flex;gap:6px;align-items:center;box-shadow:inset 0 1px 0 #fff6}
+.buy .marble{width:16px;height:16px}
+.tabs{display:flex;gap:6px;padding:10px 16px}.tab{flex:1;text-align:center;padding:8px;border-radius:12px;font-size:13px}.tab.on{background:var(--teal);color:#fff}
+.legend{color:#ddd;font:13px/1.5 system-ui;max-width:360px}
+</style></head><body>
+<div class="phone">
+ <div class="cone"></div><div class="furn"></div><div class="shimmer"></div>
+ <div class="bub" style="left:230px;top:380px;width:8px;height:8px"></div><div class="bub" style="left:255px;top:390px;width:5px;height:5px;animation-delay:1.2s"></div>
+ <div class="hud"><div class="glass money"><div class="marble"></div>$1,240</div><div class="glass phase"><small>Furnace I · Campaign 1</small><b>The Glass Cone</b></div><div class="glass menu">☰</div></div>
+ <div class="glass goal">Carry <em>batch</em> to the pot furnace</div>
+ <div class="pad" style="left:28px;top:150px"><div class="fill" style="height:62%"></div><div class="glint"></div><div><span>$400</span><small>Bigger pots</small></div></div>
+ <div class="pad" style="left:40px;top:560px;box-shadow:0 0 0 5px rgba(227,163,60,.6),0 8px 12px rgba(0,0,0,.25)"><div class="fill" style="height:100%;opacity:.35"></div><div><span>SELL</span><small>crates of bottles</small></div></div>
+ <div class="glass chip" style="left:250px;top:520px">Gatherer · 2 of 3</div>
+ <div class="glass bottom"><div class="dot"></div>POT FURNACE · founding 79% · 1,360 °C</div>
+</div>
+<div class="book">
+ <h1>Pattern Book</h1><div class="sub">Improvements for the glass cone</div>
+ <div class="tabs"><div class="tab glass on">Furnace</div><div class="tab glass">Crew</div><div class="tab glass">Ware</div></div>
+ <div class="card glass"><div class="ico">⚱</div><div><b>Bigger pots</b><i>Each pot holds more glass.</i></div><div class="buy"><span class="marble"></span>400</div></div>
+ <div class="card glass"><div class="ico">🔥</div><div><b>Siemens regenerator</b><i>Hot gas preheats the air.</i></div><div class="buy"><span class="marble"></span>1.2k</div></div>
+ <div class="card glass"><div class="ico">🍾</div><div><b>Two-part iron mould</b><i>Faster, even bottles.</i></div><div class="buy"><span class="marble"></span>2.5k</div></div>
+ <div class="card glass"><div class="ico">📦</div><div><b>Packing crates</b><i>Fewer breakages on the road.</i></div><div class="buy"><span class="marble"></span>800</div></div>
+</div>
+<div class="legend"><b>Mockup – not the game.</b> Warm flagstone and brick instead of grey steel floor. Frosted-glass panels instead of dark boxes. Pads are glass lenses that fill with molten glass, with a light glint, instead of yellow/black rings. A glass marble instead of a gold coin. Serif headings (the label on a bottle). Heat shimmer and bubbles instead of sparks.</div>
+</body></html>

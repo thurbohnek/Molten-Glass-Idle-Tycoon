@@ -266,13 +266,15 @@ function batchHouse(g,cx,cy,t,o){o=o||{};const run=o.run||0,x0=cx-BH.w/2,x1=cx+B
  if(run>0)SK.parts(5,.6,17,t,(f,a)=>{g.fillStyle=`rgba(225,225,228,${.3*(1-f)*run})`;SK.circ(g,sx+(a-.5)*8+f*14,sy-38-f*44,4+f*10);g.fill()})}
 const BHtop=()=>[RJX-46,RJY+BH.d/2-BH.h*OK-30],BHdoor=()=>[RJX+BH.w/2-26,RJY+BH.d/2];
 {const BF0=SK2.blastFurnace;SK2.blastFurnace=function(g,cx,cy,t,o){if(FUT()||era()!==0)return BF0(g,cx,cy,t,o);batchHouse(g,cx,cy,t,o)}}
-/* sand dryers instead of hot-blast stoves: low brick stoves with an iron pan of sand on top, steam off the drying sand */
+/* sand washers instead of hot-blast stoves: a long wooden trough; water runs through, a boy rakes the sand against it so clay and iron wash away */
 {const CW0=SK2.cowper;SK2.cowper=function(g,x,y,t,blast,on){if(FUT()||rjEra()||era()!==0)return CW0(g,x,y,t,blast,on);
- SK.shadow(g,x+4,y+6,30,14,.3);g.fillStyle=on?'#8a4b34':'#5a4a44';SK.rr(g,x-26,y-18,52,30,3);g.fill();g.fillStyle=on?'#a8613f':'#6a5a52';g.fillRect(x-26,y-18,52,6);
- g.fillStyle='#3a3d43';SK.rr(g,x-23,y-28,46,14,2);g.fill();g.fillStyle=on?'#d8c595':'#9a8a66';SK.rr(g,x-20,y-26,40,10,2);g.fill();
- for(let i=0;i<10;i++){g.fillStyle=i%2?'#efe3bf':'#b8a478';g.fillRect(x-18+hsh(i+x)*36,y-25+hsh(i*7+x)*8,1.2,1.2)}
- g.fillStyle='#1c1814';g.fillRect(x-6,y-2,12,9);if(on){const f=RM?1:.7+.3*Math.sin(t*9+x);g.fillStyle=`rgba(255,170,80,${.65*f})`;g.fillRect(x-5,y,10,6);
-  SK.parts(4,.5,7+x,t,(ff,a)=>{g.fillStyle=`rgba(235,238,240,${.25*(1-ff)})`;SK.circ(g,x+(a-.5)*30,y-28-ff*36,3+ff*8);g.fill()})}}}
+ SK.shadow(g,x+4,y+6,32,12,.3);g.fillStyle='#4a3526';SK.rr(g,x-29,y-20,58,30,3);g.fill();
+ g.fillStyle=on?'#3f6f78':'#4a5a5c';SK.rr(g,x-25,y-16,50,22,2);g.fill();
+ for(let i=0;i<9;i++){g.fillStyle=i%2?'#d8c595':'#bba878';g.fillRect(x-22+hsh(i+x)*20,y-12+hsh(i*7+x)*16,2.4,1.6)}/* sand on the bottom */
+ if(on){const k=RM?0:(t*26)%10;g.strokeStyle='rgba(220,240,245,.55)';g.lineWidth=1;for(let j=0;j<3;j++){const yy=y-11+j*7;g.beginPath();for(let xx=-22;xx<=22;xx+=2){const w=Math.sin((xx+k+j*3)*.6)*1.1;xx===-22?g.moveTo(x+xx,yy+w):g.lineTo(x+xx,yy+w)}g.stroke()}
+  SK.parts(3,.9,3+x,t,(ff,a)=>{g.fillStyle=`rgba(150,120,80,${.5*(1-ff)})`;SK.circ(g,x+30+ff*10,y-2+(a-.5)*6,2+ff*2);g.fill()})}/* muddy water out the end */
+ for(const xx of[-29,-10,9,26]){g.fillStyle='#2e2219';g.fillRect(x+xx,y-20,3,30)}/* cross battens */
+ g.fillStyle='#5a4a3a';g.fillRect(x-36,y-14,8,4);g.fillStyle='#8a8f94';SK.circ(g,x-34,y-12,3);g.fill()/* inlet pipe */}}
 {const DC0=drawCowpers;drawCowpers=function(){if(!GB())return DC0();const lvC=lv('cowper'),n=lvC?min(4,1+floor(lvC/5)):0,on=rjRun()>0;
  if(!n){for(let i=0;i<22;i++){g.fillStyle=i%2?'#a89268':'#8f7a52';SK.circ(g,-300+hsh(i)*60-30,214+hsh(i*3)*24,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('kaldbl',t_('KALDBLÅST'),-268,254,8.5,C.uidim)}
  for(let i=0;i<4;i++){const x=-470+i*70;if(i<n)SK2.cowper(g,x,240,T,0,on)}}}
@@ -485,3 +487,54 @@ Object.assign(EN,{
  e(K,'ingot','Bottles: blown by hand in iron moulds and annealed in the lehr. Once the bottle machine is built, hand-blown pieces become art glass with a higher price.');
  const R=IX.ring;e4(R,'plate','Lehr','Put pans in here, plus coal and straw. The bottles are annealed on the pans.');e4(R,'koklag','Pan rack','Cold pans are taken from here to the lehr. Hot pans come back here to cool.');
  e4(R,'st_kanal','Lehr coal','Coal for the lehr fire. Carry it to the lehr.');e4(R,'st_hette','Packing straw','Bales of straw. Carry them to the lehr.');e4(R,'kokv','Hot pans','Pans from the cold end of the lehr. Carry them to the rack to cool.')}
+
+/* ===== the sale wagon (eras 0–1, the steam-wagon style): a horse and a wooden wagon; crates of bottles as the load =====
+   Horse-drawn delivery lasted into the 1920s (GLASS-REALISME.md). The engine's cab becomes the horse in the shafts. */
+{const TA0=truckAxles;truckAxles=function(L,s){if(s!==0||FUT())return TA0(L,s);const len=L.b1-L.b0;return[L.b0+len*.22,L.b1-len*.2]}}
+function horseTop(q,x,y,w,col){/* x: the horse's hindquarters, w: its length to the nose; top-down, nose to +x */
+ const cx=x+w*.42;q.fillStyle='rgba(0,0,0,.22)';q.beginPath();q.ellipse(cx+3,y+4,w*.42,w*.16,0,0,TAU);q.fill();
+ q.fillStyle='#2a1a10';q.beginPath();q.ellipse(x+2,y,w*.08,w*.05,0,0,TAU);q.fill();/* tail */
+ const gr=q.createLinearGradient(0,y-w*.16,0,y+w*.16);gr.addColorStop(0,mix(col,'#ffffff',.18));gr.addColorStop(.5,col);gr.addColorStop(1,mix(col,'#000000',.3));
+ q.fillStyle=gr;q.beginPath();q.ellipse(cx,y,w*.36,w*.21,0,0,TAU);q.fill();/* body */
+ q.beginPath();q.ellipse(x+w*.84,y,w*.16,w*.09,0,0,TAU);q.fill();/* neck and head */
+ q.fillStyle=mix(col,'#000000',.25);q.beginPath();q.ellipse(x+w*.98,y,w*.06,w*.045,0,0,TAU);q.fill();/* muzzle */
+ q.fillStyle='#1c120c';q.fillRect(x+w*.56,y-1,w*.34,2);/* mane */
+ for(const sd of[-1,1]){q.fillStyle=mix(col,'#000000',.2);q.beginPath();q.ellipse(x+w*.9,y+sd*w*.05,w*.02,w*.015,0,0,TAU);q.fill()}/* ears */
+ q.strokeStyle='#2a1c12';q.lineWidth=1.6;q.beginPath();q.ellipse(x+w*.7,y,w*.035,w*.19,0,0,TAU);q.stroke();/* collar */
+ q.lineWidth=1;q.beginPath();q.moveTo(x+w*.3,y-w*.15);q.lineTo(x+w*.3,y+w*.15);q.stroke()/* belly band */}
+{const TB0=truckBake;truckBake=function(q,L,s,A,seed){if(s!==0||FUT())return TB0(q,L,s,A,seed);const{b0,b1,bw,c0,c1,cw}=L,len=b1-b0;
+ vShadow(q,b0+3,-bw+5,len,2*bw,8,.9);
+ for(const ax of truckAxles(L,s))for(const sd of[-1,1]){q.fillStyle='#3a2a1c';SK.rr(q,ax-13,sd*(bw+1)-2.2,26,4.4,1.6);q.fill();q.fillStyle='#6a4a30';q.fillRect(ax-1.5,sd*(bw+1)-2.2,3,4.4)}
+ q.fillStyle='#3b2a1c';SK.rr(q,b0,-bw,len,2*bw,3);q.fill();vPlanks(q,b0+3,-bw+3,len-6,2*bw-6,0,7,'#7a5a3c',{seed,joint:1});
+ q.strokeStyle='#4a3524';q.lineWidth=3;SK.rr(q,b0+1.5,-bw+1.5,len-3,2*bw-3,2.5);q.stroke();
+ /* the driver's bench at the front of the wagon, with the driver's hat */
+ q.fillStyle='#5a4028';q.fillRect(b1-14,-bw+4,10,2*bw-8);q.fillStyle='#2a2a2e';SK.circ(q,b1-9,-6,5.5);q.fill();q.fillStyle='#1a1a1d';SK.circ(q,b1-9,-6,3.4);q.fill();
+ /* shafts and the horse */
+ q.strokeStyle='#6a4a30';q.lineWidth=2.4;for(const sd of[-1,1]){q.beginPath();q.moveTo(b1,sd*14);q.lineTo(c1-6,sd*11);q.stroke()}
+ horseTop(q,b1-2,0,c1-b1+15,'#7a5232');
+ vLight(q,b0-6,-bw-10,c1-b0+16,2*bw+22)}}
+/* no steam puffs from the horse */
+{const VP0=vPuffs;vPuffs=function(x,y,col,n,life,rise,r0,r1,a,dx,ph0){if(col==='#d9d6cf'&&vSty()===0&&!FUT())return;return VP0(x,y,col,n,life,rise,r0,r1,a,dx,ph0)}}
+/* crates of bottles instead of billets on the sale wagon */
+function bottleCrate(g,x,y,w,h){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(x+2,y+2,w,h);g.fillStyle='#9a7a50';g.fillRect(x,y,w,h);g.fillStyle='#7a5a38';g.fillRect(x,y,w,2);g.fillRect(x,y+h-2,w,2);g.fillRect(x+w/2-1,y,2,h);
+ for(let i=0;i<4;i++){g.fillStyle=GL.tint[i%2?0:2];SK.circ(g,x+w*(.17+.22*i),y+h/2,h*.22);g.fill()}}
+{const TV0=drawTruckV;drawTruckV=function(cx,cy,v){if(!G0())return TV0(cx,cy,v);const o=v.off,s=vSty();g.save();g.beginPath();g.rect(cx-60,cy-140,120,WH);g.clip();g.translate(cx,cy+o);g.globalAlpha=1-clamp(o/500,0,.9);
+ vBlit(truckSpr(TRK_V,1,'v'),0,0);const n=v.drive?v.cap:v.load;for(let i=0;i<n;i++){const r=floor(i/2),c=i%2;bottleCrate(g,-30+c*32,-96+r*24,28,12)}
+ g.save();g.rotate(PI/2);truckLive(TRK_V,s,o,truckState(v));g.restore();g.restore()}}
+Object.assign(EN,{'Cowpere':'Sand washers','cowpere':'sand washers','KALDBLÅST':'UNWASHED','Sinterverk':'Weighing room','Pelletverk':'Batch mixer',
+ 'Masseljern':'Washed sand','masseljern':'washed sand','Overskudd støpes til masseljern':'Surplus washed sand is sold','Varmholdsmasse':'Packing crates','HETTEPULVER':'CRATES','Lastebil':'Wagon'});
+{const e=(o,k,v)=>{if(o[k])o[k][1]=v},e4=(o,k,t,d)=>{if(o[k]){o[k][2]=t;o[k][3]=d}};
+ e(IX.up,'cowper','Sand washers: water troughs that wash the clay and iron out of the sand. Clean sand gives more good batch.');
+ e(IX.up,'sinter','A weighing room, and later a batch mixer: every batch is weighed to the recipe and mixed evenly, so more good glass comes out of every tonne of sand.');
+ e(IX.up,'hette','Wooden crates with partitions to pack the bottles in: fewer break on the way, more good bottles to sell.');
+ e(IX.zone,'rjsup','Supplies for the batch house: the soda ash store and the sand washers. The batch house can’t mix faster than its supplies.');
+ e(IX.zone,'rj','The batch house: washed sand, soda ash and limestone are weighed and mixed cold into batch, which goes by cart to the furnace hall. When the furnace hall needs no more, washed sand is sold.');
+ e(IX.kind,'pig','Washed sand: clean glass sand that the furnace hall does not need, sold by the sack.');
+ e(IX.kind,'hette','Packing crates: wooden crates with partitions for the bottles.');
+ e4(IX.ring,'st_hette','Packing crates','Stacks of crates. Carry them to the lehr.');
+ e4(IX.ring,'rjsale','Sale at the batch house','Washed sand is sold here.');
+ e4(IX.misc,'pigm','Bagging','Washed sand that the furnace hall does not need is bagged here and sold.');
+ e(IX.sw,'rjsw','Switch: the batch goes to the furnace hall, or the washed sand is bagged for sale. Stand on it to flip.')}
+RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the pot furnace and is melted into glass.'],[0,'Sale','The washed sand is bagged and sold.']];
+/* packing crates instead of straw bales (the hot-top item) */
+{const DS1=drawSack;drawSack=function(x,y,sc,kk,col){if(!G0()||col!==C.hette)return DS1(x,y,sc,kk,col);ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);bottleCrate(ctx,-11,-7,22,13);ctx.restore()}}

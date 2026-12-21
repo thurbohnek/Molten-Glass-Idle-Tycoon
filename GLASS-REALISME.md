@@ -32,12 +32,19 @@ Punkt 1–7 og 9 under er rettet i spillet. Punkt 8 er rettet i `GLASS-PLAN.md`.
 - Kran, potte og støpebord, men bare for **støpt speilglass**.
 - Valseverket som valsing av glass og senere floatlinje. Stranga som flaskemaskin, men først fra 1903.
 
-## Gjenstår i epoke 1 (ikke sjekket eller ikke rettet)
-- Kraner for skår og sand: tegnes fortsatt som traverskraner med grabb. Dampkraner fantes, men grabb i 1880 er ikke sjekket.
-- Chargeringskassa for skår står på skinner med gul-svarte varselstriper. Striper er ikke tidsriktig.
-- Sandtørkere, sekket batch og kull/halm til kjøletunnelen er spillforenklinger som ikke er kildesjekket.
-- «Finishing» (halsen formes etter blåsing) er hentet fra egen kunnskap, ikke kildesjekket. Det kommer med øseovn-bygget.
-- Lastebilen er en damplastebil. Det burde nok være hest og vogn i 1880.
+## Rettet 21.12 (de fire punktene)
+- **Kraner:** beholdt. Grabbkran på skinner fantes: Priestman i Hull laget mekaniske grabber fra 1878. Datoen står i Canal & River Trust sitt arkiv, ikke på selve Grace's Guide-sida.
+- **Varselstriper:** borte i epoke 1. Chargeringskassa og andre steder som tegnes med `hazardBar` får et vanlig jernbånd.
+- **Sandtørkere** er byttet til **sandvaskere** (vasketrau). Grunnlaget er Popular Science Monthly 1890: sanden vaskes i trau for å få ut leire og jern før blanderommet. **Sintering** heter nå «Weighing room», og pellets heter «Batch mixer».
+- **Sekket batch** for salg er byttet til **vasket sand** for salg.
+- **Varmholdsmasse/halm** er byttet til **pakkekasser** med skillevegger.
+- **Damplastebil** er byttet til **hest og vogn** med kasser med flasker. Hestevogner leverte varer helt inn på 1920-tallet (The Henry Ford).
+
+## Gjenstår i epoke 1 (ikke kildesjekket)
+- At kjøletunnelen (lehr) ble fyrt med kull, er ikke kildesjekket. Det er beholdt som spillforenkling.
+- At salg av overskuddssand ga mening for et glassverk, er en spillforenkling.
+- «Finishing» (halsen formes etter blåsing) er hentet fra egen kunnskap, ikke kildesjekket.
+- Gule og svarte gulvmarkeringer, plasser og ringer er fortsatt Molten-stil. Dette tas i det nye visuelle temaet.
 
 ## Kilder
 - Univ. of Toledo: «Batch, Blow, and Boys: The Glass Industry in the United States, 1820s–1900» – https://www.utoledo.edu/library/canaday/services/exhibits/oi/OIExhibit/Batch,Blow.htm
@@ -59,3 +66,7 @@ Punkt 1–7 og 9 under er rettet i spillet. Punkt 8 er rettet i `GLASS-PLAN.md`.
 - The Chemical Engineer: Trial successfully produces glass using hydrogen power – https://www.thechemicalengineer.com/news/trial-successfully-produces-glass-using-hydrogen-power/
 - Schneider Electric: Green Glass white paper (elektrisk smelting, patent 1907) – https://download.schneider-electric.com/doc/Green_Glass_White_Paper/998-22650035_Green%20Glass%20White%20Paper_QA2.pdf
 - Ikke sjekket ennå: herdet dekkglass til mobiler, dråpematerens år, elektrisk tilleggsoppvarming på 1950-tallet.
+- Canal & River Trust: Priestman Brothers (grabber fra 1878) – https://collections.canalrivertrust.org.uk/bw153.28
+- Grace's Guide: Priestman Brothers – https://gracesguide.co.uk/Priestman_Brothers
+- Popular Science Monthly, juni 1890, «Glass-Making IV» – https://en.wikisource.org/wiki/Popular_Science_Monthly/Volume_37/June_1890/Glass-Making_IV
+- The Henry Ford: Horse-drawn Deliveries – https://corporate.thehenryford.org/collections-and-research/digital-collections/expert-sets/101755

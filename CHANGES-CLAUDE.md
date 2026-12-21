@@ -1,5 +1,12 @@
 # CHANGES – Claude (nyeste øverst)
 
+## 2026-12-21 – fire realisme-punkter i epoke 1 (spill-chatten, gren `claude/glass-era1`)
+- Damplastebilen er byttet til hest og vogn med flaskekasser, uten damp (`truckBake`, `truckAxles`, `vPuffs`, `drawTruckV` i 5z).
+- Varselstriper er fjernet i epoke 1 (`hazardBar` i 2_gfx.js).
+- Sandtørkere er byttet til sandvaskere (vasketrau med rennende vann). Sinterverk heter nå «Weighing room».
+- Sekket batch er byttet til vasket sand for salg. Varmholdsmasse/halm er byttet til pakkekasser.
+- Kraner er beholdt (Priestman-grabb 1878). Kilder står i GLASS-REALISME.md.
+
 ## 2026-12-21 – epoke 1 bygget om etter research (spill-chatten, gren `claude/glass-era1`)
 - `GLASS-PLAN.md`: ny tidslinje sjekket mot kilder:
   - 0: pottovn 1880
