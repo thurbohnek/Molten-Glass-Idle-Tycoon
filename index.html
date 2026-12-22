@@ -65,9 +65,9 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 #goal span{color:var(--hazard)}
 #goal #gc{color:var(--hazard)}#goal small:empty{display:none}
 #goal small{display:block;color:var(--uidim);font-size:11px;font-weight:600;margin-top:2px}
-#stat{position:absolute;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);pointer-events:none;font-size:12px;font-weight:700;transition:opacity .4s;max-width:calc(100% - 24px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#stat{box-sizing:border-box;position:absolute;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);pointer-events:none;font-size:12px;font-weight:700;transition:opacity .4s;max-width:calc(100% - 24px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 #stat i{width:9px;height:9px;border-radius:50%;background:var(--steel);display:inline-block;flex:none}
-#toast{position:absolute;left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translate(-50%,0) scale(.9);background:rgba(16,19,26,.92);border:2px solid var(--hazard);border-radius:16px;padding:10px 16px;font-weight:800;font-size:16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:80%}
+#toast{position:absolute;left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);transform:translate(-50%,0) scale(.9);background:rgba(16,19,26,.92);border:2px solid var(--hazard);border-radius:16px;padding:10px 16px;font-weight:800;font-size:16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-sizing:border-box;width:max-content;max-width:min(86%,440px)}
 #toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #toast.big{border-color:var(--good);font-size:20px}
 #stage.intro .hud,#stage.intro #goal,#stage.intro #stat,#stage.intro #ord{opacity:0}
@@ -126,7 +126,7 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 #mapov{position:absolute;inset:0;background:#090b0f;z-index:7;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 10px);box-sizing:border-box;gap:8px}
 #mapov.on{display:flex}
 .mtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mtop h2{margin:0;font-size:18px;font-weight:800;margin-right:auto}
-.seg{display:flex;gap:6px}.seg .mbtn{min-width:0;font-size:12.5px;padding:0 10px}
+.seg{display:flex;gap:6px}.seg .mbtn{min-width:40px;font-size:12.5px;padding:0 10px}
 .msum{font-size:12.5px;color:var(--uidim);font-variant-numeric:tabular-nums}.msum b{color:var(--ui)}.msum .bad{color:var(--danger)}
 .mwrap{position:relative;flex:1 1 auto;min-height:150px;display:flex;flex-direction:column;gap:6px;min-width:0}
 /* zoom buttons sit in a bar under the map, never on top of it */.mzoom{position:static;display:flex;flex-direction:row;justify-content:flex-end;gap:6px;flex:0 0 auto}.mzoom button{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(27,32,41,.92);color:var(--ui);font:inherit;font-size:20px;font-weight:800;cursor:pointer;padding:0;line-height:1}.mzoom button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.mzoom button:disabled{opacity:.35}
@@ -638,6 +638,10 @@ const BUILDS=[
 const BLD=Object.fromEntries(BUILDS.map(b=>[b.id,b]));
 /* the price level of each phase (DEF, see "ECONOMY SCALE" at BASEP): the tables above and below hold design dollars, the player
    sees and pays them × DEFT[phase]. b.cost becomes a getter: what this build costs when it is the next one (rounded) */
+/* (Molten 7.16.5) the end of the game is dearer, the start is untouched: from the 1977 recycling plant each build costs more
+   (×1.5 → ×5.5 in design dollars, so the time to save up grows by the same factor) */
+const LATEK={h2:1.5,esf:1.7,moe:2,hold:2.2,pls:2.5,ew:2.8,ind:3,strip:3.3,eroll:3.6,mag:4,lpad:4.3,moon:4.6,ast:5,smir:5.5};
+BUILDS.forEach(b=>{if(LATEK[b.id])b.cost*=LATEK[b.id]});
 const DEF_C0=1e4,DEF_E=.3;
 const DEFT=(()=>{let m=0;return BUILDS.map(b=>(m=max(m,b.cost),m<=DEF_C0?1:Math.pow(DEF_C0/m,DEF_E))).concat([0]).map((v,i,a)=>v||a[i-1])})();
 const nice=(v,sig)=>{if(!(v>0))return 0;if(v<1e3)return max(1,Math.round(v/5)*5||Math.round(v));const p=Math.pow(10,floor(Math.log10(v))-(sig||3)+1);return Math.round(v/p)*p};
@@ -857,20 +861,20 @@ const SWm=Object.fromEntries(SW.map(s=>[s.id,s]));
    It moves to the nearest free reserve plot (the ironworks stays on its own plot). Demolish: pay, get a little scrap back,
    the plot and its solids are freed. Restart: only when a later era declares it needs the plant (ERA[].needs). ---------- */
 const MBU={
- bess:{n:'Bessemer-konverter',yr:1880,from:'sm',kind:'conv',R:58,dem:150,up:2,scrap:40},
- sm:{n:'Siemens-Martin-ovn',yr:1910,from:'ld',kind:'sm',dem:1500,up:20,scrap:80},
- ld:{n:'LD-konverter',yr:1960,from:'eaf1',kind:'conv',R:72,ld:1,torp:1,dem:2e4,up:300,scrap:140,re:1,rc:3e9,rb:1.2e10},
- rj:{n:'Råjernsverk',yr:1880,from:'eaf1',kind:'rj',dem:3e4,up:400,scrap:200},
- eaf:{n:'Lysbueovn',yr:1975,from:'uhp',kind:'eaf',e:3,dem:1.5e5,up:3000,scrap:220},
- uhp:{n:'UHP-lysbueovn',yr:1985,from:'consteel',kind:'eaf',e:4,dem:1.5e6,up:3e4,scrap:260},
+ bess:{n:'Bessemer-konverter',yr:1885,from:'sm',kind:'conv',R:58,dem:150,up:2,scrap:40},
+ sm:{n:'Siemens-Martin-ovn',yr:1895,from:'ld',kind:'sm',dem:1500,up:20,scrap:80},
+ ld:{n:'LD-konverter',yr:1905,from:'eaf1',kind:'conv',R:72,ld:1,torp:1,dem:2e4,up:300,scrap:140,re:1,rc:3e9,rb:1.2e10},
+ rj:{n:'Råjernsverk',yr:1885,from:'eaf1',kind:'rj',dem:3e4,up:400,scrap:200},
+ eaf:{n:'Lysbueovn',yr:1927,from:'uhp',kind:'eaf',e:3,dem:1.5e5,up:3000,scrap:220},
+ uhp:{n:'UHP-lysbueovn',yr:1955,from:'consteel',kind:'eaf',e:4,dem:1.5e6,up:3e4,scrap:260},
  /* Phase 4: the conveyor-fed arc furnace is laid down when the LD converter is restarted for the electric smelting era */
- cs:{n:'Båndchargert ovn',yr:1995,from:'esf',when:()=>era()>=7,kind:'eaf',e:5,dem:1.5e7,up:3e5,scrap:300},
+ cs:{n:'Båndchargert ovn',yr:1962,from:'esf',when:()=>era()>=7,kind:'eaf',e:5,dem:1.5e7,up:3e5,scrap:300},
  /* Phase 5: the plants on their own plots are laid down where they stand (own: their zone). The H₂ plant is restarted for the
     plasma reactor (its electrolysers; the shaft furnace stays cold) and laid down again with the tank house. */
- esf:{n:'Elektrisk smelteovn',yr:2035,from:'hold',own:'esf',dem:5e9,up:2e5,scrap:400},
- dri:{n:'Hydrogen-DRI-anlegg',yr:2030,from:'hold',own:'dri',dem:4e9,up:2e5,scrap:350,re:1,rc:2.5e9,rb:7e9},
- moe:{n:'Smelteelektrolyse',yr:2040,from:'pls',when:()=>era()>=9,own:'moe',dem:8e9,up:4e5,scrap:450},
- pls:{n:'Hydrogenplasma-reaktor',yr:2045,from:'ind',own:'pls',dem:2e10,up:8e5,scrap:500}};
+ esf:{n:'Elektrisk smelteovn',yr:1991,from:'hold',own:'esf',dem:5e9,up:2e5,scrap:400},
+ dri:{n:'Hydrogen-DRI-anlegg',yr:1977,from:'hold',own:'dri',dem:4e9,up:2e5,scrap:350,re:1,rc:2.5e9,rb:7e9},
+ moe:{n:'Smelteelektrolyse',yr:2024,from:'pls',when:()=>era()>=9,own:'moe',dem:8e9,up:4e5,scrap:450},
+ pls:{n:'Hydrogenplasma-reaktor',yr:2035,from:'ind',own:'pls',dem:2e10,up:8e5,scrap:500}};
 /* Demolish / Restart pads of the plants laid down on their own plots */
 const OWNP={esf:{dem:{x:-1478,y:1056}},dri:{rst:{x:-1478,y:548},dem:{x:-1322,y:548}},moe:{dem:{x:-1478,y:1488}},pls:{dem:{x:-1478,y:1910}}};
 const MBK=Object.keys(MBU);
@@ -890,6 +894,12 @@ const rjGone=()=>mbSt('rj')==='gone';
 
 /* ---------- save ---------- */
 const KEY='glass.save6',KEY_OLD='glass.none';/* glass. prefix so the kit's cloud save carries progress */
+/* (Molten 7.16.6) a second copy of the last save that loaded well. If the save itself is damaged (cut off while the phone died …) the
+   copy is used instead of starting from zero. Not used when there is no save at all (a reset, a new phone). */
+const KEY_BAK='glass.save6b';let SAVE_BAD=false,_bakT=0;
+const okSave=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&o.v===6;
+function loadMain(){let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(s==null)return null;const o=rawLoad(KEY);if(okSave(o)){backupSave(s);return o}const b=rawLoad(KEY_BAK);if(okSave(b)){SAVE_BAD=true;return b}return o}
+function backupSave(s){try{localStorage.setItem(KEY_BAK,s);_bakT=Date.now()}catch(e){}}
 function rawLoad(k){try{const s=localStorage.getItem(k);return s?JSON.parse(s):null}catch(e){return null}}
 function freshS(){return{v:6,money:0,earned:0,life:0,heats:0,ph:0,lv:{},paid:{},b:{},tg:{strang:1,vv:1,tc:1,stel:1,rj:1,endl:1},cast:'auto',mix:'begge',
  mute:false,vib:true,dest:'best',moved:false,t:0,rate:0,lvl:0,lvE:0,dv:1/* economy scale (DEF) */,pres:{pts:0,n:0},
@@ -904,7 +914,7 @@ function freshS(){return{v:6,money:0,earned:0,life:0,heats:0,ph:0,lv:{},paid:{},
  ne:{mag:0,cacc:0,reg:0,fe:0,met:0,lacc:0,tacc:0}}}
 let S=freshS();
 const num=v=>isFinite(v)&&v>=0?+v:0;
-(()=>{const s=rawLoad(KEY)||rawLoad(KEY_OLD);
+(()=>{const s=loadMain()||rawLoad(KEY_OLD);
  if(s&&typeof s==='object'&&s.v===6){const f=freshS();S=Object.assign(f,s);for(const k of['lv','paid','b','tg','pres','st','piles','nodes','store','cash','kok','yard','F','rj','dri','p5','ne'])S[k]=Object.assign(freshS()[k],s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])?s[k]:{});
   S.st.prod=Object.assign({},S.st.prod||{});S.st.soldK=Object.assign({},S.st.soldK||{});S.st.eraT=Object.assign({},S.st.eraT||{});if(!Array.isArray(S.kok.cool))S.kok.cool=[];if(!Array.isArray(S.torp))S.torp=[];
   for(const k in S.lv){if(!UPm[k]&&!HIREbyId(k)){delete S.lv[k];continue}S.lv[k]=clamp(S.lv[k]|0,0,(UPm[k]?UPm[k].max:HIREbyId(k).costs.length))}
@@ -1178,7 +1188,7 @@ function upSub(u){{const ns=neSub(u);if(ns)return ns}/* Phase 6 upgrades: 5g_new
  case'slaggbil':return t_('Tømmer selv');case'elekkran':return t_('Fyller selv');
  case'kalk':case'o2':case'kull':return l?ka(24):t_('Bygg anlegget');
  case'lans':return t_('+{0} % O₂',l?33:35);case'forvarm':return t_('−{0} % kWh/t',12);
- case'lfq':return'×'+L1(qLF())+' → ×'+L1(qLF()+.03);case'lft':return fa(20);case'osekran':return fa(25);
+ case'lfq':return'×'+qLF().toFixed(2)+' → ×'+(qLF()+.03).toFixed(2);case'lft':return fa(20);case'osekran':return fa(25);
  case'kokup':return ar(slotsMax(),slotsMax()+1);case'kokbig':return ar(L1(IT()),L1(IT()+.5),'t');
  case'solid':return fa(25);case'kran2':return fa(28);case'kanal':return t_('Raskere oppsett');case'hette':return t_('Mindre kapp');
  case'strands':return ar(nStr(),nStr()+1);case'caster':return fa(11);case'torch':return t_('+{0} % utbytte',L1(1.5));
@@ -1193,16 +1203,17 @@ function upSub(u){{const ns=neSub(u);if(ns)return ns}/* Phase 6 upgrades: 5g_new
  case'sort':return t_('Cu {0} → {1} %',dsep(cuPct().toFixed(2)),dsep((.22-.14*[0,.4,.7,1][min(3,nx)]).toFixed(2)));case'tdheat':return t_('Jevnere overheting');case'slagdet':case'ems':return t_('Færre feilemner');
  case'hss':return fa(12);case'insp':return t_('Finner og sliper feil');case'pass':return t_('Grønn pris +{0} %',Math.round(clamp((1.05-co2t())*.14,0,.14)*100));case'endless':return t_('Støp rett til armering');
  case'elspd':return fa(16);case'loop':return ar(L1(1.2+1.3*l),L1(1.2+1.3*nx),'s');case'robot':return t_('Bøyer og sveiser kurver');case'robspd':return fa(16);
- case'slagmill':return t_('Slaggpris ×{0}',L1(1+1.2*nx));case'dheat':return t_('Varme fra ovnen blir inntekt');case'co2':return ar(L1(co2t()),L1(max(.05,co2t()-.09)),t_('t CO₂/t'));case'twin':return t_('+{0} % pris',2);
+ case'slagmill':return t_('Slaggpris ×{0}',L1(1+1.2*nx));case'dheat':return t_('Varme fra ovnen blir inntekt');case'co2':return ar(co2t().toFixed(2),max(.05,co2t()-.09).toFixed(2),t_('t CO₂/t'));case'twin':return t_('+{0} % pris',2);
  /* Phase 4 */
  case'elyz':return ar(Math.round(elyMW()),Math.round(elyMW(nx)),'MW');case'h2st':return l===2?t_('Fjellhall: ×{0} lager',3):ar(tf(h2Cap()),tf(h2Cap(nx)),t_('t H₂'));
  case'shaft':return ar(tf(shaftCap()*60),tf(shaftCap(nx)*60),t_('t/min'));case'pellet':return t_('+{0} % pellets',18);case'dribelt':return ar(tf(driBelt()*60),tf(driBelt(nx)*60),t_('t/min'));
  case'esfmw':return ar(Math.round(esfMW()),Math.round(esfMW(nx)),'MW');case'etorp':return ar(Math.round(60*(1+.2*l)),Math.round(60*(1+.2*nx)),'t');case'etorpn':return ar(2+l,3+l,t_('vogner'));case'sinter':return t_('{0} → {1} % jern',Math.round(feY()*100),Math.round([.5,.58,.64][min(2,l+1)]*100));case'togp':return t_('+{0} % pris',8);case'kaip':return t_('+{0} % pris',4);
  /* Phase 5 */
- case'cells':return ar(nCell(),nCell()+1,t_('celler'));case'rect':return ar(cellKA(),Math.round(240*cellK(nx)),'kA');case'anode':return ar(Math.round(anodeAv()*100),Math.round(anodeAv(nx)*100),t_('% i drift'));
+ case'cells':return ar(nCell(),nCell()+1,t_('celler'));case'rect':return ar(cellKA(),Math.round(250*cellK(nx)),'kA');case'anode':return ar(Math.round(anodeAv()*100),Math.round(anodeAv(nx)*100),t_('% i drift'));
  case'o2c':return t_('O₂-pris ×{0}',L1(1+.2*nx));case'ltc':return ar(torpCap(),torpCap(nx),'t');case'ltcn':return ar(nTorp(),nTorp()+1,t_('vogner'));case'indmw':return ar(Math.round(E_().type==='ind'?MW():ERA[10].P*(1+.15*l)),Math.round(ERA[10].P*(1+.15*nx)),'MW');
  case'pmw':return ar(Math.round(plsMW()),Math.round(plsMW(nx)),'MW');case'ptorch':return ar(nTorch(),nTorch()+1,t_('brennere'));case'fines':return t_('+{0} % malmstøv',9);case'cond':return ar(Math.round(waterK()*100),Math.round(waterK(nx)*100),t_('% vann tilbake'));
- case'tanks':return ar(nTankE(),nTankE()+1,t_('kar'));case'ewcur':return t_('+{0} % plater',5);case'harv':return ar(tf(harvR()*60),tf(harvR(nx)*60),t_('t/min'));}
+ case'tanks':return ar(nTankE(),nTankE()+1,t_('kar'));case'ewcur':return t_('+{0} % plater',5);case'harv':return ar(tf(harvR()*60),tf(harvR(nx)*60),t_('t/min'));
+ case'night':return ar(OFFH[min(4,l)],OFFH[min(4,nx)],'h');case'shiftl':return ar(30+10*min(3,l),30+10*min(3,nx),'%');case'yard2':return'one more heap';}
  return fa(16)}
 
 /* ---------- runtime state ---------- */
@@ -1467,7 +1478,7 @@ const EN={
  'Legg skrapet i <span>{0}</span>':'Put the scrap in the <span>{0}</span>','skrapkassa':'scrap box','chargeringskassene':'charging boxes',
  'Hent <span>støpeblokkene</span>':'Pick up the <span>ingots</span>','Stigstøping: stålet stiger i kokillene!':'Bottom pouring: the steel rises in the moulds!',
  'Strippekranen løfter av kokillene':'The stripper crane lifts off the moulds','Blokkene størkner …':'The ingots are solidifying …',
- 'Hent malm i <span>malmlageret</span>':'Fetch ore from the <span>ore yard</span>','Hent skrap fra <span>skraphaugen</span>':'Fetch scrap from the <span>scrap pile</span>',
+ 'Hent malm i <span>malmlageret</span>':'Fetch ore from the <span>ore yard</span>','Ovnen venter på skrap fra kranen':'The furnace is waiting for cullet from the hoist','Hent skrap fra <span>skraphaugen</span>':'Fetch scrap from the <span>scrap pile</span>',
  'Tapper stål i øsa!':'Tapping steel into the ladle!','Konverteren tippes: skrap og <span>råjern</span> chargeres':'The converter tilts: scrap and <span>hot metal</span> go in',
  'Konverteren blåser luft gjennom råjernet … <span>{0} °C</span>':'The converter blows air through the hot metal … <span>{0} °C</span>','Prøvetaking …':'Taking a sample …',
  'Venter på <span>råjern</span> fra masovnen ({0} t klart)':'Waiting for <span>hot metal</span> from the blast furnace ({0} t ready)',
@@ -3888,10 +3899,12 @@ function tutor(){const L=tapLadle();
  if(ks.indexOf('kokv')>=0)return{x:POS.koklag.x,y:POS.koklag.y,m:t_('Bær varme kokiller til <span>kokillelageret</span>')};
  if(ks.indexOf('ore')>=0&&S.rj.ore<skipCap()-ORE_T)return{x:POS.skip.x,y:POS.skip.y,m:t_('Legg malmen i <span>skipet</span> – den går opp i masovnen')};
  if(ks.indexOf('scrap')>=0&&S.chg<chgCap()-1)return{x:POS.drop.x,y:POS.drop.y,m:t_('Legg skrapet i <span>{0}</span>',t_(ET()==='conv'?'skrapkassa':'chargeringskassene'))};
- if(PILE.ingot.length>0)return{x:PR.ingot.pile.x,y:PR.ingot.pile.y,m:t_('Hent <span>støpeblokkene</span>')};
+ if(!AUTO()&&PILE.ingot.length>0)return{x:PR.ingot.pile.x,y:PR.ingot.pile.y,m:t_('Hent <span>støpeblokkene</span>')};
  if(PIT.state!=='idle')return{m:t_(PIT.state==='pour'?'Stigstøping: stålet stiger i kokillene!':PIT.state==='strip'?'Strippekranen løfter av kokillene':'Blokkene størkner …')};
  if(!rjClosed()&&S.rj.ore<skipCap()*.6&&count(SRCm.ore)>0)return{x:POS.ore.x,y:POS.ore.y,m:t_('Hent malm i <span>malmlageret</span>')};
- if(scrapUse()&&S.chg<chgCap()-1)return{x:POS.y0.x,y:POS.y0.y,m:t_('Hent skrap fra <span>skraphaugen</span>')};
+ /* (Molten 7.16.6) from 1927 nobody carries: do not send the player to a pile they cannot pick up from */
+ if(AUTO()&&scrapUse()&&F.starve>1.5)return{m:t_('Ovnen venter på skrap fra kranen')};
+ if(!AUTO()&&scrapUse()&&S.chg<chgCap()-1)return{x:POS.y0.x,y:POS.y0.y,m:t_('Hent skrap fra <span>skraphaugen</span>')};
  if(F.state==='tapping')return{m:t_('Tapper stål i øsa!')};
  if(ET()==='conv'){if(F.ch)return{m:t_('Konverteren tippes: skrap og <span>råjern</span> chargeres')};if(F.solid>0)return{m:t_('Konverteren blåser luft gjennom råjernet … <span>{0} °C</span>',gT(F.temp))};if(F.state==='refine')return{m:t_('Prøvetaking …')};return{m:t_('Venter på <span>råjern</span> fra masovnen ({0} t klart)',tf(S.hm))}}
  if(F.state==='ready')return{m:t_('Venter på tom øse')};
@@ -4540,7 +4553,7 @@ const repPct=r=>Math.round(CT_CFG.rep*repEff(r==null?S.rep:r)*100);
 const CT={extra:0,b:[{}],bt:0,seen:0,idle:1e9/* inactive until the first real touch */,inp:0,offer:null,card:null,ui:null,uiT:0,doneT:0};
 /* sanitize the saved fields (the save loaded in 1_core.js before this file runs) */
 function ctLoad(){S.rep=isFinite(S.rep)&&S.rep>0?floor(S.rep):0;S.ctNext=isFinite(S.ctNext)&&S.ctNext>=0?min(+S.ctNext,CT_CFG.gap[1]):CT_CFG.first;
- const c=S.ct;if(!(c&&typeof c==='object'&&CT_CFG.kinds[c.kind]&&typeof c.k==='string'&&isFinite(c.n)&&c.n>0&&isFinite(c.got)&&isFinite(c.left)&&isFinite(c.dur)&&c.dur>0&&isFinite(c.cash)&&c.cash>=0))S.ct=null;
+ const c=S.ct;if(!(c&&typeof c==='object'&&CT_CFG.kinds[c.kind]&&typeof c.k==='string'&&(PR[c.k]||c.k[0]==='@')&&isFinite(c.n)&&c.n>0&&isFinite(c.got)&&isFinite(c.left)&&isFinite(c.dur)&&c.dur>0&&isFinite(c.cash)&&c.cash>=0))S.ct=null;
  else{c.got=clamp(+c.got,0,c.n);c.left=clamp(+c.left,0,c.dur);if(c.st!=null)c.st=clamp(c.st|0,1,3)}}
 ctLoad();CT.S=S;
 /* real input: touches, clicks, keys, wheel (a finger held down / a key held counts in ctTick) */
@@ -4571,14 +4584,16 @@ function ctMake(force){const ps=ctProducts(),sea=B_('kai')&&feedTo()!=='mag'&&ct
  if(!kind){let w=0;for(const k of ks)w+=CT_CFG.kinds[k].w;let x=Math.random()*w;for(const k of ks){x-=CT_CFG.kinds[k].w;if(x<=0){kind=k;break}}kind=kind||ks[0]}
  const kc=CT_CFG.kinds[kind],p=kind==='sea'?{k:'@kai',r:ctRate('@kai')}:ctPick(ps),m=ctPick(kc.min),dur=m*60,n=ctRound(p.r*dur*rnd(kc.mult[0],kc.mult[1]));
  return{kind,k:p.k,b:typeof obBuyer==='function'?obBuyer(p.k,[]):null,n,dur,cash:Math.round(S.rate*rnd(CT_CFG.K[0],CT_CFG.K[1])),ttl:CT_CFG.ttl}}
+/* (22.12) a book order (st) leaves the timer of the urgent orders alone, else a player who always has a book order never gets one */
+const ctBookGap=()=>{S.ctNext=max(+S.ctNext||0,25)};
 function ctNextGap(){S.ctNext=rnd(CT_CFG.gap[0],CT_CFG.gap[1])}
 function ctOffer(force){const o=ctMake(force);if(!o)return false;CT.offer=o;CT.card='offer';sfx('tick',200);ctUI(1);return true}
 function ctAccept(){const o=CT.offer;if(!o||S.ct)return false;CT.offer=null;CT.card=null;S.ct={kind:o.kind,k:o.k,b:o.b,n:o.n,got:0,dur:o.dur,left:o.dur,cash:o.cash};if(o.st)S.ct.st=o.st;
  S.st.ctN=(S.st.ctN||0)+1;sfx('buy');buzz(10);ctUI(1);try{save()}catch(e){}return true}
 function ctDecline(){if(!CT.offer)return false;CT.offer=null;CT.card=null;ctNextGap();ctUI(1);return true}
-function ctDone(){const c=S.ct;S.ct=null;S.money+=c.cash;earnAway(c.cash)/* counts for New Mill, but never feeds S.rate (the offline payout and the next reward are worked out from it) */;let up=1;if(c.st){/* a book order: stars first */const n=(S.st.ctStar|0)+c.st;up=floor(n/CT_CFG.stars);S.st.ctStar=n%CT_CFG.stars}S.rep=(S.rep|0)+up;S.st.ctDone=(S.st.ctDone||0)+1;ctNextGap();
+function ctDone(){const c=S.ct;S.ct=null;S.money+=c.cash;earnAway(c.cash)/* counts for New Mill, but never feeds S.rate (the offline payout and the next reward are worked out from it) */;let up=1;if(c.st){/* a book order: stars first */const n=(S.st.ctStar|0)+c.st;up=floor(n/CT_CFG.stars);S.st.ctStar=n%CT_CFG.stars}S.rep=(S.rep|0)+up;S.st.ctDone=(S.st.ctDone||0)+1;c.st?ctBookGap():ctNextGap();
  CT.done={cash:c.cash,name:ctName(c),n:c.n,st:c.st||0,up};CT.card='done';CT.doneT=CT_CFG.done;sfx('coin');sfx('mile');buzz([20,30,20]);try{confetti(P.x,P.y-30,50)}catch(e){}ctUI(1);try{save()}catch(e){}}
-function ctFail(){S.ct=null;ctNextGap();toast(t_('Kontrakten gikk ut – ingen straff'));ctUI(1)}
+function ctFail(){const bk=S.ct&&S.ct.st;S.ct=null;bk?ctBookGap():ctNextGap();toast(t_('Kontrakten gikk ut – ingen straff'));ctUI(1)}
 /* called every frame from update() */
 function ctTick(dt){
  if(CT.inp||J.on||keys.l||keys.r||keys.u||keys.d){CT.idle=0;CT.inp=0}else CT.idle+=dt;
@@ -4588,7 +4603,7 @@ function ctTick(dt){
  /* the sales window runs with the plant */
  CT.bt+=dt;CT.seen+=dt;if(CT.bt>=CT_CFG.bin){CT.bt=0;CT.b.push({});while(CT.b.length>CT_CFG.win/CT_CFG.bin+1)CT.b.shift()}
  const c=S.ct;
- if(c&&!END.on){c.left-=dt;if(c.got>=c.n-1e-6)ctDone();else if(c.left<=0)ctFail()}
+ if(c&&!END.on){c.left-=dt;if(c.st&&ctActive())S.ctNext=max(0,S.ctNext-dt);if(c.got>=c.n-1e-6)ctDone();else if(c.left<=0)ctFail()}
  else if(CT.offer){if(!G.modal&&!ctMenuOn()&&!ctBookOn()&&!G.mapOn){CT.offer.ttl-=dt;if(CT.offer.ttl<=0){CT.offer=null;CT.card=null;ctNextGap();ctUI(1)}}}
  else if(!c&&ctActive()){S.ctNext-=dt;if(S.ctNext<=0&&ctCalm()){if(CT.seen<CT_CFG.warm||!ctOffer())S.ctNext=CT_CFG.retry}}
  if(CT.card==='done'){CT.doneT-=dt;if(CT.doneT<=0){CT.card=null;ctUI(1)}}
@@ -5241,7 +5256,7 @@ function desk(x,y,lab,on,arm,n){if(FUT()&&futDesk(x,y,lab,on,arm,n))return;if(!i
  /* one screen per seat */for(let i=0;i<ns;i++){const sx=x+(i-(ns-1)/2)*SEAT;ctx.fillStyle=rgba('#7fe0ff',gl);ctx.fillRect(sx-8,y-6,11,8);ctx.fillStyle=rgba(on?'#5fd38d':'#7d8590',on?.9:.5);ctx.fillRect(sx+4,y-6,5,3)}
  ctx.fillStyle=rgba('#ffcf33',on&&!RM&&Math.sin(T*7+x)>0?.95:.35);circ(x+hw-5,y+3,2);ctx.fill();
  if(arm!=null){ctx.strokeStyle='#c9ced6';ctx.lineWidth=2.5;ctx.lineCap='round';const a=-PI/2+arm*.9,ax=x+hw-5;ctx.beginPath();ctx.moveTo(ax,y-4);ctx.lineTo(ax+Math.cos(a)*12,y-4+Math.sin(a)*12);ctx.stroke();ctx.fillStyle='#e84d3a';circ(ax+Math.cos(a)*12,y-4+Math.sin(a)*12,2.6);ctx.fill();ctx.lineCap='butt'}
- txt(lab,x,y+17,7.5,C.uidim,800,'center',2);LOBS.push({x:x-hw-3,y:y-12,w:2*hw+6,h:34})}
+ txt(lab,x,y+18,10,C.ui,800,'center',2.5);LOBS.push({x:x-hw-3,y:y-12,w:2*hw+6,h:34})}
 function drawDesks(){const au=AUTO();
  if(au&&CRm.mag.built()){const p=POSTS.strang;desk(p.x,p.y,t_('KRANPULT'),G.crane==='mag'||CRm.mag.state!=='idle',G.crane==='mag'?1:null)}
  for(const r in POSTS){const p=postOf(r);if(!(lv(HIRE[r].id)||au&&r!=='rj')||!stOn(r==='rj'?'rj':r)||!inView(p.x,p.y,80))continue;const at=helpers.filter(h=>h.r===r&&!h.agv&&h.state==='post'&&!inCab(h));
@@ -5544,7 +5559,7 @@ function draw(){
  if(G.chFx>0&&!RM){ctx.globalAlpha=clamp(G.chFx,0,1)*.4;ctx.strokeStyle=C.hazard;ctx.lineWidth=12;ctx.strokeRect(6,6,cssW-12,cssH-12);ctx.globalAlpha=1}
  futReveal();/* era 7 → 8: the future look's light sweep, once per save (5e) */
  if(false){ctx.fillStyle='rgba(255,255,255,.08)';circ(J.ox,J.oy,JR);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=2;ctx.stroke();const dx=J.x-J.ox,dy=J.y-J.oy,m=hyp(dx,dy),k=m>JR?JR/m:1;ctx.fillStyle=G.crane?'rgba(224,176,32,.9)':'rgba(245,197,24,.85)';circ(J.ox+dx*k,J.oy+dy*k,22);ctx.fill()}
- else if(!S.moved&&!END.on){const a=.6+.4*Math.sin(T*4);ctx.globalAlpha=a;txt(t_('Trykk for å gå · sveip for å se deg rundt'),cssW/2,cssH-80,15,C.ui,800,'center',4);ctx.globalAlpha=1}}
+ else if(!S.moved&&!END.on&&!G.modal&&!(tOn>0)){const a=.6+.4*Math.sin(T*4);ctx.globalAlpha=a;txt(t_('Trykk for å gå · sveip for å se deg rundt'),cssW/2,cssH-132/* above the Orders button */,15,C.ui,800,'center',4);ctx.globalAlpha=1}}
 /* goal arrow: above pads and their labels, or at the screen edge pointing the way */
 /* where am I: when the player is off screen (after a swipe, or while steering a crane), a small bubble with his
    picture sits at the screen edge and points to him; tap it to bring the camera back */
@@ -8210,7 +8225,7 @@ function futDesk(x,y,lab,on,arm,n){if(!inView(x,y,80))return true;const hw=max(1
  for(let i=0;i<ns;i++){const sx=x+(i-(ns-1)/2)*SEAT;g.fillStyle=rgba(FPAL.c,.18+.3*gl);g.beginPath();g.moveTo(sx-9,y-6);g.lineTo(sx+7,y-6);g.lineTo(sx+9,y-17);g.lineTo(sx-7,y-17);g.closePath();g.fill();
   g.strokeStyle=rgba(FPAL.c,.5+.4*gl);g.lineWidth=.8;g.stroke();g.fillStyle=rgba('#ffffff',.5*gl);for(let k=0;k<3;k++)g.fillRect(sx-5+k*.6,y-14+k*3,8-k*2,.8);g.fillStyle=rgba(on?FPAL.g:'#9aa7b3',.8);g.fillRect(sx+3,y-15,3,2)}
  if(arm!=null){g.strokeStyle='#9fb0bf';g.lineWidth=2.5;g.lineCap='round';const a=-PI/2+arm*.9,ax=x+hw-5;g.beginPath();g.moveTo(ax,y-4);g.lineTo(ax+Math.cos(a)*12,y-4+Math.sin(a)*12);g.stroke();g.fillStyle=FPAL.c;circ(ax+Math.cos(a)*12,y-4+Math.sin(a)*12,2.6);g.fill();g.lineCap='butt'}
- txt(lab,x,y+17,7.5,C.uidim,800,'center',2);LOBS.push({x:x-hw-3,y:y-12,w:2*hw+6,h:34});return true}
+ txt(lab,x,y+18,10,C.ui,800,'center',2.5);LOBS.push({x:x-hw-3,y:y-12,w:2*hw+6,h:34});return true}
 /* the control room: a glass room with a holographic plant mimic floating along its north wall */
 function futCR(){const b=CRB;if(!inView((b.x0+b.x1)/2,(b.y0+b.y1)/2,200))return true;
  g.fillStyle='rgba(225,240,248,.55)';rr(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0,12);g.fill();
@@ -9863,7 +9878,7 @@ function infoFor(h){if(!h)return null;const sn=x=>t_(SUPN[x]);
  case'carry':{const o=[],c={};let tt=0;for(const it of P.stack){if(c[it.k]==null){c[it.k]=0;o.push(it.k)}c[it.k]++;tt+=it.t||0}
   const nm=k=>{const s=KNAME[k]?t_(KNAME[k]):k;return s.charAt(0).toUpperCase()+s.slice(1)};
   return{t:t_('Du bærer {0} av {1}',P.stack.length,capCarry()),d:o.map(k=>c[k]+' × '+nm(k)+(IX.kind[k]?': '+ixs(IX.kind[k]):'')).join('\n\n'),n:tt>0?t_('{0} t til sammen',tf(tt)):''}}
- case'boss':{/* (19.12, Ørjan) two of the four bosses have names */const nm=['Breen','Tustervatn'][+String(h.key).split(':')[1]];return{t:nm?t_('Sjef')+' '+nm:t_('Sjef'),d:t_('Sjefene går runden i verket med skriveplata. De gjør ingen jobb selv, men følger med på at alt går som det skal.')}}
+ case'boss':{return{t:t_('Sjef'),d:t_('Sjefene går runden i verket med skriveplata. De gjør ingen jobb selv, men følger med på at alt går som det skal.')}}
  case'helper':{const r=h.h.r,hi=HIRE[r];if(AUTO()&&IX.op[r])return{t:hName(hi),d:ixs(IX.op[r]),n:t_('Operatører {0} av {1}',lv(hi.id),hi.costs.length)};return{t:hName(hi),d:ixs(IX.hire[r])+' '+ixs(IX.hire.all),n:t_('Hjelpere {0} av {1}',lv(hi.id),hi.costs.length)}}
  case'agv':{const r=h.h.r,[ti,tx]=ix4(IX.misc.agv);return{t:ti,d:tx,n:t_('{0} vogner ved {1}',nAGV(r),t_(PR[AGVK[r]].n))+' · '+t_('last {0} stk',hcap())}}
  case'mb':{const u=h.u,M=MBU[u],[,tx]=ix4(IX.misc.mb),[,tr]=ix4(IX.misc.mbre);return{t:mbName(u)+' · '+M.yr,d:tx+(mbFuture(u)?' '+tr:''),n:t_('LAGT NED')+' · '+t_('vedlikehold {0}',kr(M.up*DEF(),'/min'))}}
@@ -10310,7 +10325,7 @@ const BHtop=()=>[RJX-46,RJY+BH.d/2-BH.h*OK-30],BHdoor=()=>[RJX+BH.w/2-26,RJY+BH.
  for(const xx of[-29,-10,9,26]){g.fillStyle='#2e2219';g.fillRect(x+xx,y-20,3,30)}/* cross battens */
  g.fillStyle='#5a4a3a';g.fillRect(x-36,y-14,8,4);g.fillStyle='#8a8f94';SK.circ(g,x-34,y-12,3);g.fill()/* inlet pipe */}}
 {const DC0=drawCowpers;drawCowpers=function(){if(!GB())return DC0();const lvC=lv('cowper'),n=lvC?min(4,1+floor(lvC/5)):0,on=rjRun()>0;
- if(!n){for(let i=0;i<22;i++){g.fillStyle=i%2?'#a89268':'#8f7a52';SK.circ(g,-300+hsh(i)*60-30,214+hsh(i*3)*24,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('kaldbl',t_('KALDBLÅST'),-268,254,8.5,C.uidim)}
+ if(!n){for(let i=0;i<22;i++){g.fillStyle=i%2?'#a89268':'#8f7a52';SK.circ(g,-300+hsh(i)*60-30,214+hsh(i*3)*24,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('kaldbl',t_('KALDBLÅST'),-268,254,10,C.uidim)}
  for(let i=0;i<4;i++){const x=-470+i*70;if(i<n)SK2.cowper(g,x,240,T,0,on)}}}
 /* the ironworks plot as a whole in era 0: no dust catcher, no gas mains, no glowing runners, no pig-casting machine */
 {const RJ0=drawRJ;drawRJ=function(){if(!GB())return RJ0();if(rjGone()||!inView(-368,570,560))return;const cl=rjClosed(),run=rjRun();
@@ -10333,7 +10348,7 @@ const BHtop=()=>[RJX-46,RJY+BH.d/2-BH.h*OK-30],BHdoor=()=>[RJX+BH.w/2-26,RJY+BH.
 
 /* the soda works: white soda ash instead of black coke */
 drawCoke=function(){const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,u=rjSupCap('koks')>0?clamp(rate('s:koks')/(rjSupCap('koks')*60),0,1):0;
- if(!n){for(let i=0;i<26;i++){g.fillStyle=i%2?'#e9e6dc':'#cfcabd';SK.circ(g,-660+hsh(i)*90,170+hsh(i*3)*44,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('koks',t_('KOKS KJØPES INN'),-616,232,8.5,C.uidim)}
+ if(!n){for(let i=0;i<26;i++){g.fillStyle=i%2?'#e9e6dc':'#cfcabd';SK.circ(g,-660+hsh(i)*90,170+hsh(i*3)*44,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('koks',t_('KOKS KJØPES INN'),-616,232,10,C.uidim)}
  if(G0()){/* 1885: soda ash comes in casks and is kept in a wooden shed; a man wheels it to the mixing room (no belts yet) */
   for(let i=0;i<3;i++){if(i>=n)continue;const x=-690+i*52,y=214;SK.shadow(g,x+3,y+14,26,9,.3);g.fillStyle='#6a5238';SK.rr(g,x-24,y-22,48,40,2);g.fill();g.fillStyle='#4f5660';g.fillRect(x-26,y-30,52,14);
    g.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<5;k++)g.fillRect(x-24+k*10,y-16,.8,34);for(let k=0;k<3;k++){g.fillStyle='#8a6a48';SK.circ(g,x-14+k*14,y+4,6);g.fill();g.fillStyle='#e9e6dc';SK.circ(g,x-14+k*14,y+4,4);g.fill()}}
@@ -10749,10 +10764,10 @@ const ERATXT={0:{en:{'Torpedovogner':'Batch barrows','Større torpedovogn':'Bigg
    salg1:['Despatch: the horse wagon buys everything you bring. Money from your hands is stacked next to it.']},
   misc:{torp:['Batch barrows','Wooden barrows that take the batch on planks from the mixing room to the furnace.'],hmL:['Batch box','The barrows tip into this box. It is pushed to the furnace and the batch is shovelled into the pots.'],desk:['Bench','Hands who are not needed wait here, and go back to work when there is something to carry.']}}}};
 let eraTxt=-1;const eraTxtOld=[];
-function eraTexts(){const e=era();/* glass hook (e) */if(e===eraTxt)return;eraTxt=e;while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=v}const D=ERATXT[e];if(!D)return;
- const set=(o,k,v)=>{if(o&&o[k]!==undefined){eraTxtOld.push([o,k,o[k]]);o[k]=v}};
- for(const k in D.en)set(EN,k,D.en[k]);
- for(const gr in D.ix)for(const k in D.ix[gr]){const o=IX[gr]&&IX[gr][k],v=D.ix[gr][k];if(!o)continue;if(v.length>1){set(o,2,v[0]);set(o,3,v[1])}else set(o,1,v[0])}}
+function eraTexts(){const e=era();/* glass hook (e) */if(e===eraTxt)return;eraTxt=e;while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=v}const set=(o,k,v)=>{if(o&&o[k]!==undefined){eraTxtOld.push([o,k,o[k]]);o[k]=v}};
+ /* ERATXT[99] (5zc) holds the words for every era after 1991 */
+ for(const D of e>7?[ERATXT[99],ERATXT[e]]:[ERATXT[e]]){if(!D)continue;for(const k in D.en)set(EN,k,D.en[k]);
+ for(const gr in D.ix)for(const k in D.ix[gr]){const o=IX[gr]&&IX[gr][k],v=D.ix[gr][k];if(!o)continue;if(v.length>1){set(o,2,v[0]);set(o,3,v[1])}else set(o,1,v[0])}}}
 {const HD0=hud;hud=function(...a){eraTexts();return HD0(...a)}}
 /* glass hook (b): no eraTexts() call here – later files still set base words, and a call now would put the old ones back when the era ends */
 /* the people are hands, not helpers, in every era */
@@ -10817,6 +10832,8 @@ function buildIcon(q){q.strokeStyle='#2f5f94';q.lineWidth=2;q.lineJoin='round';q
  const h=C.hazard;C.hazard=TEAL;try{IC0(d,x,y)}finally{C.hazard=h}}}
 drawRowLab=function(L,lx,ly,urg,maks){ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly+2,L.w,L.h,4);ctx.fill();ctx.fillStyle=urg?'#f8ddd4':maks?'rgba(226,232,220,.88)':'#f8f3e4';rr(lx,ly,L.w,L.h,4);ctx.fill();ctx.strokeStyle=urg?'#b8402c':'rgba(31,50,54,.28)';ctx.lineWidth=urg?1.5:.8;rr(lx+.5,ly+.5,L.w-1,L.h-1,4);ctx.stroke();
  let y=ly+3.5+(L.fs+1)/2;for(const t of L.lines){txt(t,lx+L.w/2,y,L.fs,maks?INKD:INK,800);y+=L.fs+1}txt(L.sub,lx+L.w/2,y-(L.fs+1)/2+L.sf/2+1.5,L.sf,maks?'#2b7d55':urg?'#9c3322':INKD,maks?800:600)};
+/* the price as large as the tile holds, about 9.5 px on the screen at the usual zoom */
+const pfit=(t,f,w)=>{ctx.font=`800 ${f}px ${FONT}`;const m=ctx.measureText(t).width;return m>w?f*w/m:f};
 drawUpPads=function(){layoutPads();for(const d of PADS){const maks=padMaks(d);if(!maks&&!vis(d)||!inView(d.x,d.y,90))continue;const pres=d.kind==='prestige',bld=d.kind==='build',row=d.kind==='up'||d.kind==='hire',L=padLab(d);
  if(maks){ctx.save();ctx.translate(d.x,d.y);glassMax(ctx,16);ctx.restore();LOBS.push({x:d.x-16,y:d.y-16,w:32,h:32});LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:1,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,false,true)});continue}
  const c=cost(d),paid=S.paid[paidKey(d)]||0,pr=pres?0:paid/max(1,c),lockR=d.kind==='restart'&&!restartOK(d.u),aff=pres?presGain()>0:lockR?false:S.money+paid>=c,urg=padUrgent(d),s=bld?34:row?24:30;
@@ -10826,7 +10843,7 @@ drawUpPads=function(){layoutPads();for(const d of PADS){const maks=padMaks(d);if
  if(d.lock&&aff){ctx.globalAlpha=RM?1:.8+.2*Math.sin(T*6);txt(t_('NESTE'),0,row?-7:-8,row?10:11,'#2b7d55',800);ctx.globalAlpha=1}
  else if(row){ctx.save();ctx.translate(0,-7);ctx.scale(.8,.8);icon(d,0,0);ctx.restore()}else icon(d,0,-8);
  const ct=lockR?t_('LÅST'):kr(Math.ceil(c-paid)),cl=ct.length-(NO_()?3:0);
- txt(pres?(aff?t_('KLAR'):'—'):ct,0,row?12:16,row?(cl>5?8.5:10):(cl>6?10:12),aff&&pr<.3?AMBR:INK,800);ctx.restore();
+ txt(pres?(aff?t_('KLAR'):'—'):ct,0,row?12:16,pfit(ct,row?clamp(9.5/zoom,10,13.5):clamp(10.5/zoom,12,16),2*s-5),aff&&pr<.3?AMBR:INK,800);ctx.restore();
  LOBS.push({x:d.x-s,y:d.y-s,w:2*s,h:2*s});
  if(row)LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,urg,false)});
  else LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:d.x,f:(lx,ly)=>{ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly+2,L.w,28,5);ctx.fill();ctx.fillStyle=bld?'#e6f0f8':'#f8f3e4';rr(lx,ly,L.w,28,5);ctx.fill();ctx.strokeStyle='rgba(31,50,54,.28)';ctx.lineWidth=.8;rr(lx+.5,ly+.5,L.w-1,27,5);ctx.stroke();txt(L.nm,lx+L.w/2,ly+9,11,INK,800);txt(L.sub,lx+L.w/2,ly+21,9,bld?'#2f5f94':INKD,600)}})}};
@@ -10886,6 +10903,7 @@ const OA={
   {n:'Standard order',dur:300,m:[.8,1.05],p:.26,st:1},
   {n:'Large order',dur:480,m:[1.2,1.45],p:.36,st:2}],
  ttl:[200,360],      /* an open order is replaced by a new one after this many seconds of play */
+ floor:[15,45,120],   /* the least extra pay, in seconds of the works' whole income */
  refill:20,          /* the place of a taken order is filled again after this many seconds */
  start:.35,          /* before any sale is measured: tonnes a minute per tonne of furnace size */
  stand:1.2,again:120,/* standing still at despatch with empty hands opens the book: after s seconds, at most every s seconds */
@@ -10925,12 +10943,12 @@ function obUnit(k){const p=['scoil','lsteel','feni'].indexOf(k)>=0?neVal(k,1):se
 function obMake(i){const z=OA.sizes[i],r=obRates(),ks=Object.keys(r),oth=S.ob.o.filter((q,j)=>j!==i&&q.k),used=oth.map(q=>q.b).concat(S.ct&&S.ct.b||[]);
  /* a product no other open order asks for, if the works makes more than one */
  const free=ks.filter(k=>!oth.some(q=>q.k===k)),k=ctPick(free.length?free:ks),n=ctRound(r[k]*z.dur*rnd(z.m[0],z.m[1]));
- return{k,b:obBuyer(k,used),n,dur:z.dur,cash:max(1,Math.round(n*obUnit(k)*z.p)),st:z.st,ttl:rnd(OA.ttl[0],OA.ttl[1])}}
+ return{k,b:obBuyer(k,used),n,dur:z.dur,cash:max(1,Math.round(n*obUnit(k)*z.p),Math.round((+S.rate||0)*OA.floor[i]))/* a works that sells many things: never less than a few seconds of its income */,st:z.st,ttl:rnd(OA.ttl[0],OA.ttl[1])}}
 const obOpenN=()=>S.ob.o.filter(q=>q.k).length;
 function obTake(i){const o=S.ob.o[i];if(!o||!o.k||S.ct)return false;S.ob.o[i]={ttl:OA.refill};if(CT.offer){CT.offer=null;if(CT.card==='offer')CT.card=null}
  S.ct={kind:'std',k:o.k,b:o.b,n:o.n,got:0,dur:o.dur,left:o.dur,cash:o.cash,st:o.st};S.st.ctN=(S.st.ctN||0)+1;sfx('buy');buzz(10);
  toast(obBuyerName(o.b)+': '+fmt(o.n)+' t of '+t_(PR[o.k].n).toLowerCase()+'. Sell as usual, it counts by itself');ctUI(1);obUI(1);try{save()}catch(e){}return true}
-function obDrop(){if(!S.ct)return false;S.ct=null;ctNextGap();obUI(1);try{save()}catch(e){}return true}
+function obDrop(){if(!S.ct)return false;const bk=S.ct.st;S.ct=null;bk?ctBookGap():ctNextGap();obUI(1);try{save()}catch(e){}return true}
 
 /* ===== order book: every frame ===== */
 {const C0=ctTick;ctTick=function(dt){if(OB.S!==S)obLoad();C0(dt);if(OB.S!==S)obLoad();oaTick(dt)}}
@@ -11043,9 +11061,9 @@ function oaDial(){const gx=GAUGE.x,gy=GAUGE.y,x=gx+OD.x,y=gy+OD.y-2,r=OD.r,[p,f,
  {const a=A(lerp(OD.a[p],OD.a[p+1],clamp(f,.02,.98))),c=Math.cos(a),s=Math.sin(a);ctx.strokeStyle=INK;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x+c*(r-6),y+s*(r-6));ctx.lineTo(x+c*(r+6),y+s*(r+6));ctx.stroke()}
  const tx=gx+3;txt(word,tx,gy-20,12.5,INK,800,'left');txt(Math.round(gT(F.temp)/5)*5+' °C',tx,gy-6,10.5,F.state==='ready'?'#b8660c':INKD,800,'left');
  /* pot wear and cullet share */
- const q=S.pw;txt(q.c?'Pot cracked':'Pot wear',tx,gy+8,8.5,q.c?'#b8402c':INKD,800,'left');oaBar(tx,gy+13,52,q.c?1:q.w,q.c?'#b8402c':oaCol(q.w));
+ const q=S.pw;txt(q.c?'Pot cracked':'Pot wear',tx,gy+8,9.5,q.c?'#b8402c':INKD,800,'left');oaBar(tx,gy+13,52,q.c?1:q.w,q.c?'#b8402c':oaCol(q.w));
  oaCullRow(tx,gy+27,52)}
-function oaCullRow(tx,y,w){const m=oaCullMax(),v=oaCullet();txt('Cullet '+Math.round(v*100)+' %',tx,y,8.5,INKD,800,'left');oaBar(tx,y+5,w,clamp(v/max(.01,m),0,1),'#3aa097')}
+function oaCullRow(tx,y,w){const m=oaCullMax(),v=oaCullet();txt('Cullet '+Math.round(v*100)+' %',tx,y,9.5,INKD,800,'left');oaBar(tx,y+5,w,clamp(v/max(.01,m),0,1),'#3aa097')}
 let oaGauge0=drawGauge;/* the plain furnace card: 5zh_words.js puts its own here */
 {drawGauge=function(){const on=inView(GAUGE.x,GAUGE.y,90);
   if(oaPots()&&!FUT()){if(on)oaDial();oaPotTag();return}
@@ -11139,6 +11157,11 @@ const mix3=q=>`${Math.round(lerp(255,226,q))},${Math.round(lerp(196,214,q))},${M
    Long axis west–east inside the engine's furnace block (x 688–914, y 416–786): the dog-house (filling hole) at the west end, the tank with
    three ports on each long side, a chamber of chequer brick north and south of it, the rounded working end to the east. The crown is cut
    away so the glass, the floating batch and the flame can be seen. All coordinates are relative to the furnace's middle. */
+/* soot and batch dust on the brick furnaces, from the engine's dirt layer (5k): boxes [x,y,w,h] in the drawing's own coordinates,
+   with the openings (holes [x0,y0,x1,y1]) cut out so glass, flames and arches stay clear */
+function glDirt(k,boxes,holes){if(!DIRT_W||!DIRT_ON||!DB.on||FUT())return;const g=ctx;for(let i=0;i<boxes.length;i++){const[x,y,w,h]=boxes[i];g.save();g.beginPath();g.rect(x,y,w,h);
+ for(const[a,b,c,d]of holes||[]){const x0=max(a,x),y0=max(b,y),x1=min(c,x+w),y1=min(d,y+h);if(x1>x0&&y1>y0)g.rect(x0,y0,x1-x0,y1-y0)}g.clip('evenodd');
+ try{dbObj(g,x,y,w,h,0,dbCl('gl'+k+i,'#8a4b34'),'b',{up:1})}catch(e){}g.restore()}}
 const TB1={x0:-104,x1:44,y0:-62,y1:58,h:26,rise:26,port:[-74,-34,6],cut:[-88,-50,30,20],wx:52,wr:56,wh:36,gy:176};
 function tbTank1Art(q,cold){const G=TB1,C=TBC[cold?1:0],gy=G.gy-(cold?40:0),H=G.h*OK,cw=G.x1-G.x0;
  q.fillStyle='rgba(0,0,0,.34)';SK.rr(q,G.x0-12,-gy-20,cw+42,2*gy+34,12);q.fill();SK.circ(q,G.wx+5,8,G.wr+8);q.fill();
@@ -11177,7 +11200,7 @@ function tbTank1Art(q,cold){const G=TB1,C=TBC[cold?1:0],gy=G.gy-(cold?40:0),H=G.
 const TB1H=[-.62,-.22,.18,.58,.98,1.38,1.78];
 function tbHole1(i){const G=TB1,a=TB1H[i];return[G.wx+Math.cos(a)*(G.wr-.5),Math.sin(a)*(G.wr-.5)-G.wh*.42*OK]}
 function tbTank1(g,cx,cy,t,o){const G=TB1,k=clamp(o.heat==null?.6:o.heat,0,1),fire=o.fire!==false;const c=vCache('tbT1',-130,-275,290,465,q=>tbTank1Art(q,false));
- g.drawImage(c,cx+c.x0,cy+c.y0,c.w,c.h);g.save();g.translate(cx,cy);const[a,b,e,d]=G.cut,fl=tbFlame(t);
+ g.drawImage(c,cx+c.x0,cy+c.y0,c.w,c.h);g.save();g.translate(cx,cy);if(g===ctx)glDirt('t1',[[-92,-G.gy-22,126,78],[G.x0,G.y0-20,G.x1-G.x0+8,G.y1-G.y0+20],[-92,G.gy-78,126,78]],[[G.cut[0]-6,G.cut[1]-9,G.cut[2]+10,G.cut[3]+8],[-90,G.gy-32,34,G.gy]]);const[a,b,e,d]=G.cut,fl=tbFlame(t);
  /* inside: the far wall with its three ports, the bath, the flame across it */
  g.save();g.beginPath();g.rect(a,b,e-a,d-b);g.clip();g.fillStyle=mix('#5a2412','#c4541c',k);g.fillRect(a,b,e-a,16);tbCourse(g,a,b,e-a,16,5,.3);
  for(const x of G.port){tbArch(g,x,b+15,8,13);g.fillStyle=fire&&fl.d>0?`rgba(255,240,190,${(.5+.5*fl.k).toFixed(2)})`:'#6a2a14';g.fill()}
@@ -11271,7 +11294,7 @@ function tbMachine(g,x,y,rot,glass){const G=TB2,R=G.mr;
  SK2.cap(g,x,y-55*OK,8,'#a8792f');g.fillStyle='rgba(255,240,200,.4)';SK.circ(g,x-2,y-56*OK-1,2.4);g.fill()}
 let tbRot=0,tbRotT=0;
 function tbTank2(g,cx,cy,t,o){const G=TB2,k=clamp(o.hot==null?.6:o.hot,0,1),c=vCache('tbT2',-100,-270,200,365,q=>tbTank2Art(q,false)),work=F.state==='tapping';
- g.drawImage(c,cx+c.x0,cy+c.y0,c.w,c.h);g.save();g.translate(cx,cy);const[a,b,e,d]=G.cut,fire=k>0&&!F.stop,fl=tbFlame(t),mx=(a+e)/2;
+ g.drawImage(c,cx+c.x0,cy+c.y0,c.w,c.h);g.save();g.translate(cx,cy);if(g===ctx)glDirt('t2',[[G.x0-6,G.y0-90,96,80],[G.x0,G.y0-10,G.x1-G.x0,G.y1-G.y0+10]],[[G.cut[0]-5,G.cut[1]-8,G.cut[2]+9,G.cut[3]+7],[G.x0+6,G.y1-24,G.x1-6,G.y1]]);const[a,b,e,d]=G.cut,fire=k>0&&!F.stop,fl=tbFlame(t),mx=(a+e)/2;
  g.save();g.beginPath();g.rect(a,b,e-a,d-b);g.clip();g.fillStyle=mix('#5a2412','#c4541c',k);g.fillRect(a,b,e-a,18);tbCourse(g,a,b,e-a,18,5,.3);
  for(const s of[-1,1]){tbArch(g,mx+s*15,b+17,9,15);g.fillStyle=fire&&fl.d===s?`rgba(255,240,190,${(.5+.5*fl.k).toFixed(2)})`:'#6a2a14';g.fill()}
  tbBath(g,a,b+18,e,d,{k:.35+.65*k,s:F.solid/max(1,fcap())+.2});
@@ -11285,8 +11308,7 @@ function tbTank2(g,cx,cy,t,o){const G=TB2,k=clamp(o.hot==null?.6:o.hot,0,1),c=vC
   g.fillStyle='#7e4630';g.beginPath();g.moveTo(px-r-6,py-15);g.lineTo(px-6,py-17);g.lineTo(px-10,py+7);g.lineTo(px-r-6,py+9);g.closePath();g.fill();g.strokeStyle='rgba(44,20,12,.5)';g.lineWidth=1;g.stroke();/* the spout's cover brick */
   tbGlow(g,px,py,40,.3*q)}
  g.restore();
- if(F.stop)return;
- const dt=clamp(t-tbRotT,0,.1);tbRotT=t;if(!RM)tbRot=(tbRot+dt*(work?1.25:F.state==='ready'?.35:.18))%TAU;
+ const dt=clamp(t-tbRotT,0,.1);tbRotT=t;if(!RM&&!F.stop)tbRot=(tbRot+dt*(work?1.25:F.state==='ready'?.35:.18))%TAU;
  /* the chute from the machine to the tray */
  const x=cx+G.m[0],y=cy+G.m[1],bx=cx+190-30;g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+40,y+9,bx-x-42,9);g.fillStyle='#3a3f46';g.fillRect(x+40,y+4,bx-x-40,10);g.fillStyle='#6d757e';g.fillRect(x+40,y+4,bx-x-40,1.6);g.fillRect(x+40,y+12.4,bx-x-40,1.6);
  if(work){const ph=RM?.5:(t*1.2)%1;glassBottle(g,lerp(x+46,bx-4,ph),y+8,.5,.6)}
@@ -11503,6 +11525,7 @@ const TBL={x0:-116,x1:132,y0:-62,y1:62,run:88};
 {const P0=plume;plume=function(x,y,col,amt,h,n,life,wind){if(FUT()||era()>4)return P0(x,y,col,amt,h,n,life,wind);const e=era();
  if(e<3&&x===RJX&&y===RJY-250)return;/* the mixing room makes no smoke */
  if(e<3&&x===-640&&y===120)return;if(e<3&&x===POS.pit.x&&y===POS.pit.y-30)return P0(x-112,y-70,SMK.grey,amt*.35,160,n,life,wind);
+ if(e===0&&x===F.x&&y===F.y-90)return P0(x,y,SMK.black,amt*.6,h,n,life,wind);
  if(tbOn()&&x===F.x&&y===F.y-90)return P0(F.x+(e===1?88:62),F.y-(e===1?262:256),e===1?SMK.black:SMK.grey,amt*.6,h*.62,n,life,wind);
  return P0(x,y,col,amt,h,n,life,wind)}}
 
@@ -11666,6 +11689,7 @@ function mcTank(){const e=era(),G=mcGeo(),C4=mcG(),{x0,x1,y0,y1,n,w0,w1}=G,L=x1-
   /* the bridge wall over the throat */g.fillStyle='#7a4630';g.fillRect(x1+3,cy-12,9,24);g.strokeStyle='#2b140c';g.lineWidth=1;g.strokeRect(x1+3,cy-12,9,24);
   g.strokeStyle=rgba('#ffffff',.2);g.lineWidth=2;g.beginPath();g.arc(w0+20,cy,20+(RM?0:2*Math.sin(t)),-1.2,1.2);g.stroke()}
  vBlit(vCache('mcC|'+e,680,515,200,175,q=>mcCrown(q,G,e)),0,0);
+ glDirt('t'+e,[[x0+2,y0-60,L-4,47],[x0-10,y1+10,L+20,MCNH+38]],[[788,y1,812,y1+MCNH+12]]);
  /* port necks glow on the firing side */
  for(let i=0;i<n;i++){const x=mcPort(G,i),y=G.side<0?y0-19:y1+14;if(G.side>0&&x>786&&x<814&&e<5)continue;g.fillStyle=rgba('#ffb347',.55*G.fa);g.fillRect(x-3,y-4,6,8)}
  mcElec(G,lvE);mcCharger(G,e)
@@ -11780,11 +11804,12 @@ function mcChanBake(q,fut){const Z=MCNX.z,ca=fut?'#e8eef0':era()>=5?'#8fa3ad':'#
 function mcChannels(){if(!inView(1206,533,480))return;const fut=FUT(),Z=MCNX.z,c=mcG(),e=clamp(era(),3,8);
  vBlit(vCache('mcCH|'+e+'|'+(B_('strang')?1:0)+(B_('lf')?1:0)+(era()>=7),860,205,660,650,q=>mcChanBake(q,fut)),0,0);
  const paths=B_('lf')?[[[mcWest(),600],[1114,600]],[[1244,600],[MCNX.j,600]],MCNX.n]:[[[mcWest(),600],[MCNX.j,600]],MCNX.n];if(B_('strang'))paths.push(MCNX.s);
+ const slugs=mcSlugs(),crp=lePhase('chan',slugs.length>0);/* the glass creeps on only while some is on its way */
  g.lineCap='round';g.lineJoin='round';for(const p of paths){g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]-Z):g.moveTo(a[0],a[1]-Z));g.strokeStyle='#4a1a08';g.lineWidth=7;g.stroke();g.strokeStyle=rgba(c[1],.8);g.lineWidth=4.6;g.stroke();
-  if(!RM){g.strokeStyle=rgba(c[2],.7);g.lineWidth=2;g.setLineDash([9,15]);g.lineDashOffset=-T*16;g.stroke();g.setLineDash([])}}
+  if(!RM){g.strokeStyle=rgba(c[2],.7);g.lineWidth=2;g.setLineDash([9,15]);g.lineDashOffset=-crp*16;g.stroke();g.setLineDash([])}}
  /* small burners keep the glass at temperature */
  const fl=RM?.8:.65+.35*Math.sin(T*8);g.fillStyle=rgba('#7fc4ff',.8*fl);for(let x=960;x<1250;x+=36)if(x<1120||x>1240)g.fillRect(x,600-Z-13,2.4,3.4);for(let y=290;y<590;y+=40)g.fillRect(MCNX.j+10.5,y-Z,3.4,2.4);
- for(const[L,q]of mcSlugs()){const f=clamp(L.steel/max(1,L.sm),.2,1);g.strokeStyle=rgba(c[3],.95);g.lineWidth=5.4;g.beginPath();for(let i=0;i<=6;i++){const p=mcAt(q.b,max(0,q.s-i*7*f));i?g.lineTo(p[0],p[1]-Z):g.moveTo(p[0],p[1]-Z)}g.stroke();const p=mcAt(q.b,q.s);glowIn(p[0],p[1]-Z,26,c[2],.75*f);
+ for(const[L,q]of slugs){const f=clamp(L.steel/max(1,L.sm),.2,1);g.strokeStyle=rgba(c[3],.95);g.lineWidth=5.4;g.beginPath();for(let i=0;i<=6;i++){const p=mcAt(q.b,max(0,q.s-i*7*f));i?g.lineTo(p[0],p[1]-Z):g.moveTo(p[0],p[1]-Z)}g.stroke();const p=mcAt(q.b,q.s);glowIn(p[0],p[1]-Z,26,c[2],.75*f);
   const t=tf(L.steel)+' t';ctx.font=`800 10px ${FONT}`;const w=ctx.measureText(t).width+8;LBL.push({k:'L'+L.i,x:p[0]-w/2,y:p[1]-Z-34,w,h:15,pr:0,f:(lx,ly)=>txt(t,lx+w/2,ly+8,10,C.moltenhi,800,'center',3)})}
  g.lineCap='butt';g.lineJoin='miter'}
 {const X0=drawLadle;drawLadle=function(L){if(mcAll())return;return X0(L)}}
@@ -11936,7 +11961,7 @@ const mcWave=(s,on)=>on?.55+(RM?0:.12*Math.sin(T*.9+s*1.7)+.05*Math.sin(T*4.1+s)
   else{mcDial(sx-5,y-6.6,3.7,mcWave(i+x,on));mcDial(sx+4,y-6.6,3.7,mcWave(i*2+x+1,on));/* lever */const a=-PI/2+(on&&!RM?.35*Math.sin(T*.8+i*2):.3);SK.line(g,sx+9,y+1,sx+9+Math.cos(a)*7,y+1+Math.sin(a)*7,'#d9dfe0',1.6);g.fillStyle='#b8402c';SK.circ(g,sx+9+Math.cos(a)*7,y+1+Math.sin(a)*7,1.7);g.fill();/* hand wheel */g.strokeStyle='#d8b34a';g.lineWidth=1.3;SK.circ(g,sx-1,y+5,3.2);g.stroke();SK.line(g,sx-4,y+5,sx+2,y+5,'#d8b34a',1)}}
  g.fillStyle=rgba('#ffcf33',on?.95:.3);SK.circ(g,x+hw-4,y+8,1.8);g.fill();
  if(arm!=null){const a=-PI/2+arm*.9,ax=x+hw-4;SK.line(g,ax,y-2,ax+Math.cos(a)*12,y-2+Math.sin(a)*12,'#e6ebec',2.4);g.fillStyle='#e84d3a';SK.circ(g,ax+Math.cos(a)*12,y-2+Math.sin(a)*12,2.6);g.fill()}
- txt(lab,x,y+19,7.5,C.uidim,800,'center',2);LOBS.push({x:x-hw-3,y:y-18,w:2*hw+6,h:42})}}
+ txt(lab,x,y+20,10,C.ui,800,'center',2.5);LOBS.push({x:x-hw-3,y:y-18,w:2*hw+6,h:42})}}
 {const X0=drawCR;drawCR=function(){if(!AUTO())return;if(!mcOld())return X0();const b=CRB,w=b.x1-b.x0,h=b.y1-b.y0,scr=era()>=6;if(!inView((b.x0+b.x1)/2,(b.y0+b.y1)/2,200))return;
  vBlit(vCache('mcCR|'+era(),b.x0-8,b.y0-8,w+16,h+16,q=>{q.fillStyle=scr?'#c9cfc9':'#7b6242';SK.rr(q,b.x0,b.y0,w,h,6);q.fill();q.save();SK.rr(q,b.x0,b.y0,w,h,6);q.clip();if(scr){q.strokeStyle='rgba(60,70,70,.18)';for(let x=b.x0;x<b.x1;x+=20){q.beginPath();q.moveTo(x,b.y0);q.lineTo(x,b.y1);q.stroke()}for(let y=b.y0;y<b.y1;y+=20){q.beginPath();q.moveTo(b.x0,y);q.lineTo(b.x1,y);q.stroke()}}else for(let y=b.y0,j=0;y<b.y1;y+=9,j++){q.fillStyle=j%2?'rgba(255,220,160,.08)':'rgba(40,20,5,.14)';q.fillRect(b.x0,y,w,8.2);q.fillStyle='rgba(40,20,5,.4)';q.fillRect(b.x0+hsh(j)*w,y,1.2,8.2)}q.restore();
   q.strokeStyle=scr?'#6d7b80':'#4a3a26';q.lineWidth=4;SK.rr(q,b.x0,b.y0,w,h,6);q.stroke();
@@ -12287,7 +12312,7 @@ drawKob=function(){if(!B_('kob')||!inView(POS.kob.x,POS.kob.y,200))return;const 
  /* finished units on a rack */ldRack(g,3394,926,38,34,2+min(4,floor(rate('o:kob')*2)),'plate');ldRack(g,3394,984,38,34,2+min(4,nodeQ('kob')),'sheet')};
 /* the display glass line: hot glass runs over both sides of a trough, meets under it and falls as one very thin sheet */
 drawEndless=function(){if(!lv('endless')||!B_('strang'))return;const E=ELG,y=E.y,on=EL.outE>.02||EL.buf>.05,feed=CAST.flow&&elDiv()<.6,mv=EL.v>.02,P=ldPal(),P_=elPts();if(!inView((1652+E.end)/2,(SY(nStr()-1)+y)/2,(E.end-1652)/2+80))return;
- const pth=()=>{g.beginPath();P_.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineTo(E.loop0,y)};g.lineJoin='round';pth();g.strokeStyle=P.bd;g.lineWidth=15;g.stroke();pth();g.strokeStyle=P.br;g.lineWidth=12;g.stroke();pth();g.strokeStyle=feed?ldC(.82):'#5a4636';g.lineWidth=4;g.setLineDash([10,6]);g.lineDashOffset=RM?0:-T*14;g.stroke();g.setLineDash([]);
+ const pth=()=>{g.beginPath();P_.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineTo(E.loop0,y)};g.lineJoin='round';pth();g.strokeStyle=P.bd;g.lineWidth=15;g.stroke();pth();g.strokeStyle=P.br;g.lineWidth=12;g.stroke();pth();g.strokeStyle=feed?ldC(.82):'#5a4636';g.lineWidth=4;g.setLineDash([10,6]);g.lineDashOffset=RM?0:-14*lePhase('ufeed',feed);g.stroke();g.setLineDash([]);
  SK.shadow(g,(E.loop0+E.end)/2,y+40,(E.end-E.loop0)/2,16,.18);
  /* holding vessel: the level follows the store of hot glass */const lk=clamp(EL.buf/max(.01,bufCap()),0,1),lx=(E.loop0+E.loop1)/2;SK.box(g,E.loop0,y-34,E.loop1-E.loop0,68,P.b,P.e,8);g.fillStyle='#2a1a12';circ(lx,y,24);g.fill();g.fillStyle=ldC(on||feed?.86:.3);circ(lx,y,10+13*lk);g.fill();g.fillStyle=P.d;g.fillRect(E.loop1-7,y-26,4,52);g.fillStyle=lk>.85?C.danger:P.a;g.fillRect(E.loop1-7,y+26-52*lk,4,52*lk);
  /* stirrers in a bright metal pipe */SK.box(g,E.loop1,y-9,E.st0-E.loop1-4,18,'#d8dde0','#7a858c',4);g.fillStyle=on?ldC(.8):'#8a7a68';g.fillRect(E.loop1+2,y-3,E.st0-E.loop1-8,6);for(let i=0;i<2;i++){const x=E.heat0+18+i*38,a=RM?.4:T*(on?1.6:0)+i;SK.box(g,x-15,y-22,30,44,P.b,P.e,5);g.fillStyle=on?ldC(.82):'#5a4636';circ(x,y,11);g.fill();g.lineCap='round';for(let q=0;q<2;q++){const b=a+q*PI/2;SK.line(g,x-Math.cos(b)*8.5,y-Math.sin(b)*8.5,x+Math.cos(b)*8.5,y+Math.sin(b)*8.5,'#eef1f2',3)}g.lineCap='butt'}
@@ -12334,7 +12359,7 @@ crnBeamMag=function(c,st,x,my){const P=ldPal(),on=c.pay&&c.pay.length,suck=ldFlo
 emSparks=function(){};
 /* the glass lines leave no scale, water or cuttings on the floor */
 {const DS0=dbSites,no=['cut','spray','cbed','desc','mill','kb','tc','stel'];dbSites=function(){return DS0().filter(s=>!no.includes(s.id))}}
-for(let i=PUD.length-1;i>=0;i--)if([2990,3070,1560,1650].includes(PUD[i][0]))PUD.splice(i,1);
+for(let i=PUD.length-1;i>=0;i--)if([2990,3070,1560,1650,760,2560].includes(PUD[i].x))PUD.splice(i,1);
 Object.assign(PCOL,{billet:'#9fd8c4',rebar:'#a9cfe0',tcore:'#7fb2ea',coil:'#f1f6f6',mesh:'#dbe8ea',bent:'#c4dbe6',ebar:'#d8f4fa',cage:'#8fd6e6'});
 {const up=(c,s)=>{c.lineWidth=2.2;c.beginPath();c.moveTo(-9,s);c.lineTo(9,s);c.moveTo(5,s-4);c.lineTo(9,s);c.lineTo(5,s+4);c.stroke()},pn=(x,y,w,h,t)=>ldPane(ctx,x,y,w,h,0,t||'plate'),wheel=(x,y,r)=>{ctx.lineWidth=2;circ(x,y,r);ctx.stroke();ctx.fillStyle='#eafcff';circ(x,y,r*.4);ctx.fill()};
  const LDI={strands(){pn(-11,-9,9,18,'sheet');pn(2,-9,9,18,'sheet')},caster(){pn(-10,-9,20,9,'sheet');up(ctx,6)},torch(){pn(-10,-1,20,10,'sheet');wheel(0,-5,4.5)},turret(){for(const s of[-5.5,5.5]){ctx.fillStyle='#a0644a';circ(s,0,5.5);ctx.fill();ctx.fillStyle='#ffb347';circ(s,0,3.4);ctx.fill()}},
@@ -12598,7 +12623,9 @@ const LEH='#ff9a3d',LEHI='#ffe9b0';/* hot glass */
 function leShard(q,x,y,s,a,c,d){const b=a+2+.5*Math.sin(a*7),e=a+4+.5*Math.cos(a*5);q.fillStyle=c;q.beginPath();q.moveTo(x+Math.cos(a)*s,y+Math.sin(a)*s);q.lineTo(x+Math.cos(b)*s*.8,y+Math.sin(b)*s*.8);q.lineTo(x+Math.cos(e)*s*.9,y+Math.sin(e)*s*.9);q.closePath();q.fill();
  if(d){q.strokeStyle='rgba(255,255,255,.55)';q.lineWidth=.6;q.beginPath();q.moveTo(x+Math.cos(a)*s,y+Math.sin(a)*s);q.lineTo(x+Math.cos(b)*s*.8,y+Math.sin(b)*s*.8);q.stroke()}}
 /* belt loads (local frame of SK.belt): shards of one colour or mixed (c = -1), warm batch (c = 'b') */
-const leItems=(k,c,sz)=>(q,L,w,t)=>{if(k<.02)return;const n=max(4,floor(L/8));for(let i=0;i<n;i++){if(hsh(i*3.7)>k+.25)continue;const p=((RM?i/n:t*.1*(.5+k)*140/L+i/n)%1)*L,y=(hsh(i)-.5)*w*.6;
+/* one steady speed whatever the load, and still when the belt stands: ph = [key, running] keeps the place it stopped at */
+const LEPH={};function lePhase(key,run){const o=LEPH[key]||(LEPH[key]={t:T,p:0});const d=T-o.t;o.t=T;if(run&&d>0&&d<1)o.p+=d;return o.p}
+const leItems=(k,c,sz,ph)=>(q,L,w,t)=>{if(k<.02)return;if(ph)t=lePhase(ph[0],ph[1]);const n=max(4,floor(L/8));for(let i=0;i<n;i++){if(hsh(i*3.7)>k+.25)continue;const p=((RM?i/n:t*16/L+i/n)%1)*L,y=(hsh(i)-.5)*w*.6;
  if(c==='b'){q.fillStyle=i%3?BATCH:i%2?LEG[2]:BATCH2;SK.circ(q,p,y,2);q.fill()}else{const j=c<0?floor(hsh(i*1.9)*3):c;leShard(q,p,y,sz||2.8,i,i%3?LEG[j]:LEGD[j])}}};
 function leBelts(path,w,k,c,o){for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i];SK.belt(g,a[0],a[1],b[0],b[1],w,T,Object.assign({speed:k>.02?12+40*k:0,items:leItems(k,c)},o||{}))}}
 /* a sprite that is rebuilt when its level changes (one canvas per place, not one per level) */
@@ -12649,7 +12676,7 @@ function leHallArt(q,n){const h=P4G.hall,W2=h.x1-h.x0,H2=h.y1-h.y0;SK.shadow(q,(
  q.fillStyle='#2b3034';q.fillRect(h.x0+12,h.y1-28,W2-34,16);q.fillRect(h.x0+12,LELY[0]-13,20,h.y1-28-LELY[0]+18);
  for(let i=n;i<27;i++){const[x,y]=leGate(i);q.strokeStyle='rgba(255,255,255,.22)';q.lineWidth=1;q.setLineDash([3,3]);q.strokeRect(x-5,y-17,10,34);q.setLineDash([])}
  for(let i=0;i<n;i++){const[x,y]=leGate(i);SK.box(q,x-6,y-19,12,8,'#eef1f2','#59636a',2);SK.box(q,x-5,y+11,10,7,'#c7ccd0','#59636a',1.5);q.fillStyle='#1b2024';SK.circ(q,x,y-15,2.4);q.fill()}}
-function leHall(sort){const h=P4G.hall,n=min(27,4+lv('elyz')),W2=h.x1-h.x0,L0=h.x0+34,L1=W2-42,on=sort>.01,v=RM||!on?.35:T*(.035+.03*sort);
+function leHall(sort){const h=P4G.hall,n=min(27,4+lv('elyz')),W2=h.x1-h.x0,L0=h.x0+34,L1=W2-42,on=sort>.01,v=RM?.35:.35+.055*lePhase('hall',on);
  fBlit(leSpr('leHall',n,h.x0-8,h.y0-8,W2+30,h.y1-h.y0+30,q=>leHallArt(q,n)));
  /* mixed glass on the feeder */
  for(let i=0;i<30;i++){const p=(v*1.6+i/30)%1,s=p*(W2-34+150),a=W2-34,x=s<a?h.x1-22-s:h.x0+22,y=s<a?h.y1-20:h.y1-20-(s-a);if(y<LELY[0]-10)continue;leShard(g,x+(hsh(i)-.5)*6,y+(hsh(i*3)-.5)*9,3,i,LEG[floor(hsh(i*1.7)*3)])}
@@ -12671,7 +12698,7 @@ function leRecycle(){if(!B_('h2')||mbSt('dri')==='gone')return;const P_=P4G,D=S.
    if(tip>.6&&load>.03&&load<1)for(let i=0;i<16;i++){const f=(T*1.7+i/16)%1,c2=i%3,px=x+40+f*22+(hsh(i)-.5)*22,py=lerp(P_.rail-6,p.y-24,f*f);g.save();g.translate(px,py);g.rotate(i+T*5);g.fillStyle=LEGD[c2];SK.rr(g,-4.5,-2,7,4,1.4);g.fill();g.fillStyle=LEG[c2];g.fillRect(-4,-1.5,8,1.4);g.restore()}}
   SK.box(g,-1306,386,34,34,'#6f787c','#2c3236',4);g.fillStyle='#2b3034';g.fillRect(-1301,391,24,24);if(k>.02)for(let i=0;i<9;i++)leShard(g,-1297+(i%3)*8,396+floor(i/3)*7,3.6,i*2,LEG[i%3])}
  leHall(sort);
- SK.belt(g,-1289,388,-1289,250,13,T,{trestle:true,speed:sort>0?34:0,items:leItems(sort>0?.8:.2,-1)});
+ SK.belt(g,-1289,388,-1289,250,13,T,{trestle:true,speed:sort>0?34:0,items:leItems(sort>0?.8:.2,-1,0,['bank',sort>0])});
  /* bunkers and covered bays for the sorted glass */
  const fk=clamp(D.h2/max(1e-6,h2Cap()),0,1),kb=Math.ceil(fk*10)/10,nt=nTank();
  if(inView(-1170,180,150)){leBelts([[-1250,116],[-1196,116]],11,sort>0?.7:0,0);if(nt>1)leBelts([[-1250,196],[-1196,196]],11,sort>0?.7:0,2);
@@ -12775,7 +12802,7 @@ const LE7=()=>era()===7&&ET()==='conv';
  const CC=drawConvCharge;drawConvCharge=function(){if(era()!==7)return CC()};
  /* cullet: a box at the drop point and a belt straight into the furnace */
  const CH=drawCharge;drawCharge=function(){if(!LE7())return CH();const cx=POS.drop.x,cy=POS.drop.y;if(!inView(cx+150,cy,320))return;const k=clamp(S.chg/chgCap(),0,1),c=F.ch,go=c&&c.s>0&&c.t/c.dur<.6;
-  SK.belt(g,cx+76,cy,F.x-88,cy,20,T,{trestle:true,speed:go?46:0,items:leItems(go?1:k*.5,-1,4)});
+  SK.belt(g,cx+76,cy,F.x-88,cy,20,T,{trestle:true,speed:go?46:0,items:leItems(go?1:k*.5,-1,4,['charge',go])});
   SK.shadow(g,cx+66,cy+7,34,26,.3);SK.box(g,cx+36,cy-26,58,52,'#8f9a9d','#343b3e',5);g.fillStyle='#2b3134';SK.rr(g,cx+42,cy-20,46,40,3);g.fill();if(k>.01){const n=floor(12+50*k),r=.45+.55*k;for(let i=0;i<n;i++){const a=i*2.4,d=Math.sqrt(i/n)*r;leShard(g,cx+65+Math.cos(a)*20*d,cy+Math.sin(a)*17*d,4.4,i,i%5===4?LEGD[i%3]:LEG[i%3],1)}}}}
 /* the furnace: a short tank with a cut-open crown; flames of gas and pure oxygen, short and hot */
 function leOxyArt(q,nb){const x=F.x,y=F.y;SK.shadow(q,x+8,y+20,112,82,.34);
@@ -12864,24 +12891,38 @@ function leMelters(){if(!B_('moe')||mbSt('moe')==='gone')return;const m=P5G.moe;
 drawMOE=leMelters;
 
 /* ===== eras 8–10: the refining tank and the finishing melter in the furnace hall ===== */
-drawIndF=function(){const x=F.x,y=F.y,ind=ET()==='ind',fk=clamp(F.bath/fcap(),0,1),R=56,on=F.arc>0||fk>.02,hot=clamp(.35+.65*fk,0,1);if(!inView(x,y,200))return;
+const LEACC={8:'#f2b84b',9:'#a779e0',10:'#3fb8e0',11:'#2fb58c',12:'#4f7fe0',13:'#e0a21c',14:'#e0669f'};
+/* floor: painted ring, ticks and the era's year (sprite, under the body) */
+function leRefFloor(q,e,ac){q.strokeStyle=rgba(ac,.75);q.lineWidth=4;SK.circ(q,0,0,104);q.stroke();q.strokeStyle=rgba(ac,.55);q.lineWidth=2;q.beginPath();for(let i=0;i<36;i++){const a=i*TAU/36;q.moveTo(Math.cos(a)*95,Math.sin(a)*95);q.lineTo(Math.cos(a)*101,Math.sin(a)*101)}q.stroke();q.font='900 22px '+FONT;q.textAlign='center';q.textBaseline='middle';q.fillStyle=rgba(mix(ac,'#24323d',.45),.75);q.fillText(String(ERA[e].yr),0,128)}
+/* the body, by era; the bath (|x|<44, |y|<38) shows only through what is left open */
+function leRefBody(q,e,ac,R){const el=(xs)=>{for(const s of[-1,1])for(const d of xs){const yy=s<0?-R-20:R+6;q.fillStyle='#47525d';SK.rr(q,d-5,yy,10,16,2);q.fill();q.fillStyle=ac;SK.rr(q,d-5,s<0?yy:yy+10,10,6,2);q.fill()}};
+ if(e===9){/* vacuum refiner: a round steel vessel */SK.shadow(q,5,8,R+18,R+14,.2);q.fillStyle='#8d9aa7';SK.circ(q,0,0,R+17);q.fill();const gr=q.createRadialGradient(-18,-22,4,0,0,R+13);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#c3ced8');q.fillStyle=gr;SK.circ(q,0,0,R+13);q.fill();q.fillStyle='#6d7a87';for(let i=0;i<16;i++){const a=(i+.5)*TAU/16;SK.circ(q,Math.cos(a)*(R+15),Math.sin(a)*(R+15),3);q.fill()}}
+ else{FK.mod(q,-R-20,-R-18,2*R+40,2*R+36,e===12?6:18,{seam:0,sha:.2});q.strokeStyle=ac;q.lineWidth=3;SK.rr(q,-R-14,-R-12,2*R+28,2*R+24,13);q.stroke();if(e===8)el([-24,24]);else if(e<13)el([-36,-12,12,36])}
+ q.fillStyle='#c79f7c';SK.rr(q,-R+4,-R+10,2*R-8,2*R-20,14);q.fill();q.fillStyle='#8a5a3a';SK.rr(q,-R+10,-R+16,2*R-20,2*R-32,10);q.fill();q.fillStyle='#eef2f5';SK.rr(q,R+8,-14,22,28,4);q.fill();q.strokeStyle='rgba(120,138,156,.7)';q.lineWidth=1;q.stroke()}
+/* what lies over the bath */
+function leRefTop(e,ac,R,on,hot){const a=on&&!RM?T:0;
+ if(e===8){/* closed arched crown of insulating blocks with three spy holes */for(let i=0;i<6;i++){const x=-R+6+i*16.8;if(i===1||i===4)continue;g.fillStyle=i%2?'#f7f4ec':'#e4ddcd';SK.rr(g,x,-R+12,16,2*R-24,3);g.fill();g.strokeStyle='rgba(120,100,80,.35)';g.lineWidth=1;g.stroke()}}
+ else if(e===9){/* lid with one round sight glass, two legs, pump pipe */g.fillStyle='#e3e9ee';g.beginPath();g.arc(0,0,R+4,0,TAU);g.arc(0,0,27,0,TAU,true);g.fill();g.strokeStyle=ac;g.lineWidth=5;SK.circ(g,0,0,30);g.stroke();g.strokeStyle='#aab6c1';g.lineWidth=10;g.beginPath();g.moveTo(-24,-34);g.lineTo(-50,-60);g.stroke();FK.dome(g,-50,-60,10,on?ac:null)}
+ else if(e===10){/* silicon-carbide glow bars across */for(const x of[-30,-10,10,30]){g.fillStyle='#5b6670';g.fillRect(x-3,-R+8,6,2*R-16);g.fillStyle=F.arc>0?mix('#ff8a2a','#ffe0a0',.5):'#8a7a70';g.fillRect(x-1.5,-R+14,3,2*R-28)}}
+ else if(e===11){/* two sliding clear covers */for(const s of[-1,1]){g.fillStyle='rgba(190,240,225,.5)';SK.rr(g,s<0?-R+8:14,-R+14,R-22,2*R-28,5);g.fill();g.strokeStyle=ac;g.lineWidth=2.5;g.stroke()}}
+ else if(e===12){/* stirring robot on a bridge */g.fillStyle='#e9eef3';g.fillRect(-R-8,-7,2*R+4,14);g.fillStyle=ac;g.fillRect(-R-8,-1.5,2*R+4,3);FK.mod(g,-15,-15,30,30,7,{seam:0,sha:.2});FK.dome(g,0,0,6,on?ac:null);for(let k=0;k<3;k++){const b=(F.arc>0?a*2:0)+k*TAU/3;g.strokeStyle='#dfe6ea';g.lineWidth=4;g.beginPath();g.moveTo(Math.cos(b)*16,Math.sin(b)*16);g.lineTo(Math.cos(b)*28,Math.sin(b)*28);g.stroke()}}
+ else if(e===13){/* sunlight led in through eight light guides */for(let i=0;i<8;i++){const b=(i+.5)*TAU/8,c=Math.cos(b),s=Math.sin(b);if(F.arc>0){g.strokeStyle='rgba(255,244,190,.4)';g.lineWidth=8;g.beginPath();g.moveTo(c*52,s*48);g.lineTo(c*10,s*10);g.stroke()}g.fillStyle='#f4f7f9';SK.circ(g,c*62,s*60,8);g.fill();g.fillStyle=F.arc>0?'#fff3b0':'#9c8a4a';SK.circ(g,c*62,s*60,5);g.fill();g.strokeStyle=ac;g.lineWidth=2;SK.circ(g,c*62,s*60,8);g.stroke()}}
+ else{/* fluoride glass: a platinum pot under a clear dry-nitrogen dome */g.fillStyle='rgba(215,235,250,.3)';SK.circ(g,0,0,R+2);g.fill();g.strokeStyle='#d5dde4';g.lineWidth=7;SK.circ(g,0,0,R-4);g.stroke();g.strokeStyle=ac;g.lineWidth=3;SK.circ(g,0,0,R+3);g.stroke();g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=5;g.beginPath();g.arc(0,0,R-14,PI*1.08,PI*1.42);g.stroke();for(const s of[-1,1])FK.dome(g,s*38,-R-10,7,on?ac:null)}}
+drawIndF=function(){const x=F.x,y=F.y,ind=ET()==='ind',fk=clamp(F.bath/fcap(),0,1),R=56,on=F.arc>0||fk>.02,hot=clamp(.35+.65*fk,0,1),e=era(),ac=LEACC[e];if(!inView(x,y,200))return;
  /* the inlet from the car line: a covered hot channel, or a feeder with clear plates */
  {const ax=694,ay=688,bx=x-58,by=y+26,flow=ind?S.hm>1&&F.solid>0:TORPS.some(t=>t.st==='pour'&&t.pouring),a=Math.atan2(by-ay,bx-ax),L=hyp(bx-ax,by-ay);g.save();g.translate(ax,ay);g.rotate(a);FK.mod(g,-6,-13,L+12,26,8,{seam:0,sha:.12});
   if(ind){g.fillStyle='#b9dcea';SK.rr(g,0,-8,L,16,4);g.fill();const sh=RM||!flow?0:(T*26)%16;if(S.hm>=1)for(let i=0;i<L/16;i++){const px=(i*16+sh)%(L-8);lePlate(g,px+4,0,3,14)}}
   else{g.fillStyle='#8a6a58';SK.rr(g,0,-5,L,10,4);g.fill();if(flow){g.fillStyle=LEH;SK.rr(g,1,-4,L-2,8,3);g.fill();g.fillStyle=LEHI;g.fillRect(2,-1.5,L-4,3)}}g.restore()}
+ fBlit(fSpr('leRefF'+e,x-112,y-112,224,260,q=>{q.save();q.translate(x,y);leRefFloor(q,e,ac);q.restore()}));
  g.save();g.translate(x,y);g.rotate(F.tilt*.1);
- fBlitAt('leRef'+(ind?1:0),-R-30,-R-30,2*R+70,2*R+64,q=>{FK.mod(q,-R-20,-R-18,2*R+40,2*R+36,18,{seam:0,sha:.2});q.strokeStyle='rgba(120,138,156,.35)';q.lineWidth=1;SK.rr(q,-R-13,-R-11,2*R+26,2*R+22,13);q.stroke();
-  /* electrodes: three (six) teal heads on the north and south side */
-  for(const s of[-1,1])for(const d of ind?[-36,-12,12,36]:[-24,24]){const yy=s<0?-R-20:R+6;q.fillStyle='#47525d';SK.rr(q,d-5,yy,10,16,2);q.fill();q.fillStyle=FPAL.t;SK.rr(q,d-5,s<0?yy:yy+10,10,6,2);q.fill()}
-  q.fillStyle='#c79f7c';SK.rr(q,-R+4,-R+10,2*R-8,2*R-20,14);q.fill();q.fillStyle='#8a5a3a';SK.rr(q,-R+10,-R+16,2*R-20,2*R-32,10);q.fill();
-  q.fillStyle='#eef2f5';SK.rr(q,R+8,-14,22,28,4);q.fill();q.strokeStyle='rgba(120,138,156,.7)';q.lineWidth=1;q.stroke()});
+ fBlitAt('leRef'+e,-R-30,-R-30,2*R+70,2*R+64,q=>leRefBody(q,e,ac,R));
  g.save();SK.rr(g,-R+12,-R+18,2*R-24,2*R-36,9);g.clip();const gr=g.createLinearGradient(-R,0,R,0);gr.addColorStop(0,mix('#7a4a2c','#ff9a3d',hot));gr.addColorStop(1,mix('#8a5a34','#ffdc8a',hot));g.fillStyle=fk>.02?gr:'#6a4a3a';g.fillRect(-R,-R,2*R,2*R);
  if(fk>.02){if(ind){/* clear plates float in from the west and melt away */const n=F.solid>.5?min(9,2+floor(F.solid/fcap()*16)):0;for(let i=0;i<n;i++){const f=((RM?.3:T*.12)+i/n)%1,py=(hsh(i*3.1)-.5)*62;g.globalAlpha=.85*(1-f);g.save();g.translate(lerp(-R+16,R-30,f*.8),py);g.rotate(.4*(hsh(i)-.5));lePlate(g,0,0,26*(1-f*.4),13*(1-f*.4));g.restore();g.globalAlpha=1}}
   /* calm glass: the last bubbles rise, grow and are gone */
   for(let i=0;i<(ind?5:16);i++){const s=.35+.25*hsh(i),u=(RM?hsh(i*2):T*s+hsh(i*2.3)),f=u%1,c=floor(u);const px=-R+16+hsh(i*1.7+c*3.1)*(2*R-36),py=-R+22+hsh(i*4.1+c*2.3)*(2*R-46);g.strokeStyle=`rgba(255,250,225,${.8*Math.sin(f*PI)})`;g.lineWidth=1.1;SK.circ(g,px,py,.8+3.2*f);g.stroke()}
   g.fillStyle='rgba(255,255,235,.16)';g.beginPath();g.ellipse(-12,-20,24,7,-.3,0,TAU);g.fill()}
- g.restore();const tap=F.state==='tapping'&&F.tapT>.6;g.fillStyle=fk>.02?mix('#8a5a34',LEH,tap?1:.55):'#6a4a3a';g.fillRect(R-12,-5,40,10);if(tap){g.fillStyle=LEHI;g.fillRect(R-12,-2,40,4)}
- FK.strip(g,-R+4,R+14,R-4,R+14,on?FPAL.c:FPAL.t,on?.9:.5,1.4);g.restore();FK.ring(g,x-R-8,y-R-6,5,on?FPAL.g:FPAL.a,.8,null,1.5)};
+ g.restore();leRefTop(e,ac,R,on,hot);const tap=F.state==='tapping'&&F.tapT>.6;g.fillStyle=fk>.02?mix('#8a5a34',LEH,tap?1:.55):'#6a4a3a';g.fillRect(R-12,-5,40,10);if(tap){g.fillStyle=LEHI;g.fillRect(R-12,-2,40,4)}
+ FK.strip(g,-R+4,R+14,R-4,R+14,ac,on?.9:.5,1.4);g.restore();FK.ring(g,x-R-8,y-R-6,5,on?FPAL.g:FPAL.a,.8,null,1.5)};
 /* a sprite drawn in local coordinates (its place moves with the caller's transform) */
 function fBlitAt(k,x,y,w,h,f){const c=fSpr(k,x,y,w,h,f);try{g.drawImage(c,c.bx,c.by,c.bw,c.bh)}catch(e){}}
 /* one clear glass plate: pale blue-green, a lit edge, a glint */
@@ -12911,7 +12952,7 @@ function leSub(){if(!B_('pls')||mbSt('pls')==='gone')return;const q=P5G.pls;if(!
  SK.pipe(g,[[-1600,1604],[-1600,1640],[-1300,1640],[-1300,R.y+40],[R.x-R.r+6,R.y+40]],5,'#cfd8e3',T,{flow:on?'#4fd8ff':null,speed:26});SK.pipe(g,[[q.cond.x0+20,q.cond.y0],[q.cond.x0+20,1614],[-1607,1614],[-1607,1580]],4,'#8fc0ea',T,{flow:on?'#ffffff':null,speed:22});
  /* sand and batch silo, screw feeder */
  const s=q.silo,ff=clamp(S.p5.fines/finesCap(),0,1),sty=fWTank(g,s.x,s.y,s.r,46);g.fillStyle='#8d9aa7';SK.circ(g,s.x,sty,s.r-6);g.fill();if(ff>.01){const r=(s.r-7)*(.4+.6*ff);g.fillStyle=BATCH2;SK.circ(g,s.x,sty,r);g.fill();g.fillStyle=BATCH;SK.circ(g,s.x-r*.12,sty-r*.18,r*.66);g.fill();g.fillStyle='#fffdf2';SK.circ(g,s.x-r*.2,sty-r*.28,r*.28);g.fill()}leRing(s.x,sty,s.r+4,ff,FPAL.a);
- futBelt(g,s.x+s.r-6,s.y-14,R.x-R.r+16,ty+4,14,T,{speed:on?44:0,items:leItems(on?1:.3,'b')});
+ futBelt(g,s.x+s.r-6,s.y-14,R.x-R.r+16,ty+4,14,T,{speed:on?44:0,items:leItems(on?1:.3,'b',0,['sub',on])});
  fBlit(leSpr('leSub',nt,R.x-R.r-20,R.y-R.r-36,2*R.r+46,2*R.r+66,c=>leSubArt(c,nt)));
  /* the melt: it boils */
  g.save();SK.circ(g,R.x,ty,ri);g.clip();const gr=g.createRadialGradient(R.x,ty,4,R.x,ty,ri);gr.addColorStop(0,mix('#6a4a3a','#ffcf70',live));gr.addColorStop(.6,mix('#5f4436','#ff9430',live));gr.addColorStop(1,mix('#543c30','#c9541c',live));g.fillStyle=gr;g.fillRect(R.x-ri,ty-ri,2*ri,2*ri);
@@ -12939,7 +12980,7 @@ function leGel(){if(!B_('ew'))return;const w=P5G.ew;if(!inView(-1220,2160,460))r
  const run=era()>=10,live=run?EW.heat:0,mk=EW.rate>.01,hvOn=run&&EW.harv>.01,n=nTankE(),cf=clamp(S.p5.cath/max(1,cathCap()),0,1),hv=P5.hv,W2=w.hx1-w.hx0,tw=(W2-50)/4,th=58,at=i=>[w.hx0+14+(i%4)*(tw+8),w.hy0+16+floor(i/4)*(th+18)];
  /* the solution tank: a clear, slowly stirred bath */
  const l=w.leach,lt=fWTank(g,l.x,l.y,l.r,24);{const gr=g.createRadialGradient(l.x-8,lt-8,2,l.x,lt,l.r-7);gr.addColorStop(0,'#f2fcff');gr.addColorStop(1,'#a5dcec');g.fillStyle=gr;SK.circ(g,l.x,lt,l.r-7);g.fill();g.save();g.translate(l.x,lt);g.rotate(RM?0:T*1.2*(mk?live:0));g.fillStyle='rgba(255,255,255,.95)';g.fillRect(-l.r+12,-2,2*l.r-24,4);g.restore();FK.dome(g,l.x,lt,5,null)}
- SK.pipe(g,[[l.x+l.r,l.y],[w.hx0+10,l.y]],5,'#bfe6f2',T,{flow:live>.1?'#ffffff':null,speed:20});
+ SK.pipe(g,[[l.x+l.r,l.y],[w.hx0+10,l.y]],5,'#bfe6f2',T,{flow:mk&&live>.1?'#ffffff':null,speed:20});
  const r=w.rect;fBlit(leSpr('leGel',n,r.x0-8,w.hy0-8,w.hx1-r.x0+24,w.hy1-w.hy0+24,q=>{
   /* warm-water unit: keeps the baths at an even warmth */
   FK.mod(q,r.x0,r.y0,r.x1-r.x0,r.y1-r.y0,9,{seam:0});FK.glass(q,r.x0+8,r.y0+26,r.x1-r.x0-16,r.y1-r.y0-34,4);q.fillStyle='#f3c2a8';q.fillRect(r.x1-2,r.y0+30,w.hx0-r.x1+12,6);q.fillStyle='rgba(255,255,255,.7)';q.fillRect(r.x1-2,r.y0+31.4,w.hx0-r.x1+12,1.4);
@@ -12952,9 +12993,9 @@ function leGel(){if(!B_('ew'))return;const w=P5G.ew;if(!inView(-1220,2160,460))r
    g.fillStyle='rgba(40,105,130,.25)';g.beginPath();g.moveTo(px+3,y1+4);g.lineTo(px+ww+3,y1-sl+4);g.lineTo(px+ww+3,y1+hh-sl+4);g.lineTo(px+3,y1+hh+4);g.fill();
    g.fillStyle='rgba(244,254,255,.62)';g.beginPath();g.moveTo(px,y1);g.lineTo(px+ww,y1-sl);g.lineTo(px+ww,y1+hh-sl);g.lineTo(px,y1+hh);g.closePath();g.fill();g.strokeStyle='#3f97b0';g.lineWidth=1.1;g.stroke();g.strokeStyle='#ffffff';g.lineWidth=1.5;g.beginPath();g.moveTo(px+3,y1+hh*.72);g.lineTo(px+ww-3,y1+hh*.2-sl);g.moveTo(px+.9,y1+1);g.lineTo(px+.9,y1+hh-1);g.stroke()}
   /* slow ripples, a glint now and then */
-  if(live>.2&&!RM){const f=(T*.22+hsh(i*3))%1;g.strokeStyle=`rgba(255,255,255,${.6*(1-f)})`;g.lineWidth=1.1;g.beginPath();g.ellipse(x0+tw*(.25+.5*hsh(i*7)),y0+th/2,4+f*20,2+f*11,0,0,TAU);g.stroke();const s=(T*.35+hsh(i*5))%1;if(s<.18){const px=x0+26+floor(hsh(i*9+floor(T*.35+hsh(i*5)))*4)*(tw-26)/4,a=Math.sin(s/.18*PI)*5;g.strokeStyle='#fff';g.lineWidth=1.3;g.beginPath();g.moveTo(px-a,y0+16);g.lineTo(px+a,y0+16);g.moveTo(px,y0+16-a);g.lineTo(px,y0+16+a);g.stroke()}}}
+  if(mk&&live>.2&&!RM){const f=(T*.22+hsh(i*3))%1;g.strokeStyle=`rgba(255,255,255,${.6*(1-f)})`;g.lineWidth=1.1;g.beginPath();g.ellipse(x0+tw*(.25+.5*hsh(i*7)),y0+th/2,4+f*20,2+f*11,0,0,TAU);g.stroke();const s=(T*.35+hsh(i*5))%1;if(s<.18){const px=x0+26+floor(hsh(i*9+floor(T*.35+hsh(i*5)))*4)*(tw-26)/4,a=Math.sin(s/.18*PI)*5;g.strokeStyle='#fff';g.lineWidth=1.3;g.beginPath();g.moveTo(px-a,y0+16);g.lineTo(px+a,y0+16);g.moveTo(px,y0+16-a);g.lineTo(px,y0+16+a);g.stroke()}}}
  /* the lifting robot: a white bridge, a trolley with soft grippers, three clear plates under it */
- {const gy=w.hy0+16+hv.row*(th+18)+th/2,gx=run?lerp(w.hx0+60,w.hx1-40,(hv.row+hv.t)%1):w.hx0+60,busy=hvOn&&hv.t<.6;g.fillStyle='rgba(120,138,156,.6)';g.fillRect(w.hx0+8,gy-6,W2-16,12);g.fillStyle=FPAL.w;g.fillRect(w.hx0+8,gy-5,W2-16,10);FK.strip(g,w.hx0+12,gy,w.hx1-12,gy,FPAL.c,busy?.85:.4,1.2);
+ {const gy=w.hy0+16+hv.row*(th+18)+th/2,gx=hvOn?lerp(w.hx0+60,w.hx1-40,(hv.row+hv.t)%1):w.hx0+60,busy=hvOn&&hv.t<.6;g.fillStyle='rgba(120,138,156,.6)';g.fillRect(w.hx0+8,gy-6,W2-16,12);g.fillStyle=FPAL.w;g.fillRect(w.hx0+8,gy-5,W2-16,10);FK.strip(g,w.hx0+12,gy,w.hx1-12,gy,FPAL.c,busy?.85:.4,1.2);
   if(busy){g.fillStyle='rgba(40,60,80,.14)';g.fillRect(gx-18,gy-14,46,46);for(let k=0;k<3;k++){const px=gx-15+k*10,py=gy-14+k*3;g.fillStyle='rgba(200,238,247,.75)';g.fillRect(px,py-8,20,40);g.strokeStyle='#4f9fb6';g.lineWidth=1;g.strokeRect(px,py-8,20,40);g.strokeStyle='#fff';g.lineWidth=1.4;g.beginPath();g.moveTo(px+4,py+24);g.lineTo(px+13,py-3);g.stroke()}}
   FK.mod(g,gx-15,gy-12,30,24,7,{seam:0,sha:.2});FK.dome(g,gx,gy,5,busy?FPAL.c:FPAL.t)}
  /* the plate rack and the belt out to the wagon */
@@ -13186,7 +13227,7 @@ neDrawMag=function(){if(!B_('mag'))return;const g=ctx,h=NEG.hall,e=NEG.etube,W2=
   FK.mod(q,h.x0+64,h.y0+22,W2-90,78,8,{seam:0,sha:.1});for(let i=0;i<4;i++){const x=h.x0+78+i*110;for(let r=0;r<3;r++){q.fillStyle='#c7a873';q.fillRect(x-2,h.y0+28+r*22,56,2);q.fillRect(x-2,h.y0+45+r*22,56,2);ffGoods(q,x,h.y0+29+r*22,6,i)}}
   /* charging posts */for(let i=0;i<4;i++){const x=h.x0+110+i*110;q.fillStyle='rgba(32,178,166,.14)';SK.rr(q,x-52,e+40,100,52,8);q.fill();q.strokeStyle='rgba(32,178,166,.7)';q.lineWidth=1.4;q.stroke();FK.mod(q,x-6,h.y1-32,12,18,3,{seam:0,noSh:1});q.fillStyle='#3ddc97';q.fillRect(x-3,h.y1-28,6,4)}});
  /* trucks at the platform fill up with the sales truck's loads, a robot arm at each */
- {const away=VEH.mag.drive>0,ld=away?0:VEH.mag.load;for(let i=0;i<3;i++){const bx=h.x0+134+i*132,n=clamp(ld-i*10,0,10),busy=n>0&&n<10;ffTruck(g,bx,e,Math.round(n*.6),i%2);
+ {const away=VEH.mag.drive>0,ld=away?0:VEH.mag.load;if(ld>ffLd.v+1e-6)ffLd.t=T;ffLd.v=ld;for(let i=0;i<3;i++){const bx=h.x0+134+i*132,n=clamp(ld-i*10,0,10),busy=n>0&&n<10&&T-ffLd.t<4;ffTruck(g,bx,e,Math.round(n*.6),i%2);
   g.fillStyle='#5b6b76';SK.circ(g,bx-12,e-42,8);g.fill();const a=busy&&!RM?Math.sin(T*2.4+i):.6,tx=bx-12+a*18,ty=e-16-(1-Math.abs(a))*10;g.strokeStyle='#eef3f6';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(bx-12,e-42);g.lineTo(bx-12+a*22,e-32);g.lineTo(tx,ty);g.stroke();g.lineCap='butt';g.fillStyle=FPAL.t;SK.circ(g,tx,ty,3.4);g.fill()}
   /* two more trucks on charge */for(const i of[0,2]){const x=h.x0+110+i*110;ffTruck(g,x,e+66,0,0);g.strokeStyle='#20b2a6';g.lineWidth=2;g.beginPath();g.moveTo(x,h.y1-24);g.quadraticCurveTo(x-20,h.y1-22,x-20,e+78);g.stroke();g.fillStyle=RM||Math.sin(T*2+i)>0?'#3ddc97':'#1f8f63';SK.circ(g,x+10,h.y1-24,3);g.fill()}}
  /* the glass roof: white beams and thin panes, open enough to see in */
@@ -13309,13 +13350,15 @@ neGlow=function(){if(!NE_ON||!bandOn())return;const L=NEG.L;
 /* sound: the engine lets the rolling stands thump; glass rollers are silent */
 {const X0=ambNE;ambNE=function(put,c){AMB.ev.st=T;return X0(put,c)}}
 
+const ffLd={v:0,t:-9};/* when the terminal's truck last got a load: the arms rest otherwise */
 /* ===== the ending ===== */
 /* one line about each era, shown under its name */
 const FF_ENDL=['Glass melted in clay pots','One big tank that never cools','The bottle machine takes over','Glowing drops, mould after mould','Electric current through the glass','Window glass floats on molten tin','Old bottles become new bottles','Pure oxygen, a cleaner flame','Melted with electricity alone','Fire bubbling inside the glass','Glass that grows without a fire','Glass you can roll up','Electric trucks, no drivers','Sunlight turns moondust into glass','Fibre drawn in weightlessness'];
-{const X0=endTick;endTick=function(dt){const ei=END.ei,r=X0(dt);if(END.on&&END.ei!==ei&&END.ei>=0)try{$('enEc').textContent=FF_ENDL[END.ei]||''}catch(e){}return r}}
+{const X0=endTick;endTick=function(dt){const ei=END.ei,r=X0(dt);if(END.on&&END.ei!==ei&&END.ei>=0)try{$('enEc').textContent=FF_ENDL[END.ei]||'';if(END.ei===2)$('enEn').textContent='Machine tank furnace'}catch(e){}return r}}
 /* the last stops of the flight: the ribbon line, the terminal, the Moon and the orbital works */
-{const X0=endKeys;endKeys=function(){const k=X0().filter(s=>!(s.t>12*END_ERA&&s.t<END_DUR)),n=k.length-1,stop=(a,b,x,y,w)=>[{t:a*END_ERA,x,y,w},{t:b*END_ERA,x:x+40,y,w:w*.94}];
- k.splice(n,0,...stop(12.25,12.65,3130,2140,1500),...stop(13.3,13.75,-440,2960,1800),...stop(14.3,14.8,2700,2880,1700));return k}}
+{const X0=endKeys;endKeys=function(){const k=X0().filter(s=>!(s.t>12*END_ERA&&s.t<END_DUR||s.t>6*END_ERA&&s.t<10*END_ERA)),stop=(a,b,x,y,w)=>[{t:a*END_ERA,x,y,w},{t:b*END_ERA,x:x+40,y,w:w*.94}];
+ /* 1977 the recycling plant, 1991 the furnace hall, 2024 the all-electric melters, 2035 the submerged melter */
+ k.push(...stop(6.3,6.7,-1150,330,1300),...stop(7.35,7.7,800,620,1500),...stop(8.35,8.7,-1180,1295,1300),...stop(9.3,9.7,-1180,1745,1300),...stop(12.25,12.65,3130,2140,1500),...stop(13.3,13.75,-440,2960,1800),...stop(14.3,14.8,2700,2880,1700));return k.sort((a,b)=>a.t-b.t)}}
 /* no name plates in the film */
 {const X0=neDrawOver;neDrawOver=function(){if(!END.on)X0()}}
 try{$('enSkip').style.color='#14322f'}catch(e){}/* (the light theme's button had pale letters on a pale ground) */
@@ -13327,7 +13370,7 @@ function ffStats(){const st=S.st,m=floor((st.play||0)/60),pd=st.prod||{},K=(k,v)
  o.push(K('Playing time',m>=60?t_('{0} t {1} min',floor(m/60),m%60):m+' min'),K(era()>10?'Stage':'Furnace',year()+' · '+t_(E_().n)),K('Melts',fmt(S.heats||0))+(st.steelT>0?' · '+K('Glass made',tons(st.steelT)):''));if(st.scrap>0)o.push(K('Cullet melted',fmt(st.scrap)+' t'));
  const it=PRK.filter(k=>k!=='pig'&&on(k)).map(k=>K(t_(PR[k].n),fmt(pd[k])));for(const k of['scoil','lsteel','feni'])if(pd[k]>0)it.push(K(t_(PR[k].n),fmt(pd[k])));if(it.length)o.push(it.join(' · '));
  if(lv('pass')&&AUTO())o.push(K('Green price','×'+dsep(greenK().toFixed(2))));if(st.ord)o.push(K('Orders delivered',st.ord));
- o.push(K('Sold',fmt(st.sold||0))+' · '+K('Income',kr(S.rate*60,'/min')),K('Earned in total',kr(S.life)),K('New Works',S.pres.n)+' · '+K('Expertise',S.pres.pts)+' (×'+L1(1+.5*S.pres.pts)+')'+ctStats());return o.join('<br>')}
+ o.push(K('Sold',fmt(st.sold||0))+' · '+K('Income',kr(S.rate*60,'/min')),K('Earned in total',kr(S.life)),K('Campaigns finished',S.pres.n)+' · '+K('Expertise',S.pres.pts)+' (×'+L1(1+.5*S.pres.pts)+')'+ctStats());return o.join('<br>')}
 {const X0=syncMenu;syncMenu=function(...a){const r=X0(...a);if(!G0()&&!NO_())try{$('stats').innerHTML=ffStats()}catch(e){}return r}}
 /* ---------- Molten Glass: people, floors, halls, light, vehicles, cranes by era ----------
    Loaded after 5z_glass.js. See GLASS-KART.md for what each engine station is in the glassworks.
@@ -13400,9 +13443,9 @@ function wgTrack(f,x0,y0,x1,y1,t,ga){const K=WGC[t],hz=y0===y1,a=hz?x0:y0,b=hz?x
  if(e===7){wgTrack(f,ESFG.tapX-80,POS.torpA,POS.torpX1+70,POS.torpA,t);wgTrack(f,ESFG.tapX+60,POS.torpB,POS.torpX1-60,POS.torpB,t)}
  if(e>=5&&e<8){f.fillStyle='rgba(60,80,76,.18)';f.fillRect(20,CSG.y-34,CSG.xf-20,68);SK.rr(f,SLAGP.x-60,SLAGP.y-50,120,104,8);f.fill()}
  const bed=(x,y,w,h)=>{f.fillStyle=t===1?'rgba(0,0,0,.12)':'rgba(255,255,255,.42)';SK.rr(f,x,y,w,h,8);f.fill();f.strokeStyle='rgba(70,96,92,.28)';f.lineWidth=1.2;SK.rr(f,x+.6,y+.6,w-1.2,h-1.2,8);f.stroke()};
- if(B_('h2')&&mbSt('dri')!=='gone'){const Y=P4G.yard;bed(Y.x0,Y.y0+40,Y.x1-Y.x0,Y.y1-Y.y0-40);wgTrack(f,WX0+10,P4G.rail,-1270,P4G.rail,t);f.fillStyle='rgba(60,80,76,.12)';SK.circ(f,P4G.shaft.x,P4G.shaft.y,P4G.shaft.R+30);f.fill()}
+ if(B_('h2')&&mbSt('dri')!=='gone'){const Y=P4G.yard;bed(Y.x0,Y.y0+40,Y.x1-Y.x0,Y.y1-Y.y0-40);f.fillStyle='rgba(60,80,76,.2)';f.fillRect(WX0+10,P4G.rail-20,-1280-WX0,40);/* the lorry's lane */f.fillStyle='rgba(60,80,76,.12)';SK.circ(f,P4G.shaft.x,P4G.shaft.y,P4G.shaft.R+30);f.fill()}
  if(B_('esf')&&mbSt('esf')!=='gone'){const E=ESFG;bed(E.x0-110,E.y0-30,E.x1-E.x0+150,E.trafo.y+E.trafo.h+16-(E.y0-30))}
- if(e>=8){for(const p of[TL.A,TL.B])for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],v=a[0]===b[0];wgTrack(f,v?a[0]:min(a[0],b[0]),v?min(a[1],b[1]):a[1],v?a[0]:max(a[0],b[0]),v?max(a[1],b[1]):a[1],t)}
+ if(e>=8){for(const p of[TL.A,TL.B])for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],v=a[0]===b[0];{const w=17;f.fillStyle='rgba(60,80,76,.2)';f.fillRect(min(a[0],b[0])-(v?w:0),min(a[1],b[1])-(v?0:w),v?2*w:Math.abs(a[0]-b[0]),v?Math.abs(a[1]-b[1]):2*w)}/* a plain lane: the glass cars run on wheels */}
   if(B_('moe')&&mbSt('moe')!=='gone'){const m=P5G.moe;bed(m.yx0-14,m.hy0-14,m.hx1-m.yx0+28,m.hy1-m.hy0+28)}
   if(B_('pls')&&mbSt('pls')!=='gone'){const q=P5G.pls;f.fillStyle='rgba(255,255,255,.5)';SK.circ(f,q.R.x,q.R.y,q.R.r+30);f.fill();bed(q.cond.x0-12,q.cond.y0-12,q.cond.x1-q.cond.x0+24,q.cond.y1-q.cond.y0+24)}
   if(B_('ew')){const w=P5G.ew;bed(w.hx0-14,w.hy0-14,w.hx1-w.hx0+28,w.hy1-w.hy0+28)}}
@@ -13606,7 +13649,7 @@ drawWorker=function(a,vest,helmet,cap){const x=a.x,y=a.y,bob=a.moving?Math.abs(M
  for(let i=0;i<ns;i++){const sx=x+(i-(ns-1)/2)*SEAT;if(old){for(const[o,k]of[[-5.4,0],[5.4,1]]){q.fillStyle='#2a3a35';circ(sx+o,y-4.6,4.2);q.fill();q.fillStyle='#f4efdc';circ(sx+o,y-4.6,3.3);q.fill();const a=-2.3+(on?1.6+.35*(RM?0:Math.sin(T*1.7+i*2+k)):.2)*1.1;q.strokeStyle='#a8352c';q.lineWidth=.9;q.beginPath();q.moveTo(sx+o,y-4.2);q.lineTo(sx+o+Math.cos(a)*2.9,y-4.4+Math.sin(a)*2.9);q.stroke()}q.fillStyle='#d8b064';q.fillRect(sx-4,y+4,8,2.4)}
   else{q.fillStyle='#2b3f47';rr(sx-8,y-9,16,8.6,1.4);q.fill();q.fillStyle=on?(e<=6?'#8fd0a8':'#a9e0ea'):'#6f8288';q.fillRect(sx-6.8,y-7.9,13.6,6.4);q.fillStyle='rgba(20,50,50,.5)';q.fillRect(sx-5.6,y-6.6,6,1);q.fillRect(sx-5.6,y-4.4,9,1);q.fillStyle='#7f918e';q.fillRect(sx-6,y+2,12,2.6)}}
  if(arm!=null){const a=-PI/2+arm*.9,ax=x+hw-4;q.strokeStyle='#d8dedc';q.lineWidth=2.2;q.beginPath();q.moveTo(ax,y-3);q.lineTo(ax+Math.cos(a)*11,y-3+Math.sin(a)*11);q.stroke();q.fillStyle='#b8402c';circ(ax+Math.cos(a)*11,y-3+Math.sin(a)*11,2.4);q.fill()}
- txt(lab,x,y+17,7.5,C.uidim,800,'center',2);LOBS.push({x:x-hw-3,y:y-12,w:2*hw+6,h:34})}}
+ txt(lab,x,y+18,10,C.ui,800,'center',2.5);LOBS.push({x:x-hw-3,y:y-12,w:2*hw+6,h:34})}}
 /* the bubble that points to the player when he is off screen: the manager's face */
 {const PN0=drawPin;drawPin=function(){PN0();const p=G.pin;if(!p)return;const q=ctx,R=22,e=era();q.save();q.translate(p.x,p.y);circ(0,0,R-1.6);q.clip();q.fillStyle='#d8ece6';q.fillRect(-R,-R,2*R,2*R);
  const coat=e<=2?'#26303a':e<=4?'#34425a':e<=8?'#23344c':'#197a72';q.fillStyle=coat;q.beginPath();q.ellipse(0,R*.95,R*.8,R*.62,0,0,TAU);q.fill();q.fillStyle='#f6f2e6';q.beginPath();q.moveTo(-5,8);q.lineTo(5,8);q.lineTo(0,18);q.fill();if(e<=6){q.fillStyle=e<=2?'#7c2f2a':e<=4?'#a8352c':'#c7772a';q.fillRect(-1.3,9,2.6,9)}
@@ -13742,13 +13785,13 @@ if(EN['Skrapkran']!=null)EN['Skrapkran']='Cullet hoist';
  one('crane','mag','A hoist with suction cups lifts the sheets of glass and lays them down at the lehr.');
  one('crane','malm','Wheelers take sand to the scale by themselves.')}
 /* one word per age for the thing that fetches the glass: wagon, lorry, truck (kept when another file already set it) */
-{const W0={up:{kran:['Wheelers: men with wooden barrows who take cullet from the heap to the furnace by themselves. Each level is a bigger load and a quicker man.']},crane:{skrap:['Wheelers take cullet from the heap to the furnace by themselves.']},
+{const W0={up:{kran:['Wheelers: men with wooden barrows who take cullet from the heap to the furnace by themselves. Each level is a bigger load and a quicker man.']},crane:{skrap:['Wheelers take cullet from the heap to the furnace by themselves.']},zone:{salg1:['Despatch: the horse wagon buys everything you bring. Money from your hands is stacked next to it.']},
   ring:{bil1:['Horse wagon','Buys all your glass at the contract price. The bottles stand in wooden crates packed with straw.']},hire:{all:['Hands who are not needed wait at the bench.']}},
   L0={ring:{bil1:['Lorry','Buys all your glass at the contract price. Bottles stand in wooden crates. Flat glass stands upright on A-shaped frames.'],bil2:['Lorry 2','Buys all your glass at the contract price.']},zone:{salg2:['Despatch 2: a second lorry for the goods at the far end of the works.'],salg1:['Despatch: the lorry buys everything you bring. Money from your hands is stacked next to it.']}},
   T0={zone:{salg1:['Despatch: the truck buys everything you bring. Money from your hands is stacked next to it.']}},
   put=(n,en,ix)=>{const E=ERATXT[n]||(ERATXT[n]={en:{},ix:{}});E.en=E.en||{};E.ix=E.ix||{};for(const k in en)if(E.en[k]==null)E.en[k]=en[k];for(const gr in ix){const o=E.ix[gr]||(E.ix[gr]={});for(const k in ix[gr])if(o[k]==null)o[k]=ix[gr][k]}},
   words=(w,W)=>({'Selg støpeblokkene på <span>lastebilen</span>':'Sell the bottles at the <span>'+w+'</span>','lastebil':w,'lastebilen':'the '+w,'Lastebil':W,'lastebil 2':w+' 2','Leveres nå til {0} · ×{1} lastebilprisen':'Delivering to the {0} now · ×{1} the '+w+' price','Priser per tonn (lastebil)':'Prices per tonne ('+w+')','Pris: lastebil ×{0}':'Price: '+w+' ×{0}','bil · tog':w+' · train','bil · tog · kai':w+' · train · ship','Toget betaler mer per tonn enn lastebilen.':'The railway pays more per tonne than the '+w+'.'});
- const men={'Skrapkran':'Cullet wheelers','skrapkran':'cullet wheelers','Kranfører':'Wheeler','KRANFØRER':'WHEELERS','Skrapkranen henter skrap selv.':'The wheelers now fetch the cullet by themselves.','Kran':'Wheelers','kran':'wheelers'};
+ const men={'Skrapkran':'Cullet wheelers','skrapkran':'cullet wheelers','Kranfører':'Wheeler','KRANFØRER':'WHEELERS','Skrapkranen henter skrap selv.':'The wheelers now fetch the cullet by themselves.','Kran':'Wheelers','kran':'wheelers','vogner':'barrows'};
  for(let n=0;n<=2;n++)put(n,Object.assign(words('wagon','Wagon'),men),W0);for(let n=3;n<=4;n++)put(n,words('lorry','Lorry'),L0);for(let n=5;n<=13;n++)put(n,words('truck','Truck'),T0)}
 /* ---------- Molten Glass: general words, menus, cold repair, signs and sound ----------
    Loaded after 5z_glass.js and the area files. See GLASS-KART.md for what each engine station is in the glassworks.
@@ -14580,7 +14623,7 @@ const hwIXs={
  'hire.ew':['Tank operators sit at the de','Bath operators sit at the desk in the sol-gel hall – the robots lift the plates.'],
  'hire.all':['When a crane or conveyor cov','When a conveyor or a loader covers the job, they wait at the operator desk.'],
  'zone.stel':['The wire-rod line: finishing','The fibre line: glass is drawn into fine fibre and wound on spools.'],
- 'zone.sup':['Supply plants for the glass ','Supplies for the glass furnace: the batch plant, the gas main and the boost transformer. The furnace never melts faster than the weakest of them delivers.'],
+ 'zone.sup':['Supply plants for the glass ','Supplies for the glass furnace: batch and heat. The furnace never melts faster than the weakest of them delivers.'],
  'zone.lf':['The colour room adds coloura','The finishing shop: the bottle necks are heated again and the lips are shaped with a tool. Better bottles give a higher price.'],
  'zone.moon':['Lunar operations: the Moon b','Lunar operations: the lunar glassworks is run and upgraded from here. The hologram shows it live.'],
  'zone.ast':['Asteroid operations: the ast','Orbital operations: the orbital fibre works is run and upgraded from here. The hologram shows it live.'],
@@ -14759,7 +14802,7 @@ oaGauge0=function(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))retu
 drawSwitches=function(){for(const s of SW){if(!s.on()||!inView(s.x,s.y,60))continue;LOBS.push({x:s.x-38,y:s.y-24,w:76,h:44});const t=s.id==='drimix'?Math.round(S.drimix*100)+' %':t_(s.id==='pgrade'?(S.pgrade==='bf'?'sw§Masovn':'sw§DR-grad'):s.id==='cast'?CASTN[S.cast]:s.id==='rjsw'?(S.tg.rj?'Stålverk':'Salg'):MIXN[S.mix]);
  ctx.fillStyle='rgba(0,0,0,.35)';rr(s.x-36,s.y-20,76,44,8);ctx.fill();ctx.fillStyle='#1f7a72';rr(s.x-38,s.y-24,76,44,8);ctx.fill();ctx.fillStyle='#fbf8ec';rr(s.x-35,s.y-21,70,38,6);ctx.fill();
  const fit=(q,f,m)=>{ctx.font=`800 ${f}px ${FONT}`;const w=ctx.measureText(q).width;return w>m?Math.max(6.5,f*m/w):f},lb=t_(s.lab).toUpperCase();
- txt(lb,s.x,s.y-12,fit(lb,8,66),INKD,800);txt(t,s.x,s.y+4,fit(t,12,64),TEAL,800);
+ txt(lb,s.x,s.y-12,fit(lb,9.5,66),INKD,800);txt(t,s.x,s.y+5,fit(t,13,64),TEAL,800);
  if(S.rtNew&&S.rtNew[s.id]){const k=RM?.3:(T*1.6)%1;ctx.strokeStyle='rgba(227,163,60,'+(1-k)+')';ctx.lineWidth=3;rr(s.x-38-k*14,s.y-24-k*14,76+k*28,44+k*28,10+k*8);ctx.stroke();ctx.fillStyle='#e3a33c';rr(s.x+18,s.y-34,30,15,6);ctx.fill();txt('NEW',s.x+33,s.y-26.5,9,'#2a1c06',800)}}};
 
 /* ===== sound: glass instead of metal (the machine layer itself is in 2s_sound.js) ===== */
@@ -14926,7 +14969,7 @@ function offerOffline(){if(!(G.offline>0)&&S.offPend&&Date.now()-S.offPend.t<15*
  showModal(t_('Velkommen tilbake'),t_('Mens du var borte tjente verket <b>{0}</b>.<br>Se en kort video for å doble det?',kr(add)),t_('▶ Doble'),async()=>{closeModal();
    if(await adRun(s)){S.money+=add;earnAway(add);sfx('coin');save();kitEv('ad',{what:'offline'});G.offline=0;rewardCard(t_('Doblet!'),t_('Du fikk <b>+{0}</b> ekstra.<br>Til sammen {1} mens du var borte.',kr(add),kr(add*2)))}});}
 {const sk=KIT();if(sk){
- try{if(sk.cloud&&sk.cloud.skip)sk.cloud.skip.push('own2x','bx','grime','uz')}catch(e){}/* purchases come back from the store, not from a restore code; grime (~50 KB dust map) and uz (zoom) stay on this phone (11.12) */
+ try{if(sk.cloud&&sk.cloud.skip)sk.cloud.skip.push('save6b','own2x','bx','grime','uz')}catch(e){}/* purchases come back from the store, not from a restore code; grime (~50 KB dust map) and uz (zoom) stay on this phone (11.12) */
  sk.hooks.grant=id=>{if(id===MON.PID){try{localStorage.setItem('glass.own2x','1');sk.store.set('kit.noads','1')}catch(e){}_imT=0;toast('Double income – thank you!',true);sfx('coin');monMenu();save()}};
  /* (kit 1.4.12, Ørjan 14.12) double income offered now and then on a good moment (kit rules: hooked, once a day, max 5) */
 sk.hooks.offer=()=>own2x()?null:{product:MON.PID,title:'Double income forever',text:'Everything your works earns counts twice, for good – and no more full-screen ads. Bought once.'};
@@ -14961,7 +15004,7 @@ function boostTick(dt){const L=boostLeft();if(_bxWas>0&&L<=0){_imT=0;if(kitAds()
 {const sk=KIT();if(sk){KIT_ERA=era();
  sk.hooks.isPlaying=()=>G.mode==='play'&&!G.modal&&!G.mapOn&&!menu.classList.contains('on');sk.hooks.canReload=()=>!G.adBusy&&!G.modal;/* (18.12) nor while a card (the double-it offer, What's new) is open *//* never swap the game while a video ad is up */
  sk.hooks.statsInfo=()=>({era:era(),ph:S.ph,heats:S.heats,works:(S.pres&&S.pres.n||0)+1,money:Math.round(S.money||0),lang:LANG,life:Math.round(S.life||0)});
- sk.hooks.compareMetrics=()=>{const t=(sk.play&&sk.play.sec&&sk.play.sec())||0;return[{key:'total',label:'Time played',value:t,text:t>=3600?Math.floor(t/3600)+'h '+Math.floor(t%3600/60)+'m':Math.floor(t/60)+'m'},{key:'era',label:'Era reached',value:era(),text:String(era()+1)},{key:'heats',label:'Heats cast',value:S.heats||0,text:String(S.heats||0)},{key:'life',label:'Money earned in total',value:Math.round(S.life||0),text:kr(S.life||0)}]}}}
+ sk.hooks.compareMetrics=()=>{const t=(sk.play&&sk.play.sec&&sk.play.sec())||0;return[{key:'total',label:'Time played',value:t,text:t>=3600?Math.floor(t/3600)+'h '+Math.floor(t%3600/60)+'m':Math.floor(t/60)+'m'},{key:'era',label:'Era reached',value:era(),text:String(era()+1)},{key:'heats',label:'Melts worked',value:S.heats||0,text:String(S.heats||0)},{key:'life',label:'Money earned in total',value:Math.round(S.life||0),text:kr(S.life||0)}]}}}
 /* ---------- start: the game's title card ----------
    The Studio.grane logo intro comes from the studio kit (studio-kit/runtime/05-intro.js, "intro": true in
    studio.config.json) and runs first; the title card starts when it is gone. */
@@ -14973,7 +15016,7 @@ function drawTitle(t){ctx.fillStyle=C.bg;ctx.fillRect(0,0,cssW,cssH);const cx=cs
  ctx.font=`800 ${fs}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';const lg=ctx.createLinearGradient(0,cy-fs*1.1,0,cy+fs*.4);lg.addColorStop(0,C.moltenhi);lg.addColorStop(1,C.molten);
  ctx.shadowColor='rgba(255,122,26,.7)';ctx.shadowBlur=RM?0:18;ctx.fillStyle=lg;ctx.fillText('MOLTEN',cx,cy-fs*.55);ctx.fillStyle='#bfeee2';ctx.shadowBlur=0;ctx.fillText('GLASS',cx,cy+fs*.45);
  ctx.fillStyle=C.hazard;ctx.fillRect(cx-fs*1.3,cy+fs*1.05,fs*2.6,4);
- txt('IDLE · STEEL TYCOON',cx,cy+fs*1.05+22,13,C.uidim,800);txt('© 2026 Studio.grane',cx,cssH-30,11,C.uidim,500);ctx.globalAlpha=1}
+ txt('IDLE · GLASS TYCOON',cx,cy+fs*1.05+22,13,C.uidim,800);txt('© 2026 Studio.grane',cx,cssH-30,11,C.uidim,500);ctx.globalAlpha=1}
 function endIntro(){if(G.mode!=='intro')return;G.mode='play';stage.classList.remove('intro');/* What's new: once per update, only for players who already had a works (new players just mark it as seen) */whatsNew();try{cv.focus({preventScroll:true})}catch(e){}
  if(G.offline>0)toast(t_('Mens du var borte: +{0}',kr(G.offline)));else if(S.bonusGiven&&!S.heats){toast(t_('Nytt verk! Nå starter du helt fra malmen: masovn, torpedovogner og Bessemer-konverter.'));toast(t_('Startbonus fra forrige verk: +{0}',kr(S.bonusGiven)),true);S.bonusGiven=false;save()}else if(!S.heats&&!S.ph)toast(ERA[0].yr+' · '+t_('Fase 1: Masovn og Bessemer-konverter'),true);
  /* every new game (first start, reset or a new mill) opens with the How to play card */
@@ -15005,7 +15048,7 @@ const pUp=e=>{if(e.pointerId!==J.id)return;if(J.on&&e.type==='pointerup'&&J.drag
   const pin=G.pin;if(pin&&Math.hypot(J.ox-pin.x,J.oy-pin.y)<pin.r){G.free=false;buzz(6)}else if(!J.closed&&!padUnlock(wx,wy)&&!deskTap(wx,wy))goTo(wx,wy)}J.on=false;J.drag=false};cv.addEventListener('pointerup',pUp);cv.addEventListener('pointercancel',pUp);cv.addEventListener('lostpointercapture',pUp);
 const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
 addEventListener('keydown',e=>{const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.isContentEditable))return;/* typing in a text field (restore code, feedback) never moves the worker */initAudio();if(G.mode==='intro'&&(e.key===' '||e.key==='Enter'||KM[e.code])){endIntro()}
- if(e.key==='Escape'){if(INFO.on){hideInfo();if(!G.modal&&!G.mapOn&&!menu.classList.contains('on'))return}if(G.modal)closeModal();else if(G.mapOn){openMap(false);try{$('mapBtn').focus()}catch(_){}}else if(menu.classList.contains('on')){openMenu(false);try{mBtn.focus()}catch(_){}}return}
+ if(e.key==='Escape'){if(INFO.on){hideInfo();if(!G.modal&&!G.mapOn&&!menu.classList.contains('on'))return}if(G.modal)closeModal();else if(G.mapOn){openMap(false);try{$('mapBtn').focus()}catch(_){}}else if(OB.open)obOpen(false);else if(menu.classList.contains('on')){openMenu(false);try{mBtn.focus()}catch(_){}}return}
  if(G.modal||menu.classList.contains('on')||G.mapOn)return;if(e.code==='KeyK'){toggleCrane();return}if(e.key==='+'||e.code==='Equal'||e.code==='NumpadAdd'){setUZ(UZ*1.15);return}if(e.key==='-'||e.code==='Minus'||e.code==='NumpadSubtract'){setUZ(UZ/1.15);return}if((e.code==='Space'||e.code==='Enter')&&G.mode!=='intro'&&document.activeElement===cv||e.code==='KeyE'){if(padUnlock()){e.preventDefault();return}}const k=KM[e.code];if(k){keys[k]=1;e.preventDefault()}if(e.code==='KeyM')toggleMute()});
 addEventListener('keyup',e=>{const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;const k=KM[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;J.on=false});
@@ -15028,7 +15071,7 @@ function save(){S.t=Date.now();
  let hearth=S.rj.hearth+RJ.pigAcc;for(const c of TORPS)hearth+=c.load;const hc=rjClosed()&&era()<7?0:hearthCap();while(hearth>hc+PIG_T*.5){if(era()>=8){/* Phase 5: liquid steel / plates beyond the outlet: ingots */hearth-=IT();piles.ingot.push(packIt({k:'ingot',t:IT(),q:1}))}else{hearth-=PIG_T;piles.pig.push(packIt({k:'pig',t:PIG_T,q:1}))}}
  const fch=F.ch?(F.ch.hm!=null?F.ch.s+F.ch.hm:F.ch.done?0:F.ch.amt):0;
  const out=Object.assign({},S,{pp:{x:Math.round(P.x),y:Math.round(P.y),stack:P.stack.map(packS)},piles,nodes,store,cash,kok,F:{bath:(F.state==='tapping'?max(0,F.bath-F.tapAmt):F.bath)+(F.hmCh?F.hmCh.amt:0),solid:F.solid+fch,scIn:F.state==='tapping'?0:F.scIn+(F.ch&&F.ch.hm!=null?F.ch.s:0),hmIn:F.state==='tapping'?0:F.hmIn+(F.ch&&F.ch.hm!=null?F.ch.hm:0)+(F.hmCh?F.hmCh.amt:0)}/* a save during tapping stores the bath after the tap, so the new heat starts with nothing charged */,rj:{ore:S.rj.ore,hearth:max(0,hearth)},torp:[]});
- try{localStorage.setItem(KEY,JSON.stringify(out))}catch(e){}grimeSave()}
+ try{const js=JSON.stringify(out);localStorage.setItem(KEY,js);if(Date.now()-_bakT>6e5)backupSave(js)}catch(e){}grimeSave()}
 /* save every 15 s, and always when the app is hidden or closed. The listener runs in the capture phase so it fires before the
    kit's cloud upload on hide, which then carries this save instead of one up to 15 s old. */
 setInterval(save,15000);/* (12.12, 18.12) the app put away or interrupted = silence. A phone call does not always hide the page: on Android the call screen

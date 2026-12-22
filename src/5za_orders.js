@@ -15,6 +15,7 @@ const OA={
   {n:'Standard order',dur:300,m:[.8,1.05],p:.26,st:1},
   {n:'Large order',dur:480,m:[1.2,1.45],p:.36,st:2}],
  ttl:[200,360],      /* an open order is replaced by a new one after this many seconds of play */
+ floor:[15,45,120],   /* the least extra pay, in seconds of the works' whole income */
  refill:20,          /* the place of a taken order is filled again after this many seconds */
  start:.35,          /* before any sale is measured: tonnes a minute per tonne of furnace size */
  stand:1.2,again:120,/* standing still at despatch with empty hands opens the book: after s seconds, at most every s seconds */
@@ -54,12 +55,12 @@ function obUnit(k){const p=['scoil','lsteel','feni'].indexOf(k)>=0?neVal(k,1):se
 function obMake(i){const z=OA.sizes[i],r=obRates(),ks=Object.keys(r),oth=S.ob.o.filter((q,j)=>j!==i&&q.k),used=oth.map(q=>q.b).concat(S.ct&&S.ct.b||[]);
  /* a product no other open order asks for, if the works makes more than one */
  const free=ks.filter(k=>!oth.some(q=>q.k===k)),k=ctPick(free.length?free:ks),n=ctRound(r[k]*z.dur*rnd(z.m[0],z.m[1]));
- return{k,b:obBuyer(k,used),n,dur:z.dur,cash:max(1,Math.round(n*obUnit(k)*z.p)),st:z.st,ttl:rnd(OA.ttl[0],OA.ttl[1])}}
+ return{k,b:obBuyer(k,used),n,dur:z.dur,cash:max(1,Math.round(n*obUnit(k)*z.p),Math.round((+S.rate||0)*OA.floor[i]))/* a works that sells many things: never less than a few seconds of its income */,st:z.st,ttl:rnd(OA.ttl[0],OA.ttl[1])}}
 const obOpenN=()=>S.ob.o.filter(q=>q.k).length;
 function obTake(i){const o=S.ob.o[i];if(!o||!o.k||S.ct)return false;S.ob.o[i]={ttl:OA.refill};if(CT.offer){CT.offer=null;if(CT.card==='offer')CT.card=null}
  S.ct={kind:'std',k:o.k,b:o.b,n:o.n,got:0,dur:o.dur,left:o.dur,cash:o.cash,st:o.st};S.st.ctN=(S.st.ctN||0)+1;sfx('buy');buzz(10);
  toast(obBuyerName(o.b)+': '+fmt(o.n)+' t of '+t_(PR[o.k].n).toLowerCase()+'. Sell as usual, it counts by itself');ctUI(1);obUI(1);try{save()}catch(e){}return true}
-function obDrop(){if(!S.ct)return false;S.ct=null;ctNextGap();obUI(1);try{save()}catch(e){}return true}
+function obDrop(){if(!S.ct)return false;const bk=S.ct.st;S.ct=null;bk?ctBookGap():ctNextGap();obUI(1);try{save()}catch(e){}return true}
 
 /* ===== order book: every frame ===== */
 {const C0=ctTick;ctTick=function(dt){if(OB.S!==S)obLoad();C0(dt);if(OB.S!==S)obLoad();oaTick(dt)}}
@@ -172,9 +173,9 @@ function oaDial(){const gx=GAUGE.x,gy=GAUGE.y,x=gx+OD.x,y=gy+OD.y-2,r=OD.r,[p,f,
  {const a=A(lerp(OD.a[p],OD.a[p+1],clamp(f,.02,.98))),c=Math.cos(a),s=Math.sin(a);ctx.strokeStyle=INK;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x+c*(r-6),y+s*(r-6));ctx.lineTo(x+c*(r+6),y+s*(r+6));ctx.stroke()}
  const tx=gx+3;txt(word,tx,gy-20,12.5,INK,800,'left');txt(Math.round(gT(F.temp)/5)*5+' °C',tx,gy-6,10.5,F.state==='ready'?'#b8660c':INKD,800,'left');
  /* pot wear and cullet share */
- const q=S.pw;txt(q.c?'Pot cracked':'Pot wear',tx,gy+8,8.5,q.c?'#b8402c':INKD,800,'left');oaBar(tx,gy+13,52,q.c?1:q.w,q.c?'#b8402c':oaCol(q.w));
+ const q=S.pw;txt(q.c?'Pot cracked':'Pot wear',tx,gy+8,9.5,q.c?'#b8402c':INKD,800,'left');oaBar(tx,gy+13,52,q.c?1:q.w,q.c?'#b8402c':oaCol(q.w));
  oaCullRow(tx,gy+27,52)}
-function oaCullRow(tx,y,w){const m=oaCullMax(),v=oaCullet();txt('Cullet '+Math.round(v*100)+' %',tx,y,8.5,INKD,800,'left');oaBar(tx,y+5,w,clamp(v/max(.01,m),0,1),'#3aa097')}
+function oaCullRow(tx,y,w){const m=oaCullMax(),v=oaCullet();txt('Cullet '+Math.round(v*100)+' %',tx,y,9.5,INKD,800,'left');oaBar(tx,y+5,w,clamp(v/max(.01,m),0,1),'#3aa097')}
 let oaGauge0=drawGauge;/* the plain furnace card: 5zh_words.js puts its own here */
 {drawGauge=function(){const on=inView(GAUGE.x,GAUGE.y,90);
   if(oaPots()&&!FUT()){if(on)oaDial();oaPotTag();return}

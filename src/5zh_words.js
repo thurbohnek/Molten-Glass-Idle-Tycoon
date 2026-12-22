@@ -828,7 +828,7 @@ const hwIXs={
  'hire.ew':['Tank operators sit at the de','Bath operators sit at the desk in the sol-gel hall – the robots lift the plates.'],
  'hire.all':['When a crane or conveyor cov','When a conveyor or a loader covers the job, they wait at the operator desk.'],
  'zone.stel':['The wire-rod line: finishing','The fibre line: glass is drawn into fine fibre and wound on spools.'],
- 'zone.sup':['Supply plants for the glass ','Supplies for the glass furnace: the batch plant, the gas main and the boost transformer. The furnace never melts faster than the weakest of them delivers.'],
+ 'zone.sup':['Supply plants for the glass ','Supplies for the glass furnace: batch and heat. The furnace never melts faster than the weakest of them delivers.'],
  'zone.lf':['The colour room adds coloura','The finishing shop: the bottle necks are heated again and the lips are shaped with a tool. Better bottles give a higher price.'],
  'zone.moon':['Lunar operations: the Moon b','Lunar operations: the lunar glassworks is run and upgraded from here. The hologram shows it live.'],
  'zone.ast':['Asteroid operations: the ast','Orbital operations: the orbital fibre works is run and upgraded from here. The hologram shows it live.'],
@@ -1007,7 +1007,7 @@ oaGauge0=function(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))retu
 drawSwitches=function(){for(const s of SW){if(!s.on()||!inView(s.x,s.y,60))continue;LOBS.push({x:s.x-38,y:s.y-24,w:76,h:44});const t=s.id==='drimix'?Math.round(S.drimix*100)+' %':t_(s.id==='pgrade'?(S.pgrade==='bf'?'sw§Masovn':'sw§DR-grad'):s.id==='cast'?CASTN[S.cast]:s.id==='rjsw'?(S.tg.rj?'Stålverk':'Salg'):MIXN[S.mix]);
  ctx.fillStyle='rgba(0,0,0,.35)';rr(s.x-36,s.y-20,76,44,8);ctx.fill();ctx.fillStyle='#1f7a72';rr(s.x-38,s.y-24,76,44,8);ctx.fill();ctx.fillStyle='#fbf8ec';rr(s.x-35,s.y-21,70,38,6);ctx.fill();
  const fit=(q,f,m)=>{ctx.font=`800 ${f}px ${FONT}`;const w=ctx.measureText(q).width;return w>m?Math.max(6.5,f*m/w):f},lb=t_(s.lab).toUpperCase();
- txt(lb,s.x,s.y-12,fit(lb,8,66),INKD,800);txt(t,s.x,s.y+4,fit(t,12,64),TEAL,800);
+ txt(lb,s.x,s.y-12,fit(lb,9.5,66),INKD,800);txt(t,s.x,s.y+5,fit(t,13,64),TEAL,800);
  if(S.rtNew&&S.rtNew[s.id]){const k=RM?.3:(T*1.6)%1;ctx.strokeStyle='rgba(227,163,60,'+(1-k)+')';ctx.lineWidth=3;rr(s.x-38-k*14,s.y-24-k*14,76+k*28,44+k*28,10+k*8);ctx.stroke();ctx.fillStyle='#e3a33c';rr(s.x+18,s.y-34,30,15,6);ctx.fill();txt('NEW',s.x+33,s.y-26.5,9,'#2a1c06',800)}}};
 
 /* ===== sound: glass instead of metal (the machine layer itself is in 2s_sound.js) ===== */

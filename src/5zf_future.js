@@ -211,7 +211,7 @@ neDrawMag=function(){if(!B_('mag'))return;const g=ctx,h=NEG.hall,e=NEG.etube,W2=
   FK.mod(q,h.x0+64,h.y0+22,W2-90,78,8,{seam:0,sha:.1});for(let i=0;i<4;i++){const x=h.x0+78+i*110;for(let r=0;r<3;r++){q.fillStyle='#c7a873';q.fillRect(x-2,h.y0+28+r*22,56,2);q.fillRect(x-2,h.y0+45+r*22,56,2);ffGoods(q,x,h.y0+29+r*22,6,i)}}
   /* charging posts */for(let i=0;i<4;i++){const x=h.x0+110+i*110;q.fillStyle='rgba(32,178,166,.14)';SK.rr(q,x-52,e+40,100,52,8);q.fill();q.strokeStyle='rgba(32,178,166,.7)';q.lineWidth=1.4;q.stroke();FK.mod(q,x-6,h.y1-32,12,18,3,{seam:0,noSh:1});q.fillStyle='#3ddc97';q.fillRect(x-3,h.y1-28,6,4)}});
  /* trucks at the platform fill up with the sales truck's loads, a robot arm at each */
- {const away=VEH.mag.drive>0,ld=away?0:VEH.mag.load;for(let i=0;i<3;i++){const bx=h.x0+134+i*132,n=clamp(ld-i*10,0,10),busy=n>0&&n<10;ffTruck(g,bx,e,Math.round(n*.6),i%2);
+ {const away=VEH.mag.drive>0,ld=away?0:VEH.mag.load;if(ld>ffLd.v+1e-6)ffLd.t=T;ffLd.v=ld;for(let i=0;i<3;i++){const bx=h.x0+134+i*132,n=clamp(ld-i*10,0,10),busy=n>0&&n<10&&T-ffLd.t<4;ffTruck(g,bx,e,Math.round(n*.6),i%2);
   g.fillStyle='#5b6b76';SK.circ(g,bx-12,e-42,8);g.fill();const a=busy&&!RM?Math.sin(T*2.4+i):.6,tx=bx-12+a*18,ty=e-16-(1-Math.abs(a))*10;g.strokeStyle='#eef3f6';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(bx-12,e-42);g.lineTo(bx-12+a*22,e-32);g.lineTo(tx,ty);g.stroke();g.lineCap='butt';g.fillStyle=FPAL.t;SK.circ(g,tx,ty,3.4);g.fill()}
   /* two more trucks on charge */for(const i of[0,2]){const x=h.x0+110+i*110;ffTruck(g,x,e+66,0,0);g.strokeStyle='#20b2a6';g.lineWidth=2;g.beginPath();g.moveTo(x,h.y1-24);g.quadraticCurveTo(x-20,h.y1-22,x-20,e+78);g.stroke();g.fillStyle=RM||Math.sin(T*2+i)>0?'#3ddc97':'#1f8f63';SK.circ(g,x+10,h.y1-24,3);g.fill()}}
  /* the glass roof: white beams and thin panes, open enough to see in */
@@ -334,13 +334,15 @@ neGlow=function(){if(!NE_ON||!bandOn())return;const L=NEG.L;
 /* sound: the engine lets the rolling stands thump; glass rollers are silent */
 {const X0=ambNE;ambNE=function(put,c){AMB.ev.st=T;return X0(put,c)}}
 
+const ffLd={v:0,t:-9};/* when the terminal's truck last got a load: the arms rest otherwise */
 /* ===== the ending ===== */
 /* one line about each era, shown under its name */
 const FF_ENDL=['Glass melted in clay pots','One big tank that never cools','The bottle machine takes over','Glowing drops, mould after mould','Electric current through the glass','Window glass floats on molten tin','Old bottles become new bottles','Pure oxygen, a cleaner flame','Melted with electricity alone','Fire bubbling inside the glass','Glass that grows without a fire','Glass you can roll up','Electric trucks, no drivers','Sunlight turns moondust into glass','Fibre drawn in weightlessness'];
-{const X0=endTick;endTick=function(dt){const ei=END.ei,r=X0(dt);if(END.on&&END.ei!==ei&&END.ei>=0)try{$('enEc').textContent=FF_ENDL[END.ei]||''}catch(e){}return r}}
+{const X0=endTick;endTick=function(dt){const ei=END.ei,r=X0(dt);if(END.on&&END.ei!==ei&&END.ei>=0)try{$('enEc').textContent=FF_ENDL[END.ei]||'';if(END.ei===2)$('enEn').textContent='Machine tank furnace'}catch(e){}return r}}
 /* the last stops of the flight: the ribbon line, the terminal, the Moon and the orbital works */
-{const X0=endKeys;endKeys=function(){const k=X0().filter(s=>!(s.t>12*END_ERA&&s.t<END_DUR)),n=k.length-1,stop=(a,b,x,y,w)=>[{t:a*END_ERA,x,y,w},{t:b*END_ERA,x:x+40,y,w:w*.94}];
- k.splice(n,0,...stop(12.25,12.65,3130,2140,1500),...stop(13.3,13.75,-440,2960,1800),...stop(14.3,14.8,2700,2880,1700));return k}}
+{const X0=endKeys;endKeys=function(){const k=X0().filter(s=>!(s.t>12*END_ERA&&s.t<END_DUR||s.t>6*END_ERA&&s.t<10*END_ERA)),stop=(a,b,x,y,w)=>[{t:a*END_ERA,x,y,w},{t:b*END_ERA,x:x+40,y,w:w*.94}];
+ /* 1977 the recycling plant, 1991 the furnace hall, 2024 the all-electric melters, 2035 the submerged melter */
+ k.push(...stop(6.3,6.7,-1150,330,1300),...stop(7.35,7.7,800,620,1500),...stop(8.35,8.7,-1180,1295,1300),...stop(9.3,9.7,-1180,1745,1300),...stop(12.25,12.65,3130,2140,1500),...stop(13.3,13.75,-440,2960,1800),...stop(14.3,14.8,2700,2880,1700));return k.sort((a,b)=>a.t-b.t)}}
 /* no name plates in the film */
 {const X0=neDrawOver;neDrawOver=function(){if(!END.on)X0()}}
 try{$('enSkip').style.color='#14322f'}catch(e){}/* (the light theme's button had pale letters on a pale ground) */
@@ -352,5 +354,5 @@ function ffStats(){const st=S.st,m=floor((st.play||0)/60),pd=st.prod||{},K=(k,v)
  o.push(K('Playing time',m>=60?t_('{0} t {1} min',floor(m/60),m%60):m+' min'),K(era()>10?'Stage':'Furnace',year()+' · '+t_(E_().n)),K('Melts',fmt(S.heats||0))+(st.steelT>0?' · '+K('Glass made',tons(st.steelT)):''));if(st.scrap>0)o.push(K('Cullet melted',fmt(st.scrap)+' t'));
  const it=PRK.filter(k=>k!=='pig'&&on(k)).map(k=>K(t_(PR[k].n),fmt(pd[k])));for(const k of['scoil','lsteel','feni'])if(pd[k]>0)it.push(K(t_(PR[k].n),fmt(pd[k])));if(it.length)o.push(it.join(' · '));
  if(lv('pass')&&AUTO())o.push(K('Green price','×'+dsep(greenK().toFixed(2))));if(st.ord)o.push(K('Orders delivered',st.ord));
- o.push(K('Sold',fmt(st.sold||0))+' · '+K('Income',kr(S.rate*60,'/min')),K('Earned in total',kr(S.life)),K('New Works',S.pres.n)+' · '+K('Expertise',S.pres.pts)+' (×'+L1(1+.5*S.pres.pts)+')'+ctStats());return o.join('<br>')}
+ o.push(K('Sold',fmt(st.sold||0))+' · '+K('Income',kr(S.rate*60,'/min')),K('Earned in total',kr(S.life)),K('Campaigns finished',S.pres.n)+' · '+K('Expertise',S.pres.pts)+' (×'+L1(1+.5*S.pres.pts)+')'+ctStats());return o.join('<br>')}
 {const X0=syncMenu;syncMenu=function(...a){const r=X0(...a);if(!G0()&&!NO_())try{$('stats').innerHTML=ffStats()}catch(e){}return r}}

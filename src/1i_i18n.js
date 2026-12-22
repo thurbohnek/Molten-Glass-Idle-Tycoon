@@ -255,7 +255,7 @@ const EN={
  'Legg skrapet i <span>{0}</span>':'Put the scrap in the <span>{0}</span>','skrapkassa':'scrap box','chargeringskassene':'charging boxes',
  'Hent <span>støpeblokkene</span>':'Pick up the <span>ingots</span>','Stigstøping: stålet stiger i kokillene!':'Bottom pouring: the steel rises in the moulds!',
  'Strippekranen løfter av kokillene':'The stripper crane lifts off the moulds','Blokkene størkner …':'The ingots are solidifying …',
- 'Hent malm i <span>malmlageret</span>':'Fetch ore from the <span>ore yard</span>','Hent skrap fra <span>skraphaugen</span>':'Fetch scrap from the <span>scrap pile</span>',
+ 'Hent malm i <span>malmlageret</span>':'Fetch ore from the <span>ore yard</span>','Ovnen venter på skrap fra kranen':'The furnace is waiting for cullet from the hoist','Hent skrap fra <span>skraphaugen</span>':'Fetch scrap from the <span>scrap pile</span>',
  'Tapper stål i øsa!':'Tapping steel into the ladle!','Konverteren tippes: skrap og <span>råjern</span> chargeres':'The converter tilts: scrap and <span>hot metal</span> go in',
  'Konverteren blåser luft gjennom råjernet … <span>{0} °C</span>':'The converter blows air through the hot metal … <span>{0} °C</span>','Prøvetaking …':'Taking a sample …',
  'Venter på <span>råjern</span> fra masovnen ({0} t klart)':'Waiting for <span>hot metal</span> from the blast furnace ({0} t ready)',

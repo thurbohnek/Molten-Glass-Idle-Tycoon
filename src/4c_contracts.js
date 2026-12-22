@@ -36,7 +36,7 @@ const repPct=r=>Math.round(CT_CFG.rep*repEff(r==null?S.rep:r)*100);
 const CT={extra:0,b:[{}],bt:0,seen:0,idle:1e9/* inactive until the first real touch */,inp:0,offer:null,card:null,ui:null,uiT:0,doneT:0};
 /* sanitize the saved fields (the save loaded in 1_core.js before this file runs) */
 function ctLoad(){S.rep=isFinite(S.rep)&&S.rep>0?floor(S.rep):0;S.ctNext=isFinite(S.ctNext)&&S.ctNext>=0?min(+S.ctNext,CT_CFG.gap[1]):CT_CFG.first;
- const c=S.ct;if(!(c&&typeof c==='object'&&CT_CFG.kinds[c.kind]&&typeof c.k==='string'&&isFinite(c.n)&&c.n>0&&isFinite(c.got)&&isFinite(c.left)&&isFinite(c.dur)&&c.dur>0&&isFinite(c.cash)&&c.cash>=0))S.ct=null;
+ const c=S.ct;if(!(c&&typeof c==='object'&&CT_CFG.kinds[c.kind]&&typeof c.k==='string'&&(PR[c.k]||c.k[0]==='@')&&isFinite(c.n)&&c.n>0&&isFinite(c.got)&&isFinite(c.left)&&isFinite(c.dur)&&c.dur>0&&isFinite(c.cash)&&c.cash>=0))S.ct=null;
  else{c.got=clamp(+c.got,0,c.n);c.left=clamp(+c.left,0,c.dur);if(c.st!=null)c.st=clamp(c.st|0,1,3)}}
 ctLoad();CT.S=S;
 /* real input: touches, clicks, keys, wheel (a finger held down / a key held counts in ctTick) */
@@ -67,14 +67,16 @@ function ctMake(force){const ps=ctProducts(),sea=B_('kai')&&feedTo()!=='mag'&&ct
  if(!kind){let w=0;for(const k of ks)w+=CT_CFG.kinds[k].w;let x=Math.random()*w;for(const k of ks){x-=CT_CFG.kinds[k].w;if(x<=0){kind=k;break}}kind=kind||ks[0]}
  const kc=CT_CFG.kinds[kind],p=kind==='sea'?{k:'@kai',r:ctRate('@kai')}:ctPick(ps),m=ctPick(kc.min),dur=m*60,n=ctRound(p.r*dur*rnd(kc.mult[0],kc.mult[1]));
  return{kind,k:p.k,b:typeof obBuyer==='function'?obBuyer(p.k,[]):null,n,dur,cash:Math.round(S.rate*rnd(CT_CFG.K[0],CT_CFG.K[1])),ttl:CT_CFG.ttl}}
+/* (22.12) a book order (st) leaves the timer of the urgent orders alone, else a player who always has a book order never gets one */
+const ctBookGap=()=>{S.ctNext=max(+S.ctNext||0,25)};
 function ctNextGap(){S.ctNext=rnd(CT_CFG.gap[0],CT_CFG.gap[1])}
 function ctOffer(force){const o=ctMake(force);if(!o)return false;CT.offer=o;CT.card='offer';sfx('tick',200);ctUI(1);return true}
 function ctAccept(){const o=CT.offer;if(!o||S.ct)return false;CT.offer=null;CT.card=null;S.ct={kind:o.kind,k:o.k,b:o.b,n:o.n,got:0,dur:o.dur,left:o.dur,cash:o.cash};if(o.st)S.ct.st=o.st;
  S.st.ctN=(S.st.ctN||0)+1;sfx('buy');buzz(10);ctUI(1);try{save()}catch(e){}return true}
 function ctDecline(){if(!CT.offer)return false;CT.offer=null;CT.card=null;ctNextGap();ctUI(1);return true}
-function ctDone(){const c=S.ct;S.ct=null;S.money+=c.cash;earnAway(c.cash)/* counts for New Mill, but never feeds S.rate (the offline payout and the next reward are worked out from it) */;let up=1;if(c.st){/* a book order: stars first */const n=(S.st.ctStar|0)+c.st;up=floor(n/CT_CFG.stars);S.st.ctStar=n%CT_CFG.stars}S.rep=(S.rep|0)+up;S.st.ctDone=(S.st.ctDone||0)+1;ctNextGap();
+function ctDone(){const c=S.ct;S.ct=null;S.money+=c.cash;earnAway(c.cash)/* counts for New Mill, but never feeds S.rate (the offline payout and the next reward are worked out from it) */;let up=1;if(c.st){/* a book order: stars first */const n=(S.st.ctStar|0)+c.st;up=floor(n/CT_CFG.stars);S.st.ctStar=n%CT_CFG.stars}S.rep=(S.rep|0)+up;S.st.ctDone=(S.st.ctDone||0)+1;c.st?ctBookGap():ctNextGap();
  CT.done={cash:c.cash,name:ctName(c),n:c.n,st:c.st||0,up};CT.card='done';CT.doneT=CT_CFG.done;sfx('coin');sfx('mile');buzz([20,30,20]);try{confetti(P.x,P.y-30,50)}catch(e){}ctUI(1);try{save()}catch(e){}}
-function ctFail(){S.ct=null;ctNextGap();toast(t_('Kontrakten gikk ut – ingen straff'));ctUI(1)}
+function ctFail(){const bk=S.ct&&S.ct.st;S.ct=null;bk?ctBookGap():ctNextGap();toast(t_('Kontrakten gikk ut – ingen straff'));ctUI(1)}
 /* called every frame from update() */
 function ctTick(dt){
  if(CT.inp||J.on||keys.l||keys.r||keys.u||keys.d){CT.idle=0;CT.inp=0}else CT.idle+=dt;
@@ -84,7 +86,7 @@ function ctTick(dt){
  /* the sales window runs with the plant */
  CT.bt+=dt;CT.seen+=dt;if(CT.bt>=CT_CFG.bin){CT.bt=0;CT.b.push({});while(CT.b.length>CT_CFG.win/CT_CFG.bin+1)CT.b.shift()}
  const c=S.ct;
- if(c&&!END.on){c.left-=dt;if(c.got>=c.n-1e-6)ctDone();else if(c.left<=0)ctFail()}
+ if(c&&!END.on){c.left-=dt;if(c.st&&ctActive())S.ctNext=max(0,S.ctNext-dt);if(c.got>=c.n-1e-6)ctDone();else if(c.left<=0)ctFail()}
  else if(CT.offer){if(!G.modal&&!ctMenuOn()&&!ctBookOn()&&!G.mapOn){CT.offer.ttl-=dt;if(CT.offer.ttl<=0){CT.offer=null;CT.card=null;ctNextGap();ctUI(1)}}}
  else if(!c&&ctActive()){S.ctNext-=dt;if(S.ctNext<=0&&ctCalm()){if(CT.seen<CT_CFG.warm||!ctOffer())S.ctNext=CT_CFG.retry}}
  if(CT.card==='done'){CT.doneT-=dt;if(CT.doneT<=0){CT.card=null;ctUI(1)}}

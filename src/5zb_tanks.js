@@ -49,6 +49,11 @@ const mix3=q=>`${Math.round(lerp(255,226,q))},${Math.round(lerp(196,214,q))},${M
    Long axis west–east inside the engine's furnace block (x 688–914, y 416–786): the dog-house (filling hole) at the west end, the tank with
    three ports on each long side, a chamber of chequer brick north and south of it, the rounded working end to the east. The crown is cut
    away so the glass, the floating batch and the flame can be seen. All coordinates are relative to the furnace's middle. */
+/* soot and batch dust on the brick furnaces, from the engine's dirt layer (5k): boxes [x,y,w,h] in the drawing's own coordinates,
+   with the openings (holes [x0,y0,x1,y1]) cut out so glass, flames and arches stay clear */
+function glDirt(k,boxes,holes){if(!DIRT_W||!DIRT_ON||!DB.on||FUT())return;const g=ctx;for(let i=0;i<boxes.length;i++){const[x,y,w,h]=boxes[i];g.save();g.beginPath();g.rect(x,y,w,h);
+ for(const[a,b,c,d]of holes||[]){const x0=max(a,x),y0=max(b,y),x1=min(c,x+w),y1=min(d,y+h);if(x1>x0&&y1>y0)g.rect(x0,y0,x1-x0,y1-y0)}g.clip('evenodd');
+ try{dbObj(g,x,y,w,h,0,dbCl('gl'+k+i,'#8a4b34'),'b',{up:1})}catch(e){}g.restore()}}
 const TB1={x0:-104,x1:44,y0:-62,y1:58,h:26,rise:26,port:[-74,-34,6],cut:[-88,-50,30,20],wx:52,wr:56,wh:36,gy:176};
 function tbTank1Art(q,cold){const G=TB1,C=TBC[cold?1:0],gy=G.gy-(cold?40:0),H=G.h*OK,cw=G.x1-G.x0;
  q.fillStyle='rgba(0,0,0,.34)';SK.rr(q,G.x0-12,-gy-20,cw+42,2*gy+34,12);q.fill();SK.circ(q,G.wx+5,8,G.wr+8);q.fill();
@@ -87,7 +92,7 @@ function tbTank1Art(q,cold){const G=TB1,C=TBC[cold?1:0],gy=G.gy-(cold?40:0),H=G.
 const TB1H=[-.62,-.22,.18,.58,.98,1.38,1.78];
 function tbHole1(i){const G=TB1,a=TB1H[i];return[G.wx+Math.cos(a)*(G.wr-.5),Math.sin(a)*(G.wr-.5)-G.wh*.42*OK]}
 function tbTank1(g,cx,cy,t,o){const G=TB1,k=clamp(o.heat==null?.6:o.heat,0,1),fire=o.fire!==false;const c=vCache('tbT1',-130,-275,290,465,q=>tbTank1Art(q,false));
- g.drawImage(c,cx+c.x0,cy+c.y0,c.w,c.h);g.save();g.translate(cx,cy);const[a,b,e,d]=G.cut,fl=tbFlame(t);
+ g.drawImage(c,cx+c.x0,cy+c.y0,c.w,c.h);g.save();g.translate(cx,cy);if(g===ctx)glDirt('t1',[[-92,-G.gy-22,126,78],[G.x0,G.y0-20,G.x1-G.x0+8,G.y1-G.y0+20],[-92,G.gy-78,126,78]],[[G.cut[0]-6,G.cut[1]-9,G.cut[2]+10,G.cut[3]+8],[-90,G.gy-32,34,G.gy]]);const[a,b,e,d]=G.cut,fl=tbFlame(t);
  /* inside: the far wall with its three ports, the bath, the flame across it */
  g.save();g.beginPath();g.rect(a,b,e-a,d-b);g.clip();g.fillStyle=mix('#5a2412','#c4541c',k);g.fillRect(a,b,e-a,16);tbCourse(g,a,b,e-a,16,5,.3);
  for(const x of G.port){tbArch(g,x,b+15,8,13);g.fillStyle=fire&&fl.d>0?`rgba(255,240,190,${(.5+.5*fl.k).toFixed(2)})`:'#6a2a14';g.fill()}
@@ -181,7 +186,7 @@ function tbMachine(g,x,y,rot,glass){const G=TB2,R=G.mr;
  SK2.cap(g,x,y-55*OK,8,'#a8792f');g.fillStyle='rgba(255,240,200,.4)';SK.circ(g,x-2,y-56*OK-1,2.4);g.fill()}
 let tbRot=0,tbRotT=0;
 function tbTank2(g,cx,cy,t,o){const G=TB2,k=clamp(o.hot==null?.6:o.hot,0,1),c=vCache('tbT2',-100,-270,200,365,q=>tbTank2Art(q,false)),work=F.state==='tapping';
- g.drawImage(c,cx+c.x0,cy+c.y0,c.w,c.h);g.save();g.translate(cx,cy);const[a,b,e,d]=G.cut,fire=k>0&&!F.stop,fl=tbFlame(t),mx=(a+e)/2;
+ g.drawImage(c,cx+c.x0,cy+c.y0,c.w,c.h);g.save();g.translate(cx,cy);if(g===ctx)glDirt('t2',[[G.x0-6,G.y0-90,96,80],[G.x0,G.y0-10,G.x1-G.x0,G.y1-G.y0+10]],[[G.cut[0]-5,G.cut[1]-8,G.cut[2]+9,G.cut[3]+7],[G.x0+6,G.y1-24,G.x1-6,G.y1]]);const[a,b,e,d]=G.cut,fire=k>0&&!F.stop,fl=tbFlame(t),mx=(a+e)/2;
  g.save();g.beginPath();g.rect(a,b,e-a,d-b);g.clip();g.fillStyle=mix('#5a2412','#c4541c',k);g.fillRect(a,b,e-a,18);tbCourse(g,a,b,e-a,18,5,.3);
  for(const s of[-1,1]){tbArch(g,mx+s*15,b+17,9,15);g.fillStyle=fire&&fl.d===s?`rgba(255,240,190,${(.5+.5*fl.k).toFixed(2)})`:'#6a2a14';g.fill()}
  tbBath(g,a,b+18,e,d,{k:.35+.65*k,s:F.solid/max(1,fcap())+.2});
@@ -195,8 +200,7 @@ function tbTank2(g,cx,cy,t,o){const G=TB2,k=clamp(o.hot==null?.6:o.hot,0,1),c=vC
   g.fillStyle='#7e4630';g.beginPath();g.moveTo(px-r-6,py-15);g.lineTo(px-6,py-17);g.lineTo(px-10,py+7);g.lineTo(px-r-6,py+9);g.closePath();g.fill();g.strokeStyle='rgba(44,20,12,.5)';g.lineWidth=1;g.stroke();/* the spout's cover brick */
   tbGlow(g,px,py,40,.3*q)}
  g.restore();
- if(F.stop)return;
- const dt=clamp(t-tbRotT,0,.1);tbRotT=t;if(!RM)tbRot=(tbRot+dt*(work?1.25:F.state==='ready'?.35:.18))%TAU;
+ const dt=clamp(t-tbRotT,0,.1);tbRotT=t;if(!RM&&!F.stop)tbRot=(tbRot+dt*(work?1.25:F.state==='ready'?.35:.18))%TAU;
  /* the chute from the machine to the tray */
  const x=cx+G.m[0],y=cy+G.m[1],bx=cx+190-30;g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+40,y+9,bx-x-42,9);g.fillStyle='#3a3f46';g.fillRect(x+40,y+4,bx-x-40,10);g.fillStyle='#6d757e';g.fillRect(x+40,y+4,bx-x-40,1.6);g.fillRect(x+40,y+12.4,bx-x-40,1.6);
  if(work){const ph=RM?.5:(t*1.2)%1;glassBottle(g,lerp(x+46,bx-4,ph),y+8,.5,.6)}
@@ -413,6 +417,7 @@ const TBL={x0:-116,x1:132,y0:-62,y1:62,run:88};
 {const P0=plume;plume=function(x,y,col,amt,h,n,life,wind){if(FUT()||era()>4)return P0(x,y,col,amt,h,n,life,wind);const e=era();
  if(e<3&&x===RJX&&y===RJY-250)return;/* the mixing room makes no smoke */
  if(e<3&&x===-640&&y===120)return;if(e<3&&x===POS.pit.x&&y===POS.pit.y-30)return P0(x-112,y-70,SMK.grey,amt*.35,160,n,life,wind);
+ if(e===0&&x===F.x&&y===F.y-90)return P0(x,y,SMK.black,amt*.6,h,n,life,wind);
  if(tbOn()&&x===F.x&&y===F.y-90)return P0(F.x+(e===1?88:62),F.y-(e===1?262:256),e===1?SMK.black:SMK.grey,amt*.6,h*.62,n,life,wind);
  return P0(x,y,col,amt,h,n,life,wind)}}
 

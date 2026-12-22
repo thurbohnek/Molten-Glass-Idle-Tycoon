@@ -272,6 +272,10 @@ const BUILDS=[
 const BLD=Object.fromEntries(BUILDS.map(b=>[b.id,b]));
 /* the price level of each phase (DEF, see "ECONOMY SCALE" at BASEP): the tables above and below hold design dollars, the player
    sees and pays them × DEFT[phase]. b.cost becomes a getter: what this build costs when it is the next one (rounded) */
+/* (Molten 7.16.5) the end of the game is dearer, the start is untouched: from the 1977 recycling plant each build costs more
+   (×1.5 → ×5.5 in design dollars, so the time to save up grows by the same factor) */
+const LATEK={h2:1.5,esf:1.7,moe:2,hold:2.2,pls:2.5,ew:2.8,ind:3,strip:3.3,eroll:3.6,mag:4,lpad:4.3,moon:4.6,ast:5,smir:5.5};
+BUILDS.forEach(b=>{if(LATEK[b.id])b.cost*=LATEK[b.id]});
 const DEF_C0=1e4,DEF_E=.3;
 const DEFT=(()=>{let m=0;return BUILDS.map(b=>(m=max(m,b.cost),m<=DEF_C0?1:Math.pow(DEF_C0/m,DEF_E))).concat([0]).map((v,i,a)=>v||a[i-1])})();
 const nice=(v,sig)=>{if(!(v>0))return 0;if(v<1e3)return max(1,Math.round(v/5)*5||Math.round(v));const p=Math.pow(10,floor(Math.log10(v))-(sig||3)+1);return Math.round(v/p)*p};
@@ -491,20 +495,20 @@ const SWm=Object.fromEntries(SW.map(s=>[s.id,s]));
    It moves to the nearest free reserve plot (the ironworks stays on its own plot). Demolish: pay, get a little scrap back,
    the plot and its solids are freed. Restart: only when a later era declares it needs the plant (ERA[].needs). ---------- */
 const MBU={
- bess:{n:'Bessemer-konverter',yr:1880,from:'sm',kind:'conv',R:58,dem:150,up:2,scrap:40},
- sm:{n:'Siemens-Martin-ovn',yr:1910,from:'ld',kind:'sm',dem:1500,up:20,scrap:80},
- ld:{n:'LD-konverter',yr:1960,from:'eaf1',kind:'conv',R:72,ld:1,torp:1,dem:2e4,up:300,scrap:140,re:1,rc:3e9,rb:1.2e10},
- rj:{n:'Råjernsverk',yr:1880,from:'eaf1',kind:'rj',dem:3e4,up:400,scrap:200},
- eaf:{n:'Lysbueovn',yr:1975,from:'uhp',kind:'eaf',e:3,dem:1.5e5,up:3000,scrap:220},
- uhp:{n:'UHP-lysbueovn',yr:1985,from:'consteel',kind:'eaf',e:4,dem:1.5e6,up:3e4,scrap:260},
+ bess:{n:'Bessemer-konverter',yr:1885,from:'sm',kind:'conv',R:58,dem:150,up:2,scrap:40},
+ sm:{n:'Siemens-Martin-ovn',yr:1895,from:'ld',kind:'sm',dem:1500,up:20,scrap:80},
+ ld:{n:'LD-konverter',yr:1905,from:'eaf1',kind:'conv',R:72,ld:1,torp:1,dem:2e4,up:300,scrap:140,re:1,rc:3e9,rb:1.2e10},
+ rj:{n:'Råjernsverk',yr:1885,from:'eaf1',kind:'rj',dem:3e4,up:400,scrap:200},
+ eaf:{n:'Lysbueovn',yr:1927,from:'uhp',kind:'eaf',e:3,dem:1.5e5,up:3000,scrap:220},
+ uhp:{n:'UHP-lysbueovn',yr:1955,from:'consteel',kind:'eaf',e:4,dem:1.5e6,up:3e4,scrap:260},
  /* Phase 4: the conveyor-fed arc furnace is laid down when the LD converter is restarted for the electric smelting era */
- cs:{n:'Båndchargert ovn',yr:1995,from:'esf',when:()=>era()>=7,kind:'eaf',e:5,dem:1.5e7,up:3e5,scrap:300},
+ cs:{n:'Båndchargert ovn',yr:1962,from:'esf',when:()=>era()>=7,kind:'eaf',e:5,dem:1.5e7,up:3e5,scrap:300},
  /* Phase 5: the plants on their own plots are laid down where they stand (own: their zone). The H₂ plant is restarted for the
     plasma reactor (its electrolysers; the shaft furnace stays cold) and laid down again with the tank house. */
- esf:{n:'Elektrisk smelteovn',yr:2035,from:'hold',own:'esf',dem:5e9,up:2e5,scrap:400},
- dri:{n:'Hydrogen-DRI-anlegg',yr:2030,from:'hold',own:'dri',dem:4e9,up:2e5,scrap:350,re:1,rc:2.5e9,rb:7e9},
- moe:{n:'Smelteelektrolyse',yr:2040,from:'pls',when:()=>era()>=9,own:'moe',dem:8e9,up:4e5,scrap:450},
- pls:{n:'Hydrogenplasma-reaktor',yr:2045,from:'ind',own:'pls',dem:2e10,up:8e5,scrap:500}};
+ esf:{n:'Elektrisk smelteovn',yr:1991,from:'hold',own:'esf',dem:5e9,up:2e5,scrap:400},
+ dri:{n:'Hydrogen-DRI-anlegg',yr:1977,from:'hold',own:'dri',dem:4e9,up:2e5,scrap:350,re:1,rc:2.5e9,rb:7e9},
+ moe:{n:'Smelteelektrolyse',yr:2024,from:'pls',when:()=>era()>=9,own:'moe',dem:8e9,up:4e5,scrap:450},
+ pls:{n:'Hydrogenplasma-reaktor',yr:2035,from:'ind',own:'pls',dem:2e10,up:8e5,scrap:500}};
 /* Demolish / Restart pads of the plants laid down on their own plots */
 const OWNP={esf:{dem:{x:-1478,y:1056}},dri:{rst:{x:-1478,y:548},dem:{x:-1322,y:548}},moe:{dem:{x:-1478,y:1488}},pls:{dem:{x:-1478,y:1910}}};
 const MBK=Object.keys(MBU);
@@ -524,6 +528,12 @@ const rjGone=()=>mbSt('rj')==='gone';
 
 /* ---------- save ---------- */
 const KEY='glass.save6',KEY_OLD='glass.none';/* glass. prefix so the kit's cloud save carries progress */
+/* (Molten 7.16.6) a second copy of the last save that loaded well. If the save itself is damaged (cut off while the phone died …) the
+   copy is used instead of starting from zero. Not used when there is no save at all (a reset, a new phone). */
+const KEY_BAK='glass.save6b';let SAVE_BAD=false,_bakT=0;
+const okSave=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&o.v===6;
+function loadMain(){let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(s==null)return null;const o=rawLoad(KEY);if(okSave(o)){backupSave(s);return o}const b=rawLoad(KEY_BAK);if(okSave(b)){SAVE_BAD=true;return b}return o}
+function backupSave(s){try{localStorage.setItem(KEY_BAK,s);_bakT=Date.now()}catch(e){}}
 function rawLoad(k){try{const s=localStorage.getItem(k);return s?JSON.parse(s):null}catch(e){return null}}
 function freshS(){return{v:6,money:0,earned:0,life:0,heats:0,ph:0,lv:{},paid:{},b:{},tg:{strang:1,vv:1,tc:1,stel:1,rj:1,endl:1},cast:'auto',mix:'begge',
  mute:false,vib:true,dest:'best',moved:false,t:0,rate:0,lvl:0,lvE:0,dv:1/* economy scale (DEF) */,pres:{pts:0,n:0},
@@ -538,7 +548,7 @@ function freshS(){return{v:6,money:0,earned:0,life:0,heats:0,ph:0,lv:{},paid:{},
  ne:{mag:0,cacc:0,reg:0,fe:0,met:0,lacc:0,tacc:0}}}
 let S=freshS();
 const num=v=>isFinite(v)&&v>=0?+v:0;
-(()=>{const s=rawLoad(KEY)||rawLoad(KEY_OLD);
+(()=>{const s=loadMain()||rawLoad(KEY_OLD);
  if(s&&typeof s==='object'&&s.v===6){const f=freshS();S=Object.assign(f,s);for(const k of['lv','paid','b','tg','pres','st','piles','nodes','store','cash','kok','yard','F','rj','dri','p5','ne'])S[k]=Object.assign(freshS()[k],s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])?s[k]:{});
   S.st.prod=Object.assign({},S.st.prod||{});S.st.soldK=Object.assign({},S.st.soldK||{});S.st.eraT=Object.assign({},S.st.eraT||{});if(!Array.isArray(S.kok.cool))S.kok.cool=[];if(!Array.isArray(S.torp))S.torp=[];
   for(const k in S.lv){if(!UPm[k]&&!HIREbyId(k)){delete S.lv[k];continue}S.lv[k]=clamp(S.lv[k]|0,0,(UPm[k]?UPm[k].max:HIREbyId(k).costs.length))}
@@ -812,7 +822,7 @@ function upSub(u){{const ns=neSub(u);if(ns)return ns}/* Phase 6 upgrades: 5g_new
  case'slaggbil':return t_('Tømmer selv');case'elekkran':return t_('Fyller selv');
  case'kalk':case'o2':case'kull':return l?ka(24):t_('Bygg anlegget');
  case'lans':return t_('+{0} % O₂',l?33:35);case'forvarm':return t_('−{0} % kWh/t',12);
- case'lfq':return'×'+L1(qLF())+' → ×'+L1(qLF()+.03);case'lft':return fa(20);case'osekran':return fa(25);
+ case'lfq':return'×'+qLF().toFixed(2)+' → ×'+(qLF()+.03).toFixed(2);case'lft':return fa(20);case'osekran':return fa(25);
  case'kokup':return ar(slotsMax(),slotsMax()+1);case'kokbig':return ar(L1(IT()),L1(IT()+.5),'t');
  case'solid':return fa(25);case'kran2':return fa(28);case'kanal':return t_('Raskere oppsett');case'hette':return t_('Mindre kapp');
  case'strands':return ar(nStr(),nStr()+1);case'caster':return fa(11);case'torch':return t_('+{0} % utbytte',L1(1.5));
@@ -827,16 +837,17 @@ function upSub(u){{const ns=neSub(u);if(ns)return ns}/* Phase 6 upgrades: 5g_new
  case'sort':return t_('Cu {0} → {1} %',dsep(cuPct().toFixed(2)),dsep((.22-.14*[0,.4,.7,1][min(3,nx)]).toFixed(2)));case'tdheat':return t_('Jevnere overheting');case'slagdet':case'ems':return t_('Færre feilemner');
  case'hss':return fa(12);case'insp':return t_('Finner og sliper feil');case'pass':return t_('Grønn pris +{0} %',Math.round(clamp((1.05-co2t())*.14,0,.14)*100));case'endless':return t_('Støp rett til armering');
  case'elspd':return fa(16);case'loop':return ar(L1(1.2+1.3*l),L1(1.2+1.3*nx),'s');case'robot':return t_('Bøyer og sveiser kurver');case'robspd':return fa(16);
- case'slagmill':return t_('Slaggpris ×{0}',L1(1+1.2*nx));case'dheat':return t_('Varme fra ovnen blir inntekt');case'co2':return ar(L1(co2t()),L1(max(.05,co2t()-.09)),t_('t CO₂/t'));case'twin':return t_('+{0} % pris',2);
+ case'slagmill':return t_('Slaggpris ×{0}',L1(1+1.2*nx));case'dheat':return t_('Varme fra ovnen blir inntekt');case'co2':return ar(co2t().toFixed(2),max(.05,co2t()-.09).toFixed(2),t_('t CO₂/t'));case'twin':return t_('+{0} % pris',2);
  /* Phase 4 */
  case'elyz':return ar(Math.round(elyMW()),Math.round(elyMW(nx)),'MW');case'h2st':return l===2?t_('Fjellhall: ×{0} lager',3):ar(tf(h2Cap()),tf(h2Cap(nx)),t_('t H₂'));
  case'shaft':return ar(tf(shaftCap()*60),tf(shaftCap(nx)*60),t_('t/min'));case'pellet':return t_('+{0} % pellets',18);case'dribelt':return ar(tf(driBelt()*60),tf(driBelt(nx)*60),t_('t/min'));
  case'esfmw':return ar(Math.round(esfMW()),Math.round(esfMW(nx)),'MW');case'etorp':return ar(Math.round(60*(1+.2*l)),Math.round(60*(1+.2*nx)),'t');case'etorpn':return ar(2+l,3+l,t_('vogner'));case'sinter':return t_('{0} → {1} % jern',Math.round(feY()*100),Math.round([.5,.58,.64][min(2,l+1)]*100));case'togp':return t_('+{0} % pris',8);case'kaip':return t_('+{0} % pris',4);
  /* Phase 5 */
- case'cells':return ar(nCell(),nCell()+1,t_('celler'));case'rect':return ar(cellKA(),Math.round(240*cellK(nx)),'kA');case'anode':return ar(Math.round(anodeAv()*100),Math.round(anodeAv(nx)*100),t_('% i drift'));
+ case'cells':return ar(nCell(),nCell()+1,t_('celler'));case'rect':return ar(cellKA(),Math.round(250*cellK(nx)),'kA');case'anode':return ar(Math.round(anodeAv()*100),Math.round(anodeAv(nx)*100),t_('% i drift'));
  case'o2c':return t_('O₂-pris ×{0}',L1(1+.2*nx));case'ltc':return ar(torpCap(),torpCap(nx),'t');case'ltcn':return ar(nTorp(),nTorp()+1,t_('vogner'));case'indmw':return ar(Math.round(E_().type==='ind'?MW():ERA[10].P*(1+.15*l)),Math.round(ERA[10].P*(1+.15*nx)),'MW');
  case'pmw':return ar(Math.round(plsMW()),Math.round(plsMW(nx)),'MW');case'ptorch':return ar(nTorch(),nTorch()+1,t_('brennere'));case'fines':return t_('+{0} % malmstøv',9);case'cond':return ar(Math.round(waterK()*100),Math.round(waterK(nx)*100),t_('% vann tilbake'));
- case'tanks':return ar(nTankE(),nTankE()+1,t_('kar'));case'ewcur':return t_('+{0} % plater',5);case'harv':return ar(tf(harvR()*60),tf(harvR(nx)*60),t_('t/min'));}
+ case'tanks':return ar(nTankE(),nTankE()+1,t_('kar'));case'ewcur':return t_('+{0} % plater',5);case'harv':return ar(tf(harvR()*60),tf(harvR(nx)*60),t_('t/min'));
+ case'night':return ar(OFFH[min(4,l)],OFFH[min(4,nx)],'h');case'shiftl':return ar(30+10*min(3,l),30+10*min(3,nx),'%');case'yard2':return'one more heap';}
  return fa(16)}
 
 /* ---------- runtime state ---------- */

@@ -273,7 +273,7 @@ const BHtop=()=>[RJX-46,RJY+BH.d/2-BH.h*OK-30],BHdoor=()=>[RJX+BH.w/2-26,RJY+BH.
  for(const xx of[-29,-10,9,26]){g.fillStyle='#2e2219';g.fillRect(x+xx,y-20,3,30)}/* cross battens */
  g.fillStyle='#5a4a3a';g.fillRect(x-36,y-14,8,4);g.fillStyle='#8a8f94';SK.circ(g,x-34,y-12,3);g.fill()/* inlet pipe */}}
 {const DC0=drawCowpers;drawCowpers=function(){if(!GB())return DC0();const lvC=lv('cowper'),n=lvC?min(4,1+floor(lvC/5)):0,on=rjRun()>0;
- if(!n){for(let i=0;i<22;i++){g.fillStyle=i%2?'#a89268':'#8f7a52';SK.circ(g,-300+hsh(i)*60-30,214+hsh(i*3)*24,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('kaldbl',t_('KALDBLÅST'),-268,254,8.5,C.uidim)}
+ if(!n){for(let i=0;i<22;i++){g.fillStyle=i%2?'#a89268':'#8f7a52';SK.circ(g,-300+hsh(i)*60-30,214+hsh(i*3)*24,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('kaldbl',t_('KALDBLÅST'),-268,254,10,C.uidim)}
  for(let i=0;i<4;i++){const x=-470+i*70;if(i<n)SK2.cowper(g,x,240,T,0,on)}}}
 /* the ironworks plot as a whole in era 0: no dust catcher, no gas mains, no glowing runners, no pig-casting machine */
 {const RJ0=drawRJ;drawRJ=function(){if(!GB())return RJ0();if(rjGone()||!inView(-368,570,560))return;const cl=rjClosed(),run=rjRun();
@@ -296,7 +296,7 @@ const BHtop=()=>[RJX-46,RJY+BH.d/2-BH.h*OK-30],BHdoor=()=>[RJX+BH.w/2-26,RJY+BH.
 
 /* the soda works: white soda ash instead of black coke */
 drawCoke=function(){const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,u=rjSupCap('koks')>0?clamp(rate('s:koks')/(rjSupCap('koks')*60),0,1):0;
- if(!n){for(let i=0;i<26;i++){g.fillStyle=i%2?'#e9e6dc':'#cfcabd';SK.circ(g,-660+hsh(i)*90,170+hsh(i*3)*44,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('koks',t_('KOKS KJØPES INN'),-616,232,8.5,C.uidim)}
+ if(!n){for(let i=0;i<26;i++){g.fillStyle=i%2?'#e9e6dc':'#cfcabd';SK.circ(g,-660+hsh(i)*90,170+hsh(i*3)*44,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('koks',t_('KOKS KJØPES INN'),-616,232,10,C.uidim)}
  if(G0()){/* 1885: soda ash comes in casks and is kept in a wooden shed; a man wheels it to the mixing room (no belts yet) */
   for(let i=0;i<3;i++){if(i>=n)continue;const x=-690+i*52,y=214;SK.shadow(g,x+3,y+14,26,9,.3);g.fillStyle='#6a5238';SK.rr(g,x-24,y-22,48,40,2);g.fill();g.fillStyle='#4f5660';g.fillRect(x-26,y-30,52,14);
    g.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<5;k++)g.fillRect(x-24+k*10,y-16,.8,34);for(let k=0;k<3;k++){g.fillStyle='#8a6a48';SK.circ(g,x-14+k*14,y+4,6);g.fill();g.fillStyle='#e9e6dc';SK.circ(g,x-14+k*14,y+4,4);g.fill()}}
@@ -712,10 +712,10 @@ const ERATXT={0:{en:{'Torpedovogner':'Batch barrows','Større torpedovogn':'Bigg
    salg1:['Despatch: the horse wagon buys everything you bring. Money from your hands is stacked next to it.']},
   misc:{torp:['Batch barrows','Wooden barrows that take the batch on planks from the mixing room to the furnace.'],hmL:['Batch box','The barrows tip into this box. It is pushed to the furnace and the batch is shovelled into the pots.'],desk:['Bench','Hands who are not needed wait here, and go back to work when there is something to carry.']}}}};
 let eraTxt=-1;const eraTxtOld=[];
-function eraTexts(){const e=era();/* glass hook (e) */if(e===eraTxt)return;eraTxt=e;while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=v}const D=ERATXT[e];if(!D)return;
- const set=(o,k,v)=>{if(o&&o[k]!==undefined){eraTxtOld.push([o,k,o[k]]);o[k]=v}};
- for(const k in D.en)set(EN,k,D.en[k]);
- for(const gr in D.ix)for(const k in D.ix[gr]){const o=IX[gr]&&IX[gr][k],v=D.ix[gr][k];if(!o)continue;if(v.length>1){set(o,2,v[0]);set(o,3,v[1])}else set(o,1,v[0])}}
+function eraTexts(){const e=era();/* glass hook (e) */if(e===eraTxt)return;eraTxt=e;while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=v}const set=(o,k,v)=>{if(o&&o[k]!==undefined){eraTxtOld.push([o,k,o[k]]);o[k]=v}};
+ /* ERATXT[99] (5zc) holds the words for every era after 1991 */
+ for(const D of e>7?[ERATXT[99],ERATXT[e]]:[ERATXT[e]]){if(!D)continue;for(const k in D.en)set(EN,k,D.en[k]);
+ for(const gr in D.ix)for(const k in D.ix[gr]){const o=IX[gr]&&IX[gr][k],v=D.ix[gr][k];if(!o)continue;if(v.length>1){set(o,2,v[0]);set(o,3,v[1])}else set(o,1,v[0])}}}
 {const HD0=hud;hud=function(...a){eraTexts();return HD0(...a)}}
 /* glass hook (b): no eraTexts() call here – later files still set base words, and a call now would put the old ones back when the era ends */
 /* the people are hands, not helpers, in every era */
@@ -780,6 +780,8 @@ function buildIcon(q){q.strokeStyle='#2f5f94';q.lineWidth=2;q.lineJoin='round';q
  const h=C.hazard;C.hazard=TEAL;try{IC0(d,x,y)}finally{C.hazard=h}}}
 drawRowLab=function(L,lx,ly,urg,maks){ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly+2,L.w,L.h,4);ctx.fill();ctx.fillStyle=urg?'#f8ddd4':maks?'rgba(226,232,220,.88)':'#f8f3e4';rr(lx,ly,L.w,L.h,4);ctx.fill();ctx.strokeStyle=urg?'#b8402c':'rgba(31,50,54,.28)';ctx.lineWidth=urg?1.5:.8;rr(lx+.5,ly+.5,L.w-1,L.h-1,4);ctx.stroke();
  let y=ly+3.5+(L.fs+1)/2;for(const t of L.lines){txt(t,lx+L.w/2,y,L.fs,maks?INKD:INK,800);y+=L.fs+1}txt(L.sub,lx+L.w/2,y-(L.fs+1)/2+L.sf/2+1.5,L.sf,maks?'#2b7d55':urg?'#9c3322':INKD,maks?800:600)};
+/* the price as large as the tile holds, about 9.5 px on the screen at the usual zoom */
+const pfit=(t,f,w)=>{ctx.font=`800 ${f}px ${FONT}`;const m=ctx.measureText(t).width;return m>w?f*w/m:f};
 drawUpPads=function(){layoutPads();for(const d of PADS){const maks=padMaks(d);if(!maks&&!vis(d)||!inView(d.x,d.y,90))continue;const pres=d.kind==='prestige',bld=d.kind==='build',row=d.kind==='up'||d.kind==='hire',L=padLab(d);
  if(maks){ctx.save();ctx.translate(d.x,d.y);glassMax(ctx,16);ctx.restore();LOBS.push({x:d.x-16,y:d.y-16,w:32,h:32});LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:1,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,false,true)});continue}
  const c=cost(d),paid=S.paid[paidKey(d)]||0,pr=pres?0:paid/max(1,c),lockR=d.kind==='restart'&&!restartOK(d.u),aff=pres?presGain()>0:lockR?false:S.money+paid>=c,urg=padUrgent(d),s=bld?34:row?24:30;
@@ -789,7 +791,7 @@ drawUpPads=function(){layoutPads();for(const d of PADS){const maks=padMaks(d);if
  if(d.lock&&aff){ctx.globalAlpha=RM?1:.8+.2*Math.sin(T*6);txt(t_('NESTE'),0,row?-7:-8,row?10:11,'#2b7d55',800);ctx.globalAlpha=1}
  else if(row){ctx.save();ctx.translate(0,-7);ctx.scale(.8,.8);icon(d,0,0);ctx.restore()}else icon(d,0,-8);
  const ct=lockR?t_('LÅST'):kr(Math.ceil(c-paid)),cl=ct.length-(NO_()?3:0);
- txt(pres?(aff?t_('KLAR'):'—'):ct,0,row?12:16,row?(cl>5?8.5:10):(cl>6?10:12),aff&&pr<.3?AMBR:INK,800);ctx.restore();
+ txt(pres?(aff?t_('KLAR'):'—'):ct,0,row?12:16,pfit(ct,row?clamp(9.5/zoom,10,13.5):clamp(10.5/zoom,12,16),2*s-5),aff&&pr<.3?AMBR:INK,800);ctx.restore();
  LOBS.push({x:d.x-s,y:d.y-s,w:2*s,h:2*s});
  if(row)LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,urg,false)});
  else LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:d.x,f:(lx,ly)=>{ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly+2,L.w,28,5);ctx.fill();ctx.fillStyle=bld?'#e6f0f8':'#f8f3e4';rr(lx,ly,L.w,28,5);ctx.fill();ctx.strokeStyle='rgba(31,50,54,.28)';ctx.lineWidth=.8;rr(lx+.5,ly+.5,L.w-1,27,5);ctx.stroke();txt(L.nm,lx+L.w/2,ly+9,11,INK,800);txt(L.sub,lx+L.w/2,ly+21,9,bld?'#2f5f94':INKD,600)}})}};
