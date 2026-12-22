@@ -8,7 +8,8 @@
 - **Looks:** furnaces of 1895–1977 get sooty (`glDirt`); the seven furnaces 2024–2100 have their own body, colour and year on the floor (`leRefFloor/Body/Top`); bottle machine stays when the furnace stops; steel-game puddles gone; black coal smoke in 1885; belts, channels and sol-gel hall stand still when idle; no rails under rubber-tyred cars; ending film stops at the plant it names, 1905 has its right name.
 - **Texts and menus:** years of shut-down plants, effect of night shift, shift supervisor, second cullet heap, lips, transformer and CO₂ upgrades, GLASS TYCOON on the title card, no Norwegian surnames, larger prices on tiles, "Tap to walk" above the Orders button.
 - **For the shared chat:** kit 1.4.13 (delete-my-data also deletes play statistics; SQL migration), the game id `glass` must exist in the shared Supabase tables before an app build. Molten has the same wrong upgrade effects and the same goal line without an arrow.
-- Known and left: automationtest (4 checks) and zoomtest6 fail the same way in the original copy.
+- Tests: automationtest passes again (harness6 counts every route choice as seen, as in Molten; the card paused the game). glasswordtest, orderstest, contracttest, era14test and savebackup are in the npm scripts. zoomtest6 is out of date (also in Molten).
+- LICENSE and THIRD_PARTY_NOTICES name this game. Icon in app-assets, `.github/play/notes.json` and the store texts are still the steel game's.
 
 ## 2026-12-21 – hele spillet er gjort om til glassverk, epoke 1–15 (spill-chatten, gren `claude/glass-era1`)
 Åtte agenter bygde hver sin del. `GLASS-KART.md` er fasiten for hva hver plass i motoren er i glassverket. Nye filer lastes etter `5z_glass.js` i denne rekkefølgen:

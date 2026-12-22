@@ -1,6 +1,6 @@
 # Third-party notices
 
-Molten Mill Idle: Steel Tycoon is © 2026 Studio.grane, all rights reserved (see `LICENSE`).
+Molten Glass Idle Tycoon is © 2026 Studio.grane, all rights reserved (see `LICENSE`).
 The game uses the following third-party components, each under its own license:
 
 | Component | Use | License |
