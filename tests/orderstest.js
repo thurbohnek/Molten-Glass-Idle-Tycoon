@@ -27,9 +27,9 @@ const sane=o=>o.n>0&&isFinite(o.n)&&o.cash>0&&isFinite(o.cash)&&o.dur>0&&o.st>=1
  const c=W.S.ct;W.S.ct=null;const without=sell('ingot',1);W.S.ct=c;ok(Math.abs(with0-without)<1e-6,'the ordinary price is the same with and without an order');
  const m0=W.S.money,cash=c.cash;let paid=0;while(W.S.ct&&W.S.ct.got<W.S.ct.n)paid+=sell('ingot',2);W.update(DT);
  ok(!W.S.ct&&Math.abs(W.S.money-m0-paid-cash)<1.5,'filled: goods '+paid.toFixed(0)+' + extra pay '+cash);ok(W.S.st.ctStar===1&&(W.S.rep|0)===0&&W.S.st.ctDone===1,'one star, not yet a reputation point');
- for(const st of[1,1]){W.S.ct={kind:'std',k:'ingot',b:'brew',n:2,got:0,dur:60,left:60,cash:5,st};sell('ingot',2);W.update(DT)}
- ok(W.S.rep===1&&W.S.st.ctStar===0&&W.BASEP()>1.0199,'three stars = +1 reputation, sale prices ×'+W.BASEP().toFixed(3));
- W.S.st.ctStar=2;W.S.ct={kind:'std',k:'ingot',b:'brew',n:2,got:0,dur:60,left:60,cash:5,st:2};sell('ingot',2);W.update(DT);ok(W.S.rep===2&&W.S.st.ctStar===1,'stars left over are kept')}
+ for(const st of[1,2]){W.S.ct={kind:'std',k:'ingot',b:'brew',n:2,got:0,dur:60,left:60,cash:5,st};sell('ingot',2);W.update(DT)}
+ ok(W.S.rep===1&&W.S.st.ctStar===0&&W.BASEP()>1.0199,'four stars = +1 reputation, sale prices ×'+W.BASEP().toFixed(3));
+ W.S.st.ctStar=3;W.S.ct={kind:'std',k:'ingot',b:'brew',n:2,got:0,dur:60,left:60,cash:5,st:2};sell('ingot',2);W.update(DT);ok(W.S.rep===2&&W.S.st.ctStar===1,'stars left over are kept')}
 
 /* 3: the extra pay is a bonus: a share of the goods' value */
 {const W=fresh(),A=W.ct;let off=0;W.update(DT);for(let i=0;i<60;i++)for(let k=0;k<3;k++){const o=A.obMake(k),v=o.n*A.obUnit(o.k),s=o.cash/v;if(Math.abs(s-A.OA.sizes[k].p)>.05)off++}
@@ -42,13 +42,13 @@ const sane=o=>o.n>0&&isFinite(o.n)&&o.cash>0&&isFinite(o.cash)&&o.dur>0&&o.st>=1
 
 /* 5: save and reload, old saves, broken saves, a cold repair */
 {const W=fresh(),A=W.ct;W.update(DT);A.obTake(1);W.S.ct.got=3;W.S.st.ctStar=2;W.S.pw.w=.4;W.S.heats=5;const o=open(W)[0];W.save();
- const V=H.boot();ok(V.S.ct&&V.S.ct.got===3&&V.S.ct.b===W.S.ct.b&&V.S.ct.st===1,'the running order comes back');ok(V.S.ob.o.some(q=>q.k===o.k&&q.n===o.n&&q.cash===o.cash&&q.b===o.b),'the open orders come back');
+ const V=H.boot();ok(V.S.ct&&V.S.ct.got===3&&V.S.ct.b===W.S.ct.b&&V.S.ct.st===2,'the running order comes back');ok(V.S.ob.o.some(q=>q.k===o.k&&q.n===o.n&&q.cash===o.cash&&q.b===o.b),'the open orders come back');
  ok(V.S.st.ctStar===2&&V.S.pw.w===.4,'stars and pot wear come back');
  const raw=JSON.parse(H.store.get(KEY));delete raw.ob;delete raw.pw;delete raw.st.ctStar;raw.ct={kind:'std',k:'ingot',n:50,got:10,dur:300,left:100,cash:77};H.store.set(KEY,JSON.stringify(raw));
  const O=H.boot();run(O,1);ok(open(O).length===3&&open(O).every(sane)&&O.S.pw.w===0&&!O.S.pw.c,'an old save without the new fields gets a full book and sound pots');ok(O.S.ct&&O.S.ct.got===10&&O.S.ct.cash===77,'a contract from an old save goes on');
  O.S.ct.got=50;O.update(DT);ok(!O.S.ct&&O.S.rep===1,'and pays one reputation as before');
  raw.ob={o:[{k:'nope',n:NaN},7,{k:'ingot',n:-4,ttl:5}],r:{ingot:'x',zzz:4}};raw.pw={w:'a',c:7,t:null};raw.st.ctStar=99;H.store.set(KEY,JSON.stringify(raw));
- const B=H.boot();run(B,1);ok(open(B).length>=2&&open(B).every(sane)&&B.S.pw.w===0&&B.S.pw.c===0&&B.S.st.ctStar<=2,'broken fields are repaired');
+ const B=H.boot();run(B,1);ok(open(B).length>=2&&open(B).every(sane)&&B.S.pw.w===0&&B.S.pw.c===0&&B.S.st.ctStar<=3,'broken fields are repaired');
  B.S.earned=B.S.life=B.S.lvE=1e14;B.S.rep=4;B.S.st.ctStar=2;B.ct.obTake(0);B.doPrestige();run(B,1);ok(B.S.rep===4&&B.S.st.ctStar===2&&!B.S.ct&&open(B).length===3&&open(B).every(sane),'a cold repair keeps reputation and stars and opens a new book')}
 
 /* 6: pots crack, slow the melt a little, and are set again by the player or by themselves */

@@ -12,14 +12,14 @@
 const OA={
  sizes:[/* m: order size as a share of what the works sells in the time; p: extra pay as a share of the goods' value */
   {n:'Small order',dur:180,m:[.45,.65],p:.18,st:1},
-  {n:'Standard order',dur:300,m:[.8,1.05],p:.26,st:1},
-  {n:'Large order',dur:480,m:[1.2,1.45],p:.36,st:2}],
+  {n:'Standard order',dur:300,m:[.8,1.05],p:.26,st:2},
+  {n:'Large order',dur:480,m:[1.2,1.45],p:.36,st:5}],
  ttl:[200,360],      /* an open order is replaced by a new one after this many seconds of play */
  floor:[15,45,120],   /* the least extra pay, in seconds of the works' whole income */
  refill:20,          /* the place of a taken order is filled again after this many seconds */
  start:.35,          /* before any sale is measured: tonnes a minute per tonne of furnace size */
  stand:1.2,again:120,/* standing still at despatch with empty hands opens the book: after s seconds, at most every s seconds */
- wear:.036,firstWear:12,/* pot wear per melt; no crack before this many melts in all */
+ wear:.12,firstWear:6,/* pot wear per melt; no crack before this many melts in all */
  slow:.88,heal:60,set:3.2,near:165,/* a cracked pot: melting speed, seconds until the hands fix it alone, seconds to set a pot, how close the player must be */
  cull:.275,cullMax:.08/* melting speed per unit of cullet share above the least the furnace takes (+10 points = +2.75 %), capped */
 };
@@ -44,7 +44,7 @@ const oaNum=(v,lo,hi,d)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):d;
 function obLoad(){const o=S.ob&&typeof S.ob==='object'?S.ob:{},r={};if(o.r&&typeof o.r==='object')for(const k in o.r)if(PR[k]&&k!=='slag'&&isFinite(o.r[k])&&o.r[k]>0)r[k]=+o.r[k];
  S.ob={r,o:OA.sizes.map((z,i)=>{const q=Array.isArray(o.o)?o.o[i]:null;
   if(!q||typeof q!=='object'||!(oaNum(q.ttl,0,1e4,-1)>=0))return{ttl:0};if(!q.k)return{ttl:min(+q.ttl,OA.refill)};
-  return PR[q.k]&&isFinite(q.n)&&q.n>0&&isFinite(q.dur)&&q.dur>0&&isFinite(q.cash)&&q.cash>=0?{k:q.k,b:obBuyerName(q.b)?q.b:'any',n:+q.n,dur:+q.dur,cash:+q.cash,st:clamp(q.st|0,1,3),ttl:min(+q.ttl,OA.ttl[1])}:{ttl:0}})};
+  return PR[q.k]&&isFinite(q.n)&&q.n>0&&isFinite(q.dur)&&q.dur>0&&isFinite(q.cash)&&q.cash>=0?{k:q.k,b:obBuyerName(q.b)?q.b:'any',n:+q.n,dur:+q.dur,cash:+q.cash,st:clamp(q.st|0,1,5),ttl:min(+q.ttl,OA.ttl[1])}:{ttl:0}})};
  S.st.ctStar=clamp(S.st.ctStar|0,0,CT_CFG.stars-1);const p=S.pw&&typeof S.pw==='object'?S.pw:{};S.pw={w:oaNum(p.w,0,1,0),c:p.c===1?1:0,t:oaNum(p.t,0,OA.heal,OA.heal),n:oaNum(p.n,0,1e9,0)|0,s:0};OB.S=S}
 /* what the works sells now: tonnes a second per product. Measured sales first, then the last measured ones, then a guess from the furnace */
 function obRates(){if(CT.seen>=CT_CFG.warm){const p=ctProducts();if(p.length){S.ob.r=Object.fromEntries(p.map(q=>[q.k,q.r]));return S.ob.r}}
@@ -116,7 +116,7 @@ function obHtml(){const c=S.ct,o=CT.offer;let h='<div class="oh"><h2>Order book<
  h+='</div>';if(S.ord&&ordOn()&&!S.ord.done)h+='<p class="on">A building site has its own order running as well. It counts by itself.</p>';
  return h+'<p class="on">'+(c?'One order at a time. Everything sold of these goods counts, also what the hands deliver.':'Take one order at a time. Goods without an order are sold as always, at the ordinary price. '+CT_CFG.stars+' stars give +1 reputation. A late order costs nothing.')+'</p>'}
 function obUI(now){OB.uiT=.25;const u=obBuild();if(!u)return;const play=G.mode==='play'&&!END.on,c=S.ct;
- try{u.b.classList.toggle('on',play);
+ try{const seen=S.earned>0||!!c;/* from the first sale on */u.b.classList.toggle('on',play&&seen);if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
   /* the button: how many orders are open, or how the running one goes */
   const f=c?clamp(c.got/c.n,0,1):0,bh=c?obIco('book')+'<span>'+fmt(c.got)+' / '+fmt(c.n)+' t<small>'+ctMmss(c.left)+' left</small></span><i class="pb"><b style="width:'+Math.round(f*100)+'%"></b></i>':obIco('book')+'<span>Orders</span><em>'+obOpenN()+'</em>';
   if(u.bh!==bh){u.bh=bh;u.b.innerHTML=bh;u.b.classList.toggle('late',!!c&&c.left<30)}

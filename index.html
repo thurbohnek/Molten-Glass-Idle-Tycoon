@@ -3958,6 +3958,8 @@ function goal(skipStand){const pg=phaseGoal();let x=null,y=null,sub='';
   if(bn&&T-G.bnSince>30){let best=null;for(const d of PADS){if(!vis(d)||!padUrgent(d))continue;const left=cost(d)-(S.paid[paidKey(d)]||0);if(!best||left<best.left)best={d,left}}
    if(best){if(S.money>=best.left)return{m:pg?pg.m:'',p:pg&&pg.p,x:best.d.x,y:best.d.y,k:'buy',sub:t_('Fiks flaskehalsen: {0} – {1}',padName(best.d),kr(Math.ceil(best.left)))};
     if(best.left<=S.money+max(0,S.rate)*120){const cz=TG.filter(z=>z.cash>=10&&z.open()).sort((a,b)=>b.cash-a.cash)[0],cp=cz&&cashAt(cz);
+     /* no cash to pick up: say where the next job is instead of leaving the player without an arrow */
+     const ct=cp?null:carryTask();if(ct)return{m:pg?pg.m:'',p:pg&&pg.p,x:ct.x,y:ct.y,sub:ct.m};
      return{m:pg?pg.m:'',p:pg&&pg.p,x:cp?cp.x:null,y:cp?cp.y:null,k:cp?'cash':undefined,sub:t_('Spar til {0}: {1} igjen',padName(best.d),kr(Math.ceil(best.left-S.money)))}}}}}
  const bt=buyTarget();
  if(bt){const d=bt.d;return{m:pg?pg.m:'',p:pg&&pg.p,x:d.x,y:d.y,k:'buy',sub:t_('Kjøp: {0} – {1}',padName(d),kr(Math.ceil(bt.left)))}}
@@ -4541,7 +4543,7 @@ var CT_CFG={
  kinds:{std:{w:.6,min:[5,6,8],mult:[1.3,1.9]},rush:{w:.25,min:[3],mult:[1.25,1.5]},sea:{w:.15,min:[6,8],mult:[1.3,1.8]}},
  K:[240,360],        /* reward = S.rate × K seconds of income */
  rep:.02,repSoft:20,repTail:10,/* +2 % sale price per reputation point; past repSoft points each point gives less */
- stars:3,            /* stars from book orders per reputation point */
+ stars:4,            /* stars from book orders per reputation point */
  done:6              /* the reward card closes by itself after done s */
 };
 /* the sale-price factor from reputation: linear to repSoft points, then logarithmic (diminishing). A function declaration
@@ -4554,7 +4556,7 @@ const CT={extra:0,b:[{}],bt:0,seen:0,idle:1e9/* inactive until the first real to
 /* sanitize the saved fields (the save loaded in 1_core.js before this file runs) */
 function ctLoad(){S.rep=isFinite(S.rep)&&S.rep>0?floor(S.rep):0;S.ctNext=isFinite(S.ctNext)&&S.ctNext>=0?min(+S.ctNext,CT_CFG.gap[1]):CT_CFG.first;
  const c=S.ct;if(!(c&&typeof c==='object'&&CT_CFG.kinds[c.kind]&&typeof c.k==='string'&&(PR[c.k]||c.k[0]==='@')&&isFinite(c.n)&&c.n>0&&isFinite(c.got)&&isFinite(c.left)&&isFinite(c.dur)&&c.dur>0&&isFinite(c.cash)&&c.cash>=0))S.ct=null;
- else{c.got=clamp(+c.got,0,c.n);c.left=clamp(+c.left,0,c.dur);if(c.st!=null)c.st=clamp(c.st|0,1,3)}}
+ else{c.got=clamp(+c.got,0,c.n);c.left=clamp(+c.left,0,c.dur);if(c.st!=null)c.st=clamp(c.st|0,1,5)}}
 ctLoad();CT.S=S;
 /* real input: touches, clicks, keys, wheel (a finger held down / a key held counts in ctTick) */
 try{for(const ev of['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,()=>{CT.inp=1},{capture:true,passive:true})}catch(e){}
@@ -4582,7 +4584,7 @@ const ctName=c=>c.kind==='sea'?t_('Skipet ut'):t_(PR[c.k]?PR[c.k].n:c.k);
 function ctMake(force){const ps=ctProducts(),sea=B_('kai')&&feedTo()!=='mag'&&ctRate('@kai')*60>=CT_CFG.minTpm;/* no new sea offers once maglev is the outlet */if(!ps.length&&!sea)return null;if(!(S.rate>0))return null;
  const ks=Object.keys(CT_CFG.kinds).filter(k=>k==='sea'?sea:ps.length>0);let kind=force&&ks.indexOf(force)>=0?force:null;
  if(!kind){let w=0;for(const k of ks)w+=CT_CFG.kinds[k].w;let x=Math.random()*w;for(const k of ks){x-=CT_CFG.kinds[k].w;if(x<=0){kind=k;break}}kind=kind||ks[0]}
- const kc=CT_CFG.kinds[kind],p=kind==='sea'?{k:'@kai',r:ctRate('@kai')}:ctPick(ps),m=ctPick(kc.min),dur=m*60,n=ctRound(p.r*dur*rnd(kc.mult[0],kc.mult[1]));
+ const kc=CT_CFG.kinds[kind],p=kind==='sea'?{k:'@kai',r:ctRate('@kai')}:ctPick(ps),m=ctPick(kc.min),dur=m*60,n=ctRound(p.r*dur*rnd(kc.mult[0],kc.mult[1])*(era()<2?.65:1)/* a small works with everything carried by hand cannot double its sales at once */);
  return{kind,k:p.k,b:typeof obBuyer==='function'?obBuyer(p.k,[]):null,n,dur,cash:Math.round(S.rate*rnd(CT_CFG.K[0],CT_CFG.K[1])),ttl:CT_CFG.ttl}}
 /* (22.12) a book order (st) leaves the timer of the urgent orders alone, else a player who always has a book order never gets one */
 const ctBookGap=()=>{S.ctNext=max(+S.ctNext||0,25)};
@@ -10900,14 +10902,14 @@ function glassStats(K,m,pc,pd,st){return K('Spilletid',m>=60?t_('{0} t {1} min',
 const OA={
  sizes:[/* m: order size as a share of what the works sells in the time; p: extra pay as a share of the goods' value */
   {n:'Small order',dur:180,m:[.45,.65],p:.18,st:1},
-  {n:'Standard order',dur:300,m:[.8,1.05],p:.26,st:1},
-  {n:'Large order',dur:480,m:[1.2,1.45],p:.36,st:2}],
+  {n:'Standard order',dur:300,m:[.8,1.05],p:.26,st:2},
+  {n:'Large order',dur:480,m:[1.2,1.45],p:.36,st:5}],
  ttl:[200,360],      /* an open order is replaced by a new one after this many seconds of play */
  floor:[15,45,120],   /* the least extra pay, in seconds of the works' whole income */
  refill:20,          /* the place of a taken order is filled again after this many seconds */
  start:.35,          /* before any sale is measured: tonnes a minute per tonne of furnace size */
  stand:1.2,again:120,/* standing still at despatch with empty hands opens the book: after s seconds, at most every s seconds */
- wear:.036,firstWear:12,/* pot wear per melt; no crack before this many melts in all */
+ wear:.12,firstWear:6,/* pot wear per melt; no crack before this many melts in all */
  slow:.88,heal:60,set:3.2,near:165,/* a cracked pot: melting speed, seconds until the hands fix it alone, seconds to set a pot, how close the player must be */
  cull:.275,cullMax:.08/* melting speed per unit of cullet share above the least the furnace takes (+10 points = +2.75 %), capped */
 };
@@ -10932,7 +10934,7 @@ const oaNum=(v,lo,hi,d)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):d;
 function obLoad(){const o=S.ob&&typeof S.ob==='object'?S.ob:{},r={};if(o.r&&typeof o.r==='object')for(const k in o.r)if(PR[k]&&k!=='slag'&&isFinite(o.r[k])&&o.r[k]>0)r[k]=+o.r[k];
  S.ob={r,o:OA.sizes.map((z,i)=>{const q=Array.isArray(o.o)?o.o[i]:null;
   if(!q||typeof q!=='object'||!(oaNum(q.ttl,0,1e4,-1)>=0))return{ttl:0};if(!q.k)return{ttl:min(+q.ttl,OA.refill)};
-  return PR[q.k]&&isFinite(q.n)&&q.n>0&&isFinite(q.dur)&&q.dur>0&&isFinite(q.cash)&&q.cash>=0?{k:q.k,b:obBuyerName(q.b)?q.b:'any',n:+q.n,dur:+q.dur,cash:+q.cash,st:clamp(q.st|0,1,3),ttl:min(+q.ttl,OA.ttl[1])}:{ttl:0}})};
+  return PR[q.k]&&isFinite(q.n)&&q.n>0&&isFinite(q.dur)&&q.dur>0&&isFinite(q.cash)&&q.cash>=0?{k:q.k,b:obBuyerName(q.b)?q.b:'any',n:+q.n,dur:+q.dur,cash:+q.cash,st:clamp(q.st|0,1,5),ttl:min(+q.ttl,OA.ttl[1])}:{ttl:0}})};
  S.st.ctStar=clamp(S.st.ctStar|0,0,CT_CFG.stars-1);const p=S.pw&&typeof S.pw==='object'?S.pw:{};S.pw={w:oaNum(p.w,0,1,0),c:p.c===1?1:0,t:oaNum(p.t,0,OA.heal,OA.heal),n:oaNum(p.n,0,1e9,0)|0,s:0};OB.S=S}
 /* what the works sells now: tonnes a second per product. Measured sales first, then the last measured ones, then a guess from the furnace */
 function obRates(){if(CT.seen>=CT_CFG.warm){const p=ctProducts();if(p.length){S.ob.r=Object.fromEntries(p.map(q=>[q.k,q.r]));return S.ob.r}}
@@ -11004,7 +11006,7 @@ function obHtml(){const c=S.ct,o=CT.offer;let h='<div class="oh"><h2>Order book<
  h+='</div>';if(S.ord&&ordOn()&&!S.ord.done)h+='<p class="on">A building site has its own order running as well. It counts by itself.</p>';
  return h+'<p class="on">'+(c?'One order at a time. Everything sold of these goods counts, also what the hands deliver.':'Take one order at a time. Goods without an order are sold as always, at the ordinary price. '+CT_CFG.stars+' stars give +1 reputation. A late order costs nothing.')+'</p>'}
 function obUI(now){OB.uiT=.25;const u=obBuild();if(!u)return;const play=G.mode==='play'&&!END.on,c=S.ct;
- try{u.b.classList.toggle('on',play);
+ try{const seen=S.earned>0||!!c;/* from the first sale on */u.b.classList.toggle('on',play&&seen);if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
   /* the button: how many orders are open, or how the running one goes */
   const f=c?clamp(c.got/c.n,0,1):0,bh=c?obIco('book')+'<span>'+fmt(c.got)+' / '+fmt(c.n)+' t<small>'+ctMmss(c.left)+' left</small></span><i class="pb"><b style="width:'+Math.round(f*100)+'%"></b></i>':obIco('book')+'<span>Orders</span><em>'+obOpenN()+'</em>';
   if(u.bh!==bh){u.bh=bh;u.b.innerHTML=bh;u.b.classList.toggle('late',!!c&&c.left<30)}

@@ -183,6 +183,8 @@ function goal(skipStand){const pg=phaseGoal();let x=null,y=null,sub='';
   if(bn&&T-G.bnSince>30){let best=null;for(const d of PADS){if(!vis(d)||!padUrgent(d))continue;const left=cost(d)-(S.paid[paidKey(d)]||0);if(!best||left<best.left)best={d,left}}
    if(best){if(S.money>=best.left)return{m:pg?pg.m:'',p:pg&&pg.p,x:best.d.x,y:best.d.y,k:'buy',sub:t_('Fiks flaskehalsen: {0} – {1}',padName(best.d),kr(Math.ceil(best.left)))};
     if(best.left<=S.money+max(0,S.rate)*120){const cz=TG.filter(z=>z.cash>=10&&z.open()).sort((a,b)=>b.cash-a.cash)[0],cp=cz&&cashAt(cz);
+     /* no cash to pick up: say where the next job is instead of leaving the player without an arrow */
+     const ct=cp?null:carryTask();if(ct)return{m:pg?pg.m:'',p:pg&&pg.p,x:ct.x,y:ct.y,sub:ct.m};
      return{m:pg?pg.m:'',p:pg&&pg.p,x:cp?cp.x:null,y:cp?cp.y:null,k:cp?'cash':undefined,sub:t_('Spar til {0}: {1} igjen',padName(best.d),kr(Math.ceil(best.left-S.money)))}}}}}
  const bt=buyTarget();
  if(bt){const d=bt.d;return{m:pg?pg.m:'',p:pg&&pg.p,x:d.x,y:d.y,k:'buy',sub:t_('Kjøp: {0} – {1}',padName(d),kr(Math.ceil(bt.left)))}}

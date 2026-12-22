@@ -24,7 +24,7 @@ var CT_CFG={
  kinds:{std:{w:.6,min:[5,6,8],mult:[1.3,1.9]},rush:{w:.25,min:[3],mult:[1.25,1.5]},sea:{w:.15,min:[6,8],mult:[1.3,1.8]}},
  K:[240,360],        /* reward = S.rate × K seconds of income */
  rep:.02,repSoft:20,repTail:10,/* +2 % sale price per reputation point; past repSoft points each point gives less */
- stars:3,            /* stars from book orders per reputation point */
+ stars:4,            /* stars from book orders per reputation point */
  done:6              /* the reward card closes by itself after done s */
 };
 /* the sale-price factor from reputation: linear to repSoft points, then logarithmic (diminishing). A function declaration
@@ -37,7 +37,7 @@ const CT={extra:0,b:[{}],bt:0,seen:0,idle:1e9/* inactive until the first real to
 /* sanitize the saved fields (the save loaded in 1_core.js before this file runs) */
 function ctLoad(){S.rep=isFinite(S.rep)&&S.rep>0?floor(S.rep):0;S.ctNext=isFinite(S.ctNext)&&S.ctNext>=0?min(+S.ctNext,CT_CFG.gap[1]):CT_CFG.first;
  const c=S.ct;if(!(c&&typeof c==='object'&&CT_CFG.kinds[c.kind]&&typeof c.k==='string'&&(PR[c.k]||c.k[0]==='@')&&isFinite(c.n)&&c.n>0&&isFinite(c.got)&&isFinite(c.left)&&isFinite(c.dur)&&c.dur>0&&isFinite(c.cash)&&c.cash>=0))S.ct=null;
- else{c.got=clamp(+c.got,0,c.n);c.left=clamp(+c.left,0,c.dur);if(c.st!=null)c.st=clamp(c.st|0,1,3)}}
+ else{c.got=clamp(+c.got,0,c.n);c.left=clamp(+c.left,0,c.dur);if(c.st!=null)c.st=clamp(c.st|0,1,5)}}
 ctLoad();CT.S=S;
 /* real input: touches, clicks, keys, wheel (a finger held down / a key held counts in ctTick) */
 try{for(const ev of['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,()=>{CT.inp=1},{capture:true,passive:true})}catch(e){}
@@ -65,7 +65,7 @@ const ctName=c=>c.kind==='sea'?t_('Skipet ut'):t_(PR[c.k]?PR[c.k].n:c.k);
 function ctMake(force){const ps=ctProducts(),sea=B_('kai')&&feedTo()!=='mag'&&ctRate('@kai')*60>=CT_CFG.minTpm;/* no new sea offers once maglev is the outlet */if(!ps.length&&!sea)return null;if(!(S.rate>0))return null;
  const ks=Object.keys(CT_CFG.kinds).filter(k=>k==='sea'?sea:ps.length>0);let kind=force&&ks.indexOf(force)>=0?force:null;
  if(!kind){let w=0;for(const k of ks)w+=CT_CFG.kinds[k].w;let x=Math.random()*w;for(const k of ks){x-=CT_CFG.kinds[k].w;if(x<=0){kind=k;break}}kind=kind||ks[0]}
- const kc=CT_CFG.kinds[kind],p=kind==='sea'?{k:'@kai',r:ctRate('@kai')}:ctPick(ps),m=ctPick(kc.min),dur=m*60,n=ctRound(p.r*dur*rnd(kc.mult[0],kc.mult[1]));
+ const kc=CT_CFG.kinds[kind],p=kind==='sea'?{k:'@kai',r:ctRate('@kai')}:ctPick(ps),m=ctPick(kc.min),dur=m*60,n=ctRound(p.r*dur*rnd(kc.mult[0],kc.mult[1])*(era()<2?.65:1)/* a small works with everything carried by hand cannot double its sales at once */);
  return{kind,k:p.k,b:typeof obBuyer==='function'?obBuyer(p.k,[]):null,n,dur,cash:Math.round(S.rate*rnd(CT_CFG.K[0],CT_CFG.K[1])),ttl:CT_CFG.ttl}}
 /* (22.12) a book order (st) leaves the timer of the urgent orders alone, else a player who always has a book order never gets one */
 const ctBookGap=()=>{S.ctNext=max(+S.ctNext||0,25)};
