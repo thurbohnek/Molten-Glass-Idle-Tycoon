@@ -491,7 +491,6 @@ Object.assign(EN,{
 
 /* ===== the sale wagon (eras 0–1, the steam-wagon style): a horse and a wooden wagon; crates of bottles as the load =====
    Horse-drawn delivery lasted into the 1920s (GLASS-REALISME.md). The engine's cab becomes the horse in the shafts. */
-{const TA0=truckAxles;truckAxles=function(L,s){if(s!==0||FUT())return TA0(L,s);const len=L.b1-L.b0;return[L.b0+len*.22,L.b1-len*.2]}}
 function horseTop(q,x,y,w,col){/* x: the horse's hindquarters, w: its length to the nose; top-down, nose to +x */
  const cx=x+w*.42;q.fillStyle='rgba(0,0,0,.22)';q.beginPath();q.ellipse(cx+3,y+4,w*.42,w*.16,0,0,TAU);q.fill();
  q.fillStyle='#2a1a10';q.beginPath();q.ellipse(x+2,y,w*.08,w*.05,0,0,TAU);q.fill();/* tail */
@@ -503,25 +502,9 @@ function horseTop(q,x,y,w,col){/* x: the horse's hindquarters, w: its length to 
  for(const sd of[-1,1]){q.fillStyle=mix(col,'#000000',.2);q.beginPath();q.ellipse(x+w*.9,y+sd*w*.05,w*.02,w*.015,0,0,TAU);q.fill()}/* ears */
  q.strokeStyle='#2a1c12';q.lineWidth=1.6;q.beginPath();q.ellipse(x+w*.7,y,w*.035,w*.19,0,0,TAU);q.stroke();/* collar */
  q.lineWidth=1;q.beginPath();q.moveTo(x+w*.3,y-w*.15);q.lineTo(x+w*.3,y+w*.15);q.stroke()/* belly band */}
-{const TB0=truckBake;truckBake=function(q,L,s,A,seed){if(s!==0||FUT())return TB0(q,L,s,A,seed);const{b0,b1,bw,c0,c1,cw}=L,len=b1-b0;
- vShadow(q,b0+3,-bw+5,len,2*bw,8,.9);
- for(const ax of truckAxles(L,s))for(const sd of[-1,1]){q.fillStyle='#3a2a1c';SK.rr(q,ax-13,sd*(bw+1)-2.2,26,4.4,1.6);q.fill();q.fillStyle='#6a4a30';q.fillRect(ax-1.5,sd*(bw+1)-2.2,3,4.4)}
- q.fillStyle='#3b2a1c';SK.rr(q,b0,-bw,len,2*bw,3);q.fill();vPlanks(q,b0+3,-bw+3,len-6,2*bw-6,0,7,'#7a5a3c',{seed,joint:1});
- q.strokeStyle='#4a3524';q.lineWidth=3;SK.rr(q,b0+1.5,-bw+1.5,len-3,2*bw-3,2.5);q.stroke();
- /* the driver's bench at the front of the wagon, with the driver's hat */
- q.fillStyle='#5a4028';q.fillRect(b1-14,-bw+4,10,2*bw-8);q.fillStyle='#2a2a2e';SK.circ(q,b1-9,-6,5.5);q.fill();q.fillStyle='#1a1a1d';SK.circ(q,b1-9,-6,3.4);q.fill();
- /* shafts and the horse */
- q.strokeStyle='#6a4a30';q.lineWidth=2.4;for(const sd of[-1,1]){q.beginPath();q.moveTo(b1,sd*14);q.lineTo(c1-6,sd*11);q.stroke()}
- horseTop(q,b1-2,0,c1-b1+15,'#7a5232');
- vLight(q,b0-6,-bw-10,c1-b0+16,2*bw+22)}}
-/* no steam puffs from the horse */
-{const VP0=vPuffs;vPuffs=function(x,y,col,n,life,rise,r0,r1,a,dx,ph0){if(col==='#d9d6cf'&&vSty()===0&&!FUT())return;return VP0(x,y,col,n,life,rise,r0,r1,a,dx,ph0)}}
 /* crates of bottles instead of billets on the sale wagon */
 function bottleCrate(g,x,y,w,h){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(x+2,y+2,w,h);g.fillStyle='#9a7a50';g.fillRect(x,y,w,h);g.fillStyle='#7a5a38';g.fillRect(x,y,w,2);g.fillRect(x,y+h-2,w,2);g.fillRect(x+w/2-1,y,2,h);
  for(let i=0;i<4;i++){g.fillStyle=GL.tint[i%2?0:2];SK.circ(g,x+w*(.17+.22*i),y+h/2,h*.22);g.fill()}}
-{const TV0=drawTruckV;drawTruckV=function(cx,cy,v){if(!G0())return TV0(cx,cy,v);const o=v.off,s=vSty();g.save();g.beginPath();g.rect(cx-60,cy-140,120,WH);g.clip();g.translate(cx,cy+o);g.globalAlpha=1-clamp(o/500,0,.9);
- vBlit(truckSpr(TRK_V,1,'v'),0,0);const n=v.drive?v.cap:v.load;for(let i=0;i<n;i++){const r=floor(i/2),c=i%2;bottleCrate(g,-30+c*32,-96+r*24,28,12)}
- g.save();g.rotate(PI/2);truckLive(TRK_V,s,o,truckState(v));g.restore();g.restore()}}
 Object.assign(EN,{'Cowpere':'Sand washers','cowpere':'sand washers','KALDBLÅST':'UNWASHED','Sinterverk':'Weighing room','Pelletverk':'Batch mixer',
  'Masseljern':'Washed sand','masseljern':'washed sand','Overskudd støpes til masseljern':'Surplus washed sand is sold','Varmholdsmasse':'Packing crates','HETTEPULVER':'CRATES','Lastebil':'Wagon'});
 {const e=(o,k,v)=>{if(o[k])o[k][1]=v},e4=(o,k,t,d)=>{if(o[k]){o[k][2]=t;o[k][3]=d}};

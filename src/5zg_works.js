@@ -46,20 +46,10 @@ function wgDirtA(){return[1,.95,.85,.7,.6,.42,.36,.32,.28,.2,.16,.14,.12,.1,.1][
   return DB0(q,d)}}
 /* no glowing bits thrown on the floor */
 dbHot=function(){};
-/* drones belong to the future only */
-{const DD0=drawDrones;drawDrones=function(){if(era()>=9)return DD0()}}
 /* sweeping: by hand with wide brooms in eras 0–4 (slower), a small ride-on sweeper later */
 {const NS0=nextSweep;nextSweep=function(){NS0();if(SWEEP.on&&era()<=4)SWEEP.v=max(120,SWEEP.v*.5)}}
 /* dry brooms leave no damp floor and no brush rings */
 CLEANCB.push((x,y,R)=>{if(era()>4)return;for(let yy=y-R;yy<=y+R;yy+=GC)for(let xx=x-R;xx<=x+R;xx+=GC){const c=gcell(xx,yy);if(c>=0)DF.damp[c]=-1e6}});
-const WGSW=[{look:{skin:'#e0b48c',k:2},stack:[]},{look:{skin:'#a8724a',k:4},stack:[]},{look:{skin:'#f0c9a4',k:3},stack:[]}];
-{const SW0=drawSweeper;drawSweeper=function(){if(era()>4)return SW0();if(!SWEEP.on||SWEEP.fade<=0||!inView(SWEEP.x,SWEEP.y,90))return;const d=Math.cos(SWEEP.a)>=0?1:-1;ctx.save();ctx.globalAlpha=SWEEP.fade;
- for(let i=0;i<3;i++){const p=WGSW[i],x=SWEEP.x-d*i*16,y=SWEEP.y-28+i*30,ph=T*8+i*2,s=RM?0:Math.sin(ph);p.face=d>0?'r':'l';p.moving=false;drawPerson(p,x,y,RM?0:Math.abs(s)*1.1,s*3,'#c9a35a',false);
-  const bx=x+d*(20+s*5);ctx.strokeStyle='#9a7a50';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+d*4,y-17);ctx.lineTo(bx,y+1);ctx.stroke();ctx.fillStyle='#5a4028';ctx.fillRect(bx-3,y-8,6,14);ctx.fillStyle='#8a6a40';ctx.fillRect(bx-3+d*3,y-9,4,16);
-  if(!RM)for(let k=0;k<4;k++){const f=(T*2+k/4+i*.3)%1;ctx.fillStyle=`rgba(210,195,160,${.35*(1-f)})`;circ(bx+d*(5+f*13),y+(hsh(k+i*3)-.5)*14-f*4,1.4+f*3);ctx.fill()}}
- ctx.restore()}}
-{sweepBake=function(q,A,seed){for(const x of[-22,12])for(const sd of[-1,1])vTyre(q,x,sd*17,10,3.6);vPanel(q,-34,-16,46,32,6,'#3f9486',{hi:.25});vPanel(q,-30,-11,24,22,4,'#e9efe8',{hi:.1});q.fillStyle='#2b3a38';SK.rr(q,-3,-8,11,16,4);q.fill();q.fillStyle='#e8b48f';SK.circ(q,2,0,4);q.fill();q.fillStyle='#f3f1e6';SK.circ(q,1,0,4.4);q.fill();q.strokeStyle='#22302e';q.lineWidth=1.6;SK.circ(q,12,0,4.6);q.stroke();vPanel(q,16,-17,10,34,4,'#d5ddd6',{hi:.1});q.fillStyle='#39423f';q.fillRect(26,-22,4,44);vLight(q,-40,-26,74,52)}}
-
 /* the desks of eras 3–8: a sheet-metal desk with round gauges and levers, later a pale one with screens */
 {const DK0=desk;desk=function(x,y,lab,on,arm,n){const e=era();if(e<=2||e>8)return DK0(x,y,lab,on,arm,n);if(!inView(x,y,80))return;const q=ctx,ns=max(1,n||1),hw=max(20,(ns*SEAT+14)/2),old=e<=4,c=old?['#4d6a61','#6b8b80','#3a5048']:['#c9d3d0','#eef3f0','#9fb0ac'];
  shadow(x+2,y+9,hw+3,6,.3);q.fillStyle=c[2];rr(x-hw,y-2,2*hw,13,2);q.fill();q.fillStyle=c[0];rr(x-hw,y-11,2*hw,12,2);q.fill();q.fillStyle=c[1];q.fillRect(x-hw+1,y-11,2*hw-2,1.8);
@@ -67,66 +57,7 @@ const WGSW=[{look:{skin:'#e0b48c',k:2},stack:[]},{look:{skin:'#a8724a',k:4},stac
   else{q.fillStyle='#2b3f47';rr(sx-8,y-9,16,8.6,1.4);q.fill();q.fillStyle=on?(e<=6?'#8fd0a8':'#a9e0ea'):'#6f8288';q.fillRect(sx-6.8,y-7.9,13.6,6.4);q.fillStyle='rgba(20,50,50,.5)';q.fillRect(sx-5.6,y-6.6,6,1);q.fillRect(sx-5.6,y-4.4,9,1);q.fillStyle='#7f918e';q.fillRect(sx-6,y+2,12,2.6)}}
  if(arm!=null){const a=-PI/2+arm*.9,ax=x+hw-4;q.strokeStyle='#d8dedc';q.lineWidth=2.2;q.beginPath();q.moveTo(ax,y-3);q.lineTo(ax+Math.cos(a)*11,y-3+Math.sin(a)*11);q.stroke();q.fillStyle='#b8402c';circ(ax+Math.cos(a)*11,y-3+Math.sin(a)*11,2.4);q.fill()}
  txt(lab,x,y+18,10,C.ui,800,'center',2.5);LOBS.push({x:x-hw-3,y:y-12,w:2*hw+6,h:34})}}
-/* ======================= vehicles and freight ======================= */
-{const S0=new Map(),spr=(key,w,h,fn)=>{let c=S0.get(key);if(!c){if(S0.size>160)S0.clear();c=document.createElement('canvas');c.width=Math.ceil((w+4)*3);c.height=Math.ceil((h+5)*3);const q=c.getContext('2d');if(q){q.setTransform(3,0,0,3,3,3);fn(q)}c.w=w+4;c.h=h+5;S0.set(key,c)}return c},put=(c,x,y)=>g.drawImage(c,x-1,y-1,c.w,c.h);
- const GL=['#4f8f6a','#8a5a2a','#a9d6c4','#7fb4c8'];
- /* a crate or pallet of bottles seen from above; k picks the glass colour. Under a roof of film from era 5 on */
- const crate=(w,h,k,t)=>spr('c'+w+'|'+h+'|'+(k%4)+t,w,h,q=>{q.fillStyle='rgba(0,0,0,.3)';q.fillRect(1.4,2.2,w,h);q.fillStyle=t<2?'#8a6844':'#c9a878';q.fillRect(0,0,w,h);q.fillStyle=t<2?'#2f2114':'#dfe9e6';q.fillRect(1.2,1.2,w-2.4,h-2.4);const st=t<2?4.1:3.5,nx=max(1,floor((w-2.4)/st)),ny=max(1,floor((h-2.4)/st)),sx=(w-2.4)/nx,sy=(h-2.4)/ny,c=GL[k%4];
-  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=1.2+(i+.5)*sx,y=1.2+(j+.5)*sy,r=min(sx,sy)*.44;q.fillStyle=c;SK.circ(q,x,y,r);q.fill();q.fillStyle=mix(c,'#ffffff',.55);SK.circ(q,x,y,r*.42);q.fill()}
-  if(t>=2){q.fillStyle='rgba(240,252,255,.28)';q.fillRect(0,0,w,h);q.fillStyle='rgba(255,255,255,.6)';q.beginPath();q.moveTo(w*.15,0);q.lineTo(w*.3,0);q.lineTo(w*.12,h);q.lineTo(0,h);q.lineTo(0,h*.7);q.fill();q.strokeStyle='rgba(90,120,120,.5)';q.lineWidth=.6;q.strokeRect(.3,.3,w-.6,h-.6)}
-  else{q.fillStyle='rgba(255,226,180,.35)';q.fillRect(0,0,w,.8);q.fillStyle='#5a4028';q.fillRect(w/2-.8,0,1.6,h)}});
- /* sheets of glass leaning on an A-shaped frame, seen from above: the edges of the panes and the pale faces on both sides */
- const aframe=(w,h,t)=>spr('a'+w+'|'+h+t,w,h,q=>{q.fillStyle='rgba(0,0,0,.28)';q.fillRect(1.4,2.2,w,h);q.fillStyle=t<2?'#7a5a38':'#4f7f8c';q.fillRect(0,0,w,h);const n=max(2,floor((h/2-1)/1.5));for(const s of[0,1])for(let i=0;i<n;i++){const y=s?h-1-(i+1)*1.5:1+i*1.5;q.fillStyle=i%2?'#d9f1ec':'#9fd4cb';q.fillRect(1.5,y,w-3,1.3)}q.fillStyle=t<2?'#4a3420':'#2f5661';q.fillRect(0,h/2-.9,w,1.8);for(const x of[.14,.5,.86])q.fillRect(w*x-.9,0,1.8,h);q.fillStyle='rgba(255,255,255,.55)';q.fillRect(w*.2,1,w*.1,h-2)});
- /* a pallet of white fibre spools */
- const spools=(w,h)=>spr('s'+w+'|'+h,w,h,q=>{q.fillStyle='rgba(0,0,0,.28)';q.fillRect(1.4,2.2,w,h);q.fillStyle='#c9a878';q.fillRect(0,0,w,h);const r=min(3.9,h/4),nx=floor(w/(2*r)),ny=max(1,floor(h/(2*r)));for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=(i+.5)*w/nx,y=(j+.5)*h/ny;q.fillStyle='#b9c4c8';SK.circ(q,x,y,r*.95);q.fill();q.fillStyle='#f8fbfb';SK.circ(q,x,y,r*.8);q.fill();q.fillStyle='#5f9a92';SK.circ(q,x,y,r*.3);q.fill()}});
- const cont=(w,h,k)=>spr('k'+w+'|'+h+'|'+k%5,w,h,q=>{const c=['#2f8f84','#c9683a','#e6e2d4','#3f6f9a','#d0a63a'][k%5];q.fillStyle='rgba(0,0,0,.35)';q.fillRect(1.4,2,w,h);q.fillStyle=c;q.fillRect(0,0,w,h);q.fillStyle='rgba(0,0,0,.16)';for(let x=2;x<w;x+=3)q.fillRect(x,0,1,h);q.fillStyle='rgba(255,255,255,.35)';q.fillRect(0,0,w,1);q.fillStyle='rgba(0,0,0,.35)';q.fillRect(w/2-.4,0,.8,h);q.fillStyle='#ffffff';q.fillRect(w*.2,h*.3,5,h*.42);q.fillRect(w*.72,h*.3,5,h*.42)});
- const T1=()=>{const e=era();return e<=4?1:2},flat=()=>B_('strang')||B_('vv');
- /* while a vehicle draws its load, the engine's bar and bundle are these goods */
- const freight=(fn,mode)=>function(...a){const b0=SK.bundle,r0=SK.billetBar,t=T1();
-  SK.billetBar=(q,x,y)=>{const k=Math.round((y+96)/24)*2+(x>-10?1:0);put(k%5>2&&flat()?aframe(28,20,t):crate(28,20,k>>1,t),x,y-8)};
-  SK.bundle=(q,x,y,L)=>{const i=mode==='train'?Math.round((y-POS.railY+18)/4.6):0,k=Math.round((x+y)/7)&1023;
-   if(mode==='ship')put(t>1?cont(L,7.4,Math.round(x/96)*2+Math.round(y/8)*3):crate(L,7.4,Math.round(x/96),t),x,y);
-   else if(mode==='train'){for(let j=0;j<4;j++)put(j===2&&flat()?aframe(24.6,4.6,t):crate(24.6,4.6,j+(i>>1),t),x+j*26,y);if(i===7)wgRoof(x-8,POS.railY)}
-   else if(mode==='h2')put(k%2?spools(L,17):crate(L,17,k,t),x,y-2);else put(k%3===0&&flat()?aframe(L,17,t):crate(L,17,k%4,t),x,y-2)};
-  try{return fn.apply(this,a)}finally{SK.bundle=b0;SK.billetBar=r0}};
- /* the closed roof of a full wagon */
- const roof=()=>{const e=era(),s=e<=2?0:e<=4?1:2;return spr('roof'+s,120,44,q=>{const c=['#6f5238','#6b4a3c','#4d8a80'][s],gr=q.createLinearGradient(0,0,0,44);gr.addColorStop(0,mix(c,'#ffffff',.12));gr.addColorStop(.5,mix(c,'#ffffff',.3));gr.addColorStop(1,mix(c,'#000000',.25));q.fillStyle=gr;SK.rr(q,1,1.5,118,41,3);q.fill();q.strokeStyle='rgba(0,0,0,.35)';q.lineWidth=.8;for(let x=12;x<118;x+=s===2?18:9){q.beginPath();q.moveTo(x,2);q.lineTo(x,42);q.stroke()}q.fillStyle='rgba(0,0,0,.3)';q.fillRect(1,21.4,118,1.2);for(const x of[30,90]){q.fillStyle=mix(c,'#ffffff',.4);SK.rr(q,x-5,18,10,8,2);q.fill()}if(s===2){q.fillStyle='#f4f7f3';q.fillRect(46,7,28,8);q.fillStyle='#2f8f84';q.fillRect(49,10,22,2)}})};
- const wgRoof=(x,y)=>put(roof(),x,y-22);
- const cars=k=>(...a)=>era()===8?false:k(...a);/* 2024: lorries, rail and ship as we know them; driverless pods come later */
- futTruckV=cars(futTruckV);futTruckH=cars(futTruckH);futFeeder=cars(futFeeder);futTrain=cars(futTrain);futShip=cars(futShip);
- drawTruckV=freight(drawTruckV,'v');drawTruckH=freight(drawTruckH,'h2');drawFeeder=freight(drawFeeder,'f');drawTrain=freight(drawTrain,'train');drawShip=freight(drawShip,'ship')}
-/* the covered wagon with its roof slid open: boarded floor and low sides, so the goods show while it is loaded */
-{const WB0=wagonBake;wagonBake=function(q,s,A,seed){if(s===0)return WB0(q,s,A,seed);const W=120,c=s===1?'#6b4a3c':'#4d8a80';vShadow(q,3,-18,W,40,4,.8);for(const x of[14,28,92,106])for(const sd of[-1,1])vTyre(q,x,sd*22.4,9,3.2);
- q.fillStyle='#2a2c30';q.fillRect(-3,-2.5,4,5);q.fillRect(W-1,-2.5,4,5);vPanel(q,0,-22,W,44,3,c,{hi:.25});q.fillStyle='rgba(0,0,0,.35)';q.fillRect(5,-18.5,W-10,37);vPlanks(q,6,-17.5,W-12,35,1,6,s===1?'#8a6c4a':'#b89a70',{seed,joint:1});q.fillStyle='rgba(0,0,0,.25)';q.fillRect(6,-17.5,W-12,3);
- q.fillStyle='rgba(255,255,255,.2)';q.fillRect(1,-22,W-2,1);vGrime(q,-2,-24,W+4,48,A*.5,seed,{dust:.6,rust:0,dc:[128,120,106]})}}
-/* only soft goods-yard colours on the lorries: green and cream 3–4, teal and white later */
-{const TB0=truckBake;truckBake=function(q,L,s,A,seed){if(s===0)return TB0(q,L,s,A,seed);TB0(q,L,s,A*.45,seed);q.save();q.globalCompositeOperation='source-atop';const c=s===1?'#4d6b3f':s===2?'#d9e4de':'#eef4f2';q.globalCompositeOperation='color';q.fillStyle=c;SK.rr(q,L.c0,-L.cw,L.c1-L.c0-6,2*L.cw,4);q.fill();if(s===2){q.globalCompositeOperation='soft-light';q.fillStyle='#ffffff';q.fill()}q.globalCompositeOperation='source-atop';q.fillStyle=s===1?'#e9dfc0':'#2f9384';q.fillRect(L.c0+3,-L.cw*.8,5,L.cw*1.6);q.restore()}}
-
-/* ======================= hoists instead of heavy cranes (eras 3–14) =======================
-   One slim beam on a light runway and an electric hoist on it. Cullet and sand hang in a small grab, flat glass in a frame with
-   suction cups. Drawn instead of the engine's double-girder crane; positions and movement are the engine's. */
-const WGK=()=>{const t=wgTier();return t===1?['#5f7a72','#86a198','#3d524c']:t===2?['#dfe6e2','#ffffff','#93a5a1']:['#ffffff','#ffffff','#a9bfbc']};
-{const CD0=crnDraw;crnDraw=function(c){if(!wgTier())return CD0(c);const d=c.d,x=c.x,y=c.y;if(c.id==='ose'||c.id==='skrap'&&era()>=8||!inView(x,(d.y0+d.y1)/2,(d.y1-d.y0)/2+30))return;const K=WGK(),[rt,rb]=crnRails(c.id,d),man=G.crane===c.id,hl=1-c.h,busy=c.state&&c.state!=='idle',a=max(rt,VY0-10),b=min(rb,VY1+10);
- if(b>a){g.fillStyle='rgba(20,30,28,.16)';g.fillRect(x+7,a+6,7,b-a);g.fillStyle=K[2];g.fillRect(x-4,a,8,b-a);g.fillStyle=K[0];g.fillRect(x-3,a,6,b-a);g.fillStyle=K[1];g.fillRect(x-3,a,1.6,b-a)}
- for(const ry of[rt,rb]){g.fillStyle=K[2];SK.rr(g,x-13,ry-4,26,8,2);g.fill();g.fillStyle=K[0];SK.rr(g,x-12,ry-3.4,24,5,1.6);g.fill();g.fillStyle='#3a4744';for(const o of[-8,8]){SK.circ(g,x+o,ry+2.4,2);g.fill()}}
- /* the load hangs on two thin ropes and swings a little */
- const t=RM?0:T,sw=busy?Math.sin(t*2.6+x*.01)*1.6:0,hx=x+sw,hy=y+8+9*hl,on=c.load>0||(c.pay&&c.pay.length>0);
- SK.shadow(g,hx+5+5*c.h,hy+8+8*c.h,c.id==='mag'?20:11,c.id==='mag'?11:8,.25);
- if(c.id==='mag'){/* suction frame, with the sheet of glass under it */
-  if(on){const n=c.pay?c.pay.length:1;for(let i=min(n,3)-1;i>=0;i--){g.fillStyle='#6fb8ad';g.fillRect(hx-21,hy-10+i*1.8,42,22);g.fillStyle='#cdeee8';g.fillRect(hx-21,hy-11+i*1.8,42,21)}g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.moveTo(hx-14,hy-11);g.lineTo(hx-6,hy-11);g.lineTo(hx-13,hy+10);g.lineTo(hx-21,hy+10);g.fill()}
-  g.strokeStyle=K[2];g.lineWidth=2.6;g.strokeRect(hx-14,hy-6,28,12);g.beginPath();g.moveTo(hx,hy-6);g.lineTo(hx,hy+6);g.stroke();for(const ox of[-14,0,14])for(const oy of[-6,6]){g.fillStyle='#23302e';SK.circ(g,hx+ox,hy+oy,3.2);g.fill();g.fillStyle='#d9803a';SK.circ(g,hx+ox-.4,hy+oy-.5,1.7);g.fill()}
-  SK.line(g,x-3,y+2,hx-5,hy,'#3a4744',1);SK.line(g,x+3,y+2,hx+5,hy,'#3a4744',1)}
- else{/* a small two-shell grab */SK.line(g,x-2.5,y+2,hx-2.5,hy-5,'#3a4744',1);SK.line(g,x+2.5,y+2,hx+2.5,hy-5,'#3a4744',1);const op=c.state==='toPick'||c.state==='down'&&!on?1:0,w=8+op*2.5;
-  if(on){const col=c.id==='malm'?['#d8c595','#e9dcb4']:['#8fd0b8','#d6f0e8','#c9a35a'];for(let i=0;i<9;i++){g.fillStyle=col[i%col.length];g.save();g.translate(hx+(hsh(i)-.5)*13,hy+(hsh(i*3)-.5)*9);g.rotate(i);g.fillRect(-1.8,-1.4,3.6,2.8);g.restore()}}
-  for(const s of[-1,1]){g.fillStyle=mix(K[2],'#2a3a36',.3);g.beginPath();g.moveTo(hx+s*1,hy-6);g.lineTo(hx+s*w,hy-4);g.quadraticCurveTo(hx+s*(w+2.4),hy+2,hx+s*(w-2),hy+8);g.lineTo(hx+s*(1+op*3),hy+7);g.lineTo(hx+s*(1.4+op*2),hy);g.fill();g.fillStyle='rgba(255,255,255,.4)';g.fillRect(hx+s*w-(s>0?2.6:-1),hy-3,1.6,7)}}
- /* the hoist on the beam */
- g.fillStyle='rgba(20,30,28,.2)';SK.rr(g,x-7,y-7,18,16,3);g.fill();g.fillStyle=K[2];SK.rr(g,x-9,y-9,18,15,3);g.fill();g.fillStyle=wgTier()===1?'#b98a3e':'#2f9384';SK.rr(g,x-8,y-8,16,12,2.4);g.fill();g.fillStyle='rgba(255,255,255,.35)';g.fillRect(x-7,y-7,14,2);g.fillStyle='#2c3b38';for(let i=0;i<4;i++)g.fillRect(x-5+i*3,y-3.4,1.6,5);
- if(man){g.strokeStyle='#e3a33c';g.lineWidth=2;SK.circ(g,x,y,30);g.stroke()}}}
-{const RW0=crnRunway;crnRunway=function(f,id,st){if(!wgTier()||st)return RW0(f,id,st);if(id==='ose'||id==='skrap'&&era()>=8)return;const c=CRm[id],d=c&&c.d;if(!d)return;const K=WGK(),x0=d.x0-24,x1=d.x1+24;for(const ry of crnRails(id,d)){f.fillStyle='rgba(20,30,28,.2)';f.fillRect(x0,ry+2,x1-x0,4);for(let x=x0+10;x<x1;x+=132){f.fillStyle='rgba(20,30,28,.25)';f.fillRect(x-1,ry-2,8,9);f.fillStyle=K[2];f.fillRect(x-4,ry-5,8,10)}f.fillStyle=K[2];f.fillRect(x0,ry-2,x1-x0,4);f.fillStyle=K[0];f.fillRect(x0,ry-2,x1-x0,2.2)}}}
-/* the man at the hoist walks below it with a push-button box on a cable */
-{const CD1=crnDriver,WK={};crnDriver=function(c,col){if(!wgTier())return CD1(c,col);const id=c.id,m=WK[id]||(WK[id]={gi:id.length+2,r:id,stack:[1],face:'d',moving:false,x:c.x});const x=c.x+26,y=clamp(c.y+44,c.d.y0+40,c.d.y1-6);if(!inView(x,y,60))return;const mv=!RM&&Math.abs(x-m.x)+Math.abs(y-(m.y||y))>.15;m.x=x;m.y=y;m.face='l';
- g.strokeStyle='#2c3b38';g.lineWidth=1;g.beginPath();g.moveTo(c.x+6,c.y);g.quadraticCurveTo(x-8,y-30,x-9,y-20);g.stroke();drawPerson(m,x,y,mv?Math.abs(Math.sin(T*8))*1.2:0,mv?Math.sin(T*8)*3:0,col);g.fillStyle='#e3a33c';g.fillRect(x-11,y-22,4,6)}}
-{const BP0=crnBeaconPt;crnBeaconPt=function(c){return wgTier()?{x:-9e4,y:0}:BP0(c)}}
+/* no flashing lamps on the hoists */
 beacon=function(){};
 
 /* ======================= light =======================

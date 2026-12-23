@@ -30,6 +30,8 @@ function ppWear(a,vest){const e=era(),t=e<=2||tbAs0>0?0:e<=4?1:e<=8?2:3,L=person
   else Object.assign(W,{top:k%4===2?'#7ba0bf':'#eef1ec',trou:'#66747e',len:k%3===1?7:3,coat:k%3===1,hat:k%3===0?'':'ccap',hc:'#f2f3ee'})}
  else{W.shoe='#e9eeee';if(m)Object.assign(W,{top:'#1f8f84',trou:'#34454f',len:4});else if(b)Object.assign(W,{top:'#cfdcdd',trou:'#50626c',len:5});
   else Object.assign(W,{top:'#e4ecec',trou:'#5a7480',yoke:1,hat:k%4===0?'':'ccap',hc:lkL(vest,.12),roll:k%3===1})}
+
+ /* women are among the staff from 1959 on */if(t>=2&&!m&&(b?k%2:k%5===1||k%5===3)){W.fem=1+k%2;W.hair=['#6b4226','#2c1f1a','#b98448','#8c3f28'][(k>>1)%4]}
  return W}
 
 /* ---- the trunk, from the shoulders (−27) to the hem ---- */
@@ -58,8 +60,9 @@ function ppBody(W,f){return ppS(['b',W.t,W.r,f,W.top,W.trou,W.len,W.vst,W.apron,
  ppShade(q,-h,h,y0,yb+2)})}
 
 /* ---- the head (centre 0,0) with hair, face and hat; bl = eyes shut, dn = looks down ---- */
-function ppHead(W,f,bl,dn){return ppS(['h',W.t,W.r,f,W.skin,W.hair,W.hat,W.hc,W.face,W.k%2,W.t>1&&era()>=7,bl,dn].join('|'),30,30,15,18,q=>{const sd=f==='l'||f==='r',bk=f==='u',ey=dn?1.2:0,S=W.skin,hr=W.hair,sh=lkL(S,-.24);
+function ppHead(W,f,bl,dn){return ppS(['h',W.t,W.r,f,W.skin,W.hair,W.hat,W.hc,W.face,W.k%2,W.t>1&&era()>=7,W.fem,bl,dn].join('|'),30,30,15,18,q=>{const sd=f==='l'||f==='r',bk=f==='u',ey=dn?1.2:0,S=W.skin,hr=W.hair,sh=lkL(S,-.24);
  q.save();if(f==='l')q.scale(-1,1);/* the profile is drawn looking right, the light is put on afterwards */
+ if(W.fem&&W.hat!=='hood'){/* long hair, or tied at the back */if(W.fem===1)ppR(q,sd?-6.6:-6.4,-5,sd?8.4:12.8,13,4.4,lkL(hr,-.12));else if(!bk)ppE(q,sd?-6.6:0,sd?1.6:-1,sd?3:6.6,sd?3.4:6.6,hr)}
  ppR(q,-2.4,3.6,4.8,5,1.6,sh);/* neck */
  if(W.hat==='hood'){ppE(q,0,-.4,7,7.6,'#f1f6f7');if(!bk){const x=sd?2:0;ppE(q,x,.2,sd?4.4:4.9,4.8,S);ppR(q,x-(sd?3:4.9),1.2,sd?7.4:9.8,4.4,2,'#a9d3e0');q.fillStyle='#24181a';for(const s of sd?[1.2]:[-2,2])if(bl)q.fillRect(x+s-1,-.8+ey,2,.8);else ppE(q,x+s,-.7+ey,.95,1.25,'#24181a');q.fillStyle='rgba(190,232,245,.45)';lkRR(q,x-(sd?3.4:5),-3.2,sd?8:10,4.4,2);q.fill()}else{q.fillStyle='rgba(60,100,120,.3)';q.fillRect(-.4,-7,.8,14)}}
  else{ppE(q,sd?-.6:0,-.8,5.9,6.5,hr);/* hair all round */
@@ -71,6 +74,7 @@ function ppHead(W,f,bl,dn){return ppS(['h',W.t,W.r,f,W.skin,W.hair,W.hat,W.hc,W.
    const mo=sd?3.4:0;if(W.face===2){q.fillStyle=hr;q.beginPath();if(sd){q.moveTo(-1.4,1.6);q.quadraticCurveTo(1,7.8,4.4,7);q.quadraticCurveTo(6,5,5.6,2.9);q.quadraticCurveTo(2.4,2.4,-1.4,1.6)}else{q.moveTo(-5.2,1.2);q.quadraticCurveTo(-4.6,8,0,8);q.quadraticCurveTo(4.6,8,5.2,1.2);q.quadraticCurveTo(2.8,3.4,0,2.9);q.quadraticCurveTo(-2.8,3.4,-5.2,1.2)}q.fill();ppR(q,mo-1.3,4,2.6,.9,.45,'#8a4438')}
    else{q.strokeStyle='rgba(126,52,42,.85)';q.lineWidth=.9;q.lineCap='round';q.beginPath();q.arc(mo,3,1.8,.5,PI-.5);q.stroke();if(W.face===1){if(sd)ppE(q,4.2,3,2,.95,hr,.15);else{ppE(q,-1.7,3.1,2.2,1,hr,-.22);ppE(q,1.7,3.1,2.2,1,hr,.22)}}}
    if(W.t>=2&&era()>=7&&W.r==='w'&&W.k%2){/* safety glasses */q.fillStyle='rgba(190,236,246,.5)';lkRR(q,sd?1.4:-4.4,-1.4,sd?4.6:8.8,3.2,1.2);q.fill();q.strokeStyle='#3b5a66';q.lineWidth=.6;q.stroke()}}
+  if(W.fem&&bk){if(W.fem===1)ppR(q,-6.2,-4,12.4,12,4.4,hr);else ppE(q,0,2.6,3,3.4,lkL(hr,.1))}
   /* what is on the head */
   const c=W.hc,D=c&&lkL(c,-.34),shd=()=>{if(!bk){q.fillStyle='rgba(30,14,16,.26)';q.beginPath();q.ellipse(sd?1.4:0,-2.7,5.2,1.5,0,0,TAU);q.fill()}};
   if(W.hat==='bowler'){shd();ppE(q,0,-3.4,9,2.5,D);ppE(q,0,-3.9,8.8,2.1,lkL(c,.12));q.fillStyle=c;q.beginPath();q.moveTo(-5.9,-4);q.bezierCurveTo(-6.6,-14,6.6,-14,5.9,-4);q.quadraticCurveTo(0,-2.6,-5.9,-4);q.fill();q.strokeStyle=W.m?'#a98a52':'#33261a';q.lineWidth=1.7;q.beginPath();q.moveTo(-5.9,-5);q.quadraticCurveTo(0,-3.4,5.9,-5);q.stroke()}
