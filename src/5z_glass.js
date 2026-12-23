@@ -541,7 +541,6 @@ Object.assign(EN,{
 
 /* ===== the sale wagon (eras 0–1, the steam-wagon style): a horse and a wooden wagon; crates of bottles as the load =====
    Horse-drawn delivery lasted into the 1920s (GLASS-REALISME.md). The engine's cab becomes the horse in the shafts. */
-{const TA0=truckAxles;truckAxles=function(L,s){if(s!==0||FUT())return TA0(L,s);const len=L.b1-L.b0;return[L.b0+len*.22,L.b1-len*.2]}}
 function horseTop(q,x,y,w,col){/* x: the horse's hindquarters, w: its length to the nose; top-down, nose to +x */
  const cx=x+w*.42;q.fillStyle='rgba(0,0,0,.22)';q.beginPath();q.ellipse(cx+3,y+4,w*.42,w*.16,0,0,TAU);q.fill();
  q.fillStyle='#2a1a10';q.beginPath();q.ellipse(x+2,y,w*.08,w*.05,0,0,TAU);q.fill();/* tail */
@@ -553,24 +552,8 @@ function horseTop(q,x,y,w,col){/* x: the horse's hindquarters, w: its length to 
  for(const sd of[-1,1]){q.fillStyle=mix(col,'#000000',.2);q.beginPath();q.ellipse(x+w*.9,y+sd*w*.05,w*.02,w*.015,0,0,TAU);q.fill()}/* ears */
  q.strokeStyle='#2a1c12';q.lineWidth=1.6;q.beginPath();q.ellipse(x+w*.7,y,w*.035,w*.19,0,0,TAU);q.stroke();/* collar */
  q.lineWidth=1;q.beginPath();q.moveTo(x+w*.3,y-w*.15);q.lineTo(x+w*.3,y+w*.15);q.stroke()/* belly band */}
-{const TB0=truckBake;truckBake=function(q,L,s,A,seed){if(s!==0||FUT())return TB0(q,L,s,A,seed);const{b0,b1,bw,c0,c1,cw}=L,len=b1-b0;
- vShadow(q,b0+3,-bw+5,len,2*bw,8,.9);
- for(const ax of truckAxles(L,s))for(const sd of[-1,1]){q.fillStyle='#3a2a1c';SK.rr(q,ax-13,sd*(bw+1)-2.2,26,4.4,1.6);q.fill();q.fillStyle='#6a4a30';q.fillRect(ax-1.5,sd*(bw+1)-2.2,3,4.4)}
- q.fillStyle='#3b2a1c';SK.rr(q,b0,-bw,len,2*bw,3);q.fill();vPlanks(q,b0+3,-bw+3,len-6,2*bw-6,0,7,'#7a5a3c',{seed,joint:1});
- q.strokeStyle='#4a3524';q.lineWidth=3;SK.rr(q,b0+1.5,-bw+1.5,len-3,2*bw-3,2.5);q.stroke();
- /* the driver's bench at the front of the wagon, with the driver's hat */
- q.fillStyle='#5a4028';q.fillRect(b1-14,-bw+4,10,2*bw-8);q.fillStyle='#2a2a2e';SK.circ(q,b1-9,-6,5.5);q.fill();q.fillStyle='#1a1a1d';SK.circ(q,b1-9,-6,3.4);q.fill();
- /* shafts and the horse */
- q.strokeStyle='#6a4a30';q.lineWidth=2.4;for(const sd of[-1,1]){q.beginPath();q.moveTo(b1,sd*14);q.lineTo(c1-6,sd*11);q.stroke()}
- horseTop(q,b1-2,0,c1-b1+15,'#7a5232');
- vLight(q,b0-6,-bw-10,c1-b0+16,2*bw+22)}}
-/* no steam puffs from the horse */
-{const VP0=vPuffs;vPuffs=function(x,y,col,n,life,rise,r0,r1,a,dx,ph0){if(col==='#d9d6cf'&&vSty()===0&&!FUT())return;return VP0(x,y,col,n,life,rise,r0,r1,a,dx,ph0)}}
 /* crates of bottles: a wooden crate with the necks standing up in it (x, y = its back left corner on the floor) */
 function bottleCrate(g,x,y,w,h){const c=lkCache('gkcr'+w+'x'+h,w+8,h+22,3,16,q=>{q.fillStyle='rgba(0,0,0,.3)';q.fillRect(2,2,w+2,h);lkBox(q,0,0,w,h,9,GKC.wood,{r:1,top:'#3a281a',front:lkL(GKC.wood,.04)});const n=Math.max(3,Math.round(w/7));for(let r=0;r<2;r++)for(let i=0;i<n;i++){q.save();q.translate((i+.6)*w/n-.6,h*(.42+r*.4)-3);q.scale(.52,.5);gkBot(q,GKBC[(i+r)%5],0);q.restore()}q.fillStyle=gkH(q,0,w,lkL(GKC.wood,.2),lkL(GKC.wood,-.2));q.fillRect(0,h-6,w,6);q.fillStyle='rgba(40,20,8,.5)';q.fillRect(0,h-3.2,w,.8);q.fillStyle='rgba(255,226,184,.5)';q.fillRect(0,h-6,w,.8);q.fillStyle='rgba(40,20,8,.35)';q.fillRect(w/2-.5,h-6,1,6)});lkPut(c,x,y,g)}
-{const TV0=drawTruckV;drawTruckV=function(cx,cy,v){if(!G0())return TV0(cx,cy,v);const o=v.off,s=vSty();g.save();g.beginPath();g.rect(cx-60,cy-140,120,WH);g.clip();g.translate(cx,cy+o);g.globalAlpha=1-clamp(o/500,0,.9);
- vBlit(truckSpr(TRK_V,1,'v'),0,0);const n=v.drive?v.cap:v.load;for(let i=0;i<n;i++){const r=floor(i/2),c=i%2;bottleCrate(g,-30+c*32,-96+r*24,28,12)}
- g.save();g.rotate(PI/2);truckLive(TRK_V,s,o,truckState(v));g.restore();g.restore()}}
 Object.assign(EN,{'Cowpere':'Sand washers','cowpere':'sand washers','KALDBLÅST':'UNWASHED','Sinterverk':'Weighing room','Pelletverk':'Batch mixer',
  'Masseljern':'Washed sand','masseljern':'washed sand','Overskudd støpes til masseljern':'Surplus washed sand is sold','Varmholdsmasse':'Packing crates','HETTEPULVER':'CRATES','Lastebil':'Wagon'});
 {const e=(o,k,v)=>{if(o[k])o[k][1]=v},e4=(o,k,t,d)=>{if(o[k]){o[k][2]=t;o[k][3]=d}};
@@ -639,46 +622,6 @@ Object.assign(EN,{'SKIP':'SCALE','skipet':'the scale','Større skip':'Bigger sca
  c.restore();
  if(label){const n=label.length;txt(label,x,y+1,n>8?8.5:n>7?9.5:n>5?10.5:13,'#f6f1e2',800)}LOBS.push({x:x-r,y:y-r,w:2*r,h:2*r,ring:1})}}
 
-/* ===== the people of the early works (eras 0–1) =====
-   Drawn from scratch: taller and slimmer than the engine's round men. The player is the manager: bowler hat, dark frock coat,
-   waistcoat and watch chain. The hands work in collarless shirts with rolled sleeves, a waistcoat, a neckerchief in the colour
-   of their job, and a cap; foremen wear a brown coat and a bowler. */
-{const DP0=drawPerson;drawPerson=function(a,x,y,bob,sw,vest,helmet){if(FUT()||era()>2&&!tbAs0)/* glass hook (b, g) */return DP0(a,x,y,bob,sw,vest,helmet);
- const q=ctx,L=personLook(a),carry=a.stack&&a.stack.length>0,f=personFace(a),side=f==='l'||f==='r',d=f==='l'?-1:1,back=f==='u',mgr=a===P,boss=!!a.boss,coat=mgr||boss,kk=L.k|0;
- const cc=mgr?'#26303a':boss?'#5b4632':null,shirt=['#e6dcc6','#d8d2c2','#cfc6b0','#dcd6cc'][kk%4],wc=['#4b4338','#3f4640','#54463a'][kk%3],trou=mgr?'#4a4a4e':['#4a4238','#3c3a38','#544a3c'][(kk+1)%3];
- const ty=y-27-bob,hipY=y-12-bob*.5,hy=y-34-bob,bw=side?11:16;
- shadow(x,y+3,12,6,.35);
- /* long legs from the hip, boots */
- const leg=(ox,lift)=>{q.fillStyle=trou;rr(x+ox-2.4,hipY-1,4.8,y-hipY+2+min(0,lift),1.8);q.fill();q.fillStyle='#1f1814';const by=y+min(0,lift);if(side)rr(x+ox-2.6+(d>0?0:-2),by-.5,7.2,3.8,1.6);else rr(x+ox-2.8,by-.5,5.6,3.8,1.6);q.fill()};
- if(side){leg(sw*.8*d,0);leg(-sw*.8*d,0)}else{leg(-4,-Math.max(0,sw)*.8);leg(4,-Math.max(0,-sw)*.8)}
- /* an arm: shoulder to hand, the sleeve rolled up to the elbow on the hands */
- const arm=(sx,ex,ey)=>{const sy=ty+3.5,mx=(sx+ex)/2,my=(sy+ey)/2;q.lineCap='round';q.lineWidth=4.6;q.strokeStyle=coat?mix(cc,'#000000',.12):shirt;q.beginPath();q.moveTo(sx,sy);q.lineTo(coat?ex:mx,coat?ey-1:my);q.stroke();
-  if(!coat){q.lineWidth=3.6;q.strokeStyle=L.skin;q.beginPath();q.moveTo(mx,my);q.lineTo(ex,ey);q.stroke()}q.lineCap='butt';q.fillStyle=L.skin;circ(ex,ey,2.3);q.fill()};
- const aS=sw*1.1;if(side)arm(x-d,carry?x+d*7:x-d+aS*d,carry?ty+7:ty+14);
- /* body */
- if(coat){q.fillStyle=cc;q.beginPath();q.moveTo(x-bw/2+1,ty);q.lineTo(x+bw/2-1,ty);q.lineTo(x+bw/2,hipY-1);q.lineTo(x+bw/2+1.5,hipY+5);q.lineTo(x-bw/2-1.5,hipY+5);q.lineTo(x-bw/2,hipY-1);q.closePath();q.fill();
-  if(back){q.fillStyle='rgba(0,0,0,.3)';q.fillRect(x-.5,hipY-3,1,8);q.fillStyle='#c9a35a';circ(x-2.6,hipY-3,.8);q.fill();circ(x+2.6,hipY-3,.8);q.fill()}
-  else if(!side){q.fillStyle='#f3efe4';q.beginPath();q.moveTo(x-3.4,ty);q.lineTo(x+3.4,ty);q.lineTo(x,ty+7);q.fill();q.fillStyle=mgr?'#7c2f2a':'#2f3a2e';q.fillRect(x-1,ty+1,2,5);q.fillStyle=mgr?'#6b5a3a':'#3d342a';q.beginPath();q.moveTo(x-3.4,ty+4);q.lineTo(x,ty+7.5);q.lineTo(x+3.4,ty+4);q.lineTo(x+2.6,hipY-1);q.lineTo(x-2.6,hipY-1);q.fill();
-   q.strokeStyle='#e2bf6e';q.lineWidth=.9;q.beginPath();q.moveTo(x-2.4,ty+10);q.quadraticCurveTo(x,ty+13,x+2.6,ty+9.6);q.stroke()}
-  else{q.fillStyle='#f3efe4';q.fillRect(x+d*3-.8,ty,1.8,3)}
-  q.fillStyle='rgba(255,255,255,.1)';q.fillRect(x-bw/2+1,ty+1,2,hipY-ty-2)}
- else{q.fillStyle=shirt;rr(x-bw/2,ty,bw,hipY-ty+2,4);q.fill();q.fillStyle=wc;
-  if(back||side)rr(x-bw/2+(side?1:1.4),ty+.6,bw-(side?2:2.8),hipY-ty,3),q.fill();else{q.beginPath();q.moveTo(x-bw/2+1.4,ty+.6);q.lineTo(x-2,ty+.6);q.lineTo(x,ty+7);q.lineTo(x+2,ty+.6);q.lineTo(x+bw/2-1.4,ty+.6);q.lineTo(x+bw/2-1.4,hipY);q.lineTo(x-bw/2+1.4,hipY);q.fill();q.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<3;i++)q.fillRect(x-.5,ty+8+i*2.4,1,1)}
-  q.fillStyle='rgba(0,0,0,.35)';q.fillRect(x-bw/2,hipY-1,bw,1.6);
-  /* the neckerchief: the colour of the job */q.fillStyle=vest;if(back||side)rr(x-4,ty-1.4,8,3,1.4),q.fill();else{q.beginPath();q.moveTo(x-4.6,ty-1.2);q.lineTo(x+4.6,ty-1.2);q.lineTo(x,ty+5);q.fill()}}
- if(side)arm(x+d,carry?x+d*9:x+d-aS*d,carry?ty+6:ty+14);
- else if(carry){arm(x-bw/2,x-6,ty+4);arm(x+bw/2,x+6,ty+4)}else{arm(x-bw/2,x-bw/2-1.6,ty+14+aS*.4);arm(x+bw/2,x+bw/2+1.6,ty+14-aS*.4)}
- if(boss&&!back&&!carry){q.fillStyle='#f1e9d4';rr(x+(side?d*6:7)-2,ty+9,7,8,1);q.fill();q.fillStyle='rgba(60,40,20,.6)';for(let i=0;i<3;i++)q.fillRect(x+(side?d*6:7)-.6,ty+11+i*1.8,4,.7)}
- /* head: hair, face, moustache */
- q.fillStyle=L.skin;q.fillRect(x-1.8,hy+4,3.6,4);q.beginPath();q.ellipse(x,hy,5,5.8,0,0,TAU);q.fill();const hair=['#3a2a20','#5a4632','#7a5a38','#8c8478'][kk%4];
- if(back){q.fillStyle=hair;q.beginPath();q.ellipse(x,hy-.4,5.1,5.2,0,0,TAU);q.fill()}
- else if(side){q.fillStyle=hair;q.beginPath();q.ellipse(x-d*2.6,hy-.6,2.7,4,0,0,TAU);q.fill();q.fillStyle=L.skin;circ(x+d*5,hy+.8,1.2);q.fill();q.fillStyle='#1f1a16';circ(x+d*2.8,hy-.4,.85);q.fill();if(mgr||kk%2){q.fillStyle=hair;rr(x+d*3.4-1.7,hy+2,3.4,1.4,.7);q.fill()}}
- else{q.fillStyle='#1f1a16';circ(x-1.9,hy-.3,.85);q.fill();circ(x+1.9,hy-.3,.85);q.fill();if(mgr||kk%2){q.fillStyle=hair;q.beginPath();q.ellipse(x-1.6,hy+2.6,2,.9,.25,0,TAU);q.ellipse(x+1.6,hy+2.6,2,.9,-.25,0,TAU);q.fill()}}
- /* hats */
- if(coat){const hc=mgr?'#17191d':'#4a3a2a';q.fillStyle=hc;q.beginPath();q.ellipse(x,hy-3.4,8,2.2,0,0,TAU);q.fill();q.beginPath();q.moveTo(x-5.3,hy-3.6);q.bezierCurveTo(x-5.6,hy-12.4,x+5.6,hy-12.4,x+5.3,hy-3.6);q.fill();q.fillStyle=mgr?'#6b5a3a':'#2c2219';q.fillRect(x-5.3,hy-5.8,10.6,1.6);q.fillStyle='rgba(255,255,255,.22)';q.beginPath();q.ellipse(x-2,hy-8.2,1.3,1.8,.4,0,TAU);q.fill()}
- else if(kk%4!==3){const hc=['#6b6256','#3f3b38','#7a6448'][kk%3];q.fillStyle=hc;q.beginPath();q.ellipse(x-(side?d:0),hy-4.6,6.4,3.4,0,0,TAU);q.fill();q.fillStyle=mix(hc,'#000000',.3);if(!back){q.beginPath();q.ellipse(x+(side?d*4.4:0),hy-2.8,side?3.4:4.8,1.2,0,0,TAU);q.fill()}}
- else{q.fillStyle=hair;q.beginPath();q.ellipse(x,hy-3.4,5.2,3,0,0,TAU);q.fill()}/* bareheaded: hot work */
-}}
 
 /* ===== the batch road (era 0): men with barrows on planks from the mixing room to the furnace, no carts on rails ===== */
 {const TO1=drawTorps;drawTorps=function(){if(!gBar())return TO1();G.torpPour=null;if(rjClosed()||!inView(220,700,700))return;
@@ -719,9 +662,6 @@ function sandCart(q,x,y,dir,load,tip,ph){q.save();q.translate(x,y);q.scale(dir,1
  shadow(x+2,y+3,hw+4,6,.3);for(const s of[-1,1]){ctx.fillStyle='#3d2a1a';ctx.fillRect(x+s*(hw-5)-2,y-14,4,15)}ctx.fillStyle='#6f5236';rr(x-hw,y-18,2*hw,9,1.5);ctx.fill();ctx.fillStyle='#8a6a48';ctx.fillRect(x-hw+1,y-17,2*hw-2,2.6);ctx.fillStyle='rgba(40,26,14,.45)';ctx.fillRect(x-hw,y-13.4,2*hw,.8);
  const bx=x+hw+11;shadow(bx+1,y,8,4,.3);ctx.fillStyle='#6a4a2e';rr(bx-7,y-19,14,19,4);ctx.fill();ctx.fillStyle='#2f3136';ctx.fillRect(bx-7,y-15,14,1.8);ctx.fillRect(bx-7,y-6,14,1.8);ctx.fillStyle='#8fb7bd';ctx.beginPath();ctx.ellipse(bx,y-18.4,5.4,2,0,0,TAU);ctx.fill();
  LOBS.push({x:x-hw,y:y-20,w:2*hw+20,h:24})}}
-{const DS0=drawSeated;drawSeated=function(h,col){if(FUT()||era()>2/* glass hook (g) */)return DS0(h,col);const x=h.x,y=h.y+8,face=h.face,mv=h.moving;h.face='d';h.moving=false;
- ctx.save();ctx.beginPath();ctx.rect(x-30,y-70,60,58);ctx.clip();drawPerson(h,x,y,0,0,col,false);ctx.restore();h.face=face;h.moving=mv;
- const tr=['#4a4238','#3c3a38','#544a3c'][((personLook(h).k|0)%3+1)%3];for(const s of[-1,1]){ctx.fillStyle=mix(tr,'#ffffff',.08);rr(x+s*4-2.8,y-13,5.6,5,2);ctx.fill();ctx.fillStyle=tr;ctx.fillRect(x+s*4-2.3,y-9,4.6,8);ctx.fillStyle='#1f1814';rr(x+s*4-2.8,y-2,5.6,3.8,1.6);ctx.fill()}}}
 
 /* ===== the cullet barrow (era 0) at the heap, no box on rails ===== */
 {const CH0=drawCharge;drawCharge=function(){if(!(G0()&&E_().ch==='conv'))return CH0();const cx=POS.drop.x,cy=POS.drop.y;if(!inView(cx+90,cy,140))return;
@@ -771,38 +711,6 @@ function eraTexts(){const e=era();/* glass hook (e) */if(e===eraTxt)return;eraTx
 {const e=(o,k,v)=>{if(o&&o[k])o[k][1]=v},H=IX.hire,U=IX.up;e(U,'hspeed','All hands walk faster.');e(U,'hcap','All hands carry more per trip.');
  e(H,'rj','Sand carriers take sand from the sand heap to the scale, and washed sand to despatch.');e(H,'skrap','Cullet carriers take cullet from the heap to the furnace.');
  for(const k in H)if(Array.isArray(H[k])&&typeof H[k][1]==='string')H[k][1]=H[k][1].replace(/\bhelpers\b/g,'hands')}
-
-/* ===== light and dark by era (Ørjan 21.12: dark like it was, lit up step by step as the works move indoors and get cleaner) =====
-   Eras 0–2: the cone and the sheds are dark – lit by the furnace mouths, the glory holes, the lehr fire, daylight through the
-   cone's arches and a few oil lamps. The yard outside is daylight under coal smoke. Era 3–4: electric lamps (less dark).
-   From era 5: bright halls (no overlay). Drawn in screen space after the world and before the glow pass, so the glows sit on
-   top of the dark; upgrade pads, labels and the HUD come later and are never darkened, the floor rings get their own light. */
-const DARK_IN=['ovn','lf','blokk','strang'],DARKK=[.62,.55,.48,.3,.16];
-let DKC=null;
-function darkPass(){if(FUT()||END.on)return;const e=era(),k=DARKK[e];if(!k)return;
- const W=cssW,H=cssH;if(!DKC)DKC=document.createElement('canvas');const pw=Math.ceil(W*dpr*.5),ph=Math.ceil(H*dpr*.5);if(DKC.width!==pw||DKC.height!==ph){DKC.width=pw;DKC.height=ph}
- const q=DKC.getContext('2d'),s=pw/W,sx=x=>((x-cam.x)*zoom+W/2)*s,sy=y=>((y-cam.y)*zoom+H/2)*s,sr=r=>r*zoom*s;
- q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,pw,ph);
- /* outdoors: coal smoke over the yard; indoors: the dark of the cone and the sheds */
- q.fillStyle=`rgba(14,10,6,${(k*.28).toFixed(3)})`;q.fillRect(0,0,pw,ph);
- q.fillStyle=`rgba(10,7,4,${(k*.72).toFixed(3)})`;for(const z of ZONES){if(DARK_IN.indexOf(z.id)<0)continue;if(z.b&&!B_(z.b))continue;q.fillRect(sx(z.x0),sy(z.y0),sr(z.x1-z.x0),sr(z.y1-z.y0))}
- q.globalCompositeOperation='destination-out';
- const hole=(x,y,r,a)=>{if(!(a>0))return;const X=sx(x),Y=sy(y),R=sr(r);if(X<-R||Y<-R||X>pw+R||Y>ph+R)return;const gr=q.createRadialGradient(X,Y,0,X,Y,R);gr.addColorStop(0,`rgba(0,0,0,${min(1,a)})`);gr.addColorStop(.55,`rgba(0,0,0,${min(1,a)*.55})`);gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(X-R,Y-R,R*2,R*2)};
- const fl=RM?1:.92+.08*Math.sin(T*7.3)*Math.sin(T*3.1),on=!F.stop;
- if(on){hole(F.x,F.y,e<=2?330:420,.95*fl);hole(F.x+150,F.y-20,150,.7*fl)}/* the furnace and the glory holes of the shop */
- if(e<=2){hole(F.x-232,F.y,150,.55);hole(F.x+232,F.y+40,130,.5)}/* daylight through the arches of the cone */
- if(B_('lf'))hole(POS.lf.x,POS.lf.y,140,.6*fl);
- {const x0=POS.pit.x+LH.x0;hole(x0+20,POS.pit.y,170,.75*fl);hole(POS.pit.x,POS.pit.y,220,.35)}/* the lehr fire, then the tunnel */
- /* oil lamps (3–4: electric lamps on the stanchions, brighter and more of them) */
- const lamps=e<=2?[[700,420],[900,1000],[1400,120],[1700,460]]:[[620,400],[800,400],[980,400],[620,900],[800,900],[980,900],[1400,140],[1600,140],[1400,420],[1600,420]];
- for(const[x,y]of lamps)hole(x,y,e<=2?70:150,e<=2?.7:.85);
- /* the floor rings are drawn with the world: keep the light on every place the player has to walk to */
- const ring=[POS.tapPad,POS.plate,POS.drop];if(!rjClosed())ring.push(POS.skip);if(TGm.rjsale.open())ring.push(POS.rjsale);ring.push(POS.bil1);if(slagOn())ring.push(POS.slagp);
- for(const r of ring)if(r)hole(r.x,r.y,92,1);
- hole(P.x,P.y,e<=2?80:100,.6);/* and around the player */
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.drawImage(DKC,0,0,pw,ph,0,0,W*dpr,H*dpr);
- if(e<=2&&on){/* the warm cast of the fire on the floor of the cone */ctx.globalCompositeOperation='soft-light';const X=sx(F.x)/s*dpr,Y=sy(F.y)/s*dpr,R=330*zoom*dpr;const gr=ctx.createRadialGradient(X,Y,0,X,Y,R);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=gr;ctx.fillRect(X-R,Y-R,R*2,R*2)}
- ctx.restore()}
 
 /* ===== the glass theme on the canvas and the map: light tiles instead of dark dashed squares ===== */
 const INK='#1f3236',INKD='#53686a',TEAL='#1f7a72',AMBR='#b8660c';

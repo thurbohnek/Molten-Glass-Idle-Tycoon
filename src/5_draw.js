@@ -829,7 +829,7 @@ function gbRun(q,L,t,D,H){let dev=0,d=0;const sm=q.imageSmoothingEnabled,W=()=>{
  for(let i=0;i<=L.length;i++){if(D)while(d<D.length&&D[d].m<=i){W();q.imageSmoothingEnabled=sm;D[d++].f()}if(i===L.length)break;const a=L[i];
   if(H){const k=a[2]?1:t.a,X=a[2]?a[8]:a[8]*k+t.e,Y=a[2]?a[9]:a[9]*k+t.f;if(X>H[2]||Y>H[3]||X+a[10]*k<H[0]||Y+a[11]*k<H[1])continue}
   if(a[2]!==dev){if(a[2]){q.setTransform(1,0,0,1,0,0);dev=1}else W()}
-  if(!a[0]){q.fillStyle=a[12];q.fillRect(a[8],a[9],a[10],a[11]);continue}q.imageSmoothingEnabled=!!a[3];try{q.drawImage(a[0],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11])}catch(e){}}
+  if(!a[0]){q.fillStyle=a[12];q.fillRect(a[8],a[9],a[10],a[11]);continue}q.imageSmoothingEnabled=!!a[3];if(a[12]!=null)q.globalAlpha=a[12];/* (a picture's last value: how strong) */try{q.drawImage(a[0],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11])}catch(e){}if(a[12]!=null)q.globalAlpha=1}
  q.imageSmoothingEnabled=sm;W()}
 /* op: the list starts with the floor and covers the whole screen; else it is a see-through layer over what is drawn already */
 const gbStart=op=>{GB.L=[];GB.op=op;GB.D.length=0};
@@ -847,20 +847,16 @@ function gbFlush(){const L=GB.L;if(!L)return;GB.L=null;const D=GB.D.length?GB.D.
  for(const b of B){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.beginPath();ctx.rect(b[0],b[1],b[2]-b[0],b[3]-b[1]);ctx.clip();gbRun(ctx,L,t,D,b);ctx.restore()}}
 function gbFree(){if(GB.cv){GB.cv.width=GB.cv.height=1;GB.cv=GB.q=null}GB.P=null;GB.k=GB.ok=0}
 try{window.__ground=GB}catch(e){}/* test hook: .off = 1 draws the layers one by one, .hit / .miss count */
-/* what lies outside the works' floor (and a hair under its edge) */
-function gbBack(put){const m=12/zoom,x0=cam.x-cssW/2/zoom-m,x1=cam.x+cssW/2/zoom+m,y0=cam.y-cssH/2/zoom-m,y1=cam.y+cssH/2/zoom+m,yb=min(WH,WHM);
- if(x0<WXL)put(x0,y0,min(x1,WXL+4)-x0,y1-y0);if(x1>WW)put(max(x0,WW-4),y0,x1-max(x0,WW-4),y1-y0);if(y0<0)put(x0,y0,x1-x0,min(y1,4)-y0);if(y1>yb)put(x0,max(y0,yb-4),x1-x0,y1-max(y0,yb-4))}
 /* the floor's cells (5q) as blits; the same rule for the extra pixel as in flDraw */
 function gbFloor(x0,y0,x1,y1){if(!FLJ.ready||!LFT[lfMat()]&&FLC.size===0)return false;const C1=flCells().filter(a=>a[1]<x1&&a[1]+a[3]>x0&&a[2]<y1&&a[2]+a[4]>y0);for(const a of C1)if(!FLC.get(a[0]))return false;
- for(const a of C1){const c=FLC.get(a[0]),w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;gbPut(c.cv,c.gen,0,1,0,0,w,h,a[1],a[2],w,h)}
- if(WXL>x0)gbPut(null,0,0,1,0,0,0,0,x0,y0,min(x1,WXL)-x0,y1-y0,'#14181f');return true}
+ for(const a of C1){const c=FLC.get(a[0]),w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;gbPut(c.cv,c.gen,0,1,0,0,w,h,a[1],a[2],w,h)}return true}
 function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4);else if(MR_.tr&&!MR_.tr.to)flPump(12);if(zoom!==ZC.z){ZC.z=zoom;ZC.t=performance.now()}if(G.mars){if(GB.cv)gbFree();mrDraw();return}
  VX0=cam.x-cssW/2/zoom-20;VX1=cam.x+cssW/2/zoom+20;VY0=cam.y-cssH/2/zoom-60;VY1=cam.y+cssH/2/zoom+60;
  ctx.setTransform(dpr,0,0,dpr,0,0);/* the background only where the floor does not cover the whole screen */if(!LOOK){ctx.fillStyle=C.frame;ctx.fillRect(0,0,cssW,cssH)}
  ctx.save();ctx.translate(cssW/2+shx,cssH/2+shy);ctx.scale(zoom,zoom);ctx.translate(-cam.x,-cam.y);DIRT_W=1;/* 5k: world pass */
  const sx0=clamp(VX0,WX0,WW),sy0=clamp(VY0,0,WH),sx1=clamp(VX1,WX0,WW),sy1=clamp(VY1,0,WH);
- {const ya=min(sy1,WHM);if(LOOK){const on=sx1>sx0&&sy1>sy0;GB.L=null;if(on&&(!FUT()||VY1<WHM)){/* (the future eras too, where the band below the works is out of sight) */gbStart(1);gbBack((x,y,w,h)=>gbPut(null,0,0,1,0,0,0,0,x,y,w,h,C.frame));if(!gbFloor(sx0,sy0,sx1,sy1))GB.L=null}
-   if(!GB.L){gbBack((x,y,w,h)=>{ctx.fillStyle=C.frame;ctx.fillRect(x,y,w,h)});if(on)flDraw(sx0,sy0,sx1,sy1)}}else if(sx1>sx0&&ya>sy0){if(FT.length){for(const t of FT){const tx0=WX0+t.x0/FS,tx1=tx0+t.width/FS,a=max(sx0,tx0),b=min(sx1,tx1);if(b>a)ctx.drawImage(t,(a-tx0)*FS,sy0*FS,(b-a)*FS,(ya-sy0)*FS,a,sy0,b-a,ya-sy0)}}else ctx.drawImage(fc,(sx0-WX0)*FS,sy0*FS,(sx1-sx0)*FS,(ya-sy0)*FS,sx0,sy0,sx1-sx0,ya-sy0)}
+ {const ya=min(sy1,WHM);if(LOOK){const on=sx1>sx0&&sy1>sy0;GB.L=null;if(on&&(!FUT()||VY1<WHM)){/* (the future eras too, where the band below the works is out of sight) */gbStart(1);lfOut();if(!gbFloor(sx0,sy0,sx1,sy1))GB.L=null}
+   if(!GB.L){lfOut();if(on)flDraw(sx0,sy0,sx1,sy1)}}else if(sx1>sx0&&ya>sy0){if(FT.length){for(const t of FT){const tx0=WX0+t.x0/FS,tx1=tx0+t.width/FS,a=max(sx0,tx0),b=min(sx1,tx1);if(b>a)ctx.drawImage(t,(a-tx0)*FS,sy0*FS,(b-a)*FS,(ya-sy0)*FS,a,sy0,b-a,ya-sy0)}}else ctx.drawImage(fc,(sx0-WX0)*FS,sy0*FS,(sx1-sx0)*FS,(ya-sy0)*FS,sx0,sy0,sx1-sx0,ya-sy0)}
   /* Phase 5: the plot column below 1560 */const xb=min(sx1,OUTX),yb=max(sy0,WHM);if(!LOOK&&WH>WHM&&xb>sx0&&sy1>yb)ctx.drawImage(fc2,(sx0-WX0)*FS,(yb-WHM)*FS,(xb-sx0)*FS,(sy1-yb)*FS,sx0,yb,xb-sx0,sy1-yb)}
  ctx.lineCap='butt';ctx.lineJoin='miter';if(LOOK)lkFrame();
  if(!GB.L)neDrawUnder();/* Phase 6 (5g): the Earth band floor, the sea beside it, the space area */
