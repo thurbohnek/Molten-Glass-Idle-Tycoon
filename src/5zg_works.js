@@ -61,11 +61,11 @@ beacon=function(){};
    and labels lie on top; every ring keeps its own light. It works with the light pass on the floor (5o: panes and cast shadows): the
    panes shine through the holes made here. The little picture is only painted again when the camera, the player or the fire has moved. */
 var darkPass;
-{let HS=null,DC=null,KEY='';const holeSpr=()=>{if(HS)return HS;HS=document.createElement('canvas');HS.width=HS.height=128;const q=HS.getContext('2d');if(q){const gr=q.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,128,128)}return HS};
+{let HS=null,DC=null,GS=null,KEY='';const holeSpr=()=>{if(HS)return HS;HS=document.createElement('canvas');HS.width=HS.height=128;const q=HS.getContext('2d');if(q){const gr=q.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,128,128)}return HS};
  const KD=[.6,.52,.44,.3,.17];
  darkPass=function(){if(FUT()||END.on)return;const e=era(),k=KD[e];if(!k)return;const W=cssW,H=cssH,R=e<=2?.5:.34;if(!DC)DC=document.createElement('canvas');const pw=Math.ceil(W*R),ph=Math.ceil(H*R);if(DC.width!==pw||DC.height!==ph){DC.width=pw;DC.height=ph;KEY=''}
   const sx=x=>((x-cam.x)*zoom+W/2)*R,sy=y=>((y-cam.y)*zoom+H/2)*R,sr=r=>r*zoom*R,on=!F.stop,fl=RM||!on?1:Math.round((.92+.08*Math.sin(T*7.3)*Math.sin(T*3.1))*50)/50;
-  const key=[e,cam.x*4|0,cam.y*4|0,zoom*1e4|0,fl,on,P.x*.5|0,P.y*.5|0,S.ph,slagOn(),FLJ.n].join();
+  const key=[e,cam.x*4|0,cam.y*4|0,zoom*1e4|0,fl,on,P.x*.5|0,P.y*.5|0,S.ph,slagOn(),B_('lf'),rjClosed(),TGm.rjsale.open(),flowKey()].join();
   if(key!==KEY){KEY=key;const q=DC.getContext('2d'),hs=holeSpr();q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,pw,ph);
    q.fillStyle=`rgba(18,14,8,${(k*.2).toFixed(3)})`;q.fillRect(0,0,pw,ph);const lamps=[];
    /* halls are darker than the yard */
@@ -81,7 +81,7 @@ var darkPass;
    const ring=[POS.tapPad,POS.plate,POS.drop,POS.bil1];if(!rjClosed())ring.push(POS.skip);if(TGm.rjsale.open())ring.push(POS.rjsale);if(slagOn())ring.push(POS.slagp);for(const r of ring)if(r)hole(r.x,r.y,92,1);
    hole(P.x,P.y,e<=2?85:110,.7);q.globalAlpha=1}
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=true;ctx.drawImage(DC,0,0,pw,ph,0,0,W*dpr,H*dpr);
-  if(e<=2&&on){const X=sx(F.x)/R*dpr,Y=sy(F.y)/R*dpr,r=330*zoom*dpr;if(X>-r&&Y>-r&&X<W*dpr+r&&Y<H*dpr+r){ctx.globalCompositeOperation='soft-light';const gr=ctx.createRadialGradient(X,Y,0,X,Y,r);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=gr;ctx.fillRect(X-r,Y-r,r*2,r*2)}}
+  if(e<=2&&on){const X=sx(F.x)/R*dpr,Y=sy(F.y)/R*dpr,r=330*zoom*dpr;if(X>-r&&Y>-r&&X<W*dpr+r&&Y<H*dpr+r){ctx.globalCompositeOperation='soft-light';if(!GS){GS=document.createElement('canvas');GS.width=GS.height=256;const k=GS.getContext('2d'),gr=k.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');k.fillStyle=gr;k.fillRect(0,0,256,256)}ctx.drawImage(GS,X-r,Y-r,r*2,r*2)}}
   ctx.restore()}}
 
 /* ======================= words ======================= */

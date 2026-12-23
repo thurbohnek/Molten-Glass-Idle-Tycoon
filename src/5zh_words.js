@@ -11,7 +11,7 @@ const hwBADR=/\bsteel\w*|\biron\w*|\bingots?\b|\bbillets?\b|\bscrap\b|\bladles?\
 const hwBad=s=>typeof s==='string'&&hwBADR.test(s.replace(hwFINE,' '));
 const hwEN={
  'Verket er komplett':'The glassworks is complete',
- '170 år med stål – fra Bessemer til kald elektrolyse':'165 years of glass – from the pot furnace to sol-gel glass',
+ 
  'Hopp over':'Close',
  'CO₂ per tonn stål':'CO₂ per tonne of glass',
  'CO₂: {0} t per tonn stål':'CO₂: {0} t per tonne of glass',
@@ -204,7 +204,7 @@ const hwEN={
  'Skrapkranen henter skrap selv.':'The wheelers now fetch cullet by themselves.',
  'Ny råjernsovn: {0}!':'New batch plant: {0}!',
  'Omleggingen: Råjernsverket legges ned – nå blir det skrap og lysbue':'The change: the old mixing yard closes – batch now comes ready mixed from the batch plant',
- '{0} masseljern ligger klare for salg ved malmtoget':'{0} washed sand is ready for sale at the sand carts',
+ 
  'Ingen tom øse under tappen':'No empty tray at the furnace',
  'Trenger en tom øse under tappen':'Needs an empty tray at the furnace',
  'Flaskehals: skrap til ovnen':'Bottleneck: cullet to the furnace',
@@ -222,7 +222,7 @@ const hwEN={
  'Flaskehals: øsekranen':'Bottleneck: the carriers',
  'Flaskehals: øseovn':'Bottleneck: finishing shop',
  'Bryteren står på Streng':'The switch is set to Sheet line',
- 'Auto: stålet går til strengen':'Auto: the glass goes to the sheet line',
+ 
  'øsevogn':'tray cart',
  'Øsevogna kommer':'Tray cart on its way',
  'Kjører til øseovnen':'To the finishing shop',
@@ -993,7 +993,7 @@ function hwSign(q,p,w){const x=p.x,y=p.y,h=p.h,plot=p.col==='#7d8590',off=p.col=
  q.font=`800 11px ${FONT}`;q.textAlign='center';q.textBaseline='middle';q.fillStyle=plot?'#35566b':off?'#53686a':'#1f3236';q.fillText(p.t,x+w/2,y+h/2+.5)}
 drawStatus=function(){for(const z of ZONES){if(!zoneShown(z)||!inView(z.x0+120,z.y0+20,160))continue;const p=zonePlate(z),pw=plateW(p);LOBS.push({x:p.x,y:p.y,w:pw,h:p.h,chip:PLB&&p.y===PLB.y?1:0});
   hwSign(ctx,p,pw);/* drawn live over the baked one: clean, and bright in the dark sheds */if(!zoneBuilt(z))continue;
-  const s=status(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),x=L.x,y=L.y,w=L.w;
+  const s=statusQ(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),x=L.x,y=L.y,w=L.w;
   hwTag(ctx,x,y,w,20,bad?'#b8402c':'#c98a2a',bad?'#f8ddd4':'#fdf3dc');ctx.globalAlpha=bad&&!RM?.6+.4*Math.sin(T*5):1;ctx.fillStyle=bad?'#b8402c':'#d98a1c';circ(x+9,y+10,3.6);ctx.fill();ctx.globalAlpha=1;
   txt(L.t,x+16,y+10.5,L.fs,bad?'#8c2c1c':'#5a3f10',800,'left');LOBS.push({x,y,w,h:20,chip:1})}};
 /* the furnace card: heat, what it is doing, and how full it is (a small glass tube filled with molten glass) */
@@ -1011,7 +1011,7 @@ drawSwitches=function(){for(const s of SW){if(!s.on()||!inView(s.x,s.y,60))conti
  if(S.rtNew&&S.rtNew[s.id]){const k=RM?.3:(T*1.6)%1;ctx.strokeStyle='rgba(227,163,60,'+(1-k)+')';ctx.lineWidth=3;rr(s.x-38-k*14,s.y-24-k*14,76+k*28,44+k*28,10+k*8);ctx.stroke();ctx.fillStyle='#e3a33c';rr(s.x+18,s.y-34,30,15,6);ctx.fill();txt('NEW',s.x+33,s.y-26.5,9,'#2a1c06',800)}}};
 
 /* ===== sound: glass instead of metal (the machine layer itself is in 2s_sound.js) ===== */
-{const S0=sfx;sfx=function(n,k){switch(n){
+{const S0=sfx;sfx=function(n,k){if(G.mrMute)return;/* the works on Earth is not heard on Mars */switch(n){
   case'drop':blip(1850,1780,.09,'sine',.045);blip(3150,3050,.06,'sine',.02,.012);break;/* a bottle is set down */
   case'clank':blip(1500,1430,.13,'sine',.05);blip(2550,2480,.1,'sine',.028,.03);noise(.08,700,.05,1);break;/* a full crate, softly */
   case'tap':noise(.5,520,.09,.9);blip(210,170,.35,'sine',.05);break;/* a long breath in the blowpipe */
@@ -1019,6 +1019,4 @@ drawSwitches=function(){for(const s of SW){if(!s.on()||!inView(s.x,s.y,60))conti
   case'buy':[784,1047,1319].forEach((f,i)=>{blip(f,f,.3,'sine',.09,i*.08);blip(f*2.76,f*2.76,.12,'sine',.015,i*.08)});break;/* struck glasses */
   case'tick':blip(1200+(k||0),1200+(k||0),.03,'sine',.03);break;
   default:S0(n,k)}}}
-/* the soft roar while glass is taken out: only a breath of it now, molten glass is quiet */
-{const L0=setLoops;setLoops=function(){L0();if(AU.ac&&AU.roar)try{const d=hyp(P.x-F.x,P.y-F.y);AU.roar.gain.setTargetAtTime(!S.mute&&F.state==='tapping'&&F.tapT>.6&&F.tapT<3.4?.06*clamp(1.2-d/700,0,1):0,AU.ac.currentTime,.15)}catch(e){}}}
 try{bakeFloor()}catch(e){}/* the first bake ran before the words above were in */
