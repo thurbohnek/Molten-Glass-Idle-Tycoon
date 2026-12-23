@@ -225,9 +225,9 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 .pk{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 #menu .pk canvas{position:static;inset:auto;display:block;width:64px;height:64px;touch-action:auto}.pk b{display:block;font-size:13px;margin-bottom:2px}.pk span{font-size:11.5px;color:var(--uidim);line-height:1.35}
 .pknote{font-size:11.5px;color:var(--uidim);line-height:1.4;margin:8px 0 4px}
-/* (22.12) on Mars: the money chip counts steel, the works' own cards and the map are put away */
-#stage.onmars #money .coin{background:linear-gradient(160deg,#fff,#b9c9dc 45%,#7389a3);border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-#marsBtn{z-index:2;position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 62px);width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:var(--panel2,#151a23);color:var(--ui);font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.4)}#marsBtn[hidden]{display:none}#marsBtn small{font-size:9.5px;font-weight:800;line-height:1}
+/* on Mars: the money chip counts panes of glass, the works' own cards and the map are put away */
+#stage.onmars #money .coin{background:linear-gradient(135deg,rgba(255,255,255,0) 26%,#fff 28% 38%,rgba(255,255,255,0) 40% 48%,rgba(255,255,255,.8) 50% 54%,rgba(255,255,255,0) 56%),linear-gradient(160deg,#c9f3e8,#7ccdb9);border-radius:3px;box-shadow:inset 0 0 0 1.6px #2f8f7c;transform:skewX(-10deg)}
+#marsBtn{z-index:2;position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 62px);width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(31,122,114,.55);background:linear-gradient(170deg,rgba(255,255,252,.97),rgba(233,238,226,.93));color:#1f3236;font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 14px rgba(20,30,30,.35),inset 0 1px 0 #fff}#marsBtn[hidden]{display:none}#marsBtn small{font-size:9.5px;font-weight:800;line-height:1}
 #marsBtn i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffb98a,#c4582c 55%,#6d2712)}#marsBtn.earth i{background:radial-gradient(circle at 32% 30%,#a8e0ff,#2f78cf 55%,#123a78)}
 #stage.intro #marsBtn,#stage.cine #marsBtn{opacity:0;pointer-events:none}
 #stage.onmars #menuBtn{margin-left:auto}
@@ -244,8 +244,8 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 @media (max-height:620px){#avp{max-height:40%}#stage.onship #marsBtn{width:46px;height:46px}#stage.onship #marsBtn i{width:18px;height:18px}}
 #stage.avsc .hud,#stage.avsc #goal,#stage.avsc #stat,#stage.avsc #marsBtn,#stage.avsc #bxBtn,#stage.avsc #avp,#stage.avsc #avgo,#stage.avsc #toast{opacity:0!important;pointer-events:none!important}
 .avrows{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:8px 0 10px;color:var(--uidim)}.avrows b{text-align:right}
-#stage.onmars #mapBtn,#stage.onmars #ord,#stage.onmars #cur{display:none!important}
-#mrgo{display:grid;gap:8px;margin:4px 0 10px}#mrgo .mrgo{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--hazard);background:rgba(0,0,0,.25);color:var(--ui);font:inherit;text-align:left;cursor:pointer}#mrgo .mrgo small{color:var(--uidim);font-weight:700}
+#stage.onmars #mapBtn,#stage.onmars #obBtn,#stage.onmars #obk,#stage.onmars #ctCard,#stage.onmars #ord,#stage.onmars #cur{display:none!important}
+#mrgo{display:grid;gap:8px;margin:4px 0 10px}#mrgo .mrgo{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid #1f7a72;background:linear-gradient(#fff,#e8eee4);color:#1f3236;font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 6px rgba(20,30,30,.16)}#mrgo .mrgo small{color:#53686a;font-weight:700}#mrgo .mrgo:active{background:#dfeae0}
 /* what is not open yet stays a surprise */
 .plist .lk,.prow .lv .lk{display:none}.prow:has(.lv):not(:has(.lv>:not(.lk))){display:none}
 /* ===== the glass theme (GLASS-TEMA.md): light menus – cream paper and frosted glass, bottle green, amber, serif headings =====
