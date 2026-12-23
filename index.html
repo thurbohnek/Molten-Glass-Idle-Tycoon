@@ -9445,6 +9445,11 @@ DPG.push(A=>{const x=F.x,y=F.y,t=ET();if(era()<=6||FUT()||t==='conv')return;/* 5
  if(lv('kull')){A(dpCyl(700,96,30,62));A(dpCyl(748,150,13,30))}});
 /* ladle furnace, ingot casting, mould store */
 /* (forehearth, racks and mould store: 5zb_tanks and 5zc_modern) */
+/* (the product lines and the by-products cast their shadows from 5zd_lines and 5zi_byprod) */
+/* the control room's walls */
+DPG.push(A=>{if(AUTO())dpWalls(A,CRB.x0,CRB.y0,CRB.x1,CRB.y1,10,16)});
+/* mothballed furnaces on the reserve plots */
+DPG.push(A=>{for(const u of MBK){if(!mbOn(u)||u==='rj')continue;const q=mbGeo(u);if(!q)continue;const M=MBU[u];if(M.kind==='eaf'){A(dpBox(q.cx-95,q.cy-60,142,138,40));A(dpBox(q.cx+44,q.cy-36,48,86,26))}}});
 /* (the plants of eras 6–10 in the west cast their shadows from 5ze_late) */
 /* the laser sorting yard, and the low glazed walls round the bays (eras 8 →) */
 DPG.push(A=>{if(!FUT())return;const p=POS.y0,q=POS.y1,x=p.x,y0=p.y-60;A(dpBox(x-50,p.y-112,100,44,32));A(dpBox(x-16,y0-4,32,160,16));for(const[a,b]of[[-80,30],[-80,94],[80,30],[80,94]])A(dpBox(x+a-17,p.y+b-17,34,34,20));A(dpBox(x-24,y0+148,48,30,20));A(dpBox(x-36,y0+15,20,30,40));A(dpBox(x+16,y0+15,20,30,40));
