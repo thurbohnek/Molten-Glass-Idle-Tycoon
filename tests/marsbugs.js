@@ -5,7 +5,7 @@ console.error=()=>{};/* the stub canvas has no pixels for the ground of Mars */c
 const W=H.boot();document.getElementById('marsBtn').querySelector=()=>({});W.S.heats=99;W.toEra(14);while(W.nextBuild())W.build(W.nextBuild().id);W.S.endSeen=1;W.S.moved=true;const run=s=>{for(let i=0;i<s*30;i++)W.mrFrame(DT)};run(1);
 W.mrS().seen=1;W.mrSwap(true);run(1);const m=W.mrS(),M=W.MR_,P=M.P;ok(W.G.mars===true,'on Mars');
 /* a building bought with a full backpack */
-m.b=4;m.bank=0;P.stack=Array.from({length:5},()=>({k:'fe',u:50,age:9}));W.mrBuilt();ok(P.stack.length===5,'the backpack keeps its steel when a building is finished',P.stack.length);P.stack=[];
+m.b=4;m.bank=0;P.stack=Array.from({length:5},()=>({k:'fe',u:50,age:9}));W.mrBuilt();ok(P.stack.length===5,'the carrying frame keeps its panes when a building is finished',P.stack.length);P.stack=[];
 m.b=2;P.stack=[{k:'crate',u:1,age:1}];W.mrBuilt();ok(P.stack.length===0,'left-over crates go when the furnace stands');
 /* the ship */
 m.b=9;m.shipT=600;W.mrSwap(false);run(10);ok(m.shipT<591,'the wait for the next ship runs on Earth',m.shipT);m.shipT=600;W.mrAway(300);ok(Math.abs(m.shipT-300)<1,'and while the app is closed',m.shipT);

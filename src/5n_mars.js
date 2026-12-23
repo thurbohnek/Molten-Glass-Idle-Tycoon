@@ -1,14 +1,16 @@
 /* ======================= 5n_mars – the Mars chapter: core (22.12, Ørjan: "finish the whole Mars part") =======================
-   After the last build on Earth the player flies to Mars and builds a city from nothing. An IDLE game like the works: everything
+   After the last build on Earth the player flies to Mars and founds a city of glass. An IDLE game like the works: everything
    starts by hand, then robots do it, then pipes and conveyors. It runs while the player is on Earth and while the app is closed
    (mrAway). NOTHING CAN BE LOST: people never die or leave, storms and meteorites only give bonuses.
-   Money means nothing here – everything is paid with STEEL made on Mars (and rare metal for the lab).
+   Money means nothing here – everything is paid with GLASS made on Mars (and cobalt for the colour lab). Red sand is dug, washed of rust and salt
+   in the drum at the furnace (hop) and melted with sunlight and current; the panes (fe) go to the store (bank).
+   The state keeps the engine's names: ore = sand, steel/fe = glass, rare = cobalt, rov = the scout car.
 
    FILES (one scope, joined by build.sh)
      5n_mars.js        this file: data, state, economy, idle, walking, buying, goals, HUD, explanations, hooks
      5n_mars_world.js  the ground (baked), the sky, the green stages, dust fog, footprints, storm, the flight
      5n_mars_build.js  pads, piles and every building (grows with its level), pipes and conveyors, the city
-     5n_mars_life.js   the astronaut, settlers, robots, the rover, ships, meteorites
+     5n_mars_life.js   the glassmaker in his suit, settlers, robots, the scout car, ships, meteorites
    HOOKS elsewhere: update()/goal()/hud()/endTick (4_game), mrFrame (6_main frame), draw() (5_draw), hitInfo/infoFor (5b_info),
      pUp → mrTap (6_main), setLoops/ambFrame silent (2_gfx/2s_sound), mrPort (the MARS ring at the spaceport), doPrestige keeps S.mars. */
 const MRW=3200,MRH=2400,MRSKY=250;
@@ -19,60 +21,60 @@ const MQ={land:{x:420,y:1560,r:66},crate:{x:640,y:1450},earth:{x:420,y:1770},hab
  gar:{x:1010,y:1600,r:72},lab:{x:1400,y:1500,r:74},gas:{x:1860,y:1740,r:104},port:{x:760,y:2010,r:0},mir:{x:1500,y:1960,r:70},shl:{x:2350,y:1900,r:80}};
 /* the MARS ring at the spaceport on Earth */
 const MRPORT={x:1200,y:2230};
-/* the buildings, in order. crates = carried by hand from the ship; c = steel */
+/* the buildings, in order. crates = carried by hand from the ship; c = panes of Mars glass */
 const MRB=[
- {id:'hab',n:'Habitat',crates:10,x:640,y:1070,d:'The first dome: air, beds and a kitchen for four people.'},
- {id:'sol',n:'Solar field',crates:10,x:1230,y:560,d:'Power for everything. Mars gets less than half the sunlight of the Earth.'},
- {id:'furn',n:'Steel furnace',crates:16,x:1560,y:1180,d:'Mars is red because it is rusty. The furnace takes the oxygen out of the rust and leaves steel.'},
- {id:'wat',n:'Water plant',c:60,x:1600,y:740,d:'Melts and cleans the ice from under the sand. Water gives drink and air.'},
- {id:'green',n:'Greenhouse',c:260,x:1180,y:640,d:'Grows food under glass, with warm lamps and water from the plant.'},
- {id:'gar',n:'Rover garage',c:900,x:1010,y:1450,d:'A rover that drives out alone and finds new places.'},
- {id:'lab',n:'Laboratory',c:4500,x:1400,y:1350,d:'Turns rare metal into inventions that last for ever.'},
- {id:'gas',n:'Air factory',c:4e4,x:1860,y:1580,d:'Makes gases that hold on to the heat. Mars begins to thaw.'},
- {id:'port',n:'Mars spaceport',c:8e5,x:760,y:1840,d:'Big ships from Earth bring settlers all the time.'},
- {id:'mir',n:'Sky mirrors',c:2.5e7,x:1500,y:1830,d:'Huge mirrors in orbit that send more sunlight down to Mars.'},
- {id:'shl',n:'Magnetic shield',c:2e9,x:2350,y:1760,d:'Mars has no magnetic field of its own. The shield keeps the new air from being blown away by the Sun.'}];
-/* upgrades paid in steel: b = needs this building; c first price, g growth; costs = fixed list; max */
+ {id:'hab',n:'First dome',crates:10,x:640,y:1070,d:'A glass dome from Earth, with air, beds and a kitchen for four. All the other glass we make here.'},
+ {id:'sol',n:'Sun mirrors',crates:10,x:1230,y:560,d:'Mirrors that follow the Sun and gather its heat. They give power to everything.'},
+ {id:'furn',n:'Glass furnace',crates:16,x:1560,y:1180,d:'Melts washed Mars sand with sunlight and current. Out comes clear window glass.'},
+ {id:'wat',n:'Water house',c:60,x:1600,y:740,d:'Warms old ice until it runs, and keeps the water in big glass bottles.'},
+ {id:'green',n:'Glass garden',c:260,x:1180,y:640,d:'Beans, tomatoes and salad under a long roof of coloured glass.'},
+ {id:'gar',n:'Scout hall',c:900,x:1010,y:1450,d:'Home of the scout car. It drives out alone and looks for new places.'},
+ {id:'lab',n:'Colour lab',c:4500,x:1400,y:1350,d:'Mixes cobalt and other metals into glass with new powers. Each recipe helps for ever.'},
+ {id:'gas',n:'Air columns',c:4e4,x:1860,y:1580,d:'Tall glass columns that brew gases to keep the heat in. Mars begins to thaw.'},
+ {id:'port',n:'Star harbour',c:8e5,x:760,y:1840,d:'A landing place for the big ships from Earth. New people come all the time.'},
+ {id:'mir',n:'Sky lens',c:2.5e7,x:1500,y:1830,d:'Steers a huge, thin lens in orbit that bends more sunlight down to Mars.'},
+ {id:'shl',n:'Magnet bell',c:2e9,x:2350,y:1760,d:'Mars lost its magnetic field long ago. The coils in the bell make a new one, so the Sun cannot blow the air away.'}];
+/* upgrades paid in glass: b = needs this building; c first price, g growth; costs = fixed list; max */
 const MRU=[
- {id:'cap',n:'Backpack',x:880,y:1290,c:10,g:1.75,max:12,b:'furn',d:'+4 to carry'},
- {id:'spd',n:'Boots',x:1000,y:1290,c:14,g:1.9,max:8,b:'furn',d:'+7 % speed'},
- {id:'mine',n:'Excavators',x:2090,y:1130,c:8,g:1.16,b:'furn',d:'more ore'},
- {id:'furn',n:'Furnace',x:1560,y:1180,c:12,g:1.16,b:'furn',d:'more steel'},
- {id:'pow',n:'Solar panels',x:1520,y:470,c:10,g:1.16,b:'furn',d:'more power'},
- {id:'drill',n:'Ice drills',x:2110,y:790,c:24,g:1.16,b:'wat',d:'more ice'},
- {id:'wat',n:'Water plant',x:1600,y:740,c:28,g:1.16,b:'wat',d:'more water'},
- {id:'dome',n:'Homes',x:460,y:1130,c:50,g:1.17,b:'wat',d:'room for more people'},
- {id:'green',n:'Greenhouse',x:1400,y:800,c:90,g:1.16,b:'green',d:'more food'},
- {id:'gas',n:'Air factory',x:1860,y:1900,c:9000,g:1.17,b:'gas',d:'Mars changes faster'},
- {id:'mir',n:'Sky mirrors',x:1500,y:2090,c:4e6,g:1.3,b:'mir',d:'+25 % on the change of Mars'},
- {id:'ln_ore',n:'Ore line',x:1850,y:1120,costs:[30,80,180,400,1000],b:'furn',line:1,d:'drives ore to the furnace'},
- {id:'ln_fe',n:'Steel line',x:1270,y:1230,costs:[40,100,230,520,1300],b:'furn',line:1,d:'drives steel to the store'},
- {id:'ln_ice',n:'Ice line',x:1860,y:500,costs:[60,150,340,760,1900],b:'wat',line:1,d:'drives ice to the water plant'},
- {id:'ln_food',n:'Food line',x:1010,y:920,costs:[150,360,800,1800,4500],b:'green',line:1,d:'drives food to the city'}];
+ {id:'cap',n:'Carrying frame',x:880,y:1290,c:10,g:1.75,max:12,b:'furn',d:'+4 to carry'},
+ {id:'spd',n:'Light boots',x:1000,y:1290,c:14,g:1.9,max:8,b:'furn',d:'+7 % speed'},
+ {id:'mine',n:'Sand diggers',x:2090,y:1130,c:8,g:1.16,b:'furn',d:'more sand'},
+ {id:'furn',n:'Glass furnace',x:1560,y:1180,c:12,g:1.16,b:'furn',d:'more glass'},
+ {id:'pow',n:'Sun mirrors',x:1520,y:470,c:10,g:1.16,b:'furn',d:'more power'},
+ {id:'drill',n:'Ice lances',x:2110,y:790,c:24,g:1.16,b:'wat',d:'more ice'},
+ {id:'wat',n:'Water house',x:1600,y:740,c:28,g:1.16,b:'wat',d:'more water'},
+ {id:'dome',n:'Glass homes',x:460,y:1130,c:50,g:1.17,b:'wat',d:'room for more people'},
+ {id:'green',n:'Glass garden',x:1400,y:800,c:90,g:1.16,b:'green',d:'more food'},
+ {id:'gas',n:'Air columns',x:1860,y:1900,c:9000,g:1.17,b:'gas',d:'Mars changes faster'},
+ {id:'mir',n:'Sky lens',x:1500,y:2090,c:4e6,g:1.3,b:'mir',d:'+25 % on the change of Mars'},
+ {id:'ln_ore',n:'Sand line',x:1850,y:1120,costs:[30,80,180,400,1000],b:'furn',line:1,d:'takes sand to the wash'},
+ {id:'ln_fe',n:'Pane line',x:1270,y:1230,costs:[40,100,230,520,1300],b:'furn',line:1,d:'takes panes to the store'},
+ {id:'ln_ice',n:'Ice line',x:1860,y:500,costs:[60,150,340,760,1900],b:'wat',line:1,d:'takes ice to the water house'},
+ {id:'ln_food',n:'Harvest line',x:1010,y:920,costs:[150,360,800,1800,4500],b:'green',line:1,d:'takes food to the city'}];
 const MRUm={};MRU.forEach(u=>MRUm[u.id]=u);
-/* the last level of a line is not a robot but a pipe / a conveyor: everything flows */
+/* the last level of a line is not a carrier robot but a glass tube / a roller track: everything flows */
 const MRPIPE=5;
 /* the pads that do something else than upgrade */
 const MRX={rov:{x:1010,y:1450,b:'gar'},lab:{x:1400,y:1350,b:'lab'},ship:{x:760,y:1840,b:'port'}};
-/* places the rover can find: sec = how long the trip takes, k = what gets ×mul for ever, rare = rare metal */
+/* places the scout car can find: sec = how long the trip takes, k = what gets ×mul for ever, rare = cobalt */
 const MRSITES=[
- {id:'cliff',n:'Ice cliffs',x:2940,y:430,sec:60,k:'ice',mul:2,d:'Clean blue ice, right at the surface.'},
- {id:'ridge',n:'Red ridge',x:2960,y:1130,sec:240,k:'ore',mul:2,d:'The richest iron ore on Mars.'},
- {id:'probe',n:'An old probe',x:2330,y:2180,sec:600,rare:6,d:'It landed here more than a hundred years ago. The metal can still be used.'},
- {id:'cave',n:'Lava tube',x:200,y:600,sec:1500,k:'house',mul:2,d:'A huge cave made by lava. A whole city district fits inside.'},
- {id:'spring',n:'Warm ground',x:1230,y:2260,sec:3600,k:'pow',mul:2.5,d:'Heat from deep down that can be turned into power.'},
- {id:'field',n:'Meteorite field',x:2930,y:1660,sec:7200,rare:25,d:'Hundreds of iron meteorites lie on the sand.'},
- {id:'salt',n:'Salt flats',x:220,y:2210,sec:10800,k:'food',mul:2.5,d:'Minerals the plants need.'},
- {id:'polar',n:'Polar ice',x:1900,y:330,sec:18000,k:'ice',mul:4,d:'Ice several kilometres thick.'},
- {id:'canyon',n:'The great canyon',x:2900,y:2210,sec:28800,k:'steel',mul:3,d:'Ten times longer and four times deeper than any canyon on Earth.'},
- {id:'river',n:'Old river bed',x:180,y:1200,sec:36000,k:'gas',mul:3,d:'Water ran here billions of years ago. It will again.'}];
+ {id:'cliff',n:'Blue cliffs',x:2940,y:430,sec:60,k:'ice',mul:2,d:'Walls of clean ice, open to the sky.'},
+ {id:'ridge',n:'White ridge',x:2960,y:1130,sec:240,k:'ore',mul:2,d:'Pale sand that is almost pure silica, washed out by hot water long ago. The best sand for glass.'},
+ {id:'probe',n:'A lost lander',x:2330,y:2180,sec:600,rare:6,d:'It fell silent here more than a hundred years ago. There is cobalt in its old batteries.'},
+ {id:'cave',n:'Lava hall',x:200,y:600,sec:1500,k:'house',mul:2,d:'A tunnel left by lava, as high as a church. With glass in both ends it holds a whole quarter.'},
+ {id:'spring',n:'Warm springs',x:1230,y:2260,sec:3600,k:'pow',mul:2.5,d:'Heat rises from the deep. It drives turbines day and night.'},
+ {id:'field',n:'Fallen stars',x:2930,y:1660,sec:7200,rare:25,d:'A plain full of metal meteorites. They hold cobalt, which turns glass deep blue.'},
+ {id:'salt',n:'Soda flats',x:220,y:2210,sec:10800,k:'food',mul:2.5,d:'White salts from a dried-up lake. Good food for the plants.'},
+ {id:'polar',n:'The ice cap',x:1900,y:330,sec:18000,k:'ice',mul:4,d:'The edge of the northern ice. More water than we can ever use.'},
+ {id:'canyon',n:'The deep canyon',x:2900,y:2210,sec:28800,k:'steel',mul:3,d:'Bands of clean sand lie bare in its walls, ready for the furnace.'},
+ {id:'river',n:'Dry river',x:180,y:1200,sec:36000,k:'gas',mul:3,d:'A river ran here when Mars was young. Its clay lets go of old gases when it is warmed.'}];
 const MRSm={};MRSITES.forEach(s=>MRSm[s.id]=s);
-/* the lab: bought in order with rare metal */
-const MRTECH=[{n:'Better drills',c:4,k:'ore',mul:1.5},{n:'Warm suits',c:6,k:'all',mul:1.2},{n:'Red-light lamps',c:9,k:'food',mul:2},{n:'Double-sided panels',c:13,k:'pow',mul:2},{n:'Printed homes',c:18,k:'house',mul:2},{n:'Hydrogen furnace',c:25,k:'steel',mul:2},
- {n:'Smart robots',c:34,k:'all',mul:1.5},{n:'Ice melter',c:45,k:'ice',mul:2.5},{n:'Moss that likes the cold',c:60,k:'gas',mul:2},{n:'Fusion power',c:80,k:'pow',mul:4},{n:'Stronger glass',c:105,k:'house',mul:3},{n:'City computer',c:140,k:'all',mul:2},{n:'Trees that grow fast',c:190,k:'gas',mul:3}];
-const mrTech=i=>MRTECH[i]||{n:'Better everything '+(i-MRTECH.length+1),c:Math.round(260*Math.pow(1.35,i-MRTECH.length)),k:'all',mul:1.25};
+/* the colour lab: recipes bought in order with cobalt */
+const MRTECH=[{n:'Harder scoops',c:4,k:'ore',mul:1.5},{n:'Warm gloves',c:6,k:'all',mul:1.2},{n:'Rose-coloured roofs',c:9,k:'food',mul:2},{n:'Brighter mirrors',c:13,k:'pow',mul:2},{n:'Double windows',c:18,k:'house',mul:2},{n:'Stronger electrodes',c:25,k:'steel',mul:2},
+ {n:'Robots that learn',c:34,k:'all',mul:1.5},{n:'Hot lance tips',c:45,k:'ice',mul:2.5},{n:'Lichen for cold rock',c:60,k:'gas',mul:2},{n:'A small sun reactor',c:80,k:'pow',mul:4},{n:'Foam-glass walls',c:105,k:'house',mul:3},{n:'Light-fibre network',c:140,k:'all',mul:2},{n:'Hardy birch trees',c:190,k:'gas',mul:3}];
+const mrTech=i=>MRTECH[i]||{n:'Master recipe '+(i-MRTECH.length+1),c:Math.round(260*Math.pow(1.35,i-MRTECH.length)),k:'all',mul:1.25};
 /* the planet: gas needed for each step (total). Every step: all production ×1.4 for ever */
-const MRSTAGE=[{n:'The red planet',g:0},{n:'The frost melts',g:4e3,t:'It is getting warmer. The frost in the craters turns to water.'},{n:'Thicker air',g:1e5,t:'The sky is getting lighter, and the wind carries clouds.'},{n:'The first lake',g:2e6,t:'Open water on Mars, for the first time in three billion years!'},{n:'Moss',g:3e7,t:'The first plants grow outdoors.'},{n:'Grass',g:4e8,t:'The plains turn green.'},{n:'Forest',g:8e9,t:'Trees. Real trees.'},{n:'Blue sky',g:1.5e11,t:'Take off your helmet. The air is good. Mars is alive!'}];
+const MRSTAGE=[{n:'Red desert',g:0},{n:'First thaw',g:4e3,t:'The nights are milder. Frost in the craters turns to wet spots.'},{n:'Soft air',g:1e5,t:'The sky is paler now, and thin clouds drift by.'},{n:'Open water',g:2e6,t:'A lake that does not freeze! The glass city is mirrored in it.'},{n:'Green stones',g:3e7,t:'Lichen and moss have moved out of the glasshouse.'},{n:'Meadows',g:4e8,t:'Grass in the wind, all the way to the hills.'},{n:'Woods',g:8e9,t:'You can walk in the shade of a tree on Mars.'},{n:'Blue morning',g:1.5e11,t:'Open the windows and take off your helmet. The air outside is good!'}];
 const MRGOALP=[10,25,50,100,250,500,1e3,2500,5e3,1e4,2.5e4,5e4,1e5,2.5e5,5e5,1e6,1e7,1e8,1e9];for(let i=10;i<=80;i++)MRGOALP.push(+('1e'+i));/* (23.12) there is always a next goal */
 /* ---------- state ---------- */
 const mrFresh=()=>({v:1,b:0,put:0,crate:14,ore:8,hop:0,fe:0,bank:0,ice:0,icew:0,food:0,fw:0,ff:0,fs:0,pop:0,lv:{},paid:{},gas:0,stage:0,rare:0,ex:{},rov:null,lab:0,pg:0,boost:0,t:Date.now(),tot:0,play:0,seen:0,here:0,shipT:0,met:null,trips:0,car:null,ark:null});
@@ -124,26 +126,26 @@ function mrPopT(R){const m=mrS(),a=[['dome',R.house],['wat',mrHas('wat')?6+m.fw*
 function mrLim(R){R=R||mrRates();const o=[['pow',R.sup],['mine',R.ore/2],['ln_ore',mrLine('ln_ore')/2],['furn',R.fur],['ln_fe',mrLine('ln_fe')]];let b=o[0];for(const q of o)if(q[1]<b[1]*.999)b=q;return b[0]}
 /* things that happen when a border is crossed: planet steps, people goals, the rover coming home. quiet = while away */
 function mrCheck(quiet){const m=mrS(),out=[];
- while(m.stage<MRSTAGE.length-1&&m.gas>=MRSTAGE[m.stage+1].g){m.stage++;const s=MRSTAGE[m.stage];out.push('Mars: '+s.n);m.rare+=5*m.stage;if(typeof mrWorldStage==='function')mrWorldStage(m.stage);if(!quiet){toast('Mars: '+s.n+'!',true);toast(s.t);toast('Everything on Mars is 40 % faster');sfx('mile');buzz(40);shake=6}try{kitEv('mars_stage',{n:m.stage})}catch(e){}save()}
- while(m.pg<MRGOALP.length&&m.pop>=MRGOALP[m.pg]){const r=2+m.pg;m.rare+=r;const n=MRGOALP[m.pg++];out.push('Goal reached: '+fmt(n)+' people');if(!quiet){toast(fmt(n)+' people live on Mars! +'+r+' rare metal',true);sfx('level')}}
- if(m.rov&&m.rov.t>=m.rov.d){const s=MRSm[m.rov.s],back=m.rov;m.rov=null;let msg;if(s){m.ex[s.id]=1;if(s.rare)m.rare+=s.rare;msg='The rover found: '+s.n+' · '+mrGain(s)}else{const r=3+floor(back.d/600);m.rare+=r;m.trips++;msg='The rover is back · +'+r+' rare metal'}
+ while(m.stage<MRSTAGE.length-1&&m.gas>=MRSTAGE[m.stage+1].g){m.stage++;const s=MRSTAGE[m.stage];out.push('Mars: '+s.n);m.rare+=5*m.stage;if(typeof mrWorldStage==='function')mrWorldStage(m.stage);if(!quiet){toast('Mars: '+s.n+'!',true);toast(s.t);toast('All work on Mars goes 40 % faster');sfx('mile');buzz(40);shake=6}try{kitEv('mars_stage',{n:m.stage})}catch(e){}save()}
+ while(m.pg<MRGOALP.length&&m.pop>=MRGOALP[m.pg]){const r=2+m.pg;m.rare+=r;const n=MRGOALP[m.pg++];out.push('Goal reached: '+fmt(n)+' people');if(!quiet){toast(fmt(n)+' people live in the glass city! +'+r+' cobalt',true);sfx('level')}}
+ if(m.rov&&m.rov.t>=m.rov.d){const s=MRSm[m.rov.s],back=m.rov;m.rov=null;let msg;if(s){m.ex[s.id]=1;if(s.rare)m.rare+=s.rare;msg='The scout car found: '+s.n+' · '+mrGain(s)}else{const r=3+floor(back.d/600);m.rare+=r;m.trips++;msg='The scout car is back · +'+r+' cobalt'}
   out.push(msg);if(typeof mrWorldSite==='function'&&s)mrWorldSite(s);if(!quiet){toast(msg,true);if(s)toast(s.d);sfx('mile')}save()}
  avCheck(quiet,out);return out}
-const MRKN={ice:'ice and water',ore:'ore',steel:'steel',food:'food',house:'room for people',pow:'power',gas:'speed for the change of Mars',all:'everything'};
-const mrGain=s=>s.k?dsep(String(s.mul))+'× '+MRKN[s.k]:'+'+s.rare+' rare metal';
+const MRKN={ice:'ice and water',ore:'sand',steel:'glass',food:'food',house:'room for people',pow:'power',gas:'speed for the change of Mars',all:'everything'};
+const mrGain=s=>s.k?dsep(String(s.mul))+'× '+MRKN[s.k]:'+'+s.rare+' cobalt';
 /* time that passed without frames (the app closed or in the background): the same steps, coarser. Paid like the works' away money */
 function mrAway(sec){const m=mrS();if(!mrHas('furn')){m.crate=30;return null}const real=sec,b0=m.bank,p0=m.pop,g0=m.gas;const T=min(sec,offCap())*max(.5,offShare());m.boost=0;m.shipT=max(0,m.shipT-real);MR_.aw=true;const n=min(9000,max(1,Math.ceil(T/6))),dt=T/n;
  if(m.rov)m.rov.t+=max(0,real-T);/* the rover drives on in real time */for(let i=0;i<n;i++){mrStep(dt,mrRates());if(i%20===0)mrCheckQ()}const av=avAway(real);const ev=(MR_.awayEv||[]).concat(mrCheck(true));MR_.awayEv=[];if(m.met)m.met.t=0;MR_.aw=false;
  return{sec:real,steel:m.bank-b0,pop:floor(m.pop)-floor(p0),gas:m.gas-g0,av,ev}}
 function mrCheckQ(){const e=mrCheck(true);if(e.length)MR_.awayEv=(MR_.awayEv||[]).concat(e)}
 function mrSim(dt){if(!S.mars||!S.mars.seen)return;const m=mrS();const now=Date.now(),gap=(now-(m.t||now))/1000;m.t=now;
- if(gap>60){const r=mrAway(gap);if(r&&gap>600&&(!mrLv('ln_ore')||!mrLv('ln_fe'))||r&&(r.steel>=1||r.pop>0||r.av>=1||r.ev.length)){if(!mrLv('ln_ore')||!mrLv('ln_fe'))r.ev.push('Robots work while you are away. Get the Ore line and the Steel line');if(G.mars||m.here)MR_.back=r;else MR_.homeEv=(MR_.homeEv||[]).concat(r.ev)}}
+ if(gap>60){const r=mrAway(gap);if(r&&gap>600&&(!mrLv('ln_ore')||!mrLv('ln_fe'))||r&&(r.steel>=1||r.pop>0||r.av>=1||r.ev.length)){if(!mrLv('ln_ore')||!mrLv('ln_fe'))r.ev.push('Robots go on while you are away. Get the Sand line and the Pane line');if(G.mars||m.here)MR_.back=r;else MR_.homeEv=(MR_.homeEv||[]).concat(r.ev)}}
  m.shipT=max(0,m.shipT-dt);/* 'Ready again in 10 min' counts everywhere (23.12: it stood still on Earth and while the app was closed) */let left=min(dt,5);const R=mrRates();MR_.R=R;while(left>1e-6){const k=min(left,.25);mrStep(k,R);left-=k}avTick(dt);
  MR_.ck=(MR_.ck||0)+dt;if(MR_.ck>.5){MR_.ck=0;{const s=MR_.P.stack;m.car=G.mars&&s.length?{k:s[0].k,u:s.reduce((a,i)=>a+i.u,0)}:null}const e=mrCheck(!G.mars);if(!G.mars&&e.length)MR_.homeEv=(MR_.homeEv||[]).concat(e)}
  if(G.mars)m.play+=dt}
 /* the card with what happened while the player was away */
-function mrBackCard(){const r=MR_.back;if(!r||G.modal||MR_.tr||G.mode!=='play')return;MR_.back=null;const L=[];if(r.av>=1&&avS()&&avS().pl)L.push('<b>+'+fmt(floor(r.av))+'</b> '+avPl(avS().n).form.toLowerCase());if(r.steel>=1)L.push('<b>+'+fmt(floor(r.steel))+'</b> '+(G.av?'steel on Mars':'steel'));if(r.pop>0)L.push('<b>+'+fmt(r.pop)+'</b> people');for(const e of r.ev.slice(0,5))L.push(e);
- showModal(G.av?'Welcome back':'Back on Mars',(r.sec>offCap()+60&&!G.av?'Mars worked for '+mrDur(offCap())+' while you were away:':'While you were away:')+'<br>'+L.join('<br>'),'OK',()=>{closeModal()},true);$('modal').classList.remove('start')}
+function mrBackCard(){const r=MR_.back;if(!r||G.modal||MR_.tr||G.mode!=='play')return;MR_.back=null;const L=[];if(r.av>=1&&avS()&&avS().pl)L.push('<b>+'+fmt(floor(r.av))+'</b> '+avPl(avS().n).form.toLowerCase());if(r.steel>=1)L.push('<b>+'+fmt(floor(r.steel))+'</b> '+(G.av?'glass on Mars':'glass'));if(r.pop>0)L.push('<b>+'+fmt(r.pop)+'</b> people');for(const e of r.ev.slice(0,5))L.push(e);
+ showModal(G.av?'Welcome back':'Back in the glass city',(r.sec>offCap()+60&&!G.av?'The city worked for '+mrDur(offCap())+' while you were away:':'While you were away:')+'<br>'+L.join('<br>'),'OK',()=>{closeModal()},true);$('modal').classList.remove('start')}
 /* ---------- travelling ---------- */
 function mrTravel(to){if(MR_.tr)return;G.go=null;G.fling=null;J.on=false;hideInfo();MR_.tr={t:0,to,sw:false};sfx('tap');buzz(20)}
 /* how far out Mars may be zoomed */
@@ -151,7 +153,7 @@ const mrZmin=()=>G.av==='ship'?avZmin():G.av?max(cssW/AVW,.72*cssH/AVH):max(cssW
 function mrSwap(to){if(G.av)avLeave();const m=mrS();G.mars=to;m.here=to?1:0;stage.classList.toggle('onmars',to);G.free=false;G.fling=null;qT.length=0;tOn=0;$('toast').classList.remove('on');zoom=BZ*UZ;hudT=0;gCache={};G.pin=null;
  /* zoomed out further on Earth than Mars allows: the zoom of Earth comes back on the way home unless the player zoomed here */
  if(to){const u=UZ;if(u<uzMin()){setUZ(u);MR_.euz=[u,UZ]}else MR_.euz=null}else if(MR_.euz){if(Math.abs(UZ-MR_.euz[1])<.002)setUZ(MR_.euz[0]);MR_.euz=null}
- if(to){MR_.ec={x:cam.x,y:cam.y};MR_.ep={x:P.x,y:P.y};if(MR_.left&&Date.now()-MR_.left.t>60e3){const q=MR_.left,b=MR_.back;MR_.back={sec:0,steel:m.bank-q.b,pop:floor(m.pop)-floor(q.p),gas:0,av:avMade()-(q.a||0),ev:[...new Set((MR_.homeEv||[]).concat(b?b.ev:[]))]}}MR_.homeEv=[];const p=MR_.P;p.x=MQ.earth.x+80;p.y=MQ.earth.y-10;p.vx=p.vy=0;p.face='u';p.stack=[];MR_.cam.x=p.x;MR_.cam.y=p.y;MR_.go=null;MR_.dwell=-1;if(!m.seen){m.seen=1;m.t=Date.now();toast('Welcome to Mars!',true);toast('Money is no use here. Build with what you find')}try{kitEv('mars',{b:m.b,stage:m.stage,pop:floor(m.pop)})}catch(e){}}
+ if(to){MR_.ec={x:cam.x,y:cam.y};MR_.ep={x:P.x,y:P.y};if(MR_.left&&Date.now()-MR_.left.t>60e3){const q=MR_.left,b=MR_.back;MR_.back={sec:0,steel:m.bank-q.b,pop:floor(m.pop)-floor(q.p),gas:0,av:avMade()-(q.a||0),ev:[...new Set((MR_.homeEv||[]).concat(b?b.ev:[]))]}}MR_.homeEv=[];const p=MR_.P;p.x=MQ.earth.x+80;p.y=MQ.earth.y-10;p.vx=p.vy=0;p.face='u';p.stack=[];MR_.cam.x=p.x;MR_.cam.y=p.y;MR_.go=null;MR_.dwell=-1;if(!m.seen){m.seen=1;m.t=Date.now();toast('Mars! Here you will build a city of glass',true);toast('Nobody sells anything here. What you need, you make from sand')}try{kitEv('mars',{b:m.b,stage:m.stage,pop:floor(m.pop)})}catch(e){}}
  else{for(const i of MR_.P.stack)m[i.k]+=i.u;MR_.P.stack=[];m.car=null;MR_.left={t:Date.now(),b:m.bank,p:m.pop,a:avMade()};if(MR_.ec){cam.x=MR_.ec.x;cam.y=MR_.ec.y}const e=MR_.ep;if(e&&hyp(e.x-MRPORT.x,e.y-MRPORT.y)>70){P.x=e.x;P.y=e.y}else if(mrOpen()){P.x=MRPORT.x;P.y=MRPORT.y+86}P.vx=P.vy=0;MR_.dwell=-1}
  save()}
 /* ---------- the player ---------- */
@@ -191,16 +193,16 @@ function mrAct(dt){const p=MR_.P,m=mrS(),nr=(o,r)=>hyp(p.x-o.x,p.y-o.y)<r,top=mr
    if(mrHas('green')){if(!done&&nr(MQ.food,60)&&mrLv('ln_food')<MRPIPE)done=mrPick('food','food',MQ.food);drop('food',MQ.eat,it=>{MR_.ate=(MR_.ate||0)+it.u})}}
   if(done)MR_.act=p.stack.length>14?.045:.08}
  mrPads(dt);
- /* the meteorite */if(m.met&&m.met.t<=0&&nr(m.met,54)){const r=1+floor(m.stage/2)+min(4,floor(m.b/3)),st=floor(mrRates().steel*90)+10;m.rare+=r;m.bank+=st;mrTxt('+'+r+' rare metal',m.met.x,m.met.y-50,'#ffd76a');mrTxt('+'+fmt(st)+' steel',m.met.x,m.met.y-26);mrBurst(m.met.x,m.met.y);sfx('mile');buzz(20);m.met=null;save()}
+ /* the meteorite */if(m.met&&m.met.t<=0&&nr(m.met,54)){const r=1+floor(m.stage/2)+min(4,floor(m.b/3)),st=floor(mrRates().steel*90)+10;m.rare+=r;m.bank+=st;mrTxt('+'+r+' cobalt',m.met.x,m.met.y-50,'#ffd76a');mrTxt('+'+fmt(st)+' glass',m.met.x,m.met.y-26);mrBurst(m.met.x,m.met.y);sfx('mile');buzz(20);m.met=null;save()}
  /* after a storm the panels are dusty: sweep them for double speed */
- if(MR_.dusty&&mrHas('sol')&&Math.abs(p.x-MQ.sol.x)<MQ.sol.w/2+50&&Math.abs(p.y-MQ.sol.y)<MQ.sol.h/2+70){MR_.sweep+=dt;if(MR_.sweep>2){MR_.dusty=false;MR_.sweep=0;m.boost=90;toast('Clean panels! Everything on Mars runs 2× for 90 seconds',true);sfx('level');mrBurst(MQ.sol.x,MQ.sol.y)}}else MR_.sweep=max(0,MR_.sweep-dt);
+ if(MR_.dusty&&mrHas('sol')&&Math.abs(p.x-MQ.sol.x)<MQ.sol.w/2+50&&Math.abs(p.y-MQ.sol.y)<MQ.sol.h/2+70){MR_.sweep+=dt;if(MR_.sweep>2){MR_.dusty=false;MR_.sweep=0;m.boost=90;toast('Shining mirrors! All of Mars runs 2× for 90 seconds',true);sfx('level');mrBurst(MQ.sol.x,MQ.sol.y)}}else MR_.sweep=max(0,MR_.sweep-dt);
  if(nr(MQ.earth,42)&&!p.moving){MR_.dwell=MR_.dwell<0?MR_.dwell:MR_.dwell+dt;if(MR_.dwell>.7){MR_.dwell=-1;mrTravel(false)}}else if(!nr(MQ.earth,58))MR_.dwell=0}
 /* every pad: what stands on it now */
 function mrPadList(){const m=mrS(),o=[];if(!mrHas('furn'))return o;const nb=MRB[m.b];if(nb)o.push({t:'build',id:'b_'+nb.id,b:nb,x:nb.x,y:nb.y,cost:nb.c,n:nb.n});
  for(const u of MRU)if(mrHas(u.b)&&!(nb&&nb.x===u.x&&nb.y===u.y))o.push({t:'up',id:u.id,u,x:u.x,y:u.y,cost:mrCost(u),n:u.n,max:mrLv(u.id)>=mrMax(u)});
- if(mrHas('gar'))o.push({t:'rov',id:'rov',x:MRX.rov.x,y:MRX.rov.y,n:'Rover'});
+ if(mrHas('gar'))o.push({t:'rov',id:'rov',x:MRX.rov.x,y:MRX.rov.y,n:'Scout car'});
  if(mrHas('lab'))o.push({t:'lab',id:'lab',x:MRX.lab.x,y:MRX.lab.y,n:mrTech(m.lab).n,cost:mrTech(m.lab).c,rare:1});
- if(mrHas('port'))o.push({t:'ship',id:'ship',x:MRX.ship.x,y:MRX.ship.y,n:'Call a ship',cost:mrShipCost(),money:1,wait:m.shipT});
+ if(mrHas('port'))o.push({t:'ship',id:'ship',x:MRX.ship.x,y:MRX.ship.y,n:'Send for a ship',cost:mrShipCost(),money:1,wait:m.shipT});
  const y=avYardPad();if(y)o.push(y);return o}
 /* a big ship from Earth: the one thing money can buy here. Ten minutes of the works' income */
 const mrShipCost=()=>max(1e9,Math.round((S.rate||0)*600));
@@ -208,28 +210,28 @@ function mrPads(dt){const p=MR_.P,m=mrS();const on=mrPadList().find(d=>hyp(p.x-d
  if(!on||!MR_.pad||on.id!==MR_.pad.id){MR_.pad=on;MR_.dw=0;MR_.buyN=0;MR_.used=false}else MR_.pad=on;if(!on||p.moving||G.modal)return;MR_.dw+=dt;if(MR_.dw<.35)return;
  if(on.t==='yard'){avYardPay(on,dt);return}
  if(on.t==='rov'){if(!MR_.used){MR_.used=true;mrRoverCard()}return}
- if(on.t==='ship'){if(!MR_.used&&m.shipT<=0&&S.money>=on.cost&&MR_.dw>1){MR_.used=true;S.money-=on.cost;m.shipT=600;const T=mrPopT(mrRates()),n=max(4,Math.ceil(T.t*(m.pop<T.t?.1:.03))),q=4+4*m.stage;m.pop+=n;m.rare+=q;MR_.shipIn=0;toast('A ship from Earth: +'+fmt(n)+' people and '+q+' rare metal',true);sfx('mile');save()}return}
+ if(on.t==='ship'){if(!MR_.used&&m.shipT<=0&&S.money>=on.cost&&MR_.dw>1){MR_.used=true;S.money-=on.cost;m.shipT=600;const T=mrPopT(mrRates()),n=max(4,Math.ceil(T.t*(m.pop<T.t?.1:.03))),q=4+4*m.stage;m.pop+=n;m.rare+=q;MR_.shipIn=0;toast('A ship from Earth: +'+fmt(n)+' people and '+q+' cobalt',true);sfx('mile');save()}return}
  if(on.rare){if(!MR_.used&&m.rare>=on.cost&&MR_.dw>.8){MR_.used=true;m.rare-=on.cost;const t=mrTech(m.lab++);toast(t.n+': '+dsep(String(t.mul))+'× '+MRKN[t.k],true);sfx('level');buzz(20);mrBurst(on.x,on.y);save()}return}
- /* steel: the longer you stand, the faster it goes. A building stops the buying */
+ /* glass: the longer you stand, the faster it goes. A building stops the buying */
  if(MR_.used)return;/* after a level the next one only starts if it can be paid at once; otherwise the pad stops, so saving for something else always works */if(MR_.buyN>0&&!m.paid[on.id]&&m.bank<on.cost){MR_.used=true;MR_.buyN=0;return}
  const c=on.cost,pd=m.paid[on.id]||0,pay=min(c-pd,m.bank,max(1,c*dt*(1.8+MR_.buyN*.9)));if(pay>0){G.payAt=performance.now();m.bank-=pay;m.paid[on.id]=pd+pay;MR_.tk=(MR_.tk||0)+dt;if(MR_.tk>.07){MR_.tk=0;sfx('tick',200*(pd+pay)/c)}}
  if((m.paid[on.id]||0)>=c*(1-1e-9)-.001){m.paid[on.id]=0;if(on.t==='build'){MR_.used=true;mrBuilt();return}const t0=mrTier(on.id);m.lv[on.id]=mrLv(on.id)+1;MR_.buyN=min(24,MR_.buyN+1);hudT=0;sfx('buy');if(MR_.buyN<4)buzz(12);mrTxt(on.n+' '+m.lv[on.id],on.x,on.y-60,C.good);
-  if(on.u.line&&m.lv[on.id]===MRPIPE){toast(on.n+': everything flows by itself now!',true);sfx('level');save()}else if(!on.u.max&&!on.u.costs&&m.lv[on.id]%10===0){toast(on.n+' level '+m.lv[on.id]+': twice as much!',true);sfx('level');mrBurst(on.x,on.y);save()}}}
+  if(on.u.line&&m.lv[on.id]===MRPIPE){toast(on.n+': it all runs by itself now!',true);sfx('level');save()}else if(!on.u.max&&!on.u.costs&&m.lv[on.id]%10===0){toast(on.n+' level '+m.lv[on.id]+': double output!',true);sfx('level');mrBurst(on.x,on.y);save()}}}
 function mrBurst(x,y){if(RM)return;for(let i=0;i<22;i++){const a=i/22*TAU;MR_.puff.push({x,y,vx:Math.cos(a)*rnd(50,120),vy:Math.sin(a)*rnd(30,80),l:1.1,c:i%2?'#ffe0b0':'#ffd76a'})}}
-function mrBuilt(){const m=mrS(),b=MRB[m.b];m.b++;m.put=0;if(b.id==='furn')MR_.P.stack=[];/* only the left-over crates go (23.12: every later building used to throw away the ore, steel, ice or food in the backpack) */mrBurst(b.x,b.y-70);sfx('mile');buzz(30);shake=5;MR_.newB={id:b.id,t:0};toast(b.n+' built!',true);
- const T={hab:'The first people are on their way',furn:'Carry red ore to the furnace. It becomes steel',wat:'Carry ice to the plant. More water, more people',green:'Carry food to the city',gar:'Send the rover out to find new places',gas:'Mars is about to change. Watch the ground',port:'Settlers arrive all the time now'}[b.id];if(T)toast(T);if(b.id==='hab')m.pop=max(m.pop,4);if(b.id==='furn'){m.hop=16;m.crate=0}
+function mrBuilt(){const m=mrS(),b=MRB[m.b];m.b++;m.put=0;if(b.id==='furn')MR_.P.stack=[];/* only the left-over crates go (23.12: every later building used to throw away the ore, steel, ice or food in the backpack) */mrBurst(b.x,b.y-70);sfx('mile');buzz(30);shake=5;MR_.newB={id:b.id,t:0};toast(b.n+': ready!',true);
+ const T={hab:'The first four can move in',sol:'The mirrors turn towards the Sun',furn:'Carry red sand to the wash. It becomes glass',wat:'Carry ice to the water house. More water, more people',green:'Carry food to the city kitchen',gar:'Send the scout car out to see what is there',lab:'Cobalt gives glass new colours and new powers',gas:'Mars is about to change. Watch the ground',port:'Ships with new neighbours land all the time now',mir:'The days are getting brighter',shl:'The new air is safe'}[b.id];if(T)toast(T);if(b.id==='hab')m.pop=max(m.pop,4);if(b.id==='furn'){m.hop=16;m.crate=0}
  hudT=0;save();try{kitEv('mars_build',{id:b.id})}catch(e){}}
-/* ---------- the rover's card: choose where it goes ---------- */
+/* ---------- the scout car's card: choose where it goes ---------- */
 const mrDur=s=>s<90?Math.round(s)+' sec':s<5400?Math.round(s/60)+' min':L1(s/3600).replace(/[.,]0$/,'')+' hours';
 const mrSites=()=>MRSITES.filter(s=>!mrS().ex[s.id]);
-function mrRoverCard(){const m=mrS();if(G.modal)return;if(m.rov){const s=MRSm[m.rov.s];toast('The rover is out'+(s?' looking for something new':'')+' · back in '+mrDur(max(1,m.rov.d-m.rov.t)));return}
+function mrRoverCard(){const m=mrS();if(G.modal)return;if(m.rov){const s=MRSm[m.rov.s];toast('The scout car is out'+(s?' to look at a signal':'')+' · back in '+mrDur(max(1,m.rov.d-m.rov.t)));return}
  const L=mrSites().slice(0,3),btn=(id,a,b)=>'<button type="button" class="mrgo" data-s="'+id+'"><b>'+a+'</b><small>'+b+'</small></button>';
- showModal('Where should the rover go?','<div id="mrgo">'+L.map(s=>btn(s.id,'Signal '+(MRSITES.indexOf(s)+1),mrDur(s.sec)+' · something new')).join('')+btn('','Collect rare metal','20 min · +5 rare metal')+'</div><small>It drives by itself, also when the game is closed.</small>','Not now',()=>{closeModal()},true);$('modal').classList.remove('start');
+ showModal('Where should the scout car go?','<div id="mrgo">'+L.map(s=>btn(s.id,'Signal '+(MRSITES.indexOf(s)+1),mrDur(s.sec)+' · unknown place')).join('')+btn('','Look for cobalt','20 min · +5 cobalt')+'</div><small>It finds its own way, also when the game is closed.</small>','Not now',()=>{closeModal()},true);$('modal').classList.remove('start');
  for(const b of document.querySelectorAll('#mrgo .mrgo'))b.addEventListener('click',e=>{e.stopPropagation();mrRoverGo(b.dataset.s);closeModal()})}
-function mrRoverGo(id){const m=mrS(),s=MRSm[id];if(m.rov)return;m.rov={s:id||'',t:0,d:s?s.sec:1200};toast('The rover is on its way',true);sfx('tap');save()}
+function mrRoverGo(id){const m=mrS(),s=MRSm[id];if(m.rov)return;m.rov={s:id||'',t:0,d:s?s.sec:1200};toast('The scout car is on its way',true);sfx('tap');save()}
 /* ---------- what to do now ---------- */
 function mrGoal(){if(G.av)return avGoal();const m=mrS(),p=MR_.P,top=mrStackK(),n=p.stack.length,cap=mrCap(),nr=o=>hyp(p.x-o.x,p.y-o.y)<68;
- if(!mrHas('furn')){const s=MRB[m.b],left=s.crates-m.put,b='Goal: build <b>'+s.n+'</b>',q=m.put/s.crates;if(top==='crate'&&(n>=min(left,cap)||m.crate<1||!nr(MQ.crate)))return{m:b,p:q,x:s.x,y:s.y,sub:'Carry the crates here · '+left+' to go'};return{m:b,p:q,x:MQ.crate.x,y:MQ.crate.y,sub:'Fetch crates at the ship'}}
+ if(!mrHas('furn')){const s=MRB[m.b],left=s.crates-m.put,b='Goal: build <b>'+s.n+'</b>',q=m.put/s.crates;if(top==='crate'&&(n>=min(left,cap)||m.crate<1||!nr(MQ.crate)))return{m:b,p:q,x:s.x,y:s.y,sub:'Put the crates here · '+left+' to go'};return{m:b,p:q,x:MQ.crate.x,y:MQ.crate.y,sub:'Get crates by the ship'}}
  const R=MR_.R||mrRates(),nb=MRB[m.b],yg=nb||m.stage<MRSTAGE.length-1?null:avMarsGoal();let b,q,to=null,sub='';
  if(nb){b='Goal: build <b>'+nb.n+'</b>';q=(m.bank+(m.paid['b_'+nb.id]||0))/nb.c}
  else if(m.stage<MRSTAGE.length-1){const a=MRSTAGE[m.stage],c=MRSTAGE[m.stage+1];b='Mars: <b>'+c.n+'</b>';q=(m.gas-a.g)/(c.g-a.g)}
@@ -237,13 +239,13 @@ function mrGoal(){if(G.av)return avGoal();const m=mrS(),p=MR_.P,top=mrStackK(),n
  else{const g=MRGOALP[min(m.pg,MRGOALP.length-1)];b='Goal: <b>'+fmt(g)+' people</b>';q=m.pop/g}
  q=clamp(q,0,1);const r=(o,s)=>({m:b,p:q,x:o.x,y:o.y,sub:s}),left=(id,c)=>c-(m.paid[id]||0);
  /* carrying: fill the backpack, then deliver */
- for(const[k,a,z,s]of[['ore',MQ.ore,MQ.hop,'Tip the ore into the furnace'],['fe',MQ.fe,MQ.store,'Bring the steel to the store'],['ice',MQ.ice,MQ.icew,'Tip the ice into the water plant'],['food',MQ.food,MQ.eat,'Bring the food to the city']])if(top===k)return n<cap&&nr(a)&&m[k]>=mrUnit(k)?r(a,'Fill the backpack'):r(z,s);
+ for(const[k,a,z,s]of[['ore',MQ.ore,MQ.hop,'Tip the sand into the wash'],['fe',MQ.fe,MQ.store,'Bring the panes to the store'],['ice',MQ.ice,MQ.icew,'Tip the ice in at the water house'],['food',MQ.food,MQ.eat,'Bring the food to the kitchen']])if(top===k)return n<cap&&nr(a)&&m[k]>=mrUnit(k)?r(a,'Fill the frame'):r(z,s);
  if(nb&&m.bank>=left('b_'+nb.id,nb.c))return r(nb,nb.d);
  if(yg&&yg.x!=null)return r(yg,yg.sub);
- if(m.met&&m.met.t<=0)return r(m.met,'A meteorite! Fetch the rare metal');
- if(MR_.dusty)return r({x:MQ.sol.x,y:MQ.sol.y+70},'Sweep the dusty panels: 2× speed');
- if(mrHas('gar')&&!m.rov)return r(MRX.rov,'Send the rover out');
- if(mrHas('lab')&&m.rare>=mrTech(m.lab).c+(yg?yg.rare:0))return r(MRX.lab,'New invention: '+mrTech(m.lab).n);
+ if(m.met&&m.met.t<=0)return r(m.met,'A meteorite! Fetch the cobalt');
+ if(MR_.dusty)return r({x:MQ.sol.x,y:MQ.sol.y+70},'Wipe the dusty mirrors: 2× speed');
+ if(mrHas('gar')&&!m.rov)return r(MRX.rov,'Send the scout car out');
+ if(mrHas('lab')&&m.rare>=mrTech(m.lab).c+(yg?yg.rare:0))return r(MRX.lab,'New recipe: '+mrTech(m.lab).n);
  /* the upgrade that helps the most: what holds steel, people or the planet back */
  /* f = how many seconds of income it may cost now; if it costs more, saving for the building comes first */
  const I=max(.3,m.fs),want=[],add=(id,f)=>{const u=MRUm[id];if(u&&mrUpOn(u)){const l=left(id,mrCost(u));if(l<=max(16,I*f)||!nb&&!(yg&&yg.save))want.push({u,l,f:l/f})}};add(mrLim(R),150);const T=mrPopT(R);
@@ -253,13 +255,13 @@ function mrGoal(){if(G.av)return avGoal();const m=mrS(),p=MR_.P,top=mrStackK(),n
  want.sort((a,b)=>a.f-b.f);const w=want[0],cheap=!!w;
  if(cheap&&m.bank>=w.l)return r(w.u,w.u.n+': '+w.u.d);
  /* by hand, until robots do it */
- const hand=[];if(mrLv('ln_fe')<1&&(m.fe>=cap||m.fe>=1&&(m.hop<4||w&&m.bank+m.fe>=w.l)))return r(MQ.fe,'Fetch the steel');if(mrLv('ln_ore')<1&&m.hop<max(30,R.steel*20)&&m.ore>=2)return r(MQ.ore,'Fetch red ore at the mine');
- if(mrHas('wat')&&mrLv('ln_ice')<1&&m.icew<20&&m.ice>=2)return r(MQ.ice,'Fetch ice');if(mrHas('green')&&mrLv('ln_food')<1&&m.food>=6)return r(MQ.food,'Fetch food for the city');if(mrLv('ln_fe')<1&&m.fe>=1)return r(MQ.fe,'Fetch the steel');
- return{m:b,p:q,x:null,y:null,sub:yg&&!cheap?yg.wait:cheap?'Saving for '+w.u.n+' · '+fmt(Math.ceil(w.l))+' steel':nb?nb.d:'Mars is changing by itself'}}
+ const hand=[];if(mrLv('ln_fe')<1&&(m.fe>=cap||m.fe>=1&&(m.hop<4||w&&m.bank+m.fe>=w.l)))return r(MQ.fe,'Fetch the panes');if(mrLv('ln_ore')<1&&m.hop<max(30,R.steel*20)&&m.ore>=2)return r(MQ.ore,'Fetch sand at the dig');
+ if(mrHas('wat')&&mrLv('ln_ice')<1&&m.icew<20&&m.ice>=2)return r(MQ.ice,'Fetch ice');if(mrHas('green')&&mrLv('ln_food')<1&&m.food>=6)return r(MQ.food,'Fetch food for the city');if(mrLv('ln_fe')<1&&m.fe>=1)return r(MQ.fe,'Fetch the panes');
+ return{m:b,p:q,x:null,y:null,sub:yg&&!cheap?yg.wait:cheap?'Saving for '+w.u.n+' · '+fmt(Math.ceil(w.l))+' glass':nb?nb.d:'Mars changes by itself now'}}
 function mrHud(){if(G.av){avHud();return}const m=mrS(),st=MRSTAGE[m.stage],nx=MRSTAGE[m.stage+1];setT('mv',fmt(floor(m.bank)));setT('cv','Mars · '+fmt(floor(m.pop))+' people');setT('pv',st.n);
  const w=Math.round(clamp(nx?(m.gas-st.g)/(nx.g-st.g):1,0,1)*100)+'%';if(lastHud.lw!==w){lastHud.lw=w;$('lvb').style.width=w}
  hudT-=1;if(hudT>0&&gCache.m!=null)return;hudT=5;gCache=mrGoal();setT('gm',gCache.m,1);setT('gs',gCache.sub||'');setT('gc','');const gp=gCache.p==null?'':Math.round(gCache.p*100)+'%';if(lastHud.gp!==gp){lastHud.gp=gp;$('gbar').hidden=gp==='';$('gbi').style.width=gp||'0%'}
- const run=mrHas('furn'),R=MR_.R||mrRates();let s=run?fmt(Math.round(m.fs*60))+' steel/min'+(mrHas('gar')?' · '+fmt(m.rare)+' rare metal':'')+(mrHas('wat')?'':''):'LANDING SITE · '+floor(m.crate)+' crates';if(m.boost>0)s='2× '+Math.ceil(m.boost)+' s · '+s;setT('st',s);
+ const run=mrHas('furn'),R=MR_.R||mrRates();let s=run?fmt(Math.round(m.fs*60))+' glass/min'+(mrHas('gar')?' · '+fmt(m.rare)+' cobalt':'')+(mrHas('wat')?'':''):'LANDING SITE · '+floor(m.crate)+' crates';if(m.boost>0)s='2× '+Math.ceil(m.boost)+' s · '+s;setT('st',s);
  const c=!run?C.steel:m.fs>.05?C.good:C.steel;if(lastHud.sc!==c){lastHud.sc=c;$('sdot').style.background=c}
  if(lastHud.cb!==''){lastHud.cb='';$('craneBtn').hidden=true}}
 /* the planet button: from Earth to Mars and back without the walk to the spaceport (after the first trip) */
@@ -267,14 +269,14 @@ function mrBtn(){if(G.modal)MR_.modT=performance.now();const b=$('marsBtn'),on=!
 $('marsBtn').addEventListener('click',e=>{e.stopPropagation();initAudio();if(!G.modal&&!G.mapOn&&performance.now()-(MR_.modT||-1e9)>450){if(avS())avChoose(!AV_.goOn);else mrTravel(!G.mars)}});
 /* ---------- hold on something = what it is ---------- */
 const MRI={
- crate:['Supply crates','Building parts, air and food from the ship. New crates keep coming until the furnace runs.'],ore:['Red ore','Sand and stone full of rust. That is what makes Mars red.'],fe:['Mars steel','Steel from the furnace. Bring it to the store. Everything on Mars is paid for with it.'],
- ice:['Ice','Old ice from under the sand. Brought to the plant it becomes water and air.'],food:['Food','Potatoes, beans and salad from the greenhouse. More food, more people.'],
- land:['The ship','It brought you here. The journey took seven months.'],earth:['To Earth','Stand still on the ring to fly home. Mars keeps working while you are away, and the works on Earth earns while you are here.'],
- store:['Steel store','What you can build with.'],hop:['Ore hopper','Tip red ore in here. Two loads of ore become one load of steel.'],icew:['Ice hopper','Tip ice in here.'],eat:['Kitchen','The food for the whole city is brought here.'],
- hab:['The city','Homes for everybody who moves here. More people make everything go faster. They need room, water and food – but nobody ever leaves.'],sol:['Solar field','Power for everything on Mars. After a dust storm you can sweep the panels: then everything goes twice as fast for a while.'],
- furn:['Steel furnace','Takes the oxygen out of the rusty ore. What is left is steel, and the oxygen is good to breathe.'],mine:['Ore mine','Excavators dig the red ground.'],field:['Ice field','Drills reach the ice under the sand.'],wat:['Water plant','Melts and cleans the ice. Water is for drinking, for the plants and for making air.'],
- green:['Greenhouse','Warm and bright all year round.'],gar:['Rover garage','The rover drives alone, also when the game is closed. It finds places that make you stronger for ever.'],lab:['Laboratory','Rare metal becomes inventions here. You get rare metal from meteorites, from the rover and when the city grows.'],
- gas:['Air factory','Its gases keep the heat in. Step by step Mars gets warmer, wetter and greener.'],port:['Mars spaceport','Settlers arrive all the time. You can also call a big ship from Earth. That is the one thing you pay for with money.'],mir:['Mirror station','Steers the huge mirrors in the sky.'],shl:['Magnetic shield','Protects the new air from the Sun.'],met:['Meteorite','Fell from the sky just now. It holds rare metal. Fetch it when you like.'],rover:['The rover','On its way back with something.']};
+ crate:['Crates from Earth','Frames, seals and food for the first days. More come down by parachute until the furnace runs.'],ore:['Red sand','Mars sand is about half silica, the stuff of glass. The red is rust, and that has to go first.'],fe:['Window glass','Fresh panes from the furnace. Bring them to the store. Everything in the city is paid for with glass.'],
+ ice:['Ice','It has lain under the sand for ages. The water house turns it into water and air.'],food:['Food','Beans, tomatoes and salad from the glass garden. More food, more people.'],
+ land:['The ship','It took seven months to get here. The four of you slept in the nose.'],earth:['To Earth','Stand still on the ring to fly home. The city goes on without you, just as the glassworks does while you are here.'],
+ store:['Glass store','Panes in their racks, ready to build with.'],hop:['Sand wash','Tip sand in here. Magnets pull out the rust and water rinses off the salts. Two loads of sand become one load of glass.'],icew:['Ice funnel','Tip ice in here.'],eat:['City kitchen','Food for everybody in the city is brought here.'],
+ hab:['The glass city','Homes with daylight on every side. More people make all work go faster. They need room, water and food – and nobody ever leaves.'],sol:['Sun mirrors','They send the sunlight to the tower, which makes heat and power. Wipe off the dust after a storm, and all work goes twice as fast for a while.'],
+ furn:['Glass furnace','Sunlight through the big lens and current between electrodes melt the sand. The glass is cooled slowly and cut into panes.'],mine:['The sand dig','Machines suck up the red sand and sieve out the stones.'],field:['Ice field','Hot lances cut up the ice under the sand.'],wat:['Water house','Clean water in glass bottles as big as houses. It is for people, for plants and for making air.'],
+ green:['Glass garden','Summer all year round. The coloured panes let through the light that plants like best.'],gar:['Scout hall','The scout car finds its own way, also when the game is closed. What it finds helps the city for ever.'],lab:['Colour lab','Cobalt turns glass blue, and here it does much more. You get it from meteorites, from the scout car and when the city grows.'],
+ gas:['Air columns','The gases they brew keep the heat in. Step by step Mars gets warmer, wetter and greener.'],port:['Star harbour','New people land here all the time. You can also send for a big ship from Earth. That is the only thing here that costs money.'],mir:['Sky lens','From here the great lens in orbit is turned towards the Sun.'],shl:['Magnet bell','Its field bends away the wind from the Sun, so the new air stays.'],met:['Meteorite','It came down just now, and there is cobalt in it. It will wait for you.'],rover:['Scout car','On its way home with something.']};
 function mrHit(wx,wy){if(G.av)return avHit(wx,wy);const m=mrS(),p=MR_.P,h=(id,x,y,o)=>({type:'mr',key:'mr:'+id,id,o,x,y}),nr=(o,r)=>hyp(wx-o.x,wy-o.y)<r,n=p.stack.length;
  if(n&&Math.abs(wx-p.x)<24&&wy<p.y-4&&wy>p.y-60-n*(n>18?max(4,150/n):8))return h('carry',p.x,p.y-30);
  for(const d of mrPadList())if(Math.abs(wx-d.x)<=36&&wy>=d.y-64&&wy<=d.y+30)return h('pad:'+d.id,d.x,d.y,d);
@@ -287,23 +289,23 @@ function mrHit(wx,wy){if(G.av)return avHit(wx,wy);const m=mrS(),p=MR_.P,h=(id,x,
  if(mrHas('port')&&nr(MQ.port,130))return h('port',MQ.port.x,MQ.port.y);if(mrHas('hab')&&hyp((wx-MQ.hab.x)/430,(wy-MQ.hab.y)/330)<1)return h('hab',MQ.hab.x,MQ.hab.y);
  if(avS()&&hyp((wx-AVY.x)/AVY.r,(wy-AVY.y+20)/150)<1)return h('yard',AVY.x,AVY.y-40);for(const s of MRSITES)if(nr(s,95))return h('place:'+s.id,s.x,s.y,s);if(hyp((wx-MQ.mine.x)/250,(wy-MQ.mine.y)/165)<1)return h('mine',MQ.mine.x,MQ.mine.y);if(mrHas('wat')&&hyp((wx-MQ.field.x)/230,(wy-MQ.field.y)/150)<1)return h('field',MQ.field.x,MQ.field.y);return null}
 function mrInfo(h){if(G.av||h.id==='pad:yard'||h.id==='yard')return avInfo(h);const m=mrS(),id=h.id,R=MR_.R||mrRates(),pm=v=>fmt(Math.round(v*60))+'/min';
- if(id==='site'){const s=h.o;if(MRB[m.b]!==s)return null;return{t:'Build: '+s.n,d:s.d+' Carry supply crates to the ring.',n:m.put+' of '+s.crates+' crates'}}
- if(id==='carry'){const p=MR_.P;if(!p.stack.length)return null;const k=MRI[p.stack[0].k];return{t:'In the backpack: '+k[0],d:k[1],n:p.stack.length+' of '+mrCap()}}
- if(id.startsWith('place:')){const s=h.o;return m.ex[s.id]?{t:s.n,d:s.d,n:mrGain(s)+' for ever'}:{t:'Unknown signal',d:'Something is hidden in the dust. Send the rover to find out.',n:'The trip takes '+mrDur(s.sec)}}
- if(id.startsWith('pad:')){const d=h.o;if(d.t==='build')return{t:'Build: '+d.n,d:d.b.d,n:fmt(Math.ceil(d.cost-(m.paid[d.id]||0)))+' steel'};
-  if(d.t==='up'){const u=d.u,l=mrLv(u.id),mx=mrMax(u);if(u.line)return{t:u.n,d:l>=MRPIPE?'Everything flows by itself.':l===MRPIPE-1?'The last step: a line that carries everything by itself.':'Robots that carry for you. The last level is a line that carries everything by itself.',n:l>=mx?'Finished':l+' of '+mx+' · next: '+fmt(mrCost(u))+' steel'};return{t:u.n,d:'Each level: '+u.d+'.'+(u.max?'':' Every 10th level doubles it.')+(l>=mx?'':' Stay on the pad to keep buying.'),n:'Level '+l+(u.max?' of '+u.max:'')+(l>=mx?'':' · next: '+fmt(mrCost(u))+' steel')}}
-  if(d.t==='rov')return{t:'Rover',d:MRI.gar[1],n:m.rov?'Back in '+mrDur(max(1,m.rov.d-m.rov.t)):'Ready'};if(d.t==='lab')return{t:d.n,d:MRI.lab[1],n:dsep(String(mrTech(m.lab).mul))+'× '+MRKN[mrTech(m.lab).k]+' · costs '+d.cost+' rare metal'};
-  if(d.t==='ship')return{t:'A ship from Earth',d:'Brings more people and '+(4+4*m.stage)+' rare metal. Paid for with money from the works on Earth.',n:m.shipT>0?'Ready again in '+mrDur(m.shipT):kr(d.cost)}}
+ if(id==='site'){const s=h.o;if(MRB[m.b]!==s)return null;return{t:'Build: '+s.n,d:s.d+' Carry crates to the ring.',n:m.put+' of '+s.crates+' crates'}}
+ if(id==='carry'){const p=MR_.P;if(!p.stack.length)return null;const k=MRI[p.stack[0].k];return{t:'On your back: '+k[0],d:k[1],n:p.stack.length+' of '+mrCap()}}
+ if(id.startsWith('place:')){const s=h.o;return m.ex[s.id]?{t:s.n,d:s.d,n:mrGain(s)+' for ever'}:{t:'Unknown signal',d:'Something out there answers our radio. Send the scout car to look.',n:'The trip takes '+mrDur(s.sec)}}
+ if(id.startsWith('pad:')){const d=h.o;if(d.t==='build')return{t:'Build: '+d.n,d:d.b.d,n:fmt(Math.ceil(d.cost-(m.paid[d.id]||0)))+' glass'};
+  if(d.t==='up'){const u=d.u,l=mrLv(u.id),mx=mrMax(u);if(u.line)return{t:u.n,d:l>=MRPIPE?'It all runs by itself.':l===MRPIPE-1?'Next: a track that runs by itself. No more carrying.':'Each level is one more robot that carries for you. Level 5 is a track that runs by itself.',n:l>=mx?'Finished':l+' of '+mx+' · next: '+fmt(mrCost(u))+' glass'};return{t:u.n,d:'Each level: '+u.d+'.'+(u.max?'':' Every 10th level gives twice as much.')+(l>=mx?'':' Stay on the pad to keep buying.'),n:'Level '+l+(u.max?' of '+u.max:'')+(l>=mx?'':' · next: '+fmt(mrCost(u))+' glass')}}
+  if(d.t==='rov')return{t:'Scout car',d:MRI.gar[1],n:m.rov?'Back in '+mrDur(max(1,m.rov.d-m.rov.t)):'Ready'};if(d.t==='lab')return{t:d.n,d:MRI.lab[1],n:dsep(String(mrTech(m.lab).mul))+'× '+MRKN[mrTech(m.lab).k]+' · costs '+d.cost+' cobalt'};
+  if(d.t==='ship')return{t:'A ship from Earth',d:'Brings more people and '+(4+4*m.stage)+' cobalt. You pay it with money from the glassworks on Earth.',n:m.shipT>0?'Ready again in '+mrDur(m.shipT):kr(d.cost)}}
  const e=MRI[id];if(!e)return null;const T=mrPopT(R),lim={dome:'more homes',wat:'more water',green:'more food'}[T.lim];
- const n={crate:()=>floor(m.crate)+' crates',ore:()=>fmt(floor(m.ore))+' · digging '+pm(R.ore),mine:()=>pm(R.ore),fe:()=>fmt(floor(m.fe)),store:()=>fmt(floor(m.bank))+' steel · '+pm(m.fs),hop:()=>fmt(floor(m.hop)),ice:()=>fmt(floor(m.ice))+' · drilling '+pm(R.ice),field:()=>pm(R.ice),icew:()=>fmt(floor(m.icew)),wat:()=>pm(m.fw)+' water of '+pm(R.water),food:()=>fmt(floor(m.food)),green:()=>'Up to '+pm(R.food)+' food',eat:()=>pm(m.ff)+' food',
-  hab:()=>fmt(floor(m.pop))+' people'+(mrHas('wat')?' · room for '+fmt(T.t)+' · next they need '+lim:''),sol:()=>'Power '+Math.round(min(9.99,R.sup/R.need)*100)+' %'+(R.pw<.97?' · too little':''),furn:()=>'Up to '+pm(R.steel)+' steel',lab:()=>fmt(m.rare)+' rare metal · '+m.lab+' inventions',gas:()=>MRSTAGE[m.stage].n+(MRSTAGE[m.stage+1]&&R.gas>0?' · next step in about '+mrDur((MRSTAGE[m.stage+1].g-m.gas)/R.gas):''),mir:()=>'Level '+mrLv('mir')}[id];
+ const n={crate:()=>floor(m.crate)+' crates',ore:()=>fmt(floor(m.ore))+' · dug '+pm(R.ore),mine:()=>pm(R.ore),fe:()=>fmt(floor(m.fe)),store:()=>fmt(floor(m.bank))+' glass · '+pm(m.fs),hop:()=>fmt(floor(m.hop)),ice:()=>fmt(floor(m.ice))+' · cut '+pm(R.ice),field:()=>pm(R.ice),icew:()=>fmt(floor(m.icew)),wat:()=>pm(m.fw)+' water of '+pm(R.water),food:()=>fmt(floor(m.food)),green:()=>'Up to '+pm(R.food)+' food',eat:()=>pm(m.ff)+' food',
+  hab:()=>fmt(floor(m.pop))+' people'+(mrHas('wat')?' · room for '+fmt(T.t)+' · next they need '+lim:''),sol:()=>'Power '+Math.round(min(9.99,R.sup/R.need)*100)+' %'+(R.pw<.97?' · too little':''),furn:()=>'Up to '+pm(R.steel)+' glass',lab:()=>fmt(m.rare)+' cobalt · '+m.lab+' recipes',gas:()=>MRSTAGE[m.stage].n+(MRSTAGE[m.stage+1]&&R.gas>0?' · next step in about '+mrDur((MRSTAGE[m.stage+1].g-m.gas)/R.gas):''),mir:()=>'Level '+mrLv('mir')}[id];
  return{t:e[0],d:e[1],n:n?n():''}}
 /* ---------- events: only good ones ---------- */
 function mrEvents(dt){const m=mrS();if(!mrHas('furn'))return;
- if(m.met){if(m.met.t>0){m.met.t-=dt;if(m.met.t<=0){shake=RM?0:9;sfx('clank');buzz(30);mrBurst(m.met.x,m.met.y);toast('A meteorite has landed! Fetch the rare metal')}}}
+ if(m.met){if(m.met.t>0){m.met.t-=dt;if(m.met.t<=0){shake=RM?0:9;sfx('clank');buzz(30);mrBurst(m.met.x,m.met.y);toast('A meteorite has landed! There is cobalt in it')}}}
  else if(mrHas('gar')){MR_.metT-=dt;if(MR_.metT<=0){MR_.metT=rnd(200,340);for(let i=0;i<90;i++){const x=rnd(300,MRW-300),y=rnd(MRSKY+150,MRH-150);if((MR_.water||[]).some(w=>hyp((x-w.x)/(w.rx+70),(y-w.y)/(w.ry+70))<1)||mrSol().some(o=>hyp(o.x-x,o.y-y)<o.r+70)||mrPadList().some(d=>hyp(d.x-x,d.y-y)<100)||(MR_.homes||[]).some(h=>hyp(h.x-x,h.y-y)<h.r+48)||mrRoad(x,y)||x<1080&&y<1320&&y>500||hyp(x-MR_.P.x,y-MR_.P.y)>1100||hyp(x-MR_.P.x,y-MR_.P.y)<220)continue;m.met={x,y,t:2.6};break}}}
- if(MR_.storm){MR_.storm.t+=dt;if(MR_.storm.t>MR_.storm.d){MR_.storm=null;MR_.dusty=true;toast('The storm is over. Sweep the panels for 2× speed')}}
- else if(m.stage<5&&mrHas('wat')&&!MR_.dusty){MR_.stormT-=dt;if(MR_.stormT<=0){MR_.stormT=rnd(420,640);MR_.storm={t:0,d:22};toast('A dust storm is coming!')}}}
+ if(MR_.storm){MR_.storm.t+=dt;if(MR_.storm.t>MR_.storm.d){MR_.storm=null;MR_.dusty=true;toast('The storm is over. Wipe the mirrors for 2× speed')}}
+ else if(m.stage<5&&mrHas('wat')&&!MR_.dusty){MR_.stormT-=dt;if(MR_.stormT<=0){MR_.stormT=rnd(420,640);MR_.storm={t:0,d:22};toast('The wind is rising: a dust storm!')}}}
 /* ---------- frame: wraps update() ---------- */
 function mrFrame(dt){const on=!!G.mars;let mc=null,fl=null,fr=false;
  if(on){mc={x:cam.x,y:cam.y};fl=G.fling;fr=G.free;G.fling=null;if(MR_.ec){cam.x=MR_.ec.x;cam.y=MR_.ec.y}G.go=null}
