@@ -12437,7 +12437,7 @@ const LFM=[
  {b:[146,130,101],sl:.08,cl:.26,h:[[10,8],[24,4],[60,2.4],[160,1.3],[384,.9]],c:[[6,.3],[16,.24],[64,.12]],st:900,e:[8,3,-10],f:[['#e9dcb8',260,1.4],['#3f3a34',200,1.5],['#8fc9b0',60,1.5]]},
  {b:[150,112,88],sl:.05,cl:.16,h:[[14,3],[90,1.4],[300,1]],c:[[6,.24],[20,.2]],p:[32,16,16,.19,.62,1.12],e:[9,2,-5],f:[['#d9ccb0',240,1.2],['#4a372c',160,1.3]]},
  {b:[126,125,119],sl:.06,cl:.13,h:[[20,3],[200,.8]],c:[[6,.24],[20,.14]],p:[24,16,12,.2,.55,1.14],e:[4,1,-3],rnd:1,f:[['#d8d2c2',140,1.1]]},
- {b:[163,160,149],sl:.05,cl:.15,h:[[12,2.4],[120,.8],[300,.5]],c:[[6,.24],[15,.2],[60,.12]],p:[96,96,0,.05,.8,1.06],e:[4,1,-3],f:[['#7d7a70',220,1],['#e8e4d8',160,1]]},
+ {b:[163,160,149],sl:.05,cl:.15,h:[[12,2.4],[120,.8],[300,.5]],c:[[6,.24],[15,.2],[60,.12]],p:[48,48,0,.05,.82,1.05],e:[4,1,-3],f:[['#7d7a70',220,1],['#e8e4d8',160,1]]},
  {b:[176,183,177],sl:.035,cl:.09,h:[[10,2],[140,.7]],c:[[5,.3],[14,.24],[70,.1]],p:[64,64,0,.045,.86,1.05],e:[2,0,-2],f:[['#8f9893',160,1]]},
  {b:[214,218,208],sl:.02,cl:.045,h:[[8,1.5]],c:[[5,.4],[13,.3]],p:[128,128,0,.02,.86,1.03],e:[2,0,-2],chip:1},
  {b:[217,227,222],sl:.022,cl:.05,h:[[8,1.6]],c:[[5,.4],[13,.3]],p:[96,48,48,.03,.91,1.03],e:[1,0,-1]},
@@ -13225,7 +13225,7 @@ function flCell(a){const[k,x,y,w,h,gy]=a;let c=FLC.get(k);if(!c)FLC.set(k,c={cv:
  f.save();try{lfBake(f,x-WX0,y,w+1,h+1)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;if(d>FLJ.mx)FLJ.mx=d;return c}
 const flD=a=>{const dx=max(0,a[1]-cam.x,cam.x-a[1]-a[3]),dy=max(0,a[2]-cam.y,cam.y-a[2]-a[4]);return dx*dx+dy*dy};
 function*flJob(){const m=lfMat();for(const k of[m,m+1])if(!LFT[k])yield*lfTileG(k);/* the other materials are not needed any more */for(let i=0;i<8;i++)if(i!==m&&i!==m+1&&LFT[i]){LFT[i].width=LFT[i].height=1;LFT[i]=LFP[i]=null}
- flowSync();if(FUT()){FPV++;for(const k in FPC)FPC[k].v=-1}yield*lfMaskG();dfInval();yield;FLJ.n++;FLJ.ready=1;
+ flowSync();if(FUT()){FPV++;for(const k in FPC)FPC[k].v=-1}yield*lfMaskG();dfInval();if(FLJ.e!==era()){FLJ.e=era();dfTone();dfFlush(true)}yield;FLJ.n++;FLJ.ready=1;
  const L=flCells(),K=new Set(L.map(a=>a[0]));for(const[k,c]of FLC)if(!K.has(k)){c.cv.width=c.cv.height=1;FLC.delete(k)}
  while(L.length){let b=0,bd=1e18;for(let i=0;i<L.length;i++){const d=flD(L[i]);if(d<bd){bd=d;b=i}}const a=L.splice(b,1)[0],c=FLC.get(a[0]);if(!c||c.gen!==FLJ.n)flCell(a);yield}}
 /* called every frame; ms = how long it may work (always at least one step) */
@@ -17241,11 +17241,11 @@ CK.haz=function(q,x,y,w,h){q.fillStyle='#3f5752';q.fillRect(x,y,w,h)};
  q.restore()}}
 /* keeps the once-a-second check of the route, without the light pulses */
 flowPulse=function(){FLOW.chk-=1/60;if(FLOW.chk<=0){FLOW.chk=1;if(flowKey()!==FLOW.key){FLOW.key='';bakeFloor()}}};
-{const BF0=bakeFloor;let eb=-1;bakeFloor=function(){const r=BF0.apply(this,arguments),e=era();if(e!==eb){eb=e;dfTone();dfFlush(true)}return r}}
 
 /* ======================= dirt: sand, ash and broken glass ======================= */
 for(const k in DF_PLATE)DF_PLATE[k]=0;
-/* the colours the dust is painted with: a little darker than the floor it lies on */
+/* (called by the floor job, 5q, when the new floor's mask is ready)
+   the colours the dust is painted with: a little darker than the floor it lies on */
 function dfTone(){const t=wgTier(),D=t===0?[[120,108,86],[44,38,32],[150,130,94],[104,86,62]]:t===1?[[150,140,120],[74,68,60],[176,158,122],[128,112,92]]:[[168,164,148],[128,130,124],[190,180,152],[156,148,130]];for(let i=0;i<4;i++)for(let j=0;j<3;j++)DFC[i][j]=D[i][j];DF.atl=null}
 /* no oil, no rust: both stamps are left empty */
 {const DA0=dfAtlas;dfAtlas=function(){const A=DA0();for(const L of[A.oil,A.rust])for(const c of L)c.width=c.width;return A}}

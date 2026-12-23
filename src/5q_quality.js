@@ -17,7 +17,7 @@ function flCell(a){const[k,x,y,w,h,gy]=a;let c=FLC.get(k);if(!c)FLC.set(k,c={cv:
  f.save();try{lfBake(f,x-WX0,y,w+1,h+1)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;if(d>FLJ.mx)FLJ.mx=d;return c}
 const flD=a=>{const dx=max(0,a[1]-cam.x,cam.x-a[1]-a[3]),dy=max(0,a[2]-cam.y,cam.y-a[2]-a[4]);return dx*dx+dy*dy};
 function*flJob(){const m=lfMat();for(const k of[m,m+1])if(!LFT[k])yield*lfTileG(k);/* the other materials are not needed any more */for(let i=0;i<8;i++)if(i!==m&&i!==m+1&&LFT[i]){LFT[i].width=LFT[i].height=1;LFT[i]=LFP[i]=null}
- flowSync();if(FUT()){FPV++;for(const k in FPC)FPC[k].v=-1}yield*lfMaskG();dfInval();yield;FLJ.n++;FLJ.ready=1;
+ flowSync();if(FUT()){FPV++;for(const k in FPC)FPC[k].v=-1}yield*lfMaskG();dfInval();if(FLJ.e!==era()){FLJ.e=era();dfTone();dfFlush(true)}yield;FLJ.n++;FLJ.ready=1;
  const L=flCells(),K=new Set(L.map(a=>a[0]));for(const[k,c]of FLC)if(!K.has(k)){c.cv.width=c.cv.height=1;FLC.delete(k)}
  while(L.length){let b=0,bd=1e18;for(let i=0;i<L.length;i++){const d=flD(L[i]);if(d<bd){bd=d;b=i}}const a=L.splice(b,1)[0],c=FLC.get(a[0]);if(!c||c.gen!==FLJ.n)flCell(a);yield}}
 /* called every frame; ms = how long it may work (always at least one step) */
