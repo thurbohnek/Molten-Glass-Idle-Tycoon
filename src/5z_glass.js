@@ -723,38 +723,6 @@ function eraTexts(){const e=era();/* glass hook (e) */if(e===eraTxt)return;eraTx
  e(H,'rj','Sand carriers take sand from the sand heap to the scale, and washed sand to despatch.');e(H,'skrap','Cullet carriers take cullet from the heap to the furnace.');
  for(const k in H)if(Array.isArray(H[k])&&typeof H[k][1]==='string')H[k][1]=H[k][1].replace(/\bhelpers\b/g,'hands')}
 
-/* ===== light and dark by era (Ørjan 21.12: dark like it was, lit up step by step as the works move indoors and get cleaner) =====
-   Eras 0–2: the cone and the sheds are dark – lit by the furnace mouths, the glory holes, the lehr fire, daylight through the
-   cone's arches and a few oil lamps. The yard outside is daylight under coal smoke. Era 3–4: electric lamps (less dark).
-   From era 5: bright halls (no overlay). Drawn in screen space after the world and before the glow pass, so the glows sit on
-   top of the dark; upgrade pads, labels and the HUD come later and are never darkened, the floor rings get their own light. */
-const DARK_IN=['ovn','lf','blokk','strang'],DARKK=[.62,.55,.48,.3,.16];
-let DKC=null;
-function darkPass(){if(FUT()||END.on)return;const e=era(),k=DARKK[e];if(!k)return;
- const W=cssW,H=cssH;if(!DKC)DKC=document.createElement('canvas');const pw=Math.ceil(W*dpr*.5),ph=Math.ceil(H*dpr*.5);if(DKC.width!==pw||DKC.height!==ph){DKC.width=pw;DKC.height=ph}
- const q=DKC.getContext('2d'),s=pw/W,sx=x=>((x-cam.x)*zoom+W/2)*s,sy=y=>((y-cam.y)*zoom+H/2)*s,sr=r=>r*zoom*s;
- q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,pw,ph);
- /* outdoors: coal smoke over the yard; indoors: the dark of the cone and the sheds */
- q.fillStyle=`rgba(14,10,6,${(k*.28).toFixed(3)})`;q.fillRect(0,0,pw,ph);
- q.fillStyle=`rgba(10,7,4,${(k*.72).toFixed(3)})`;for(const z of ZONES){if(DARK_IN.indexOf(z.id)<0)continue;if(z.b&&!B_(z.b))continue;q.fillRect(sx(z.x0),sy(z.y0),sr(z.x1-z.x0),sr(z.y1-z.y0))}
- q.globalCompositeOperation='destination-out';
- const hole=(x,y,r,a)=>{if(!(a>0))return;const X=sx(x),Y=sy(y),R=sr(r);if(X<-R||Y<-R||X>pw+R||Y>ph+R)return;const gr=q.createRadialGradient(X,Y,0,X,Y,R);gr.addColorStop(0,`rgba(0,0,0,${min(1,a)})`);gr.addColorStop(.55,`rgba(0,0,0,${min(1,a)*.55})`);gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(X-R,Y-R,R*2,R*2)};
- const fl=RM?1:.92+.08*Math.sin(T*7.3)*Math.sin(T*3.1),on=!F.stop;
- if(on){hole(F.x,F.y,e<=2?330:420,.95*fl);hole(F.x+150,F.y-20,150,.7*fl)}/* the furnace and the glory holes of the shop */
- if(e<=2){hole(F.x-232,F.y,150,.55);hole(F.x+232,F.y+40,130,.5)}/* daylight through the arches of the cone */
- if(B_('lf'))hole(POS.lf.x,POS.lf.y,140,.6*fl);
- {const x0=POS.pit.x+LH.x0;hole(x0+20,POS.pit.y,170,.75*fl);hole(POS.pit.x,POS.pit.y,220,.35)}/* the lehr fire, then the tunnel */
- /* oil lamps (3–4: electric lamps on the stanchions, brighter and more of them) */
- const lamps=e<=2?[[700,420],[900,1000],[1400,120],[1700,460]]:[[620,400],[800,400],[980,400],[620,900],[800,900],[980,900],[1400,140],[1600,140],[1400,420],[1600,420]];
- for(const[x,y]of lamps)hole(x,y,e<=2?70:150,e<=2?.7:.85);
- /* the floor rings are drawn with the world: keep the light on every place the player has to walk to */
- const ring=[POS.tapPad,POS.plate,POS.drop];if(!rjClosed())ring.push(POS.skip);if(TGm.rjsale.open())ring.push(POS.rjsale);ring.push(POS.bil1);if(slagOn())ring.push(POS.slagp);
- for(const r of ring)if(r)hole(r.x,r.y,92,1);
- hole(P.x,P.y,e<=2?80:100,.6);/* and around the player */
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.drawImage(DKC,0,0,pw,ph,0,0,W*dpr,H*dpr);
- if(e<=2&&on){/* the warm cast of the fire on the floor of the cone */ctx.globalCompositeOperation='soft-light';const X=sx(F.x)/s*dpr,Y=sy(F.y)/s*dpr,R=330*zoom*dpr;const gr=ctx.createRadialGradient(X,Y,0,X,Y,R);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=gr;ctx.fillRect(X-R,Y-R,R*2,R*2)}
- ctx.restore()}
-
 /* ===== the glass theme on the canvas and the map: light tiles instead of dark dashed squares ===== */
 const INK='#1f3236',INKD='#53686a',TEAL='#1f7a72',AMBR='#b8660c';
 /* the Works Plan: the map keeps its shapes, its dark palette is exchanged for ink on cream */

@@ -76,12 +76,15 @@ DPG.push(A=>{
  if(B_('ew')){const w=P5G.ew,r=w.rect;A(dpCyl(w.leach.x,w.leach.y,w.leach.r,44));A(dpBox(r.x0,r.y0,r.x1-r.x0,r.y1-r.y0,36));A(dpBox(w.hx0,w.hy0,w.hx1-w.hx0,w.hy1-w.hy0,40))}});
 /* the laser sorting yard, and the low glazed walls round the bays (eras 8 →) */
 DPG.push(A=>{if(!FUT())return;const p=POS.y0,q=POS.y1,x=p.x,y0=p.y-60;A(dpBox(x-50,p.y-112,100,44,32));A(dpBox(x-16,y0-4,32,160,16));for(const[a,b]of[[-80,30],[-80,94],[80,30],[80,94]])A(dpBox(x+a-17,p.y+b-17,34,34,20));A(dpBox(x-24,y0+148,48,30,20));A(dpBox(x-36,y0+15,20,30,40));A(dpBox(x+16,y0+15,20,30,40));
- for(const[a,b]of[[-40,-50],[40,-50],[-40,50],[40,50]])A(dpCyl(q.x+a,q.y+b,32,50));
- for(const z of ZONES){if(!zoneShown(z)||!zoneBuilt(z)||zoneClr(z)||z.ne||z.rj&&rjClosed())continue;dpWalls(A,z.x0,z.y0,z.x1,z.y1,14,10)}});
+ for(const[a,b]of[[-40,-50],[40,-50],[-40,50],[40,50]])A(dpCyl(q.x+a,q.y+b,32,50));});
 
 /* ================= the static layer ================= */
 /* the look: shadow colour, and the light on the floor (early halls only). Nothing here is black: it is a roofed, warm hall */
-const dpLook=()=>FUT()?{sh:'rgba(34,52,84,.30)',pen:'rgba(34,52,84,.10)',mv:'rgba(34,52,84,.24)',cr:'rgba(34,52,84,.13)',lit:null}:{sh:'rgba(9,7,10,.46)',pen:'rgba(9,7,10,.16)',mv:'rgba(9,7,10,.38)',cr:'rgba(9,7,10,.24)',lit:'rgba(255,206,146,.03)',win:'rgba(255,206,140,.062)'};
+const dpLook=()=>{const t=wgTier();return[
+ {sh:'rgba(26,18,10,.44)',pen:'rgba(26,18,10,.15)',mv:'rgba(26,18,10,.36)',cr:'rgba(26,18,10,.2)',lit:'rgba(255,214,150,.04)',win:'rgba(255,218,150,.13)'},
+ {sh:'rgba(22,20,18,.40)',pen:'rgba(22,20,18,.14)',mv:'rgba(22,20,18,.33)',cr:'rgba(22,20,18,.17)',lit:'rgba(255,232,190,.03)',win:'rgba(255,238,200,.17)'},
+ {sh:'rgba(44,62,64,.32)',pen:'rgba(44,62,64,.11)',mv:'rgba(44,62,64,.27)',cr:'rgba(44,62,64,.13)',lit:'rgba(255,255,255,.02)',win:'rgba(255,255,244,.30)'},
+ {sh:'rgba(52,84,92,.27)',pen:'rgba(52,84,92,.09)',mv:'rgba(52,84,92,.23)',cr:'rgba(52,84,92,.10)',lit:'rgba(255,255,255,.02)',win:'rgba(255,255,255,.42)'}][t]};
 /* hulls are kept per caster (by its shape), so a growing heap costs one hull and not two hundred */
 const dpHC=new Map();function dpHullsOf(c){let k='';for(const r of c){const p=r[0],q=r[r.length>>1];k+=(p[0]*8|0)+','+(p[1]*8|0)+','+(q[0]*8|0)+','+(q[1]*8|0)+','+r.length+';'}
  let o=dpHC.get(k);if(o)return o;const H=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,h=17;for(let i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),16777619);
@@ -90,11 +93,13 @@ const dpHC=new Map();function dpHullsOf(c){let k='';for(const r of c){const p=r[
 /* one path for hulls (a Path2D where there is one, else straight on the canvas) */
 function dpHPath(q,L){for(const o of L)for(const H of o.H){q.moveTo(H[0][0],H[0][1]);for(let k=1;k<H.length;k++)q.lineTo(H[k][0],H[k][1]);q.closePath()}}
 function dpSync(){/* twice a second: has anything been built, moved or piled up? */if(DPS.list&&Math.abs(T-DPS.t)<.5&&T>=DPS.t)return;DPS.t=T;DPS.cut=[];const L=[];for(const f of DPG)dpTry(c=>L.push(dpHullsOf(c)),f);
- DPS.list=L;DPS.n2=(DPS.n2|0)+1;const s=era()+'|'+WXL+'|'+WH+'|'+bandOn()+'|'+DPS.cut.join(';');let h=5381;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);DPS.gh=h}
-/* sunlight through the high windows of the old halls: slanted panes on the floor, long in the direction of the light */
-function dpWin(q,col){const v=DPS.v,GW=520,GH=370,pw=44,ph=30,gp=5,sl=DPY/DPX;q.fillStyle=col;q.beginPath();
- for(let j=floor((v.y-250)/GH);/* a group of panes reaches 242 down */j*GH<v.y+v.h;j++)for(let i=floor((v.x-300)/GW)-1;i*GW<v.x+v.w;i++){const x0=i*GW+(j&1?GW/2:0)+60,y0=j*GH+70;
-  for(let a=0;a<4;a++)for(let b=0;b<3;b++){const x=x0+a*(pw+gp),y=y0+b*(ph+gp)+a*(pw+gp)*sl;q.moveTo(x,y);q.lineTo(x+pw,y+pw*sl);q.lineTo(x+pw,y+pw*sl+ph);q.lineTo(x,y+ph);q.closePath()}}q.fill()}
+ DPS.list=L;DPS.n2=(DPS.n2|0)+1;const s=era()+'|'+WXL+'|'+WH+'|'+bandOn()+'|'+DPS.cut.join(';')+ZONES.map(z=>wgIsHall(z)?1:0).join('');let h=5381;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);DPS.gh=h}
+/* daylight on the floor of the halls, and only there: through small windows in the roof (tier 0), long roof lights (1), and a glazed
+   roof (2–3). Slanted panes, cut by the shadows like everything else */
+function dpWin(q,col){const v=DPS.v,t=wgTier(),[GW,GH,na,nb,pw,ph,gp]=[[250,240,2,2,30,34,6],[230,210,4,2,30,30,4],[210,170,4,2,36,30,4],[190,140,4,2,38,30,3]][t],sl=DPY/DPX;
+ for(const z of ZONES){if(z.ne||z.x1<v.x||z.x0>v.x+v.w||z.y1<v.y||z.y0>v.y+v.h||!wgIsHall(z))continue;const w=z.x1-z.x0,h=z.y1-z.y0,nx=max(1,Math.round(w/GW)),ny=max(1,Math.round(h/GH)),W=na*(pw+gp),H=nb*(ph+gp)+W*sl;
+  q.save();q.beginPath();q.rect(z.x0+8,z.y0+8,w-16,h-16);q.clip();q.fillStyle=col;q.beginPath();
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x0=z.x0+(i+.5)*w/nx-W/2+(t<2&&j&1?14:0),y0=z.y0+(j+.5)*h/ny-H/2;for(let a=0;a<na;a++)for(let b=0;b<nb;b++){const x=x0+a*(pw+gp)-b*ph*.28,y=y0+b*(ph+gp)+a*(pw+gp)*sl;q.moveTo(x,y);q.lineTo(x+pw,y+pw*sl);q.lineTo(x+pw-ph*.28,y+pw*sl+ph);q.lineTo(x-ph*.28,y+ph);q.closePath()}}q.fill();q.restore()}}
 /* (23.12, performance) the still layer lives in square tiles of DPT px, a few sharpness levels, kept while they are used. Panning only
    renders the new edge (one tile a frame ahead of the view), and a heap that grows only its own tiles; before, the whole view with a
    margin was rendered again each time. A tile knows the hash of what falls on it. */

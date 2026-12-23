@@ -14,9 +14,9 @@ function flCells(){const o=[];for(const[gy,ye,xe]of[[0,min(WH,WHM),WW],[WHM,WH,O
 /* one cell; a pixel more to the right and below, so neighbours overlap and no seam shows between them */
 function flCell(a){const[k,x,y,w,h,gy]=a;let c=FLC.get(k);if(!c)FLC.set(k,c={cv:document.createElement('canvas'),x,y});c.w=w+1;c.h=h+1;const e=c.cv;if(e.width!==w+1||e.height!==h+1){e.width=w+1;e.height=h+1}const f=e.getContext('2d');c.gen=FLJ.n;if(!f)return c;
  f.setTransform(1,0,0,1,0,0);f.globalAlpha=1;f.globalCompositeOperation='source-over';f.setLineDash([]);f.lineCap='butt';f.lineJoin='miter';FLJ.cell=1;const t0=performance.now();
- f.save();try{if(FUT())bakeOn(f,gy,x,y);else lfBake(f,x-WX0,y,w+1,h+1)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;if(d>FLJ.mx)FLJ.mx=d;return c}
+ f.save();try{lfBake(f,x-WX0,y,w+1,h+1)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;if(d>FLJ.mx)FLJ.mx=d;return c}
 const flD=a=>{const dx=max(0,a[1]-cam.x,cam.x-a[1]-a[3]),dy=max(0,a[2]-cam.y,cam.y-a[2]-a[4]);return dx*dx+dy*dy};
-function*flJob(){const m=lfMat();if(!LFT[m])yield*lfTileG(m);/* the other materials are not needed any more */for(let i=0;i<3;i++)if(i!==m&&LFT[i]){LFT[i].width=LFT[i].height=1;LFT[i]=LFP[i]=null}if(m!==2)NE_PAT=null;
+function*flJob(){const m=lfMat();for(const k of[m,m+1])if(!LFT[k])yield*lfTileG(k);/* the other materials are not needed any more */for(let i=0;i<8;i++)if(i!==m&&i!==m+1&&LFT[i]){LFT[i].width=LFT[i].height=1;LFT[i]=LFP[i]=null}
  flowSync();if(FUT()){FPV++;for(const k in FPC)FPC[k].v=-1}yield*lfMaskG();dfInval();yield;FLJ.n++;FLJ.ready=1;
  const L=flCells(),K=new Set(L.map(a=>a[0]));for(const[k,c]of FLC)if(!K.has(k)){c.cv.width=c.cv.height=1;FLC.delete(k)}
  while(L.length){let b=0,bd=1e18;for(let i=0;i<L.length;i++){const d=flD(L[i]);if(d<bd){bd=d;b=i}}const a=L.splice(b,1)[0],c=FLC.get(a[0]);if(!c||c.gen!==FLJ.n)flCell(a);yield}}
@@ -25,8 +25,7 @@ function flPump(ms){if(!LOOK)return;if(FLJ.want){FLJ.want=0;FLJ.g=flJob()}if(!FL
 LK.bakeFloor=()=>{FLJ.want=1};
 /* the floor in view. A cell that is not there yet (start, a jump to the other end) is painted now */
 function flDraw(x0,y0,x1,y1){while(!FLJ.ready||!LFT[lfMat()]&&FLC.size===0){if(!FLJ.g&&!FLJ.want)FLJ.want=1;flPump(50)}
- for(const a of flCells()){if(a[1]>=x1||a[1]+a[3]<=x0||a[2]>=y1||a[2]+a[4]<=y0)continue;let c=FLC.get(a[0]);if(!c)c=flCell(a);/* the extra pixel only where a neighbour covers it */const w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;ctx.drawImage(c.cv,0,0,w,h,a[1],a[2],w,h)}
- if(WXL>x0){ctx.fillStyle='#14181f';ctx.fillRect(x0,y0,min(x1,WXL)-x0,y1-y0)}}
+ for(const a of flCells()){if(a[1]>=x1||a[1]+a[3]<=x0||a[2]>=y1||a[2]+a[4]<=y0)continue;let c=FLC.get(a[0]);if(!c)c=flCell(a);/* the extra pixel only where a neighbour covers it */const w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;ctx.drawImage(c.cv,0,0,w,h,a[1],a[2],w,h)}}
 function flFree(){for(const c of FLC.values())c.cv.width=c.cv.height=1;FLC.clear();FLJ.g=null;FLJ.want=1;FLJ.ready=0}
 /* the big canvases of the old bake are not used any more */
 fc.width=fc.height=fc2.width=fc2.height=1;for(const t of FT)t.width=t.height=1;FT.length=0;FLREADY=1;
@@ -37,7 +36,7 @@ const cvMB=c=>c&&c.width?c.width*c.height*4/1048576:0;
 function qMem(){const o={screen:cvMB(cv),floor:0,tile:0,shadow:0,dirt:DF.mem/1048576,debris:0,machines:LKC.mb||0,people:0,vehicles:0,mars:0};for(const c of FLC.values())o.floor+=cvMB(c.cv);for(const t of LFT)o.tile+=cvMB(t);for(const t of DPM.values())o.shadow+=cvMB(t.cv);
  for(const t of DBX.tiles.values())o.debris+=cvMB(t.cv);for(const c of PPC.values())o.people+=cvMB(c.e);for(const c of VCC.values())o.vehicles+=cvMB(c);for(const s of MZS.values())o.mars+=cvMB(s.c);o.mars+=cvMB(MR_.bg)+cvMB(MR_.wLo)+cvMB(MR_.wOld)+cvMB(MR_.wOldLo)+(mzCS?cvMB(mzCS.bd):0);o.planet=avpMem();;o.screen+=cvMB(GB.cv)+cvMB(SM.cv);let t=0;for(const k in o)t+=o[k];o.sum=t;return o}
 /* the works is out of sight on Mars: its pictures go (they come back during the flight home) – and the other way round */
-function qLeaveEarth(){flFree();for(let i=0;i<3;i++)if(LFT[i]){LFT[i].width=1;LFT[i]=LFP[i]=null}NE_PAT=null;for(const t of DPM.values())if(t.cv)t.cv.width=1;DPM.clear();dfFlush(true);for(const t of DBX.tiles.values())dbFree(t);lkTrim(0);for(const k in CRV){const V=CRV[k];V.key=null;V.B=V.Tr=null}}
+function qLeaveEarth(){flFree();for(let i=0;i<8;i++)if(LFT[i]){LFT[i].width=1;LFT[i]=LFP[i]=null}NE_PAT=null;for(const t of DPM.values())if(t.cv)t.cv.width=1;DPM.clear();dfFlush(true);for(const t of DBX.tiles.values())dbFree(t);lkTrim(0);for(const k in CRV){const V=CRV[k];V.key=null;V.B=V.Tr=null}}
 function qLeaveMars(){for(const s of MZS.values())s.c.width=1;MZS.clear();mzPx=0;if(mzCS){mzCS.bd.width=1;mzCS=null}}
 {const s0=mrSwap;mrSwap=function(to){s0(to);try{if(to)qLeaveEarth();else qLeaveMars()}catch(e){console.error('mem',e)}}}
 /* a new era: the machines of the last one are not drawn any more */
