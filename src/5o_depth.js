@@ -66,7 +66,7 @@ DPG.push(A=>{if(!B_('strang'))return;const n=nStr();A(dpCyl(TUR.x,TUR.y,31,36));
 /* the control room's walls */
 DPG.push(A=>{if(AUTO())dpWalls(A,CRB.x0,CRB.y0,CRB.x1,CRB.y1,10,16)});
 /* mothballed furnaces on the reserve plots */
-DPG.push(A=>{for(const u of MBK){if(!mbOn(u)||u==='rj')continue;const q=mbGeo(u);if(!q)continue;const M=MBU[u];if(M.kind==='conv')A(dpProf(q.cx,q.cy,[[M.R*.3,M.R*.5],[M.R*.75,M.R*.9],[M.R*1.4,M.R*.9],[M.R*2.1,M.R*.5]]));else if(M.kind==='sm')A(dpBox(q.cx-84,q.cy-68,168,136,46));else A(dpCyl(q.cx,q.cy,78,46))}});
+DPG.push(A=>{for(const u of MBK){if(!mbOn(u)||u==='rj')continue;const q=mbGeo(u);if(!q)continue;const M=MBU[u];if(M.kind==='conv')A(dpProf(q.cx,q.cy,[[M.R*.3,M.R*.5],[M.R*.75,M.R*.9],[M.R*1.4,M.R*.9],[M.R*2.1,M.R*.5]]));else if(M.kind==='sm')A(dpBox(q.cx-84,q.cy-68,168,136,46));else if(M.kind==='eaf'){A(dpBox(q.cx-95,q.cy-60,142,138,40));A(dpBox(q.cx+44,q.cy-36,48,86,26))}else A(dpCyl(q.cx,q.cy,78,46))}});
 /* the plants of eras 6–10 in the west */
 DPG.push(A=>{
  if(B_('h2')&&mbSt('dri')!=='gone'){const q=P4G,h=q.hall,s=q.shaft;A(dpBox(h.x0,h.y0,h.x1-h.x0,h.y1-h.y0,42));for(const t of q.tank.slice(0,nTank()))A(dpCyl(t.x,t.y,t.r,54));A(dpProf(s.x,s.y,[[0,s.R],[36,s.R],[130,s.R*.72]]));A(dpCyl(q.stack.x,q.stack.y,12,130));A(dpCyl(q.bin.x,q.bin.y,q.bin.r,50));{/* as big as the heap is; none when the yard is empty */const f=Math.round(clamp(S.dri.pel/pelCap(),0,1)*14)/14,k=Math.sqrt(f);if(f)A(dpMound(q.pile.x,q.pile.y,24+86*k,14+50*k,8+22*f))}}
