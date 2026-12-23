@@ -13,6 +13,7 @@ Motoren er flettet fra Molten `33e4cc3..ff385df`. Ni agenter tegnet hver sin del
 - **Rettet:** gulvruter som viste samme hjørne, svart område rundt verket når kameraet står stille, stum lyd ved tapping, gulvsmuss i full styrke i lyse haller, sjefer som gikk gjennom flaskemaskinen, skiltet MOTHBALLED over spilleren, to navneskilt som ble skjult.
 - **Tegnearbeid:** skjermflater malt per bilde på nært hold 9,96 → 4,83 (1885), 7,11 → 4,59 (1955) og 4,10 → 2,09 (2035), målt mot `774cb3a`.
 - **Tester:** flowtest6 792 tilstander uten feil, padlabel alle 15 epoker, endgame, helpertest6, harness6 60 og resten av hurtigtestene består. Nye fra Molten: batterytest, groundtest, cleantest, payfps, soundtest, marstest, marswalk, marsbugs, voyagetest, planetwalk. zoomtest6 er fortsatt utdatert.
+- **Lange simuleringer:** harness6 480 og 720 består. harness6 1080 stryker på tempokravet (når 2035, ikke 2050), uten feil i spillet. Molten 7.18.0 og `774cb3a` stryker likt; kravet er fra før LATEK gjorde sene bygg dyrere.
 - **Ikke prøvd:** ekte telefon. Ingen har spilt reisen helt fram til det nye hjemmet; prøvespilleren kom til planet 3.
 - **Til den felles chatten:** ikonet, `.github/play/notes.json` og butikktekstene er fortsatt stålspillets.
 
