@@ -57,7 +57,7 @@ DPG.push(A=>{const x=F.x,y=F.y,t=ET();if(era()<=6&&era()>=3)return;/* the glass 
  if(lv('kull')){A(dpCyl(700,96,30,62));A(dpCyl(748,150,13,30))}});
 /* ladle furnace, ingot casting, mould store */
 DPG.push(A=>{const f=FUT(),p=POS.pit,k=POS.koklag;
- if(B_('lf')){const c=POS.lf;A(dpCyl(c.x,c.y,44,50));for(let i=0,n=2+min(4,floor(lv('lfq')/3));i<n;i++)A(dpBox(c.x-70+i*24,POS.bins.y-26,20,20,34));for(let i=0;i<2;i++)A(dpCyl(c.x+58+i*26,c.y-52,11,18))}
+ if(era()>=3)return;/* 5zc_modern */if(B_('lf')){const c=POS.lf;A(dpCyl(c.x,c.y,44,50));for(let i=0,n=2+min(4,floor(lv('lfq')/3));i<n;i++)A(dpBox(c.x-70+i*24,POS.bins.y-26,20,20,34));for(let i=0;i<2;i++)A(dpCyl(c.x+58+i*26,c.y-52,11,18))}
  A(dpBox(p.x-120,p.y-84,240,168,f?16:14));A(dpBox(k.x-60,k.y-30,120,64,18))});
 /* caster */
 DPG.push(A=>{if(!B_('strang'))return;const n=nStr();A(dpCyl(TUR.x,TUR.y,31,36));A(dpBox(TD.x0,TD.y0,TD.x1-TD.x0,TD.y1-TD.y0,44));A(dpBox(TD.x0+4,TD.y0-32,TD.x1-TD.x0-8,18,30));
