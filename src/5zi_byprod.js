@@ -61,15 +61,15 @@ drawByp=function(){if(!AUTO()||!inView(2720,1360,440))return;const B=BYPG,y0=B.y
  l=lv('co2');b(l,B.co2,()=>(era()>=8?byCapture:byFilter)(P,B.co2,y0,y1,l,arc>0||F.rate>0||era()===7&&ESF.rate>0))};
 /* before 1991 the plan of the works is a painted scale model on a round table with paper notes; the screen model comes later */
 {const D0=drawTwin;drawTwin=function(...a){if(FUT()||era()>=7)return D0(...a);if(!AUTO()||!lv('twin')||!inView(TWINP.x,TWINP.y,90))return;const l=lv('twin');
- ldS('twin'+l,[36,42,40,34],TWINP.x,TWINP.y,(q,P)=>{lkCyl(q,0,18,7,18,'#6b4a2c');for(const s of[-18,18])lkCyl(q,s,12,2.6,16,'#5a3d24');lkCone(q,0,2,28,29,7,'#8a6238',{k:.68,top:'#b08452'});q.fillStyle=ldG(q,-24,-20,24,16,['#7c9c80','#587662','#3f5a4a']);q.beginPath();q.ellipse(0,-2.4,25,16.6,0,0,TAU);q.fill();q.strokeStyle='rgba(224,163,58,.8)';q.lineWidth=1.2;q.beginPath();q.moveTo(-4,-2);q.lineTo(5,-2);q.lineTo(5,4);q.lineTo(16,4);q.stroke();
-  const b=(x,y,w,d,H,c)=>{q.fillStyle='rgba(0,0,0,.28)';q.fillRect(x+3,y+2,w,d);lkBox(q,x,y,w,d,H/OK,'#d9ceb4',{r:.6,top:c})};b(-17,-9,13,6,5,'#b85f42');b(0,-11,16,5,4,'#8fa49e');lkCyl(q,-7,-9,1.5,22,'#b8623a');if(l>1)b(-13,3,19,4,4,'#9ab4bc');if(l>2)b(10,-1,8,5,5,'#c9a05a');
+ ldS('twin'+l,[36,42,40,34],TWINP.x,TWINP.y,(q,P)=>{lkCyl(q,0,20,7,28,'#6b4a2c');for(const s of[-18,18])lkCyl(q,s,12,2.6,22,'#5a3d24');q.translate(0,-10);lkCone(q,0,2,28,29,7,'#8a6238',{k:.68,top:'#b08452'});q.fillStyle=ldG(q,-24,-20,24,16,['#7c9c80','#587662','#3f5a4a']);q.beginPath();q.ellipse(0,-2.4,25,16.6,0,0,TAU);q.fill();q.strokeStyle='rgba(224,163,58,.8)';q.lineWidth=1.2;q.beginPath();q.moveTo(-4,-2);q.lineTo(5,-2);q.lineTo(5,4);q.lineTo(16,4);q.stroke();
+  const b=(x,y,w,d,H,c)=>{q.fillStyle='rgba(0,0,0,.28)';q.fillRect(x+3,y+2,w,d);lkBox(q,x,y,w,d,H/OK,'#d9ceb4',{r:.6,top:c})};b(-17,-9,13,6,5,'#b85f42');b(0,-11,16,5,4,'#8fa49e');lkCyl(q,-7,-9,1.9,22,'#b8623a');if(l>1)b(-13,3,19,4,4,'#9ab4bc');if(l>2)b(10,-1,8,5,5,'#c9a05a');
   q.save();q.translate(-20,7);q.rotate(-.3);q.fillStyle='rgba(0,0,0,.25)';q.fillRect(-3,-2,8,6);q.fillStyle='#f6efdc';q.fillRect(-4,-3,8,6);q.fillStyle='rgba(70,60,50,.5)';for(let i=0;i<3;i++)q.fillRect(-3,-2+i*1.7,5.5,.6);q.restore()})}}
 /* shadows of the by-products yard (5o_depth) */
 DPG.push(A=>{if(!AUTO())return;const B=BYPG,y0=B.y0,y1=B.y1,ym=(y0+y1)/2,S1=X=>A(dpBox(X.x0,y0,X.x1-X.x0,y1-y0,5));
  if(lv('slagmill')){const X=B.slag;S1(X);A(dpBox(X.x0+82,ym+4,44,22,100));A(dpBar(X.x0+140,ym+8,52,X.x0+202,ym+8,52,14));A(dpBox(X.x0+134,ym+28,72,16,20));A(dpBox(X.x1-39,ym-10,36,32,18));A(dpMound(X.x0+34,ym+20,32,14,40))}
  if(lv('dheat')){const X=B.heat;S1(X);A(dpBox(X.x0+38,ym+16,92,22,118));A(dpBar(X.x0,ym+4,40,X.x0+38,ym+4,40,8));A(dpBox(X.x1-37,y1-8,26,10,30))}
  if(lv('co2')){const X=B.co2;S1(X);if(era()>=8){A(dpCyl(X.x0+30,y1-14,19,104));A(dpCyl(X.x0+82,y1-14,14,84));A(dpBox(X.x0+110,ym-6,50,24,45));for(let k=0;k<lv('co2');k++)A(dpBar(X.x0+186,ym-19+k*30,14,X.x0+234,ym-19+k*30,14,9))}else{A(dpBox(X.x0+44,ym+20,112,20,110));A(dpProf(X.x1-22,y1-14,[[0,13],[104,10]]))}}
- if(lv('twin')&&era()<7)A(dpCyl(TWINP.x,TWINP.y+12,26,26))});
+ if(lv('twin')&&era()<7)A(dpCyl(TWINP.x,TWINP.y+8,25,16))});
 /* ===== words ===== */
 Object.assign(EN,{'Slagg til sement':'Cullet crusher','Fjernvarme':'Waste-heat boiler','Slaggpris ×{0}':'Spill price ×{0}'});
 {const s=(gr,k,v)=>{if(IX[gr]&&IX[gr][k])IX[gr][k][1]=v};
