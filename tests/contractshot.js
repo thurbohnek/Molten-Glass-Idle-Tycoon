@@ -14,7 +14,7 @@ const ERAS=(process.env.CTERAS||'1,4,8,11,14').split(',').map(Number);
 for(const [w,h,era] of ERAS.flatMap(e=>[[390,844,e],[874,402,e]])){
  const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto('file://'+PG);await p.waitForTimeout(400);
- await p.evaluate(e=>{const W=window.__smelt;W.S.introSeen=1;W.endIntro();W.S.heats=99;W.S.money=1e14;W.S.st.slagT=999;W.toEra(e);
+ await p.evaluate(e=>{const W=window.__smelt;W.S.introSeen=1;W.S.rtSeen=new Proxy({},{get:()=>1});/* the route card (19.12) would cover the offer */W.endIntro();W.S.heats=99;W.S.money=1e14;W.S.st.slagT=999;W.toEra(e);
   for(let k=0;k<2;k++)for(const u of W.UP)if(W.upOpen(u))W.setLv(u.id,Math.min(u.max,e>=3?u.max:4));for(const st in W.HIRE)if(!W.HIRE[st].req||W.HIRE[st].req())W.hire(st,W.HIRE[st].costs.length);
   W.pause(true);for(let i=0;i<30*150;i++){if(i%300===0)W.ct.input();W.update(1/30)}W.S.money=Math.max(W.S.money,1);W.closeModal()/* the route card */;W.pause(false)},era);
  const tag=`${w}x${h}_era${era}`;

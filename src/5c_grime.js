@@ -75,7 +75,9 @@ function grimeBlit(cv2,s,alpha){if(GR.off||(GR.offTop&&cv2===GR.tp))return;const
 /* DIRT v2 (branch dirt): the blurred grain overlay is gone. The grid above stays as the invisible AMOUNT model (how much dust/wear
    is where, by kind); the look is drawn by 5j (floor decals & tracks), 5k (dirt on machines via SK.box) and 5l (process debris).
    Shared API for them: dirtAt(x,y), zoneDirtK(id), dirtSeed(), drand(key), CLEANCB. */
-function drawGrimeFloor(){grimeInit();dirtFloorDraw();debrisDraw();/* 5l */drawPuddles();drawWet()}
+function drawGrimeFloor(){grimeInit();dirtFloorDraw();debrisDraw();/* 5l */if(!GB.L){drawPuddles();drawWet();return}
+ /* 5_draw: they lie between the floor and the shadows */const H=[],W=[];if(!FUT())for(const q of PUD)if(q.p>=.02&&inView(q.x,q.y,q.r))H.push([q.x-q.r-3,q.y-q.r,q.x+q.r+3,q.y+q.r]);if(H.length)gbLate(H,drawPuddles);
+ if(WET.length){for(const w of WET)if(inView(w.x,w.y,40))W.push([w.x-42,w.y-42,w.x+42,w.y+42]);if(W.length)gbLate(W,drawWet);else drawWet()}}
 function drawGrimeTop(){dirtTopDraw()}
 function dirtAt(x,y){const c=gcell(x,y);if(c<0)return null;const d0=DU[0][c],d1=DU[1][c],d2=DU[2][c],d3=DU[3][c];return{d:[d0,d1,d2,d3],dt:min(1,d0+d1+d2+d3),w:WEAR[c],p:POL[c]}}
 function zoneDirtK(id){grimeInit();const L=GZ.find(L=>L.z.id===id);return L?zoneGrime(L):0}
@@ -98,7 +100,7 @@ const SWEEP={on:false,q:[],z:null,path:null,i:0,s:0,x:0,y:0,a:0,fade:0,v:0};
 const WET=[];
 const zoneGrime=L=>{let s=0;const n=L.idx.length;if(!n)return 0;for(const c of L.idx)s+=min(1,DU[0][c]+DU[1][c]+DU[2][c]+DU[3][c])+.4*WEAR[c];return s/n};
 function dirtiest(n){grimeInit();const seen=new Set();return GZ.filter(L=>zoneBuilt(L.z)&&!L.z.mbp).filter(L=>{if(seen.has(L.z.id))return false;seen.add(L.z.id);return true})
- .map(L=>({L,g:zoneGrime(L)})).filter(o=>o.g>.08).sort((a,b)=>b.g-a.g).slice(0,n).map(o=>o.L.z)}
+ .map(L=>({L,g:max(zoneGrime(L),dbZone(L.z))})).filter(o=>o.g>.08).sort((a,b)=>b.g-a.g).slice(0,n).map(o=>o.L.z)}
 function sweepPath(z){const pts=[],m=40,step=86;let k=0;for(let y=z.y0+m;y<=z.y1-m+1;y+=step,k++){const a=k%2?z.x1-m:z.x0+m,b=k%2?z.x0+m:z.x1-m;pts.push([a,y],[b,y])}return pts}
 function startSweep(zs,paid){if(!zs.length)return false;SWEEP.q.push(...zs.filter(z=>!SWEEP.q.includes(z)&&SWEEP.z!==z));if(!SWEEP.on)nextSweep();
  S.tidyT=max(S.tidyT||0,600);if(paid){S.clean=(S.clean|0)+1;toast(zs.length>3?t_('Vaskelaget vasker {0} haller',zs.length):t_('Vaskelaget rydder: {0}',zs.map(z=>t_(z.n).toLowerCase()).join(', ')));toast(t_('Ryddig verk: +3 % inntekt i 10 min'))}return true}
@@ -141,7 +143,7 @@ const DRONE=[];
 function droneTick(dt){const n=era()>=7?3:0;while(DRONE.length<n)DRONE.push({x:1200+DRONE.length*500,y:600,tx:0,ty:0,w:0});DRONE.length=n;
  for(const d of DRONE){if(d.w>0){d.w-=dt;continue}const dx=d.tx-d.x,dy=d.ty-d.y,l=hyp(dx,dy);if(l<6||!d.tx){const zs=ZONES.filter(z=>zoneBuilt(z)&&!z.mbp);const z=zs[floor(Math.random()*zs.length)];if(z){d.tx=lerp(z.x0+40,z.x1-40,Math.random());d.ty=lerp(z.y0+40,z.y1-40,Math.random())}d.w=1+Math.random()*3;continue}
   const st=min(l,110*dt);d.x+=dx/l*st;d.y+=dy/l*st}}
-function drawDrones(){if(FUT()&&futDrones())return;for(const d of DRONE){if(!inView(d.x,d.y,60))continue;const h=34,x=d.x,y=d.y-h;ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(d.x,d.y+4,14,6,0,0,TAU);ctx.fill();
+function drawDrones(){if(LOOK&&LK.drawDrones&&!LKX.drawDrones)return LK.drawDrones();if(FUT()&&futDrones())return;for(const d of DRONE){if(!inView(d.x,d.y,60))continue;const h=34,x=d.x,y=d.y-h;ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(d.x,d.y+4,14,6,0,0,TAU);ctx.fill();
  ctx.strokeStyle='#2a2f36';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-12,y-12);ctx.lineTo(x+12,y+12);ctx.moveTo(x+12,y-12);ctx.lineTo(x-12,y+12);ctx.stroke();
  for(const[a,b]of[[-12,-12],[12,-12],[-12,12],[12,12]]){ctx.fillStyle='rgba(200,210,220,.35)';circ(x+a,y+b,7);ctx.fill()}ctx.fillStyle='#e8ecf0';circ(x,y,6);ctx.fill();
  ctx.fillStyle=(T*2+d.x)%1<.5?'#ff4d3a':'#3ad17a';circ(x,y+6,2);ctx.fill()}}

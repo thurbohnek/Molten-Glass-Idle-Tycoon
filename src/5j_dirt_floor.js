@@ -13,7 +13,7 @@
      5 after the sweeper – a damp darker sheen for a few minutes, then faint swirl marks from the rotating brushes
    Cost: chunks are baked once and drawn as images (device-pixel aligned, no seams); a chunk is re-baked only when the quantised
    amounts under it change (signature), a few per frame at most. Level of detail by zoom, LRU cache under ~10.5 MB (+ ~1 MB atlases). */
-const DF={CW:240,CC:10,M:4,cache:new Map(),pool:[],mem:0,MEMCAP:10.5e6,gen:1,seed:0,atl:null,rr:0,frame:0,wmT:0,
+const DF={CW:240,CC:10,M:4,cache:new Map(),pool:[],mem:0,MEMCAP:10.5e6,gen:1,seed:0,atl:null,rr:0,frame:0,wmT:0,ids:0,
  st:{t:0,bake:0,bakes:0,frames:0,maxf:0,stale:0},zs:null,spots:null,mask:null,mok:null,
  urg:new Set(),wmax:new Float32Array(GN),damp:new Float32Array(GN).fill(-1e9)};
 DF.CNX=Math.ceil(GNX/DF.CC);DF.CNY=Math.ceil(GNY/DF.CC);
@@ -220,11 +220,11 @@ function dfGet(ci,cj,lod){const key=(lod*4|0)*100000+cj*1000+ci;return[key,DF.ca
 function dfAlloc(w){for(let i=0;i<DF.pool.length;i++)if(DF.pool[i].width===w)return DF.pool.splice(i,1)[0];DF.mem+=w*w*4;return dfCv(w,w)}
 function dfFree(cv){if(DF.pool.length<6)DF.pool.push(cv);else{DF.mem-=cv.width*cv.height*4;cv.width=cv.height=1}}
 /* the next coarse chunk to pre-bake: nearest the view first, over the whole works; null when all are there */
-function dfPre(cx,cy){if(DF.preAll&&DF.preGen===DF.gen)return null;let best=null,bd=1e18;
+function dfPre(cx,cy){if(DF.preAll&&DF.preGen===DF.gen)return null;/* (23.12) full: what would be baked now would only push out what was baked just before – that went round for ever, eight chunks a frame */if(DF.mem+(DF.CW*DF.CW>>2)>DF.MEMCAP*.98)return null;let best=null,bd=1e18;
  for(let cj=0;cj<DF.CNY;cj++)for(let ci=0;ci<DF.CNX;ci++){if(DF.cache.has(dfGet(ci,cj,.25)[0]))continue;const d=hyp(GX0+(ci+.5)*DF.CW-cx,(cj+.5)*DF.CW-cy);if(d<bd){bd=d;best=[ci,cj]}}
  if(!best){DF.preAll=1;DF.preGen=DF.gen;return null}DF.preAll=0;return{key:dfGet(best[0],best[1],.25)[0],ci:best[0],cj:best[1],lod:.25}}
 function dfEvict(){if(DF.mem<=DF.MEMCAP)return;/* the coarse layer (lod .25) goes last */const L=[...DF.cache.entries()].filter(([k,e])=>e.used<DF.frame).sort((a,b)=>(a[1].lod===.25)-(b[1].lod===.25)||a[1].used-b[1].used);
- for(const[k,e]of L){if(DF.mem<=DF.MEMCAP*.85)break;DF.cache.delete(k);if(e.lod===.25)DF.preAll=0;DF.mem-=e.cv.width*e.cv.height*4;e.cv.width=e.cv.height=1}
+ let ev=0;for(const[k,e]of L){if(DF.mem<=DF.MEMCAP*.85||++ev>8)break;/* a few a frame: giving back fifty canvases at once took 10 ms */DF.cache.delete(k);if(e.lod===.25)DF.preAll=0;DF.mem-=e.cv.width*e.cv.height*4;e.cv.width=e.cv.height=1}
  while(DF.mem>DF.MEMCAP*.85&&DF.pool.length){const c=DF.pool.pop();DF.mem-=c.width*c.height*4;c.width=c.height=1}}
 function dfFlush(all){DF.gen=(DF.gen+1)|0;DF.zs=null;DF.mok.fill(0);if(all){const kill=c=>{DF.mem-=c.width*c.height*4;c.width=c.height=1};for(const e of DF.cache.values())kill(e.cv);DF.cache.clear();for(const c of DF.pool)kill(c);DF.pool.length=0;if(DF.job){kill(DF.job.cv);DF.job=null}}}
 function dfInval(){dfFlush(false)}
@@ -247,18 +247,18 @@ function dfDraw(){const sd=dirtSeed();if(sd!==DF.seed){DF.seed=sd;DF.atl=null;df
 /* (18.12, Ørjan: the dust came in too slowly when swiping) more time while anything on screen is still bare; when nothing on screen
     is missing, the spare time pre-bakes coarse (lod .25) chunks over the whole works, nearest first, and those are kept –
     so a swipe shows dust at once and only sharpens. A coarse chunk is 60×60 px (14 KB): the whole works is about 4 MB. */
- const tb=performance.now(),bud=bare>nv*.3?6:bare>0?3:miss.length?1.5:1;miss.sort((a,b)=>a[0]-b[0]);stale.sort((a,b)=>a[0]-b[0]);let mi=0,si=0;
+ const tb=performance.now(),bud=(bare>nv*.3?6:bare>0?3:miss.length?1.5:1)*QL.bk;miss.sort((a,b)=>a[0]-b[0]);stale.sort((a,b)=>a[0]-b[0]);let mi=0,si=0;
  while(performance.now()-tb<bud){if(!DF.job){let o=null;while(mi<miss.length&&DF.cache.has(miss[mi][1]))mi++;if(mi<miss.length){const m=miss[mi++];o={key:m[1],ci:m[2],cj:m[3],lod:m[4]}}else if(si<stale.length){const m=stale[si++];o={key:m[1],ci:m[2].ci,cj:m[2].cj,lod:m[2].lod}}else o=dfPre(cx,cy);if(!o)break;
    o.sig=dfSig(o.ci,o.cj);o.cv=dfAlloc(Math.ceil(CW*o.lod));o.gen=dfBakeG(o.cv,o.lod,o.ci,o.cj);DF.job=o}
   const J=DF.job;let done=true;const ts=performance.now();try{done=J.gen.next().done}catch(err){if(!DF.err){DF.err=1;console.error(err)}}
   {const d=performance.now()-ts;if(d>(DF.st.slMax||0))DF.st.slMax=d}
-  if(done){DF.job=null;const e=DF.cache.get(J.key);if(e){dfFree(e.cv);e.cv=J.cv;e.sig=J.sig;e.t=T;e.used=DF.frame;DF.st.stale++}else{DF.cache.set(J.key,{cv:J.cv,ci:J.ci,cj:J.cj,lod:J.lod,sig:J.sig,used:DF.frame,t:T});DF.st.bakes++}DF.urg.delete(J.cj*DF.CNX+J.ci)}}
+  if(done){DF.job=null;const e=DF.cache.get(J.key);if(e){dfFree(e.cv);e.cv=J.cv;e.id=++DF.ids;e.sig=J.sig;e.t=T;e.used=DF.frame;DF.st.stale++}else{DF.cache.set(J.key,{cv:J.cv,id:++DF.ids,ci:J.ci,cj:J.cj,lod:J.lod,sig:J.sig,used:DF.frame,t:T});DF.st.bakes++}DF.urg.delete(J.cj*DF.CNX+J.ci)}}
  DF.st.bake+=performance.now()-tb;dfEvict();
  const vis=[];for(let cj=cj0;cj<=cj1;cj++)for(let ci=ci0;ci<=ci1;ci++){let e=dfGet(ci,cj,lod)[1];if(!e)for(const l of[1,.5,1.5,.25]){if(l===lod)continue;e=dfGet(ci,cj,l)[1];if(e)break}if(e){e.used=DF.frame;vis.push(e)}}
  /* draw at whole device pixels: neighbouring chunks share their edges exactly (no seams) */
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=typeof wgDirtA==='function'?wgDirtA():1/* glass hook (g) */;ctx.imageSmoothingEnabled=true;
  for(const e of vis){const wx=GX0+e.ci*CW,wy=e.cj*CW,X0=Math.round(tr.a*wx+tr.e),Y0=Math.round(tr.d*wy+tr.f),X1=Math.round(tr.a*(wx+CW)+tr.e),Y1=Math.round(tr.d*(wy+CW)+tr.f);
-  if(X1>X0&&Y1>Y0)ctx.drawImage(e.cv,X0,Y0,X1-X0,Y1-Y0)}
+  if(X1>X0&&Y1>Y0){if(GB.L)gbPut(e.cv,e.id,1,1,0,0,e.cv.width,e.cv.height,X0,Y0,X1-X0,Y1-Y0);else ctx.drawImage(e.cv,X0,Y0,X1-X0,Y1-Y0)}}
  ctx.restore()}
 /* the sweeper washes the floor: the dust under it is gone (5c), the spot is damp for a while and shows brush swirls */
 CLEANCB.push((x,y,R)=>{for(let yy=y-R;yy<=y+R;yy+=GC)for(let xx=x-R;xx<=x+R;xx+=GC){if(hyp(xx-x,yy-y)>R)continue;const c=gcell(xx,yy);if(c>=0)DF.damp[c]=T}

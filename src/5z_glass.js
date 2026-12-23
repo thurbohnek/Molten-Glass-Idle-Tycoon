@@ -238,7 +238,7 @@ function potPt(cx,cy,R,tl){const P=POTZ(R),top=[cx,cy-(P.wall+P.dome*.9)*OK],k=c
    Sand, soda ash and limestone are weighed and mixed cold into "batch". The blast furnace's place holds a low brick mixing room;
    men wheel the batch on planks to the furnace. Nothing glows here. (GLASS-EPOKE1.md) */
 let tbAs0=0;/* glass hook (b): 5zb sets this while it borrows the hand-era drawings (mixing room, lehr, trays, carriers) for eras 1–2 */
-const GB=()=>!FUT()&&(era()===0||tbAs0>0)&&!rjEra();
+const gBar=()=>!FUT()&&(era()===0||tbAs0>0)&&!rjEra();
 const BATCH='#e4ddca',BATCH2='#c9c1aa';
 /* falling batch: a short curtain of pale powder from (x0,y0) to (x1,y1) */
 function batchFall(x0,y0,x1,y1,w){if(!inView((x0+x1)/2,(y0+y1)/2,120))return;w=w==null?1:w;
@@ -272,11 +272,11 @@ const BHtop=()=>[RJX-46,RJY+BH.d/2-BH.h*OK-30],BHdoor=()=>[RJX+BH.w/2-26,RJY+BH.
   SK.parts(3,.9,3+x,t,(ff,a)=>{g.fillStyle=`rgba(150,120,80,${.5*(1-ff)})`;SK.circ(g,x+30+ff*10,y-2+(a-.5)*6,2+ff*2);g.fill()})}/* muddy water out the end */
  for(const xx of[-29,-10,9,26]){g.fillStyle='#2e2219';g.fillRect(x+xx,y-20,3,30)}/* cross battens */
  g.fillStyle='#5a4a3a';g.fillRect(x-36,y-14,8,4);g.fillStyle='#8a8f94';SK.circ(g,x-34,y-12,3);g.fill()/* inlet pipe */}}
-{const DC0=drawCowpers;drawCowpers=function(){if(!GB())return DC0();const lvC=lv('cowper'),n=lvC?min(4,1+floor(lvC/5)):0,on=rjRun()>0;
+{const DC0=drawCowpers;drawCowpers=function(){if(!gBar())return DC0();const lvC=lv('cowper'),n=lvC?min(4,1+floor(lvC/5)):0,on=rjRun()>0;
  if(!n){for(let i=0;i<22;i++){g.fillStyle=i%2?'#a89268':'#8f7a52';SK.circ(g,-300+hsh(i)*60-30,214+hsh(i*3)*24,3+hsh(i*5)*3);g.fill()}if(!rjClosed())labFix('kaldbl',t_('KALDBLÅST'),-268,254,10,C.uidim)}
  for(let i=0;i<4;i++){const x=-470+i*70;if(i<n)SK2.cowper(g,x,240,T,0,on)}}}
 /* the ironworks plot as a whole in era 0: no dust catcher, no gas mains, no glowing runners, no pig-casting machine */
-{const RJ0=drawRJ;drawRJ=function(){if(!GB())return RJ0();if(rjGone()||!inView(-368,570,560))return;const cl=rjClosed(),run=rjRun();
+{const RJ0=drawRJ;drawRJ=function(){if(!gBar())return RJ0();if(rjGone()||!inView(-368,570,560))return;const cl=rjClosed(),run=rjRun();
  drawOreTrain();drawCoke();drawCowpers();
  /* the weigh beam: every barrow of sand is weighed, then wheeled in at the west door of the mixing room (PSM 1889) */
  weighBeam(g,POS.skip.x,POS.skip.y-66,S.rj.ore/max(1,skipCap()));
@@ -317,7 +317,7 @@ drawCoke=function(){const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,u=rjSupCap
  if(load>0){const f=clamp(load,0,1);g.fillStyle=BATCH2;SK.rr(g,-iw/2+2,-ih/2+2,iw-4,ih-4,3);g.fill();g.fillStyle=BATCH;g.beginPath();g.ellipse(0,0,iw*.42*(.5+.5*f),ih*.36*(.5+.5*f),0,0,TAU);g.fill();
   g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(-iw*.1,-ih*.08,iw*.2*f,ih*.1,0,0,TAU);g.fill()}
  g.restore()}}
-{const TO0=drawTorps;drawTorps=function(){if(!GB())return TO0();G.torpPour=null;if(rjClosed()||!inView(220,700,700))return;
+{const TO0=drawTorps;drawTorps=function(){if(!gBar())return TO0();G.torpPour=null;if(rjClosed()||!inView(220,700,700))return;
  for(const t of TORPS){const onA=t.st==='go'||t.st==='pour'||(t.st==='fill'&&fillQ()[0]===t&&Math.abs(t.x-POS.torpX0)<3),y=onA?POS.torpA:POS.torpB;if(!inView(t.x,y,90))continue;
   const k=t.load/max(1,torpCap()),pour=t.st==='pour'&&t.pouring;SK2.torpedo(g,t.x,y,130,k,T,{tilt:pour?.9:0});
   if(pour)G.torpPour=[t.x+20,y-12*OK-6];
@@ -325,17 +325,17 @@ drawCoke=function(){const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,u=rjSupCap
  const tc=castTorp();if(tc&&RJ.tapping&&!RJ.overflow)batchFall(-112,668,tc.x,POS.torpA-12*OK-6,1)}}
 /* the batch box at the furnace: the carts tip into it; it is pushed to the working hole and the batch is shovelled in */
 {const HS0=drawHMStation,HP0=drawHMPour,CC0=drawConvCharge;
- drawHMStation=function(){if(!GB())return HS0();if(!usesHM()||!inView(POS.hmL.x,POS.hmL.y,200))return;const p=hmLadlePos(),hp=POS.hmL,f=clamp(S.hm/hmCap(),0,1);
+ drawHMStation=function(){if(!gBar())return HS0();if(!usesHM()||!inView(POS.hmL.x,POS.hmL.y,200))return;const p=hmLadlePos(),hp=POS.hmL,f=clamp(S.hm/hmCap(),0,1);
   g.fillStyle='#2a2d31';g.fillRect(hp.x-34,hp.y-3,68,6);/* the floor plates it runs on */
   SK.shadow(g,p.x+3,p.y+5,28,18,.3);g.fillStyle='#2c2f35';SK.rr(g,p.x-26,p.y-18,52,36,4);g.fill();g.fillStyle='#4a5058';SK.rr(g,p.x-23,p.y-15,46,30,3);g.fill();
   g.fillStyle='#24272c';SK.rr(g,p.x-19,p.y-11,38,22,2);g.fill();if(S.hm>.05){g.fillStyle=BATCH2;SK.rr(g,p.x-18,p.y-10,36,20,2);g.fill();g.fillStyle=BATCH;g.beginPath();g.ellipse(p.x,p.y,16*(.5+.5*f),8*(.5+.5*f),0,0,TAU);g.fill()}
   for(const s of[-1,1]){g.fillStyle='#3a3d43';g.fillRect(p.x+s*28-2,p.y-10,4,20)}/* push handles */
   const t=t_('RÅJERN')+' '+tf(S.hm)+'/'+Math.round(hmCap())+' t';ctx.font=`800 10px ${FONT}`;const w=ctx.measureText(t).width+10;
   LBL.push({k:'hm',x:hp.x-w/2,y:hp.y+30,w,h:15,pr:1,ax:hp.x,f:(lx,ly)=>txt(t,lx+w/2,ly+7,10,F.waitHM>1.5?C.danger:C.ui,800,'center',3)})};
- drawHMPour=function(){if(!GB())return HP0();if(!usesHM())return;if(G.torpPour&&inView(POS.hmL.x,POS.hmL.y,220)){const p=hmLadlePos();batchFall(G.torpPour[0],G.torpPour[1],p.x,p.y-4,1)}
+ drawHMPour=function(){if(!gBar())return HP0();if(!usesHM())return;if(G.torpPour&&inView(POS.hmL.x,POS.hmL.y,220)){const p=hmLadlePos();batchFall(G.torpPour[0],G.torpPour[1],p.x,p.y-4,1)}
   const p=hmLadlePos();if(!p.pour||!p.to)return;batchFall(p.x+18,p.y-6,p.to[0],p.to[1],.8)};
  /* the cullet goes in the same way: a box pushed to the hole, no crane */
- drawConvCharge=function(){if(!GB())return CC0();const c=F.ch;if(!c||ET()!=='conv')return;const k=c.t/c.dur,[mx,my]=convMouth();
+ drawConvCharge=function(){if(!gBar())return CC0();const c=F.ch;if(!c||ET()!=='conv')return;const k=c.t/c.dur,[mx,my]=convMouth();
   if(c.s>0&&k>.1&&k<.5){const kk=(k-.1)/.4,mv=ease(min(1,kk*2)),bx=lerp(POS.drop.x+84,mx-36,mv),by=lerp(POS.drop.y,my+10,mv);
    const an=Math.atan2(my+10-POS.drop.y,mx-36-POS.drop.x-84);barrowMan('wcull',bx-14,by,an,null,mv>=1);cullBarrow(bx-14+Math.cos(an)*14,by+Math.sin(an)*14,an,kk<.7?1:0);
    if(kk>.55)SK.parts(10,2.5,5,T,(ff,a)=>SK.chunk(g,lerp(bx+20,mx,ff)+(a-.5)*10,lerp(by,my,ff),3,a,SK.SCRAPC[floor(a*4.99)%5]))}}}
@@ -631,7 +631,7 @@ Object.assign(EN,{'SKIP':'SCALE','skipet':'the scale','Større skip':'Bigger sca
 }}
 
 /* ===== the batch road (era 0): men with barrows on planks from the mixing room to the furnace, no carts on rails ===== */
-{const TO1=drawTorps;drawTorps=function(){if(!GB())return TO1();G.torpPour=null;if(rjClosed()||!inView(220,700,700))return;
+{const TO1=drawTorps;drawTorps=function(){if(!gBar())return TO1();G.torpPour=null;if(rjClosed()||!inView(220,700,700))return;
  for(const t of TORPS){const onA=t.st==='go'||t.st==='pour'||(t.st==='fill'&&fillQ()[0]===t&&Math.abs(t.x-POS.torpX0)<3),y=onA?POS.torpA:POS.torpB;if(!inView(t.x,y,70))continue;
   const p=BARP['t'+t.i]||(BARP['t'+t.i]={x:t.x,on:0});p.on=Math.abs(t.x-p.x)>.02?8:Math.max(0,p.on-1);p.x=t.x;const mv=p.on>0,left=t.st==='back',k=t.load/max(1,torpCap()),n=2;
   /* two men and two barrows to a load, one behind the other */

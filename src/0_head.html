@@ -50,12 +50,12 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 #toast.big{border-color:var(--good);font-size:20px}
 #stage.intro .hud,#stage.intro #goal,#stage.intro #stat,#stage.intro #ord{opacity:0}
 /* construction-site order card: bottom-left above the status chip, never takes input */
-#ord{position:absolute;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 54px);width:min(186px,46%);box-sizing:border-box;background:var(--panel2);border:1.5px solid rgba(255,159,69,.75);border-radius:14px;padding:7px 10px 8px;font-size:11px;font-weight:700;line-height:1.25;pointer-events:none;display:none;z-index:3;font-variant-numeric:tabular-nums}
-#ord.on{display:block}#ord .oh{display:flex;justify-content:space-between;gap:6px;color:#ffb36b;font-weight:800;font-size:11.5px;margin-bottom:3px}
+#ord{position:absolute;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 54px);width:min(186px,46%);box-sizing:border-box;background:var(--panel2);border:1.5px solid rgba(255,159,69,.75);border-radius:14px;padding:7px 10px 8px;font-size:11px;font-weight:700;line-height:1.25;cursor:pointer;display:none;z-index:3;font-variant-numeric:tabular-nums}
+#ord.on{display:block}#ord em{font-style:normal;opacity:.75;margin-left:2px}#ord.mini{width:auto;min-width:172px;max-width:62%;padding:8px 11px 7px;border-radius:13px}#ord.mini .oh{margin-bottom:4px;white-space:nowrap}#ord.mini .ob{margin:0}#ord .oh{display:flex;justify-content:space-between;gap:6px;color:#ffb36b;font-weight:800;font-size:11.5px;margin-bottom:3px}
 #ord .or{display:flex;justify-content:space-between;gap:6px;color:var(--ui)}#ord .or span:last-child{color:var(--uidim)}#ord .or.ok span:last-child{color:var(--good)}
 #ord .ob{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin:2px 0 4px;overflow:hidden}#ord .ob i{display:block;height:100%;background:#ffb36b}#ord .or.ok+.ob i{background:var(--good)}
 #ord small{display:block;color:var(--coin);font-size:10.5px;font-weight:800}#ord.done{border-color:var(--good)}#ord.exp{border-color:rgba(167,173,183,.6);opacity:.85}
-#stage.ordon #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 170px)}
+#stage.ordon #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 170px)}#stage.ordmini #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
 @media (max-height:520px){#ord{width:min(168px,40%);font-size:10px;padding:5px 8px 6px;line-height:1.15;bottom:calc(env(safe-area-inset-bottom,0px) + 50px)}#ord .oh{font-size:10.5px;margin-bottom:1px}#ord .ob{height:3px;margin:1px 0 2px}#ord small{font-size:10px}#stage.ordon #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 130px)}}
 #menu{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);right:12px;width:min(290px,calc(100% - 24px));box-sizing:border-box;background:#10131a;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:6px 14px 12px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none;z-index:5;font-size:14px}
 #menu.on{display:block}
@@ -77,7 +77,7 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 .plist{font-size:12px;color:var(--uidim);display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:4px 0 6px;font-variant-numeric:tabular-nums}.plist b{color:var(--ui);font-weight:700;text-align:right}.plist .lk{opacity:.45}
 /* (18.12) the menu ends above the bottom edge on every phone: its top sits under the safe area + 62px, so the height leaves room for both safe areas (on iPhone the last rows were below the screen and bounced back up) */
 #menu{max-height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 62px - 14px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.mrow .tg{min-width:96px}
+.mrow .tg{min-width:96px}.mnote2{display:block;font-size:11px;line-height:1.3;color:var(--uidim);margin-top:2px}
 #stats{font-size:12px;color:var(--uidim);line-height:1.6;padding:4px 0 6px}
 #stats b{color:var(--ui);font-weight:700}
 #modal{position:absolute;inset:0;background:rgba(5,7,10,.6);display:none;align-items:center;justify-content:center;z-index:6;padding:16px;box-sizing:border-box}
@@ -225,6 +225,27 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 .pk{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 #menu .pk canvas{position:static;inset:auto;display:block;width:64px;height:64px;touch-action:auto}.pk b{display:block;font-size:13px;margin-bottom:2px}.pk span{font-size:11.5px;color:var(--uidim);line-height:1.35}
 .pknote{font-size:11.5px;color:var(--uidim);line-height:1.4;margin:8px 0 4px}
+/* (22.12) on Mars: the money chip counts steel, the works' own cards and the map are put away */
+#stage.onmars #money .coin{background:linear-gradient(160deg,#fff,#b9c9dc 45%,#7389a3);border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+#marsBtn{z-index:2;position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 62px);width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:var(--panel2,#151a23);color:var(--ui);font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.4)}#marsBtn[hidden]{display:none}#marsBtn small{font-size:9.5px;font-weight:800;line-height:1}
+#marsBtn i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffb98a,#c4582c 55%,#6d2712)}#marsBtn.earth i{background:radial-gradient(circle at 32% 30%,#a8e0ff,#2f78cf 55%,#123a78)}
+#stage.intro #marsBtn,#stage.cine #marsBtn{opacity:0;pointer-events:none}
+#stage.onmars #menuBtn{margin-left:auto}
+/* the city ship and the voyage (5r_ark): the travel button, its list, and the panel under the ship */
+#marsBtn.travel i{background:radial-gradient(circle at 34% 34%,#fff 0 9%,transparent 10%),radial-gradient(circle at 70% 62%,#ffb98a 0 12%,transparent 13%),radial-gradient(circle at 32% 30%,#7f8cff,#3b3f9c 55%,#141742)}
+#marsBtn.travel.new::after{content:'';position:absolute;right:0;top:0;width:13px;height:13px;border-radius:50%;background:#ffcf4a;border:2px solid #111}
+#avgo{position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 126px);width:min(270px,calc(100% - 24px));background:#10131a;border:2px solid var(--hazard);border-radius:16px;padding:8px;z-index:5;display:grid;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.55)}#avgo[hidden],#avp[hidden]{display:none}
+#avgo button{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:#1b2029;color:var(--ui);font:inherit;font-weight:800;font-size:14px;text-align:left;cursor:pointer}#avgo button:disabled{opacity:.55;cursor:default}#avgo small{display:block;font-size:11.5px;font-weight:600;color:var(--uidim)}#avgo i{flex:none;width:24px;height:24px;border-radius:50%}#avgo i.sh{border-radius:12px 60% 60% 12px;height:12px}
+#avp{position:absolute;left:12px;right:12px;margin:0 auto;max-width:460px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-height:47%;overflow-y:auto;box-sizing:border-box;background:rgba(14,17,24,.95);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 12px;z-index:3;color:var(--ui);font-size:13px;line-height:1.4}
+#avp .h{display:flex;align-items:center;gap:8px}#avp .h b{flex:1;font-size:16px;color:var(--hazard)}#avp p{margin:3px 0 0;color:var(--uidim);font-weight:600}#avp p b{color:var(--ui)}#avp .bar{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.12);margin:7px 0 2px;overflow:hidden}#avp .bar i{display:block;height:100%;width:0;background:var(--hazard)}
+#avp .big{width:100%;min-height:46px;margin-top:8px;font-size:15px}#avp .row{display:flex;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.09);padding:6px 0;margin-top:4px}#avp .row div{flex:1;min-width:0;font-weight:800}#avp .row small{display:block;font-weight:600;color:var(--uidim);font-size:11.5px;line-height:1.3}#avp .row .mbtn{min-height:44px;min-width:92px;font-size:12px;line-height:1.2;padding:4px 8px}#avp .mbtn:disabled{opacity:.5}
+#stage.onship #goal,#stage.onship #stat,#stage.onship #bxBtn{display:none!important}#stage.onship #marsBtn{bottom:calc(env(safe-area-inset-bottom,0px) + var(--avph,200px) + 22px)}#stage.onship #avgo{bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+#stage.onship #toast{top:calc(env(safe-area-inset-top,0px) + 66px);bottom:auto!important;z-index:4}#stage.onplanet #money .coin{background:var(--avmet,#c9d2dc)}#stage.onship.voy #money .coin{background:radial-gradient(circle at 50% 34%,#ffe2c4 0 26%,transparent 27%),radial-gradient(ellipse at 50% 100%,#6fc6ff 0 48%,transparent 49%)}
+@media (max-height:620px){#avp{max-height:40%}#stage.onship #marsBtn{width:46px;height:46px}#stage.onship #marsBtn i{width:18px;height:18px}}
+#stage.avsc .hud,#stage.avsc #goal,#stage.avsc #stat,#stage.avsc #marsBtn,#stage.avsc #bxBtn,#stage.avsc #avp,#stage.avsc #avgo,#stage.avsc #toast{opacity:0!important;pointer-events:none!important}
+.avrows{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:8px 0 10px;color:var(--uidim)}.avrows b{text-align:right}
+#stage.onmars #mapBtn,#stage.onmars #ord,#stage.onmars #cur{display:none!important}
+#mrgo{display:grid;gap:8px;margin:4px 0 10px}#mrgo .mrgo{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--hazard);background:rgba(0,0,0,.25);color:var(--ui);font:inherit;text-align:left;cursor:pointer}#mrgo .mrgo small{color:var(--uidim);font-weight:700}
 /* what is not open yet stays a surprise */
 .plist .lk,.prow .lv .lk{display:none}.prow:has(.lv):not(:has(.lv>:not(.lk))){display:none}
 /* ===== the glass theme (GLASS-TEMA.md): light menus – cream paper and frosted glass, bottle green, amber, serif headings =====
@@ -278,6 +299,9 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
   <button id="craneBtn" type="button" hidden>Styr kranen</button>
   <div id="stat" class="chip"><i id="sdot"></i><span id="st"></span></div>
   <div id="ord" role="status" aria-live="polite"></div>
+  <button id="marsBtn" type="button" hidden><i></i><small>MARS</small></button>
+  <div id="avgo" role="menu" aria-label="Travel" hidden></div>
+  <div id="avp" role="region" aria-label="City ship" hidden></div>
   <button id="bxBtn" type="button" aria-label="2× income"><b>▶ 2×</b><small>income</small></button>
   <div id="menu" role="dialog" aria-label="Meny" data-ia="Meny">
     <div class="mtabs" role="tablist"><button type="button" role="tab" data-tab="prod" data-i="tab§Produksjon">Produksjon</button><button type="button" role="tab" data-tab="inc" id="mTabInc" data-i="tab§2× inntekt">2× inntekt</button><button type="button" role="tab" data-tab="stat" data-i="tab§Statistikk">Statistikk</button><button type="button" role="tab" data-tab="pads" data-i="tab§Kjøpsruter">Kjøpsruter</button><button type="button" role="tab" data-tab="set" data-i="tab§Innstillinger">Innstillinger</button></div>
@@ -317,6 +341,7 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
     <div class="mrow"><span data-i="Lyd">Lyd</span><button class="mbtn" id="mSound" type="button" aria-pressed="true">På</button></div>
     <div class="mrow"><span data-i="Maskinlyd og skritt">Maskinlyd og skritt</span><button class="mbtn" id="mAmb" type="button" aria-pressed="true">På</button></div>
     <div class="mrow"><span data-i="Vibrasjon">Vibrasjon</span><button class="mbtn" id="mVib" type="button" aria-pressed="true">På</button></div>
+    <div class="mrow"><span><span data-i="Strømsparing">Strømsparing</span><small class="mnote2" data-i="30 bilder i sekundet og litt mindre skarpt bilde. Batteriet varer lenger.">30 bilder i sekundet og litt mindre skarpt bilde. Batteriet varer lenger.</small></span><button class="mbtn" id="mSave" type="button" aria-pressed="false">Av</button></div>
     <div class="mrow" id="mStatsRow" hidden><span data-i="Del anonym spillstatistikk">Del anonym spillstatistikk</span><button class="mbtn" id="mStats" type="button" aria-pressed="true">På</button></div>
     <div class="mrow" id="mCloudRow" hidden><span>Backup &amp; restore code</span><button class="mbtn" id="mCloud" type="button">Open</button></div>
     <div class="mrow" id="mFbRow" hidden><span data-i="Tilbakemelding">Tilbakemelding</span><button class="mbtn" id="mFb" type="button" data-i="Send">Send</button></div>

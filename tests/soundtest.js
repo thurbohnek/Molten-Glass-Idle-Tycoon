@@ -16,7 +16,7 @@ await p.addInitScript(()=>{window.__an={n:0,by:{}};const P=(window.AudioContext|
 await p.goto('file://'+PG);await p.waitForTimeout(800);
 try{await p.getByText('Start',{exact:true}).click({timeout:3000})}catch(e){}
 await p.waitForTimeout(300);await p.keyboard.press('KeyQ');/* a key press starts the sound (initAudio), like the first tap */await p.waitForTimeout(300);
-const setup=await p.evaluate(()=>{const W=window.__smelt;try{W.endIntro()}catch(e){}W.S.moved=true;W.S.endSeen=1;W.S.mute=false;
+const setup=await p.evaluate(()=>{const W=window.__smelt;try{W.endIntro()}catch(e){}/* (23.12) cards that pause the game are closed: on a slow machine the start card came after the click above, and since 19.12 the route card */W.S.introSeen=2;W.S.rtSeen=new Proxy({},{get:()=>1});W.G.modal&&W.closeModal();W.S.moved=true;W.S.endSeen=1;W.S.mute=false;
  W.toEra(3);W.build('vv');W.S.money=0;W.rebuildSolids&&W.rebuildSolids();W.P.x=330;W.P.y=700;W.cam.x=330;W.cam.y=700;W.G.free=false;
  /* keep the furnace melting and the mill rolling while we walk (the economy itself is not under test) */
  window.__keep=setInterval(()=>{const F=W.F;if(F.state==='melt'&&F.solid<5)F.solid=20;const n=W.NODE.vv;if(n.in.length<2)n.in.push({k:'billet',t:1.2,q:1})},200);
@@ -52,6 +52,21 @@ await p.click('[data-tab="set"]');await p.waitForTimeout(300);await p.click('#mA
 await p.click('#mAmb');await p.keyboard.press('Escape');await p.waitForTimeout(1500);const bOn=await bus();
 ok(bMenu<.6,'the open menu ducks the ambience: '+bMenu.toFixed(2));ok(bOff<.02&&pressed==='false','the Ambience switch turns the layer off: '+bOff.toFixed(3));ok(bOn>.9,'and back on: '+bOn.toFixed(2));
 ok(await p.evaluate(()=>window.__smelt.S.ambOff===false),'setting stored in the save state');
+/* (23.12, battery) the audio context runs only when there is something to hear */
+const st=()=>p.evaluate(()=>{const A=window.__smelt.AU;return{s:A.ac&&A.ac.state,g:A.m?+A.m.gain.value.toFixed(2):-1,idle:A.idle}});const wait=ms=>p.waitForTimeout(ms);
+const fire=(t,d)=>p.evaluate(([t,d])=>(d?document:window).dispatchEvent(new Event(t)),[t,d]);let q;
+const plugged=await p.evaluate(()=>Object.values(window.__smelt.AMB.v).filter(v=>v.gt.on).length);ok(plugged<10,'silent voices are unplugged: '+plugged+' of 10 plugged in');
+await p.click('#menuBtn');await p.click('[data-tab="set"]');await p.click('#mSound');await wait(500);q=await st();ok(q.s==='suspended','Sound off stops the audio context: '+JSON.stringify(q));
+await fire('blur');await wait(200);await fire('focus');await wait(400);q=await st();ok(q.s==='suspended','…and coming back to the app does not start it: '+JSON.stringify(q));
+await p.mouse.click(5,300);await wait(300);await p.keyboard.press('KeyQ');await wait(300);q=await st();ok(q.s==='suspended','…nor does a tap in the game: '+JSON.stringify(q));
+if(!await p.evaluate(()=>document.getElementById('menu').classList.contains('on')))await p.click('#menuBtn');await p.click('#mSound');await wait(900);q=await st();ok(q.s==='running'&&q.g>.6,'Sound on starts it again: '+JSON.stringify(q));
+for(const[a,z,d]of[['blur','focus',0],['pause','resume',1]]){await fire(a,d);await wait(300);q=await st();ok(q.s==='suspended',a+' (a phone call) silences: '+JSON.stringify(q));await fire(z,d);await wait(900);q=await st();ok(q.s==='running'&&q.g>.6,z+' brings the sound back: '+JSON.stringify(q))}
+/* Ambience off: rests after 10 s without an effect, the next effect wakes it */
+await p.click('#mAmb');await p.evaluate(()=>{window.__smelt.pause(false)});let rest=false;for(let i=0;i<30&&!rest;i++){await wait(1000);q=await st();rest=q.s==='suspended'&&q.idle}ok(rest,'Ambience off and nothing to hear: the context rests '+JSON.stringify(q));
+await p.click('#mAmb');await wait(900);q=await st();ok(q.s==='running'&&!q.idle&&q.g>.6,'Ambience on wakes it: '+JSON.stringify(q));
+/* after an ad on iPhone the kit has the engine rebuilt */
+const re=await p.evaluate(async()=>{const A=window.__smelt.AU,o=A.ac;if(window.Studio&&Studio.hooks&&Studio.hooks.audioReset)Studio.hooks.audioReset();else{o.close();A.ac=null;A.want=true}/* the bare game.html has no kit: the frame loop makes a new one */await new Promise(r=>setTimeout(r,900));return{nw:A.ac!==o,old:o.state,s:A.ac&&A.ac.state,g:A.m.gain.value,on:Object.values(window.__smelt.AMB.v).some(v=>v.gt.on)}});ok(re.nw&&re.old==='closed'&&re.s==='running'&&re.g>.6&&re.on,'audioReset after an ad gives a new, sounding engine: '+JSON.stringify(re));
+await p.keyboard.press('Escape');
 ok(errs.length===0,'no page errors '+JSON.stringify(errs));
 /* write the gains log */
 fs.mkdirSync(path.dirname(LOG),{recursive:true});
