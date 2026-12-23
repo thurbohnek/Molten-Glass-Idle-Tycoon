@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const PG=path.join(require('os').tmpdir(),'sound_page.html');
 fs.writeFileSync(PG,'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">'+fs.readFileSync(process.argv[2]||path.join(__dirname,'../game.html'),'utf8')+'</body></html>');
-const LOG=process.argv[3]||'/home/claude/fut_shots/up/snd/gains.txt';
+const LOG=process.argv[3]||require('path').join(require('os').tmpdir(),'glass_gains.txt');
 let bad=0;const ok=(c,m)=>{console.log((c?'ok  ':'FAIL')+' '+m);if(!c)bad++};
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
 const ctx=await b.newContext({viewport:{width:800,height:600}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
