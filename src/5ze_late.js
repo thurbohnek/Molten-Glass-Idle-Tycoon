@@ -277,7 +277,7 @@ function leLorry(x,y,tip,load){const wh=(q,a)=>{q.fillStyle='#17191b';circ(a,14,
   q.fillStyle='#f3f6f2';circ(14,-7,6,q);q.fill();q.strokeStyle='#3f8f6a';q.lineWidth=1.8;q.beginPath();q.arc(14,-7,3.4,.6,5.4);q.stroke()}),0,0);g.restore();
  if(tip>.03){g.strokeStyle='#d5dbde';g.lineWidth=4;g.beginPath();g.moveTo(x+2,y+6);const a=tip*.62;g.lineTo(x+58-46*Math.cos(a),y+5-46*Math.sin(a));g.stroke()}}
 /* a bottle bank: a round igloo with posting holes */
-function leIgloo(q,x,y,c){q.fillStyle='rgba(10,12,12,.3)';q.beginPath();q.ellipse(x+3,y+9,15,6,0,0,TAU);q.fill();lkDome(q,x,y+7,13.5,40,lkL(c,.22),.42);q.fillStyle='#12181a';for(const a of[-7,0,7]){q.beginPath();q.ellipse(x+a,y-6+Math.abs(a)*.12,2.5,2.7,0,0,TAU);q.fill()}q.fillStyle='rgba(255,255,255,.85)';rr(x-5,y+1,10,5,1.5,q);q.fill();q.fillStyle=lkL(c,-.35);circ(x,y-19,2.4,q);q.fill()}
+function leIgloo(q,x,y,c){q.fillStyle='rgba(10,12,12,.3)';q.beginPath();q.ellipse(x+3,y+9,15,6,0,0,TAU);q.fill();lkDome(q,x,y+7,13.5,40,lkL(c,.22),.42);q.fillStyle=lkL(c,.5);q.beginPath();q.ellipse(x,y-8,5.6,4.6,0,0,TAU);q.fill();q.fillStyle='#12181a';q.beginPath();q.ellipse(x,y-7.6,4.2,3.4,0,0,TAU);q.fill();q.fillStyle='rgba(255,255,255,.85)';rr(x-5,y+1,10,5,1.5,q);q.fill();q.fillStyle=lkL(c,-.35);circ(x,y-19,2.4,q);q.fill()}
 const LELY=[106,152,198],LELZ=8;/* the three sorting lanes in the hall, and how high their belts are */
 const leGate=i=>[P4G.hall.x0+62+floor(i/3)*28,LELY[i%3]];
 const LEHS={wall:'#d3dcd4',ac:'#3f8f6a',floor:'#7d8784',grid:'rgba(30,40,38,.12)',lit:1};
@@ -718,6 +718,19 @@ LK.futCR=()=>{const b=CRB,w=b.x1-b.x0,h=b.y1-b.y0;if(!inView((b.x0+b.x1)/2,(b.y0
 LK.futVeil=(x0,y0,x1,y1,cx,cy)=>{if(inView(cx,cy,90))lkTall(1e6,null,()=>laOff(cx,cy));return true};
 /* the old furnaces on the reserve plots: the cold body as it was, under a clear dust cover held by a light frame */
 LK.futMB=()=>{for(const u of MBK){if(!mbOn(u)||u==='rj')continue;const G2=mbGeo(u);if(!G2)continue;const z=G2.z;if(!inView((z.x0+z.x1)/2,(z.y0+z.y1)/2,260))continue;if(MBC[u])try{g.drawImage(MBC[u],z.x0,z.y0,z.x1-z.x0,z.y1-z.y0)}catch(e){}LK.futVeil(0,0,0,0,G2.cx,G2.cy+(MBU[u].kind==='sm'?112:116))}return true};
+
+/* a cleared plot of the future: a lawn with a low white kerb, rows of tilted solar panels on legs, round bushes. Same places as in 5h_layout */
+{const C0=clrBake;clrBake=function(f,z,K){if(!(FUT()&&FUTOK))return C0(f,z,K);const w=z.x1-z.x0,h=z.y1-z.y0,r=seeded(31+ZONES.indexOf(z)*7),ix0=z.x0+14,iy0=z.y0+40,ix1=z.x1-14,iy1=z.y1-14;
+ f.fillStyle='rgba(40,60,56,.3)';SK.rr(f,z.x0+3,z.y0+5,w,h,16);f.fill();f.fillStyle='#aebac0';SK.rr(f,z.x0,z.y0,w,h,16);f.fill();f.fillStyle='#f2f5f6';SK.rr(f,z.x0,z.y0-3,w,h-1,16);f.fill();
+ const k=f.createLinearGradient(z.x0,z.y0,z.x1,z.y1);k.addColorStop(0,'#a9cf9c');k.addColorStop(1,'#86b27e');f.fillStyle=k;SK.rr(f,z.x0+7,z.y0+4,w-14,h-15,11);f.fill();f.save();SK.rr(f,z.x0+7,z.y0+4,w-14,h-15,11);f.clip();f.fillStyle='rgba(255,255,255,.09)';for(let y=z.y0+4,i=0;y<z.y1;y+=30,i++)if(i%2)f.fillRect(z.x0,y,w,30);const s=f.createLinearGradient(0,z.y0+4,0,z.y0+14);s.addColorStop(0,'rgba(30,60,40,.28)');s.addColorStop(1,'rgba(30,60,40,0)');f.fillStyle=s;f.fillRect(z.x0,z.y0,w,14);for(let i=0;i<w*h/700;i++){f.fillStyle=r()<.5?'rgba(50,100,56,.22)':'rgba(235,250,215,.28)';f.fillRect(z.x0+8+r()*(w-16),z.y0+6+r()*(h-22),1.6,3)}f.restore();
+ const pw=40,ph=20,gx=5,gy=24,bw=4*pw+3*gx,lane=36,nb=max(1,floor((ix1-ix0-44+lane)/(bw+lane))),ox=ix0+(ix1-ix0-(nb*bw+(nb-1)*lane))/2,H=9;
+ for(let y=iy0+26;y+ph<iy1-22;y+=ph+gy)for(let b=0;b<nb;b++)for(let c=0;c<4;c++){const x=ox+b*(bw+lane)+c*(pw+gx);if(koHit(K,x+pw/2,y+ph/2,pw/2+4))continue;
+  /* shadow, legs, then the leaning panel: its far edge high, its near edge low */f.fillStyle='rgba(30,62,44,.34)';f.beginPath();f.moveTo(x+6,y+ph+1);f.lineTo(x+pw+3,y+ph+1);f.lineTo(x+pw+14,y+6);f.lineTo(x+17,y+6);f.fill();f.fillStyle='#8b98a4';for(const a of[5,pw-8]){f.fillRect(x+a,y-H+8,3,ph+2)}
+  const P=(o,q)=>{f.beginPath();f.moveTo(x+3-o,y-H-o);f.lineTo(x+pw+3+o,y-H-o);f.lineTo(x+pw+o,y+ph-4+o);f.lineTo(x-o,y+ph-4+o);f.closePath();f.fillStyle=q;f.fill()};
+  P(1.6,'#eef3f6');const g0=f.createLinearGradient(x,y-H,x+pw,y+ph);g0.addColorStop(0,'#5f9fcb');g0.addColorStop(.45,'#2f6a99');g0.addColorStop(1,'#1c4569');P(0,g0);f.strokeStyle='rgba(190,226,245,.5)';f.lineWidth=.8;f.beginPath();for(let i=1;i<4;i++){f.moveTo(x+3+i*pw/4,y-H);f.lineTo(x+i*pw/4,y+ph-4)}f.moveTo(x+1.5,y+3);f.lineTo(x+pw+1.5,y+3);f.stroke();
+  f.fillStyle='rgba(255,255,255,.32)';f.beginPath();f.moveTo(x+10,y-H);f.lineTo(x+18,y-H);f.lineTo(x+9,y+ph-4);f.lineTo(x+3,y+ph-4);f.fill();f.fillStyle='#93a1ad';f.fillRect(x-1.6,y+ph-2.4,pw+3.2,2.4)}
+ const bush=(x,y,s)=>{if(koHit(K,x,y,s+4))return;f.fillStyle='rgba(30,62,44,.34)';f.beginPath();f.ellipse(x+5,y+s*.55,s*1.1,s*.6,0,0,TAU);f.fill();for(const[a,b,u]of[[-.5,.1,.62],[.5,.12,.6],[0,-.35,.78]]){const X=x+a*s,Y=y+b*s,q=f.createRadialGradient(X-u*s*.4,Y-u*s*.5,1,X,Y,u*s);q.addColorStop(0,'#c4e6a8');q.addColorStop(.55,'#74ab68');q.addColorStop(1,'#437a49');f.fillStyle=q;SK.circ(f,X,Y,u*s);f.fill()}};
+ const step=150;for(let x=ix0+20;x<=ix1-20;x+=step){bush(x,iy0+4,11+r()*4);bush(x+step/2,iy1-10,11+r()*4)}for(let y=iy0+60;y<=iy1-60;y+=step){bush(ix0+5,y,11+r()*4);bush(ix1-5,y+step/2,11+r()*4)}}}
 
 /* ===== glow, sparks, debris ===== */
 /* light only where there really is open hot glass */
