@@ -68,8 +68,8 @@ function oaTick(dt){
  if(G.mode==='play'&&ctVisible()&&!END.on){
   for(let i=0;i<S.ob.o.length;i++){const q=S.ob.o[i];q.ttl-=dt;/* two are open at the very least */if(q.ttl<=0||!q.k&&obOpenN()<2)S.ob.o[i]=obMake(i)}
   potTick(dt)}
- const z=TGm.bil1,at=near(P,z.x,z.y,z.r),still=at&&!P.moving&&!P.stack.length&&!J.on;OB.cool-=dt;
- if(OB.open){if(G.mode!=='play'||G.modal||G.mapOn||ctMenuOn()||END.on||OB.auto&&!near(P,z.x,z.y,130))obOpen(false)}
+ const z=TGm.bil1,at=!G.mars&&near(P,z.x,z.y,z.r),still=at&&!P.moving&&!P.stack.length&&!J.on;OB.cool-=dt;
+ if(OB.open){if(G.mode!=='play'||G.mars||G.modal||G.mapOn||ctMenuOn()||END.on||OB.auto&&!near(P,z.x,z.y,130))obOpen(false)}
  else if(still&&!G.modal&&!G.mapOn&&!ctMenuOn()&&G.mode==='play'){OB.stand+=dt;
   if(OB.want||!OB.went&&!S.ct&&OB.cool<=0&&OB.stand>OA.stand){OB.want=null;OB.went=1;OB.cool=OA.again;obOpen(true,true)}}
  if(!at){OB.stand=0;if(!near(P,z.x,z.y,130))OB.went=0;if(!G.go)OB.want=null}
@@ -115,7 +115,7 @@ function obHtml(){const c=S.ct,o=CT.offer;let h='<div class="oh"><h2>Order book<
  h+='<div class="ol'+(c?' busy':'')+'">';S.ob.o.forEach((q,i)=>{if(!q.k)return;const z=OA.sizes[i];h+='<div class="oc">'+obIco(obB(q.b).i)+'<div class="ob1"><b>'+obBuyerName(q.b)+' '+obStars(q.st)+'</b>'+obGoods(q)+'<span class="op">Extra pay +'+kr(q.cash)+'</span><small>'+z.n+' · within '+Math.round(q.dur/60)+' min</small></div><button class="mbtn go" type="button" data-a="take" data-n="'+i+'"'+(c?' disabled':'')+'>Take</button></div>'});
  h+='</div>';if(S.ord&&ordOn()&&!S.ord.done)h+='<p class="on">A building site has its own order running as well. It counts by itself.</p>';
  return h+'<p class="on">'+(c?'One order at a time. Everything sold of these goods counts, also what the hands deliver.':'Take one order at a time. Goods without an order are sold as always, at the ordinary price. '+CT_CFG.stars+' stars give +1 reputation. A late order costs nothing.')+'</p>'}
-function obUI(now){OB.uiT=.25;const u=obBuild();if(!u)return;const play=G.mode==='play'&&!END.on,c=S.ct;
+function obUI(now){OB.uiT=.25;const u=obBuild();if(!u)return;const play=G.mode==='play'&&!END.on&&!G.mars/* the book stays at the works */,c=S.ct;
  try{const seen=S.earned>0||!!c;/* from the first sale on */u.b.classList.toggle('on',play&&seen);if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
   /* the button: how many orders are open, or how the running one goes */
   const f=c?clamp(c.got/c.n,0,1):0,bh=c?obIco('book')+'<span>'+fmt(c.got)+' / '+fmt(c.n)+' t<small>'+ctMmss(c.left)+' left</small></span><i class="pb"><b style="width:'+Math.round(f*100)+'%"></b></i>':obIco('book')+'<span>Orders</span><em>'+obOpenN()+'</em>';
@@ -185,7 +185,7 @@ let oaGauge0=drawGauge;/* the plain furnace card: 5zh_words.js puts its own here
 function oaHit(wx,wy){const x=wx-GAUGE.x,y=wy-GAUGE.y,o=id=>({type:'oa',key:'oa:'+id,id,x:GAUGE.x,y:GAUGE.y});if(G.mode!=='play')return null;
  if(oaPots()){if(Math.abs(x)<OD.w/2&&y>OD.y0&&y<OD.y0+OD.h)return o(x<-2||y<2?'dial':y<21?'pots':'cullet');if(S.pw.c&&hyp(wx-F.x,wy-F.y)<92)return Object.assign(o('pots'),{x:F.x,y:F.y});return null}
  return oaCullOn()&&Math.abs(x)<60&&y>25&&y<53?o('cullet'):null}
-{const H0=hitInfo;hitInfo=function(wx,wy){return oaHit(wx,wy)||H0(wx,wy)}}
+{const H0=hitInfo;hitInfo=function(wx,wy){return!G.mars&&oaHit(wx,wy)||H0(wx,wy)}}
 /* a tap: a gauge explains itself, a cracked pot calls the player to the furnace */
 function oaTap(wx,wy){if(G.crane)return false;const h=oaHit(wx,wy);if(!h)return false;if(h.x===F.x){goTo(F.x-40,F.y+112);return true}return showInfo(h)}
 function oaInfo(id){if(id==='dial'){if(!oaPots())return null;const w=oaMelt();return{t:'The melt',d:'First the pots are filled with batch and cullet. Then comes fining: the glass stays hot until the bubbles have risen out. Then it is clear and ready to work into bottles. In real pot furnaces the filling took 12 to 15 hours and the fining 30 to 40.',n:'Now: '+w[2].toLowerCase().replace('?','')+' · '+Math.round(gT(F.temp))+' °C'}}

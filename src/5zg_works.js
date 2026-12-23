@@ -153,7 +153,8 @@ function wgStrip(k,t){const key=k+t;if(WGL[key])return WGL[key];const W=1200,H=3
   for(let i=0;i<16;i++)wgTree(q,20+r()*(W-40),208+r()*74,10+r()*14,t);if(t>=2)for(let i=0;i<9;i++)wgTree(q,110+i*132,110,13+r()*5,t)}
  return c}
 function wgLandTile(q,t){const p=wgLand(t);return p}
-function wgOutside(){const t=wgTier(),q=ctx,sp=typeof spaceOn==='function'&&spaceOn(),yb=sp?WHS:WH,cut=!sp&&!bandOn()&&WH>WHM&&VY1>WHM-2&&VX1>OUTX;if(!cut&&VX0>=WX0&&VX1<=WW&&VY0>=0&&VY1<=yb)return;q.fillStyle=wgLand(t);
+const WGQ={fillStyle:'',fillRect(x,y,w,h){if(w>0&&h>0)gbPut(null,0,0,1,0,0,0,0,x,y,w,h,this.fillStyle)},drawImage(c,...a){gbPut(c,0,0,1,...a)}};/* the same calls, put in the list of the ground picture (GB, 5_draw) */
+function wgOutside(){const t=wgTier(),q=GB.L?WGQ:ctx,sp=typeof spaceOn==='function'&&spaceOn(),yb=sp?WHS:WH,cut=!sp&&!bandOn()&&WH>WHM&&VY1>WHM-2&&VX1>OUTX;if(!cut&&VX0>=WX0&&VX1<=WW&&VY0>=0&&VY1<=yb)return;q.fillStyle=wgLand(t);
  if(VY0<0)q.fillRect(VX0,VY0,VX1-VX0,-VY0+.5);if(VX0<WX0)q.fillRect(VX0,max(VY0,-1),WX0-VX0+.5,VY1-max(VY0,-1));if(VX1>WW)q.fillRect(WW-.5,max(VY0,-1),VX1-WW+1,VY1-max(VY0,-1));if(VY1>yb)q.fillRect(VX0,yb-.5,VX1-VX0,VY1-yb+1);
  if(sp&&VY1>WHMAX){q.fillStyle='#04070e';if(VX0<WX0)q.fillRect(VX0,max(VY0,WHMAX),WX0-VX0+.5,VY1-max(VY0,WHMAX));if(VX1>WW)q.fillRect(WW-.5,max(VY0,WHMAX),VX1-WW+1,VY1-max(VY0,WHMAX));if(VY1>yb)q.fillRect(VX0,yb-.5,VX1-VX0,VY1-yb+1)}
  const strip=(c,y,xm)=>{if(y>VY1||y+300<VY0||c.width<2)return;for(let i=floor((VX0-WX0)/1200);WX0+i*1200<VX1;i++){const X=WX0+i*1200,a=max(X,VX0,xm==null?-1e9:xm),b=min(X+1200,VX1),ya=max(y,VY0),yb2=min(y+300,VY1);if(b>a&&yb2>ya)q.drawImage(c,a-X,ya-y,b-a,yb2-ya,a,ya,b-a,yb2-ya)}};
@@ -277,7 +278,7 @@ drawWorker=function(a,vest,helmet,cap){const x=a.x,y=a.y,bob=a.moving?Math.abs(M
  if(arm!=null){const a=-PI/2+arm*.9,ax=x+hw-4;q.strokeStyle='#d8dedc';q.lineWidth=2.2;q.beginPath();q.moveTo(ax,y-3);q.lineTo(ax+Math.cos(a)*11,y-3+Math.sin(a)*11);q.stroke();q.fillStyle='#b8402c';circ(ax+Math.cos(a)*11,y-3+Math.sin(a)*11,2.4);q.fill()}
  txt(lab,x,y+18,10,C.ui,800,'center',2.5);LOBS.push({x:x-hw-3,y:y-12,w:2*hw+6,h:34})}}
 /* the bubble that points to the player when he is off screen: the manager's face */
-{const PN0=drawPin;drawPin=function(){PN0();const p=G.pin;if(!p)return;const q=ctx,R=22,e=era();q.save();q.translate(p.x,p.y);circ(0,0,R-1.6);q.clip();q.fillStyle='#d8ece6';q.fillRect(-R,-R,2*R,2*R);
+{const PN0=drawPin;drawPin=function(){PN0();const p=G.pin;if(!p||G.mars/* the astronaut has his own */)return;const q=ctx,R=22,e=era();q.save();q.translate(p.x,p.y);circ(0,0,R-1.6);q.clip();q.fillStyle='#d8ece6';q.fillRect(-R,-R,2*R,2*R);
  const coat=e<=2?'#26303a':e<=4?'#34425a':e<=8?'#23344c':'#197a72';q.fillStyle=coat;q.beginPath();q.ellipse(0,R*.95,R*.8,R*.62,0,0,TAU);q.fill();q.fillStyle='#f6f2e6';q.beginPath();q.moveTo(-5,8);q.lineTo(5,8);q.lineTo(0,18);q.fill();if(e<=6){q.fillStyle=e<=2?'#7c2f2a':e<=4?'#a8352c':'#c7772a';q.fillRect(-1.3,9,2.6,9)}
  q.fillStyle=C.skin;q.beginPath();q.ellipse(0,1,7.4,8.6,0,0,TAU);q.fill();q.fillStyle='#1f1a16';circ(-2.8,.6,1.2);q.fill();circ(2.8,.6,1.2);q.fill();q.fillStyle='#3a2a20';if(e<=2){q.beginPath();q.ellipse(-2.3,5,2.8,1.2,.25,0,TAU);q.ellipse(2.3,5,2.8,1.2,-.25,0,TAU);q.fill()}else{q.strokeStyle='#8a4a3a';q.lineWidth=1.1;q.beginPath();q.arc(0,3.4,2.6,.2*PI,.8*PI);q.stroke()}
  if(e<=4){q.fillStyle=e<=2?'#17191d':'#8a7354';q.beginPath();q.ellipse(0,-4.6,12,3,0,0,TAU);q.fill();rr(-7.6,-15,15.2,10.6,e<=2?6:2.6);q.fill();q.fillStyle=e<=2?'#6b5a3a':'#2f2a26';q.fillRect(-7.6,-7.6,15.2,2.2)}else{q.fillStyle='#3a2a20';q.beginPath();q.ellipse(0,-4.6,7.8,5,0,0,TAU);q.fill()}q.restore()}}
@@ -355,25 +356,26 @@ beacon=function(){};
 
 /* ======================= light =======================
    Dark works lit by the fire and a few oil lamps (0–2), electric lamps and roof lights (3–4), bright halls from 1962 on. */
-{let HS=null,DC=null;const holeSpr=()=>{if(HS)return HS;HS=document.createElement('canvas');HS.width=HS.height=128;const q=HS.getContext('2d');if(q){const gr=q.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,128,128)}return HS};
+{let HS=null,DC=null,DK='',GS=null;const holeSpr=()=>{if(HS)return HS;HS=document.createElement('canvas');HS.width=HS.height=128;const q=HS.getContext('2d');if(q){const gr=q.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,128,128)}return HS};
  const KD=[.62,.56,.48,.3,.17];
  darkPass=function(){if(FUT()||END.on)return;const e=era(),k=KD[e];if(!k)return;const W=cssW,H=cssH,R=e<=2?.5:.34;if(!DC)DC=document.createElement('canvas');const pw=Math.ceil(W*R),ph=Math.ceil(H*R);if(DC.width!==pw||DC.height!==ph){DC.width=pw;DC.height=ph}
-  const q=DC.getContext('2d'),hs=holeSpr(),sx=x=>((x-cam.x)*zoom+W/2)*R,sy=y=>((y-cam.y)*zoom+H/2)*R,sr=r=>r*zoom*R;q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,pw,ph);
+  const fl=RM?1:.92+.08*Math.sin(floor(T*10)*.73)*Math.sin(floor(T*10)*.31),on=!F.stop,
+   /* (battery) the picture is made again only when something in it has changed: the camera, the player, or the flicker ten times a second */key=[cam.x,cam.y,zoom,pw,ph,e,fl,on,P.x,P.y,B_('lf'),rjClosed(),TGm.rjsale.open(),slagOn(),flowKey()].join(),same=key===DK;DK=key;
+  const q=DC.getContext('2d'),hs=holeSpr(),sx=x=>((x-cam.x)*zoom+W/2)*R,sy=y=>((y-cam.y)*zoom+H/2)*R,sr=r=>r*zoom*R;if(!same){q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,pw,ph);
   q.fillStyle=`rgba(14,10,6,${(k*.28).toFixed(3)})`;q.fillRect(0,0,pw,ph);const lamps=[];
   /* halls are darker than the yard */
   q.fillStyle=`rgba(10,8,8,${(k*.72).toFixed(3)})`;for(const z of ZONES){if(z.ne||!zoneShown(z)||zoneClr(z)||!zoneBuilt(z)||WGYARD[z.id]||z.mbp||e<=2&&DARK_IN.indexOf(z.id)<0)continue;const X=sx(z.x0),Y=sy(z.y0),w=sr(z.x1-z.x0),h=sr(z.y1-z.y0);if(X>pw||Y>ph||X+w<0||Y+h<0)continue;q.fillRect(X,Y,w,h);if(e>2)for(const l of wgLamps(z))lamps.push(l)}
   q.globalCompositeOperation='destination-out';const hole=(x,y,r,a)=>{const X=sx(x),Y=sy(y),r1=sr(r);if(!(a>0)||X<-r1||Y<-r1||X>pw+r1||Y>ph+r1)return;q.globalAlpha=min(1,a);q.drawImage(hs,X-r1,Y-r1,2*r1,2*r1)};
-  const fl=RM?1:.92+.08*Math.sin(T*7.3)*Math.sin(T*3.1),on=!F.stop;
-  if(on){hole(F.x,F.y,e<=2?330:300,.95*fl);hole(F.x+150,F.y-20,150,.7*fl)}
+    if(on){hole(F.x,F.y,e<=2?330:300,.95*fl);hole(F.x+150,F.y-20,150,.7*fl)}
   if(e<=2){hole(F.x-232,F.y,150,.55);hole(F.x+232,F.y+40,130,.5);if(e>=1)for(const z of ZONES)if((z.id==='ovn'||z.id==='lf')&&zoneBuilt(z))for(let i=0;i<3;i++)hole(z.x0+(i+.5)*(z.x1-z.x0)/3,z.y0+20,70+e*14,.3+.12*e)/* tall windows in the north wall */}
   if(B_('lf'))hole(POS.lf.x,POS.lf.y,140,.6*fl);
   if(e>=3){/* the glass runs in open channels to the machine and the sheet line: a chain of glow */for(let x=930;x<=1262;x+=110)hole(x,600,80,.55*fl);for(const y of[480,360,250,720,820])hole(1262,y,70,.45*fl);hole(1480,244,110,.6*fl)}
   hole(POS.pit.x+LH.x0+20,POS.pit.y,170,.75*fl);hole(POS.pit.x,POS.pit.y,220,.35);
   if(e<=2){const n=e===2?5:4;for(const[x,y]of[[700,420],[900,1000],[1400,120],[1700,460],[620,900]].slice(0,n))hole(x,y,70+e*14,.7)}else for(const[x,y]of lamps)hole(x,y,175,.85);
   const ring=[POS.tapPad,POS.plate,POS.drop,POS.bil1];if(!rjClosed())ring.push(POS.skip);if(TGm.rjsale.open())ring.push(POS.rjsale);if(slagOn())ring.push(POS.slagp);for(const r of ring)if(r)hole(r.x,r.y,92,1);
-  hole(P.x,P.y,e<=2?85:110,.7);q.globalAlpha=1;
+  hole(P.x,P.y,e<=2?85:110,.7);q.globalAlpha=1}
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=true;ctx.drawImage(DC,0,0,pw,ph,0,0,W*dpr,H*dpr);
-  if(e<=2&&on){ctx.globalCompositeOperation='soft-light';const X=sx(F.x)/R*dpr,Y=sy(F.y)/R*dpr,r=330*zoom*dpr;if(X>-r&&Y>-r&&X<W*dpr+r&&Y<H*dpr+r){const gr=ctx.createRadialGradient(X,Y,0,X,Y,r);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=gr;ctx.fillRect(X-r,Y-r,r*2,r*2)}}
+  if(e<=2&&on){ctx.globalCompositeOperation='soft-light';const X=sx(F.x)/R*dpr,Y=sy(F.y)/R*dpr,r=330*zoom*dpr;if(X>-r&&Y>-r&&X<W*dpr+r&&Y<H*dpr+r){if(!GS){GS=document.createElement('canvas');GS.width=GS.height=256;const k=GS.getContext('2d'),gr=k.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');k.fillStyle=gr;k.fillRect(0,0,256,256)}ctx.drawImage(GS,X-r,Y-r,r*2,r*2)}}
   ctx.restore()}}
 
 /* ======================= words ======================= */

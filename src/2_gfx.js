@@ -40,7 +40,7 @@ function setLoops(){if(!AU.ac){if(AU.want&&!S.mute&&!AU.hold)initAudio();return}
  if(S.mute!==AU.mu){AU.mu=S.mute;auSync()}if(S.mute||AU.hold)return;
  if(!AU.idle&&AMB.duck===0&&!AU.rv.on&&performance.now()-AU.sT>1e4){AU.idle=true;auSync()}
  const t=AU.ac.currentTime;let roar=0;
- {const d=hyp(P.x-F.x,P.y-F.y),k=clamp(1.2-d/700,0,1);if(F.state==='tapping'&&F.tapT>.6&&F.tapT<3.4)roar=.32*k;if(PIT.state==='pour'){const d2=hyp(P.x-POS.pit.x,P.y-POS.pit.y);roar=max(roar,.26*clamp(1.2-d2/600,0,1))}}
+ {const d=hyp(P.x-F.x,P.y-F.y),k=clamp(1.2-d/700,0,1);/* (glass) only a breath of it while glass is taken out: molten glass is quiet */if(F.state==='tapping'&&F.tapT>.6&&F.tapT<3.4)roar=.06*k}
  if(G.mars)roar=0;
  if(roar>0&&AU.idle){AU.idle=false;auSync()}ambPut(AU.rv,AU.roar.gain,roar,t,.15);ambFrame()}
 const buzz=ms=>{if(!S.vib||G.mrMute)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
