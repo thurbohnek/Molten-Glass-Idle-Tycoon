@@ -96,7 +96,7 @@ function mvLorryV(q,s,A){const{b0,b1,bw,c0,c1,cw}=TRK_V,len=b1-b0,cl=c1-c0,[col,
  else{lkBox(q,-cw,c0-6,2*cw,cl+4,24,'#f7fbfb',{z:8,r:15});const y=c1-32*OK;q.fillStyle=mvVG(q,y-38,y-2,'rgba(226,252,250,.95)','#84d2d2','#3f979c');lkRR(q,-cw+6,y-36,2*cw-12,35,13);q.fill();q.fillStyle='rgba(255,255,255,.65)';q.beginPath();q.moveTo(-20,y-34);q.lineTo(-9,y-34);q.lineTo(-17,y-5);q.lineTo(-26,y-5);q.fill();q.fillStyle=tr;q.fillRect(-cw+4,c1-9,2*cw-8,2)}
  mvDirt(q,-bw-6,b0-22,2*bw+12,c1-b0+24,s===4?0:A,'trkv',{film:[[-bw,b0-MVDK,2*bw,len]]})}
 /* the whole load on the way out, only what was left over on the way back (it came back full and emptied when it stopped) */
-const mvCargo=v=>v.drive>0&&v.drive<1.5?v.cap:v.load;
+const mvCargo=v=>v.drive>0&&v.drive<1.5?v.cap:min(v.cap,v.load);
 const mvTrkH=(id,m)=>{const s=mvSt(),A=vWear('trk'+id);return mvS('lh'+s+'|'+A+id,-160,-92,160,44,q=>mvLorryH(q,s,A))},mvTrkV=()=>{const s=mvSt(),A=vWear('trkv');return mvS('lv'+s+'|'+A,-50,-140,50,116,q=>mvLorryV(q,s,A))};
 /* live on the side view: goods, wheels, lamps, horse and driver; n = loads on the deck */
 function mvLiveH(s,ph,st,n){const r=s===0?13:9.5,yw=TRK_H.bw-r+2;for(let i=0;i<n;i++)mvPutGoods(i,-146+(i%4)*(s===0?55:58),-13+floor(i/4)*21-MVDK+6,s===0?50:52,15);for(const x of mvAx(s))mvTurn(x,yw,r,ph,s);
