@@ -200,14 +200,13 @@ drawConvCharge=(f=>function(){if(!tbOn()||era()!==2)return f();const o=tbAs0;tbA
  for(let i=0;i<nb;i++){const bx=cx+64+(i%3)*40,by=cy+(i<3?-31:35);cullBarrow(bx,by,0,clamp(full-i,0,1))}
  if(c){const k=clamp(c.t/c.dur,0,1),go=k<.42?ease(k/.42):k<.62?1:1-ease((k-.62)/.38),x=lerp(cx+128,d[0]-46,go),back=k>=.62;barrowMan('tc',back?x+28:x,cy+2,back?PI:0,null,k>=.42&&k<.62);
   cullBarrow(back?x+14:x+14,cy+2,back?PI:0,k<.5?1:0);if(k>=.42&&k<.62)SK.parts(9,2.2,5,T,(ff,a)=>gkShard(g,lerp(x+30,d[0]+2,ff),lerp(cy-12,d[1]-6,ff)-Math.sin(ff*PI)*9+(a-.5)*8,3.2,floor(a*20),GKSH[floor(a*7.99)]))}}}
-{const H0=hmLadlePos;hmLadlePos=function(){if(!tbOn()||ET()!=='sm')return H0();const hp=POS.hmL,h=F.hmCh,d=tbDog();if(!h)return{x:hp.x,y:hp.y,lift:0,pour:0};
+{const H0=hmLadlePos;hmLadlePos=function(){if(!FUT()&&era()<3&&ET()==='conv'){/* pushed over the floor, not lifted */const r=H0(),f=r.lift||0;if(!f)return r;const mx=convMouth()[0];return Object.assign(r,{x:lerp(POS.hmL.x,mx-46,f),y:lerp(POS.hmL.y,F.y+42,f)})}if(!tbOn()||ET()!=='sm')return H0();const hp=POS.hmL,h=F.hmCh,d=tbDog();if(!h)return{x:hp.x,y:hp.y,lift:0,pour:0};
  const k=h.t/h.dur,f=k<.25?ease(k/.25):k>.82?1-ease((k-.82)/.18):1;return{x:lerp(hp.x,d[0]-24,f),y:lerp(hp.y,d[1]+52,f),lift:f,pour:k>.28&&k<.8?1:0,to:[d[0]+2,d[1]-3]}}}
 /* shovelling the batch in: a man at the box throws it, a shovelful at a time */
-{const P0=drawHMPour;drawHMPour=function(){if(!tbOn())return P0();if(!usesHM())return;const p=hmLadlePos();
- if(inView(550,720,260)&&!rjClosed()){gkB('hmchute',566,POS.torpA,[12,16,90,90],q=>gkChute(q,[[0,-2],[62,POS.hmL.y-22-POS.torpA]],11,13));if(G.torpPour){batchFall(G.torpPour[0],G.torpPour[1],600,714,.7);batchFall(606,717,p.x-8,p.y-4,.8)}}
- if(!p.pour||!p.to)return;const ph=RM?.5:(T*1.1)%1,mx=p.x-24,my=p.y+6;tbMan(gPer('tsh','r',0),mx,my+10,0,0,'#5f5346',false);
- const a=ph<.45?.7-ph*1.2:-.35;g.save();g.translate(mx+7,my-10);g.rotate(a);g.fillStyle='#6a4c30';g.fillRect(0,-1.2,22,2.4);g.fillStyle='#8a929b';SK.rr(g,20,-4,10,8,2);g.fill();if(ph<.5){g.fillStyle=BATCH;SK.circ(g,25,-2,4);g.fill()}g.restore();
- if(ph>=.42)batchFall(mx+34,my-16,p.to[0],p.to[1],.6)}}
+{const P0=drawHMPour;drawHMPour=function(){if(!tbOn()&&!(era()===0&&!FUT()))return P0();if(!usesHM())return;const p=hmLadlePos();
+ if(era()===0){const p=hmLadlePos();if(G.torpPour&&inView(POS.hmL.x,POS.hmL.y,220))batchFall(G.torpPour[0],G.torpPour[1],p.x,p.y-16,1)}else if(inView(550,720,260)&&!rjClosed()){gkB('hmchute',566,POS.torpA,[12,16,90,90],q=>gkChute(q,[[0,-2],[62,POS.hmL.y-22-POS.torpA]],11,13));if(G.torpPour){batchFall(G.torpPour[0],G.torpPour[1],600,714,.7);batchFall(606,717,p.x-8,p.y-4,.8)}}
+ if(!p.pour||!p.to)return;const ph=RM?.5:(T*1.1)%1,to=p.to,mx=p.x-34,my=p.y+8,a=ph<.45?.7-ph*1.2:-.35;
+ lkTall(max(my+4,F.y+gkPF+5),null,()=>{const g=ctx;tbMan(gPer('tsh','r',0),mx,my,0,0,'#5f5346',false);g.save();g.translate(mx+7,my-18);g.rotate(a);SK.line(g,-4,0,24,0,GKC.wood2,2.6);SK.line(g,-4,-.7,24,-.7,'rgba(255,226,184,.4)',.8);g.fillStyle=gkV(g,-4,4,'#c2c9d0','#6b737c');lkRR(g,22,-4,11,8,2);g.fill();if(ph<.5)gkHeap(g,27,0,5,1.6,9,BATCH,2,8);g.restore();if(ph>=.42)batchFall(mx+36,my-26,to[0],to[1],.7)})}}
 
 /* ===== the batch wagons (eras 1–2): an iron tipping tub on a small wagon, on the track from the mixing room to the furnace hall ===== */
 {const T0=SK2.torpedo;SK2.torpedo=function(g,x,y,L,load,t,o){if(!tbMB&&!tbOn())return T0(g,x,y,L,load,t,o);o=o||{};const n=load>.02?1+Math.round(clamp(load,0,1)*3):0,ro=o.tilt||0;
@@ -273,7 +272,7 @@ drawLF=(f=>function(){if(FUT()||era()>2)return f();if(!B_('lf')||!inView(POS.lf.
  irGlow(cx,fy+40,70,24,'#ff8a2e',.3*(work?1:.6)*gkFl(4));
  lkTall(fy+30,[cx-40,fy-60,cx+40,fy+10],()=>{gkB('glory',cx,fy,[56,104,62,48],tbGloryArt);for(let i=0;i<3;i++){const[X,Y]=TBGH(i);tbGlow(ctx,cx+X,fy+Y,24,.7*tbFl(8+i,i)*(work?1:.6))}});
  /* the table with the tray on it */
- dpB(cx-38,cy-14,76,34,12);gkB('gtable',cx,cy,[46,34,50,36],q=>{q.fillStyle='rgba(0,0,0,.3)';lkRR(q,-37,-14,84,44,3);q.fill();for(const X of[-38,32])for(const Y of[-14,17])lkBox(q,X,Y,6,6,10,GKC.wood2,{r:1});lkBox(q,-41,-20,82,46,5,GKC.wood,{z:9,r:2,front:GKC.wood2});gkWood(q,-39,-27,78,41,8,0,lkL(GKC.wood,.05))});if(L)drawLadle(L);
+ dpB(cx-38,cy-14,76,34,12);gkB('gtable',cx,cy,[46,34,50,36],q=>{q.fillStyle='rgba(0,0,0,.3)';lkRR(q,-37,-14,84,44,3);q.fill();for(const X of[-38,32])for(const Y of[-14,17])lkBox(q,X,Y,6,6,10,GKC.wood2,{r:1});lkBox(q,-41,-20,82,46,5,GKC.wood,{z:9,r:2,front:GKC.wood2});gkWood(q,-39,-27,78,41,8,0,lkL(GKC.wood,.05))});{const l=L||LADLES.find(l=>l.state!=='carried'&&hyp(l.x-cx,l.y-cy)<14);if(l)drawLadle(l)}/* (also the tray that is done and waits for the carriers) */
  /* the finishers in their chairs; a third chair comes with better finishing */
  tbChair(g,cx-70,cy+34,1,'tf0',work,'#4a5a6a');tbChair(g,cx+72,cy+34,-1,'tf1',work,'#6a5a4a');if(q>=6)tbChair(g,cx+2,cy+58,1,'tf2',work,'#56614f');
  /* the man who warms the necks at the glory hole, the bottle held in a snap case on a long rod */
@@ -323,7 +322,7 @@ function tbDryer(on){const x=-372,y=212,tt=RM?0:T;gkB('dryer',x,y,[126,84,130,40
  if(!inView(-368,570,560))return;const cl=rjClosed(),run=rjRun();drawOreTrain();drawCoke();drawCowpers();gkTower();gkRjChutes([RJX+40,RJY+tbTW.yb],cl);
  tbTower(g,RJX,RJY,T,{run,tapping:RJ.tapping,closed:cl});
  /* the bucket elevator climbs from the skip to the bins under the roof */
- lkTall(RJY+tbTW.yb+1,null,()=>{const g=ctx,a=[POS.skip.x+8,POS.skip.y-18],b=[RJX-tbTW.w+4,RJY+tbTW.yb-tbTW.h*OK+6],mv=run>0&&S.rj.ore>0&&!cl,dx=b[0]-a[0],dy=b[1]-a[1];
+ lkTall(RJY+tbTW.yb+1,null,()=>{const g=ctx,a=[POS.skip.x+36,POS.skip.y-50],b=[RJX-tbTW.w+4,RJY+tbTW.yb-tbTW.h*OK+6],mv=run>0&&S.rj.ore>0&&!cl,dx=b[0]-a[0],dy=b[1]-a[1];
   gkB('elev',a[0],a[1],[24,Math.abs(dy)+24,dx+30,90],q=>{for(const k of[.3,.62]){const x=dx*k,y=dy*k;q.fillStyle=gkH(q,x-3,x+3,lkL(GKC.wood,.3),GKC.wood2);q.fillRect(x-3,y+6,6,30+k*62);lkBox(q,x-6,y+34+k*62,12,7,4,GKC.stone,{r:1})}for(const[c,w,o]of[['#2a1d13',18,1.4],[GKC.wood2,16,0],[GKC.wood,13,-.8],['#1a1512',8,0]])SK.line(q,o*.4,o,dx+o*.4,dy+o,c,w);SK.line(q,-6.4,-2,dx-6.4,dy-2,'rgba(255,226,184,.5)',1);const n=12;for(let i=1;i<n;i++){const x=dx*i/n,y=dy*i/n,l=hyp(dx,dy),nx=-dy/l*7.6,ny=dx/l*7.6;SK.line(q,x-nx,y-ny,x+nx,y+ny,'rgba(40,20,8,.35)',1)}lkBox(q,dx-14,dy-6,28,16,20,GKC.wood,{r:1.5,front:GKC.wood2});gkWood(q,dx-14,dy+10-20*OK,28,20*OK,5,1,GKC.wood);lkBox(q,-15,-2,26,14,10,GKC.wood,{r:1.5,front:GKC.wood2})});
   const n=11,o=mv&&!RM?(T*.55)%1:0,an=Math.atan2(dy,dx);for(let i=0;i<n;i++){const k=(i+o)/n;if(k<.05||k>.93)continue;g.save();g.translate(lerp(a[0],b[0],k),lerp(a[1],b[1],k));g.rotate(an);g.fillStyle='#8f979f';g.fillRect(-4,-4.4,8,8.8);g.fillStyle=mv?(i%3===1?'#f2efe6':'#d8c595'):'#3a3f46';g.fillRect(-2.6,-3.2,5.6,6.4);g.restore()}});
  gkRjSacks(cl);if(cl)gkRjShut();else gkRjScale()}}
@@ -343,10 +342,10 @@ const gkDome=(x,y,r,h,d)=>dpProf(x,y,[[0,r],[h,r],[h+d*.6,r*.8],[h+d,r*.3]]),gkH
 function gkCast(A){const e=era();if(FUT())return;
  /* the mixing room or the batch tower, water tower, soda sheds, washers or the dryer, the weigh beam */
  if(!rjGone()){const tw=rjEra(),n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,c=lv('cowper')?min(4,1+floor(lv('cowper')/5)):0;
-  if(tw){gkHouse(A,RJX-tbTW.w,RJY-46,2*tbTW.w,92,150,30);A(dpBar(POS.skip.x+8,POS.skip.y+14,40,RJX-64,RJY+40,140,7));A(dpBox(-486,194,40,42,34));A(dpBox(-446,204,152,30,30));A(dpMound(-278,229,22,9,18))}
+  if(tw){gkHouse(A,RJX-tbTW.w,RJY-46,2*tbTW.w,92,150,30);A(dpBar(POS.skip.x+36,POS.skip.y-38,14,RJX-64,RJY+40,140,7));A(dpBox(-486,194,40,42,34));A(dpBox(-446,204,152,30,30));A(dpMound(-278,229,22,9,18))}
   else{gkHouse(A,RJX-BH.w/2,RJY-BH.d/2,BH.w,BH.d,BH.h,36);if(c)for(let i=0;i<c;i++)A(dpBox(-501+i*70,220,62,32,22));else A(dpMound(-268,232,30,11,20));A(dpBox(POS.skip.x-30,POS.skip.y-76,58,33,10));A(dpCyl(POS.skip.x+35,POS.skip.y-69,3,70))}
   A(dpCyl(-150,424,24,126));A(dpBox(-174,356,48,40,24));if(n)for(let i=0;i<n;i++)gkHouse(A,-714+i*52,192,48,42,50,20);else A(dpMound(-612,200,40,14,18));
-  A(dpBar(-197,608,10,-114,668,10,6));A(dpBar(-150,640,10,-40,640,10,5));if(!tw&&e>0){A(dpBar(-540,228,30,-540,640,30,6));A(dpBar(-540,640,30,-500,664,30,6))}}
+  A(dpBar(-197,608,10,-114,668,10,6));A(dpBar(-150,640,10,-40,640,10,5));if(tw){A(dpBar(-540,228,30,-540,640,30,6));A(dpBar(-540,640,30,-500,664,30,6))}}
  for(const s of SRC){if(!s.yard||!s.open())continue;const q=gkYQ(s),k=q/16;if(q>1)A(dpMound(s.x,s.y+26+(1-k)*10,28+58*k,20+42*k,18+52*k))}
  if(e<3){const x=F.x,y=F.y;
   if(e===0){const r=convR()*1.28;A(gkDome(x,y+gkPF,r,gkPWH,gkPDH));A(dpCyl(x,y+gkPF,r*.24,142))}

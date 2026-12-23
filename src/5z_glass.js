@@ -363,7 +363,7 @@ drawCoke=function(){const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,u=rjSupCap
  if(G0()){/* 1885: a man wheels the soda to the mixing room (no belts yet) */
   if(n&&u>.01&&!rjClosed()){const a=[-616,262],b=[RJX-BH.w/2-6,RJY+BH.d/2-30];plankWay(g,a,b);const ph=RM?.3:(T*.18)%2,k=ph<1?ph:2-ph;barrowMan('wsoda',lerp(a[0],b[0],k),lerp(a[1],b[1],k),ph<1?Math.atan2(b[1]-a[1],b[0]-a[0]):Math.atan2(a[1]-b[1],a[0]-b[0]),ph<1?'#efece2':null)}return}
  const items=(g2,L,w2,tt)=>{if(!n||u<.01)return;const nn=max(6,floor(L/16));for(let i=0;i<nn;i++){const p=((RM?i/nn:tt*.08*(.4+u)*140/L+i/nn)%1)*L;g2.fillStyle=i%2?'#f4f1e8':'#cfcabd';SK.circ(g2,p,(hsh(i)-.5)*w2*.5,2.2);g2.fill()}};
- const cs=rjRun()>0?16+50*u:0;SK.belt(g,-540,224,-540,640,10,T,{trestle:true,speed:cs,items});SK.belt(g,-540,640,-500,664,10,T,{speed:cs,items})};
+ const cs=rjRun()>0?16+50*u:0;SK.belt(g,-540,224,-540,640,10,T,{trestle:true,speed:cs,items});SK.belt(g,-540,640,-514,655,10,T,{speed:cs,items})};
 
 /* the batch box at the furnace: the barrows tip into it; it is pushed to the working hole and the batch is shovelled in */
 {const HS0=drawHMStation,HP0=drawHMPour,CC0=drawConvCharge;
