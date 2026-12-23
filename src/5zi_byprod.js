@@ -4,73 +4,72 @@
      dheat     waste-heat boiler: the exhaust gas heats water, which warms homes nearby
      co2       1955–1991: dust filter for the exhaust gas; from 2024: CO₂ capture
    Loaded after 5zh_words.js. Footprints are BYPG, the same as the engine's solid blocks. */
-function byPal(){return FUT()?{a:'#f2f6f8',b:'#cfd9e0',c:'#8fa0ac',e:'#6f7e8a',w:'#12313a',ac:'#2fb5a8',hot:'#f0c4a4',cold:'#bcd8ee'}:{a:'#7f9490',b:'#5c706c',c:'#3f504d',e:'#1b2422',w:'#0f1716',ac:'#5fc7a5',hot:'#b8623a',cold:'#4c86a8'}}
-function byBody(P,x,y,w,h,r){SK.shadow(g,x+w/2+4,y+h/2+6,w/2+4,h/2+2,.3);SK.box(g,x,y,w,h,P.b,P.e,r||4);g.fillStyle=P.a;SK.rr(g,x+2,y+2,w-4,h*.3,3);g.fill();g.fillStyle=P.c;g.fillRect(x+2,y+h-5,w-4,3)}
+function byPal(){return ldPal()}
 const BYC=['#6fae8c','#bfe0dc','#a9763c','#8fc9b4'];
-function byShard(x,y,s,k){const a=hsh(k)*TAU;g.fillStyle=BYC[k&3];g.beginPath();g.moveTo(x+Math.cos(a)*s,y+Math.sin(a)*s*.7);g.lineTo(x+Math.cos(a+2)*s*.8,y+Math.sin(a+2)*s*.6);g.lineTo(x+Math.cos(a+3.6)*s,y+Math.sin(a+3.6)*s*.7);g.closePath();g.fill()}
-/* grains, round and small, in an open bin */
-function byBin(P,x,y,w,h,c,f,n){SK.box(g,x,y,w,h,P.c,P.e,3);g.fillStyle=P.w;g.fillRect(x+3,y+3,w-6,h-6);g.fillStyle=c;const H=(h-6)*(.35+.6*f);g.fillRect(x+3,y+h-3-H,w-6,H);g.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<9;i++)g.fillRect(x+4+hsh(i+n)*(w-9),y+h-4-hsh(i+n+20)*(H-2),1.2,1.2)}
-function byCrusher(P,X,y0,y1,l,run){const ym=(y0+y1)/2,t=RM||!run?0:T;
- /* heap of mixed broken glass */
- g.fillStyle='rgba(0,0,0,.28)';SK.ell(g,X.x0+34,ym+16,33,20);g.fill();
- for(let i=0;i<34;i++){const a=hsh(i)*TAU,r=Math.sqrt(hsh(i+40)),x=X.x0+34+Math.cos(a)*r*28,y=ym+12+Math.sin(a)*r*16-(1-r)*9;byShard(x,y,5+hsh(i+9)*2.5,i)}
- /* feed belt up to the roll crusher */
- SK.belt(g,X.x0+58,ym+2,X.x0+84,ym-8,9,T);
- byBody(P,X.x0+82,ym-34,44,50);g.fillStyle=P.w;SK.rr(g,X.x0+88,ym-27,32,26,3);g.fill();
- for(const s of[-1,1]){const cx=X.x0+104+s*7.6,cy=ym-14;g.fillStyle=P.c;SK.circ(g,cx,cy,7);g.fill();g.strokeStyle=P.a;g.lineWidth=1.3;for(let k=0;k<4;k++){const a=t*2.4*s+k*PI/4;g.beginPath();g.moveTo(cx-Math.cos(a)*6,cy-Math.sin(a)*6);g.lineTo(cx+Math.cos(a)*6,cy+Math.sin(a)*6);g.stroke()}}
- if(run&&!RM)for(let k=0;k<4;k++){const f=(T*.9+k/4)%1;byShard(X.x0+104+Math.sin(k*5)*6,ym-27+f*11,2.6,k)}
+function byShard(q,x,y,s,k){const a=hsh(k)*TAU,p=[[a,1,.7],[a+2,.8,.6],[a+3.6,1,.7]].map(c=>[x+Math.cos(c[0])*s*c[1],y+Math.sin(c[0])*s*c[2]]);q.fillStyle=lkL(BYC[k&3],-.12);q.beginPath();p.forEach((c,i)=>i?q.lineTo(c[0],c[1]):q.moveTo(c[0],c[1]));q.closePath();q.fill();q.strokeStyle='rgba(255,255,255,.7)';q.lineWidth=.7;q.beginPath();q.moveTo(p[0][0],p[0][1]);q.lineTo(p[1][0],p[1][1]);q.stroke();q.fillStyle='rgba(255,255,255,.24)';q.beginPath();q.moveTo(p[0][0],p[0][1]);q.lineTo(p[1][0],p[1][1]);q.lineTo(x,y);q.fill()}
+/* a low concrete slab everything on a plot stands on */
+const bySlab=(q,P,X,y0,y1)=>{const c=P.f?'#e3e9ed':P.k===2?'#a7b0b5':'#6c706a';lkBox(q,X.x0,y0,X.x1-X.x0,y1-y0,4,c,{r:5});q.strokeStyle='rgba(0,0,0,.1)';q.lineWidth=1;q.beginPath();for(let x=X.x0+44;x<X.x1-8;x+=44){q.moveTo(x,y0);q.lineTo(x,y1-4)}q.stroke()};
+function byCrusher(P,X,y0,y1,l,run){const ym=(y0+y1)/2,t=RM||!run?0:T,f=Math.round(min(1,l/10)*10)/10,mx=X.x0+134,mw=72,my=ym-20,hx=X.x0+104;
+ ldB('byk'+f,X.x0-6,y0-34,X.x1+8,y1+12,(q,P)=>{bySlab(q,P,X,y0,y1);
+  /* bay with a heap of mixed broken glass */ldBx(q,P,X.x0+4,ym-34,62,7,18,P.f?P.r:P.k===2?'#b7bdbd':'#7d817a',{r:2});q.fillStyle='rgba(0,0,0,.3)';q.beginPath();q.ellipse(X.x0+38,ym+22,34,15,0,0,TAU);q.fill();q.fillStyle='#5f8f7d';q.beginPath();q.moveTo(X.x0+4,ym+20);q.quadraticCurveTo(X.x0+20,ym-26,X.x0+34,ym-22);q.quadraticCurveTo(X.x0+52,ym-20,X.x0+64,ym+20);q.quadraticCurveTo(X.x0+34,ym+36,X.x0+4,ym+20);q.fill();
+  for(let i=0;i<64;i++){const u=hsh(i),v=hsh(i+40),h=1-Math.abs(u*2-1),x=X.x0+7+u*54,y=ym+24-v*(10+40*h**.8);byShard(q,x,y,4+hsh(i+9)*2.6,i)}
+  /* crusher tower with its hopper */ldBx(q,P,hx-22,ym+2,44,24,46,P.b,{r:4,ac:P.a,riv:5});q.fillStyle='#141a1c';lkRR(q,hx-16,ym-32,32,24,3);q.fill();{const c=P.f?'#d5dde3':P.d;q.fillStyle=ldG(q,hx-22,0,hx+22,0,[lkL(c,.35),c,lkL(c,-.45)]);q.beginPath();q.moveTo(hx-20,ym-62);q.lineTo(hx+20,ym-62);q.lineTo(hx+13,ym-43);q.lineTo(hx-13,ym-43);q.fill();q.fillStyle='#1b2224';q.beginPath();q.ellipse(hx,ym-62,20,6,0,0,TAU);q.fill();for(let i=0;i<9;i++)byShard(q,hx-13+i*3.3,ym-61+(i%3)*1.4,3,i+3)}
+  /* frame and drive of the drum */for(const x of[mx+3,mx+mw-9])ldBx(q,P,x,ym+4,8,8,24,P.b,{r:1.5});ldBx(q,P,mx+mw-2,ym+2,14,10,14,P.a,{r:2});
+  /* three bins: fine, middle and coarse grains */for(let c=0;c<3;c++){const x=mx+1+c*24,col=['#d5ebe6','#a9d3c5','#7fb79f'][c];ldBx(q,P,x,ym+26,22,18,13,P.f?P.b:P.k===2?P.t:P.t,{r:2});q.fillStyle='#10181a';lkRR(q,x+2.4,ym+15,17.2,14,2);q.fill();q.fillStyle=ldG(q,x,0,x+22,0,[lkL(col,.3),col,lkL(col,-.3)]);q.beginPath();q.ellipse(x+11,ym+26-f*3,8.2,2.5+2.8*f,0,0,TAU);q.fill();q.beginPath();q.ellipse(x+11,ym+26-f*3,8.2,3+9*f,0,PI,TAU);q.fill();for(let i=0;i<10;i++){q.fillStyle='rgba(255,255,255,.75)';q.fillRect(x+5+hsh(i+c*9)*12,ym+25-hsh(i+c*9+4)*10*f,1.1,1.1)}}
+  /* filled sacks on a pallet */ldBx(q,P,X.x1-39,ym-12,36,34,4,'#8a6b45',{r:1});for(let r=0;r<3;r++)for(let z=0;z<(r<2?2:1);z++)for(let c=0;c<2;c++){const x=X.x1-38+c*17,y=ym-12+r*11-z*8;q.fillStyle='rgba(0,0,0,.25)';lkRR(q,x+1,y+2,16.4,12,4);q.fill();q.fillStyle=ldG(q,x,y,x+16,y+12,['#fbf6e8','#e6dfcc','#b3aa92']);lkRR(q,x,y,16.4,12,4.4);q.fill();q.fillStyle='#6aa88f';q.fillRect(x+4,y+4.6,8,2)}});
+ /* feed belt */laArmP(g,[[X.x0+56,ym+6],[hx-14,ym-62]],10,4,'#33393c',lkL(P.b,-.1));if(run)for(let k=0;k<4;k++){const u=RM?k/4:(T*.35+k/4)%1;byShard(g,lerp(X.x0+56,hx-14,u),lerp(ym+3,ym-65,u),3.2,k)}
+ for(const s of[-1,1]){const cx=hx+s*7.6,cy=ym-20;ldS('roll',[9,9,9,10],cx,cy,(q,P)=>ldEnd(q,0,0,7.2,'#9aa5a8'));ldSpin(cx,cy,7,t*2.4*s,'#2b3336',6,1.6)}
+ if(run&&!RM)for(let k=0;k<4;k++){const u=(T*.9+k/4)%1;byShard(g,hx+Math.sin(k*5)*6,ym-32+u*20,2.4,k)}
  /* turning screen drum with holes: small grains fall through first */
- const mx=X.x0+134,mw=70,my=ym-10;SK.shadow(g,mx+mw/2+3,my+17,mw/2+3,9,.3);g.fillStyle=P.b;SK.rr(g,mx,my-15,mw,30,9);g.fill();g.strokeStyle=P.e;g.lineWidth=1.4;SK.rr(g,mx,my-15,mw,30,9);g.stroke();
- g.fillStyle=P.w;const ph=(t*.8)%1;for(let c=0;c<3;c++)for(let i=0;i<5;i++)for(let j=0;j<4;j++){const yy=my-13+((j+ph)/4)*26,xx=mx+8+c*21+i*3.4;g.beginPath();g.arc(xx,yy,.6+c*.45,0,TAU);g.fill()}
- g.fillStyle=P.c;for(const x of[mx+2,mx+mw/3,mx+mw*2/3,mx+mw-5])g.fillRect(x,my-16,3,32);
- /* three bins: fine, middle and coarse grains */
- const f=min(1,l/10);for(let c=0;c<3;c++){const bx=mx+1+c*24;byBin(P,bx,ym+18,21,26,['#d5ebe6','#a9d3c5','#7fb79f'][c],f,c*30);if(run&&!RM)for(let k=0;k<3;k++){const q=(T*1.4+k/3+c*.2)%1;g.fillStyle='#d5ebe6';g.fillRect(bx+6+k*4,my+15+q*14,1.4,1.8)}}
- /* filled sacks on a pallet */
- g.fillStyle='#8a6b45';g.fillRect(X.x1-38,ym-26,34,46);for(let r=0;r<3;r++)for(let c=0;c<2;c++){g.fillStyle=(r+c)&1?'#e8e2d2':'#d8d0bc';SK.rr(g,X.x1-36+c*15.6,ym-24+r*14.4,14,12.6,3.5);g.fill();g.fillStyle='#7fb79f';g.fillRect(X.x1-33+c*15.6,ym-19+r*14.4,8,2)}}
-function byHeat(P,X,y0,y1,l,arc){const ym=(y0+y1)/2,on=arc>0,WB=min(WH,WHM)-12,sp=18+34*arc,hx=X.x0+38,hw=92,fo=on?'#ffd0a0':null,fc=on?'#e4f4ff':null;
- /* exhaust gas in from the furnace side: wide lagged duct */
- SK.pipe(g,[[X.x0,ym-18],[hx,ym-18]],13,P.c,T);SK.pipe(g,[[X.x0,ym-18],[hx,ym-18]],9,P.b,T,{flow:on?'#e08a4a':null,speed:sp});
- /* boiler: tube bundle behind an open side, and a steam drum on top */
- byBody(P,hx,ym-36,hw,74);g.fillStyle=P.w;SK.rr(g,hx+7,ym-14,hw-14,42,4);g.fill();
- for(let k=0;k<7;k++){const x=hx+13+k*11,q=1-k/7;g.fillStyle=on?rgba('#ff8a3c',(.35+.45*arc)*q+.08):'rgba(140,150,150,.35)';SK.rr(g,x,ym-10,5,34,2.5);g.fill();g.fillStyle='rgba(255,255,255,.22)';g.fillRect(x+1,ym-8,1.2,30)}
- if(on&&!RM)for(let k=0;k<4;k++){const f=(T*.5+k/4)%1;g.strokeStyle=`rgba(255,190,130,${.5*(1-f)})`;g.lineWidth=2;g.beginPath();for(let i=0;i<=5;i++){const x=hx+10+f*(hw-34)+i*3,y=ym-4+k*8+Math.sin(i*1.3+T*4)*2;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
- g.fillStyle=P.a;SK.rr(g,hx+10,ym-33,hw-20,14,7);g.fill();g.strokeStyle=P.e;g.lineWidth=1.2;SK.rr(g,hx+10,ym-33,hw-20,14,7);g.stroke();
- /* heat gauge: the level bought */
- g.fillStyle=P.w;SK.circ(g,hx+hw-22,ym-26,5.5);g.fill();{const a=PI*.8+PI*1.4*min(1,l/10);g.strokeStyle=P.ac;g.lineWidth=1.6;g.beginPath();g.moveTo(hx+hw-22,ym-26);g.lineTo(hx+hw-22+Math.cos(a)*4.6,ym-26+Math.sin(a)*4.6);g.stroke()}
- /* hot water out to the homes, cool water back, one pump on each */
- for(const[k,py,vx]of[[0,ym-20,X.x1-14],[1,ym+20,X.x1-34]]){const c=k?P.cold:P.hot,px=hx+hw+24;SK.pipe(g,[[hx+hw,py],[vx,py],[vx,WB]],7,c,T,{flow:k?fc:fo,speed:sp});SK.circ(g,px,py,10);g.fillStyle=P.a;g.fill();g.strokeStyle=P.e;g.lineWidth=1.3;g.stroke();SK.fan(g,px,py,7,T,on?5+arc*8:0)}
- /* a small house on the pipe shows where the heat goes */
- {const x=X.x1-24,y=y1-4;g.fillStyle='#e9dfc8';SK.rr(g,x-12,y-10,24,16,2);g.fill();g.fillStyle='#a5533a';g.beginPath();g.moveTo(x-15,y-9);g.lineTo(x,y-20);g.lineTo(x+15,y-9);g.closePath();g.fill();g.fillStyle=on?'#ffcf6a':'#6b6f6c';g.fillRect(x-7,y-5,5,5);g.fillRect(x+2,y-5,5,5)}}
+ ldB('byd',mx-8,my-26,mx+mw+12,my+26,(q,P)=>{ldLie(q,mx+3,mx+mw-3,my,15,P.f?'#cfd8df':P.k===2?'#b5c2cb':'#8fa79b',{face:1})});g.fillStyle='rgba(12,22,24,.75)';const ph=(t*.8)%1;g.beginPath();for(let c=0;c<3;c++)for(let i=0;i<5;i++)for(let j=0;j<5;j++){const a=((j+ph)/5)*PI,yy=my-Math.cos(a)*13,xx=mx+8+c*21+i*3.5,R=.7+c*.45;g.moveTo(xx+R,yy);g.ellipse(xx,yy,R,max(.2,R*Math.sin(a)),0,0,TAU)}g.fill();
+ ldB('byr',mx-8,my-26,mx+mw+12,my+26,(q,P)=>{for(const x of[mx+3,mx+mw/3,mx+mw*2/3,mx+mw-6])ldLie(q,x,x+3,my,15.8,P.d)});
+ if(run&&!RM){g.fillStyle='#d5ebe6';for(let c=0;c<3;c++)for(let k=0;k<3;k++){const q=(T*1.4+k/3+c*.2)%1;g.fillRect(mx+8+c*24+k*4,my+16+q*18,1.4,1.8)}}}
+function byHeat(P,X,y0,y1,l,arc){const ym=(y0+y1)/2,on=arc>0,WB=min(WH,WHM)-12,hx=X.x0+38,hw=92,lk=Math.round(min(1,l/10)*10)/10,hot=P.f?'#f0a878':'#c8683c',cold=P.f?'#8fc4ea':'#5a9ac0';
+ ldB('byh'+lk,X.x0-8,y0-34,X.x1+10,WB+8,(q,P)=>{bySlab(q,P,X,y0,y1);
+  /* exhaust gas in from the furnace side: wide lagged duct */ldLie(q,X.x0-2,hx+6,ym-20,9,P.f?'#dfe6eb':P.k===2?'#c9d1d6':'#9a9488',{b:[[X.x0+8,3,'#7d7a72'],[X.x0+26,3,'#7d7a72']]});
+  /* hot water out to the homes, cool water back */for(const[py,vx,c]of[[ym+2,X.x1-14,hot],[ym+26,X.x1-34,cold]])lkPipe(q,[[hx+hw-4,py,0],[vx,py,0],[vx,WB,0]],6.5,c);
+  /* boiler: tube bundle behind an open side, and a steam drum on top */ldBx(q,P,hx,ym+14,hw,24,62,P.b,{r:5,ac:P.a,riv:9});q.fillStyle='#120e0c';lkRR(q,hx+7,ym-14,hw-14,40,4);q.fill();q.fillStyle='rgba(255,255,255,.3)';q.fillRect(hx+9,ym+26,hw-18,1);
+  for(const x of[hx+16,hx+hw-24])ldBx(q,P,x,ym-38,9,7,7,P.f?P.r:P.d,{r:1.5});ldLie(q,hx+9,hx+hw-11,ym-49,9.5,P.f?'#eef2f5':P.k===2?'#c9d1d6':P.t,{face:1,b:[[hx+24,3,P.d],[hx+hw-32,3,P.d]]});lkPipe(q,[[hx+50,ym-58,0],[hx+50,ym-66,0]],4,P.r);
+  ldGau(q,hx+hw-15,ym-26,5.4,lk);
+  for(const[py,k]of[[ym+2,hot],[ym+26,cold]]){const x=hx+hw+24;ldBx(q,P,x-12,py+2,26,9,5,P.d,{r:1.5});ldLie(q,x+2,x+17,py-2,5.4,P.a);ldEnd(q,x-3,py-2,9,k)}
+  /* a small house on the pipe shows where the heat goes */const x=X.x1-24,y=y1-4;q.fillStyle='rgba(0,0,0,.25)';q.fillRect(x-10,y+4,28,4);lkBox(q,x-13,y-4,26,10,15/OK,'#eadfc8',{r:1});q.fillStyle=ldG(q,x-16,0,x+16,0,['#c96f50','#a5533a','#71331f']);q.beginPath();q.moveTo(x-16,y-8);q.lineTo(x-9,y-22);q.lineTo(x+9,y-22);q.lineTo(x+16,y-8);q.closePath();q.fill();q.strokeStyle='rgba(255,220,190,.5)';q.lineWidth=.9;q.beginPath();q.moveTo(x-9,y-22);q.lineTo(x+9,y-22);q.stroke();q.fillStyle='#8a4a34';q.fillRect(x+4,y-28,4,8);q.fillStyle='#6b4a32';q.fillRect(x-2,y-2,4.4,7.4)});
+ for(let k=0;k<7;k++){const x=hx+13+k*11,q=1-k/7;ldS('tub',[5,18,8,24],x,ym+4,(c,P)=>{c.fillStyle=ldG(c,-2,0,4,0,['#cdb9a2','#8c7c6e','#4a4038']);lkRR(c,-1.5,-15,6,35,2.5);c.fill()});if(on){g.fillStyle=rgba('#ff7a2c',(.3+.4*arc)*q);SK.rr(g,x-1.5,ym-11,6,35,2.5);g.fill()}}
+ if(on){ldGl(hx-6,ym-30,hx+66,ym+40,.3*arc);if(!RM)for(let k=0;k<4;k++){const f=(T*.5+k/4)%1;g.strokeStyle=`rgba(255,200,140,${.5*(1-f)})`;g.lineWidth=2;g.beginPath();for(let i=0;i<=5;i++){const x=hx+10+f*(hw-34)+i*3,y=ym-5+k*8+Math.sin(i*1.3+T*4)*2;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}}
+ for(const py of[ym+2,ym+26])ldSpin(hx+hw+21,py-2,8,on&&!RM?T*(5+arc*8):.4,'rgba(20,26,30,.6)',4,1.5);
+ {const x=X.x1-24,y=y1-4;g.fillStyle=on?'#ffcf6a':'#6b6f6c';g.fillRect(x-10,y-5,5,5);g.fillRect(x+5,y-5,5,5);if(on)ldGl(x-18,y-16,x+18,y+12,.3,'#ffcf6a')}}
 /* 1955–1991: bag filter: long cloth bags in a steel box, dust hoppers under, a fan and a stack */
-function byFilter(P,X,y0,y1,l,run){const ym=(y0+y1)/2,bx=X.x0+44,bw=112;
- SK.pipe(g,[[X.x0,ym-8],[bx,ym-8]],12,P.c,T,{flow:run?'#9a8f82':null,speed:26});
- byBody(P,bx,ym-40,bw,60);
- for(let c=0;c<3;c++){const x=bx+6+c*35,on=c<l;g.fillStyle=P.w;SK.rr(g,x,ym-30,31,40,3);g.fill();if(!on){g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1;SK.rr(g,x+3,ym-27,25,34,2);g.stroke();continue}
-  const pu=RM||!run?0:max(0,Math.sin(T*1.6-c*2.1))**6;for(let k=0;k<4;k++){const w=5+pu*1.4;g.fillStyle='#e6dfcf';SK.rr(g,x+3+k*7-pu*.7,ym-27,w,33,2.4);g.fill();g.fillStyle='rgba(90,75,55,.35)';g.fillRect(x+3+k*7,ym-8,w,13)}
-  /* hopper and falling dust */
-  g.fillStyle=P.c;g.beginPath();g.moveTo(x,ym+20);g.lineTo(x+31,ym+20);g.lineTo(x+20,ym+36);g.lineTo(x+11,ym+36);g.closePath();g.fill();if(pu>.2)for(let k=0;k<4;k++){g.fillStyle='rgba(225,215,195,.8)';g.fillRect(x+12+k*2.4,ym+36+((T*2+k*.27)%1)*7,1.5,1.5)}}
- SK.belt(g,bx+4,ym+46,bx+bw-4,ym+46,7,T);
- /* fan and stack: what comes out is clear */
- SK.pipe(g,[[bx+bw,ym-8],[X.x1-52,ym-8]],10,P.b,T);SK.circ(g,X.x1-54,ym-8,14);g.fillStyle=P.a;g.fill();g.strokeStyle=P.e;g.lineWidth=1.4;g.stroke();SK.fan(g,X.x1-54,ym-8,10,T,run?12:0);SK.pipe(g,[[X.x1-40,ym-8],[X.x1-22,ym-8]],9,P.b,T);
- SK2.cyl(g,X.x1-20,y1-14,12,0,100,P.b,P.a,14);SK2.cap(g,X.x1-20,y1-14-100*OK,12,P.w);
- if(run&&!RM)SK.parts(5,.4,41,T,(f,a)=>{g.fillStyle=`rgba(235,240,240,${(.2-.05*l)*(1-f)})`;SK.circ(g,X.x1-20+(a-.5)*8,y1-14-100*OK-4-f*22,3+f*6);g.fill()})}
+function byFilter(P,X,y0,y1,l,run){const ym=(y0+y1)/2,bx=X.x0+44,bw=112,sx=X.x1-22,sy=y1-14;
+ ldB('byf'+l,X.x0-8,y0-46,X.x1+12,y1+12,(q,P)=>{bySlab(q,P,X,y0,y1);ldLie(q,X.x0-2,bx+4,ym-26,8,P.k===2?'#c3ccd3':'#8f978c',{b:[[X.x0+14,3,P.d]]});for(const x of[bx+4,bx+bw-12])ldBx(q,P,x,ym+36,9,8,34,P.d,{r:1.5});
+  ldBx(q,P,bx,ym-10,bw,24,46,P.b,{r:4,riv:10});ldBx(q,P,bx+12,ym-52,bw-24,9,7,P.t,{r:3});
+  for(let c=0;c<3;c++){const x=bx+6+c*35;q.fillStyle='#101618';lkRR(q,x,ym-30,31,38,3);q.fill();if(c>=l){q.strokeStyle='rgba(255,255,255,.2)';q.lineWidth=1;lkRR(q,x+3,ym-27,25,32,2);q.stroke()}
+   const k=P.d;q.fillStyle=ldG(q,x,0,x+31,0,[lkL(k,.4),k,lkL(k,-.45)]);q.beginPath();q.moveTo(x-1,ym+14);q.lineTo(x+32,ym+14);q.lineTo(x+20,ym+32);q.lineTo(x+11,ym+32);q.closePath();q.fill();q.fillStyle='rgba(255,255,255,.35)';q.fillRect(x,ym+14,31,1)}
+  /* fan and stack: what comes out is clear */ldLie(q,bx+bw-2,X.x1-56,ym-16,7,P.t);ldBx(q,P,X.x1-68,ym+4,30,12,8,P.d,{r:2});lkPipe(q,[[X.x1-46,ym-10,0],[sx,ym-10,0]],9,P.t);lkCone(q,sx,sy,13,10,104,P.k===2?'#b9c5ce':'#8c9a90',{bands:[[2,5],[52,3],[96,4]],open:'#161a1c'})});
+ for(let c=0;c<3;c++)if(c<l){const x=bx+6+c*35,pu=RM||!run?0:max(0,Math.sin(T*1.6-c*2.1))**6;for(let k=0;k<4;k++)ldS('bag',[5,20,7,22],x+5+k*7,ym-10,(q,P)=>{q.fillStyle=ldG(q,-3,0,4,0,['#fffaf0','#e6dccb','#9c9180']);lkRR(q,-2.6,-17,5.8,34,2.6);q.fill();q.fillStyle='rgba(90,70,45,.28)';q.fillRect(-2.2,4,5,12);q.strokeStyle='rgba(90,70,45,.35)';q.lineWidth=.7;q.beginPath();for(const y of[-8,0,8]){q.moveTo(-2.6,y);q.lineTo(3.2,y)}q.stroke()});
+  if(pu>.05){g.fillStyle=`rgba(255,252,240,${.35*pu})`;g.fillRect(x+2,ym-27,27,33)}if(pu>.2){g.fillStyle='rgba(225,215,195,.85)';for(let k=0;k<4;k++)g.fillRect(x+12+k*2.4,ym+33+((T*2+k*.27)%1)*7,1.5,1.5)}}
+ ldB('bybl',bx-4,ym+34,bx+bw+4,ym+56,(q,P)=>ldTbl(q,P,bx+2,bx+bw-2,ym+40,ym+47,4,6,0));ldFan(X.x1-54,ym-14,11,run?12:0);
+ if(run&&!RM)SK.parts(5,.4,41,T,(f,a)=>{g.fillStyle=`rgba(235,240,240,${(.2-.05*l)*(1-f)})`;SK.circ(g,sx+(a-.5)*8,sy-104*OK-4-f*22,3+f*6);g.fill()})}
 /* from 2024: two washing columns, a compressor and one tank per level */
-function byCapture(P,X,y0,y1,l,run){const ym=(y0+y1)/2,by=y1-12,ax=X.x0+30,sx=X.x0+82;SK.pipe(g,[[X.x0-8,by-8],[ax,by-8]],9,P.b,T,{flow:run?'#b9c4c8':null});
- for(const[x,r,h]of[[ax,19,98],[sx,14,80]]){SK2.cyl(g,x,by,r,0,h,P.b,P.a,18);SK2.cap(g,x,by-h*OK,r,P.a);g.fillStyle=P.w;SK.rr(g,x-3,by-h*OK+14,6,h*OK-24,3);g.fill();for(let k=0;k<5;k++){const f=RM||!run?k/5:(T*.45+k/5)%1;g.fillStyle=rgba(P.ac,.85);g.fillRect(x-2,by-h*OK+16+f*(h*OK-30),4,2.4)}}
- SK.pipe(g,[[ax,by-98*OK],[ax,by-108*OK],[sx,by-108*OK],[sx,by-80*OK]],4,P.c,T,{flow:run?P.ac:null});
- byBody(P,X.x0+112,ym-24,46,40,6);SK.fan(g,X.x0+125,ym-3,9,T,run?12:0);SK.fan(g,X.x0+145,ym-3,9,T,run?12:0);SK.pipe(g,[[sx+14,by-26],[X.x0+135,by-26],[X.x0+135,ym+16]],4,P.c,T);
- for(let k=0;k<3;k++){const y=ym-36+k*28,x=X.x0+178,on=k<l;if(!on){siteBox(x,y,60,20);continue}SK.pipe(g,[[X.x0+158,ym-6],[X.x0+168,ym-6],[X.x0+168,y+10],[x,y+10]],3,P.c,T,{flow:run?P.ac:null});SK.shadow(g,x+33,y+19,31,6,.28);g.fillStyle=P.a;SK.rr(g,x,y,60,20,10);g.fill();g.strokeStyle=P.e;g.lineWidth=1.4;SK.rr(g,x,y,60,20,10);g.stroke();txt('CO₂',x+30,y+13.5,9,P.w,800,'center')}}
+function byCapture(P,X,y0,y1,l,run){const ym=(y0+y1)/2,by=y1-14,ax=X.x0+30,sx=X.x0+82;
+ ldB('byc'+l,X.x0-10,y0-46,X.x1+12,y1+12,(q,P)=>{bySlab(q,P,X,y0,y1);ldLie(q,X.x0-4,ax-8,by-8,7,'#dfe6eb');for(const[x,r,H]of[[ax,19,64],[sx,14,52]]){laTank(q,x,by,r,H,{ac:P.a,dome:r*.5});laGl(q,x-3,by-H+12,6,H-22,3,['#dff6f2','#8fd8cf','#3fa99c'],1)}
+  lkPipe(q,[[ax,by-72,0],[ax,by-80,0],[sx,by-80,0],[sx,by-58,0]],4,'#c3ced7');lkPipe(q,[[sx+12,by-14,0],[X.x0+116,by-14,0]],4,'#c3ced7');laBox(q,X.x0+110,ym-8,50,26,28,{ac:P.a,r:6});
+  for(let k=0;k<3;k++){const y=ym-27+k*30,x=X.x0+180;if(k>=l)continue;lkPipe(q,[[X.x0+158,ym-2,0],[X.x0+169,ym-2,0],[X.x0+169,y,0],[x+4,y,0]],3.2,'#c3ced7');for(const u of[12,46])laBox(q,x+u-4,y+3,9,8,6,{p:MZG,r:2});ldLie(q,x+5,x+55,y-2,10.5,'#eef2f5',{face:1,b:[[x+16,2.4,P.a],[x+44,2.4,P.a]]})}});
+ for(const[x,H]of[[ax,64],[sx,52]]){g.fillStyle='rgba(255,255,255,.75)';for(let k=0;k<5;k++){const f=RM||!run?k/5:(T*.45+k/5)%1;g.fillRect(x-2,by-H+14+f*(H-28),4,1.8)}}
+ ldFan(X.x0+124,ym+5,8,run?12:0);ldFan(X.x0+146,ym+5,8,run?12:0);laLamp(g,X.x0+135,ym-17,2,P.a,run);for(let k=0;k<3;k++){const y=ym-27+k*30,x=X.x0+178;if(k>=l)siteBox(x,y-10,60,20);else txt('CO₂',x+31,y-1.4,8.5,'#33505a',800,'center')}}
 drawByp=function(){if(!AUTO()||!inView(2720,1360,440))return;const B=BYPG,y0=B.y0,y1=B.y1,P=byPal(),arc=F.arc>0?F.arc:0,b=(l,X,f)=>l?f():siteBox(X.x0,y0,X.x1-X.x0,y1-y0);let l;
  l=lv('slagmill');b(l,B.slag,()=>byCrusher(P,B.slag,y0,y1,l,F.rate>0));
  l=lv('dheat');b(l,B.heat,()=>byHeat(P,B.heat,y0,y1,l,era()===7?(ESF.rate>0?.8:0):arc));
  l=lv('co2');b(l,B.co2,()=>(era()>=8?byCapture:byFilter)(P,B.co2,y0,y1,l,arc>0||F.rate>0||era()===7&&ESF.rate>0))};
 /* before 1991 the plan of the works is a painted scale model on a round table with paper notes; the screen model comes later */
-{const D0=drawTwin;drawTwin=function(...a){if(FUT()||era()>=7)return D0(...a);if(!AUTO()||!lv('twin')||!inView(TWINP.x,TWINP.y,90))return;const x=TWINP.x,y=TWINP.y,l=lv('twin');
- g.fillStyle='rgba(0,0,0,.3)';SK.ell(g,x+4,y+10,29,20);g.fill();g.fillStyle='#5a4127';SK.ell(g,x,y+4,28,20);g.fill();g.fillStyle='#8a6a42';SK.ell(g,x,y,28,20);g.fill();g.fillStyle='#4f6b58';SK.ell(g,x,y,24,16.5);g.fill();
- const b=(X,Y,w,h,H,c)=>{g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X+1.5,Y+1.5,w,h);g.fillStyle='#d9ceb4';g.fillRect(X,Y-H,w,h+H);g.fillStyle=c;g.fillRect(X,Y-H,w,h)};
- b(x-17,y-6,13,7,3,'#a5533a');b(x-1,y-8,16,6,2,'#7f9490');if(l>1)b(x-12,y+5,20,5,2,'#8fa9b0');if(l>2)b(x+11,y+2,8,6,3,'#c49a55');
- g.fillStyle='#b8623a';g.fillRect(x-8,y-17,2.4,9);g.strokeStyle='#e0a33a';g.lineWidth=1;g.beginPath();g.moveTo(x-4,y-1);g.lineTo(x+4,y-1);g.lineTo(x+4,y+4);g.stroke();
- g.fillStyle='#f6efdc';g.save();g.translate(x-21,y+9);g.rotate(-.3);g.fillRect(-4,-3,8,6);g.restore()}}
+{const D0=drawTwin;drawTwin=function(...a){if(FUT()||era()>=7)return D0(...a);if(!AUTO()||!lv('twin')||!inView(TWINP.x,TWINP.y,90))return;const l=lv('twin');
+ ldS('twin'+l,[36,42,40,34],TWINP.x,TWINP.y,(q,P)=>{lkCyl(q,0,20,7,28,'#6b4a2c');for(const s of[-18,18])lkCyl(q,s,12,2.6,22,'#5a3d24');q.translate(0,-10);lkCone(q,0,2,28,29,7,'#8a6238',{k:.68,top:'#b08452'});q.fillStyle=ldG(q,-24,-20,24,16,['#7c9c80','#587662','#3f5a4a']);q.beginPath();q.ellipse(0,-2.4,25,16.6,0,0,TAU);q.fill();q.strokeStyle='rgba(224,163,58,.8)';q.lineWidth=1.2;q.beginPath();q.moveTo(-4,-2);q.lineTo(5,-2);q.lineTo(5,4);q.lineTo(16,4);q.stroke();
+  const b=(x,y,w,d,H,c)=>{q.fillStyle='rgba(0,0,0,.28)';q.fillRect(x+3,y+2,w,d);lkBox(q,x,y,w,d,H/OK,'#d9ceb4',{r:.6,top:c})};b(-17,-9,13,6,5,'#b85f42');b(0,-11,16,5,4,'#8fa49e');lkCyl(q,-7,-9,1.9,22,'#b8623a');if(l>1)b(-13,3,19,4,4,'#9ab4bc');if(l>2)b(10,-1,8,5,5,'#c9a05a');
+  q.save();q.translate(-20,7);q.rotate(-.3);q.fillStyle='rgba(0,0,0,.25)';q.fillRect(-3,-2,8,6);q.fillStyle='#f6efdc';q.fillRect(-4,-3,8,6);q.fillStyle='rgba(70,60,50,.5)';for(let i=0;i<3;i++)q.fillRect(-3,-2+i*1.7,5.5,.6);q.restore()})}}
+/* shadows of the by-products yard (5o_depth) */
+DPG.push(A=>{if(!AUTO())return;const B=BYPG,y0=B.y0,y1=B.y1,ym=(y0+y1)/2,S1=X=>A(dpBox(X.x0,y0,X.x1-X.x0,y1-y0,5));
+ if(lv('slagmill')){const X=B.slag;S1(X);A(dpBox(X.x0+82,ym+4,44,22,100));A(dpBar(X.x0+140,ym+8,52,X.x0+202,ym+8,52,14));A(dpBox(X.x0+134,ym+28,72,16,20));A(dpBox(X.x1-39,ym-10,36,32,18));A(dpMound(X.x0+34,ym+20,32,14,40))}
+ if(lv('dheat')){const X=B.heat;S1(X);A(dpBox(X.x0+38,ym+16,92,22,118));A(dpBar(X.x0,ym+4,40,X.x0+38,ym+4,40,8));A(dpBox(X.x1-37,y1-8,26,10,30))}
+ if(lv('co2')){const X=B.co2;S1(X);if(era()>=8){A(dpCyl(X.x0+30,y1-14,19,104));A(dpCyl(X.x0+82,y1-14,14,84));A(dpBox(X.x0+110,ym-6,50,24,45));for(let k=0;k<lv('co2');k++)A(dpBar(X.x0+186,ym-19+k*30,14,X.x0+234,ym-19+k*30,14,9))}else{A(dpBox(X.x0+44,ym+20,112,20,110));A(dpProf(X.x1-22,y1-14,[[0,13],[104,10]]))}}
+ if(lv('twin')&&era()<7)A(dpCyl(TWINP.x,TWINP.y+8,25,16))});
 /* ===== words ===== */
 Object.assign(EN,{'Slagg til sement':'Cullet crusher','Fjernvarme':'Waste-heat boiler','Slaggpris ×{0}':'Spill price ×{0}'});
 {const s=(gr,k,v)=>{if(IX[gr]&&IX[gr][k])IX[gr][k][1]=v};

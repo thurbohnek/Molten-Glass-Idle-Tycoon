@@ -59,10 +59,7 @@ DPG.push(A=>{const x=F.x,y=F.y,t=ET();
 DPG.push(A=>{const f=FUT(),p=POS.pit,k=POS.koklag;
  if(B_('lf')){const c=POS.lf;A(dpCyl(c.x,c.y,44,50));for(let i=0,n=2+min(4,floor(lv('lfq')/3));i<n;i++)A(dpBox(c.x-70+i*24,POS.bins.y-26,20,20,34));for(let i=0;i<2;i++)A(dpCyl(c.x+58+i*26,c.y-52,11,18))}
  A(dpBox(p.x-120,p.y-84,240,168,f?16:14));A(dpBox(k.x-60,k.y-30,120,64,18))});
-/* caster */
-DPG.push(A=>{if(!B_('strang'))return;const n=nStr();A(dpCyl(TUR.x,TUR.y,31,36));A(dpBox(TD.x0,TD.y0,TD.x1-TD.x0,TD.y1-TD.y0,44));A(dpBox(TD.x0+4,TD.y0-32,TD.x1-TD.x0-8,18,30));
- A(dpBox(1486,SY(0)-18,86,SY(n-1)-SY(0)+36,24));A(dpBox(1652,668,110,326,16))});
-/* (the rolling mills' and the finishing's shadows are cast from 5p_mills) */
+/* (the product lines and the by-products cast their shadows from 5zd_lines and 5zi_byprod) */
 /* the control room's walls */
 DPG.push(A=>{if(AUTO())dpWalls(A,CRB.x0,CRB.y0,CRB.x1,CRB.y1,10,16)});
 /* mothballed furnaces on the reserve plots */
