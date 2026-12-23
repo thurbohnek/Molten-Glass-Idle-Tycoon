@@ -715,7 +715,7 @@ LK.futCR=()=>{const b=CRB,w=b.x1-b.x0,h=b.y1-b.y0;if(!inView((b.x0+b.x1)/2,(b.y0
  if(B_('strang'))desk(CRDESK.caster.x,CRDESK.caster.y,t_('STRENG'),CAST.on,G.ctl==='caster'?1:null,seatsAt('strang'));
  for(const d of ctlDesks()){if((d.crane&&G.crane===d.crane)||G.ctl===d.id){const hw=max(24,(seatsAt(d.id==='furnace'?'ovn':'strang')*SEAT+20)/2);g.strokeStyle=rgba(C.good,.9);g.lineWidth=2.5;rr(d.x-hw,d.y-14,2*hw,42,8);g.stroke()}}return true};
 /* a plant laid down keeps standing where it is, cold and with its lights out; a plate says so */
-LK.futVeil=(x0,y0,x1,y1,cx,cy)=>{if(inView(cx,cy,90))lkTall(1e6,null,()=>laOff(cx,cy));return true};
+LK.futVeil=(x0,y0,x1,y1,cx,cy)=>{if(inView(cx,cy,90))lkTall(y1+1,null,()=>laOff(cx,cy));return true};
 /* the old furnaces on the reserve plots: the cold body as it was, under a clear dust cover held by a light frame */
 LK.futMB=()=>{for(const u of MBK){if(!mbOn(u)||u==='rj')continue;const G2=mbGeo(u);if(!G2)continue;const z=G2.z;if(!inView((z.x0+z.x1)/2,(z.y0+z.y1)/2,260))continue;if(MBC[u])try{g.drawImage(MBC[u],z.x0,z.y0,z.x1-z.x0,z.y1-z.y0)}catch(e){}LK.futVeil(0,0,0,0,G2.cx,G2.cy+(MBU[u].kind==='sm'?112:116))}return true};
 

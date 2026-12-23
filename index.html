@@ -6298,7 +6298,7 @@ const GWX=[548,1052,1308,1788,2008,2298,2908,3148,3528],GWY=[308,1124];
 const WALK=[];
 function walkTick(dt){const n=era()>=7?0:4;while(WALK.length<n)WALK.push({x:GWX[floor(Math.random()*4)],y:GWY[0],tx:0,ty:0,leg:[],stack:[],moving:true,boss:1,col:['#2c3442','#3b3f48','#3a332c','#28313a'][WALK.length%4]});/* (14.12, Ørjan) the walkers are the bosses doing their round */WALK.length=n;
  for(const w of WALK){if(!w.leg.length){const xs=GWX.filter(x=>x>(rjClosed()?20:-760)),tx=xs[floor(Math.random()*xs.length)],ty=GWY[Math.random()<.5?0:1],vx=w.x;
-   /* along the cross gangway, then down the side gangway */const yA=GWY.includes(w.y)?w.y:(Math.abs(w.y-GWY[0])<Math.abs(w.y-GWY[1])?GWY[0]:GWY[1]);w.leg=[[vx,yA],[tx,yA],[tx,ty]];if(Math.random()<.4)w.leg.push([tx,ty===GWY[0]?GWY[1]:GWY[0]])}
+   /* along the cross gangway, then down the side gangway */const yA=GWY.includes(w.y)?w.y:(Math.abs(w.y-GWY[0])<Math.abs(w.y-GWY[1])?GWY[0]:GWY[1]);w.leg=[[vx,yA]];/* (glass) the bottle machine stands across the upper gangway in eras 3–6: down the side aisle, past the front of it and up again */if(yA===GWY[0]&&era()>=3&&era()<=6&&min(vx,tx)<=1308&&max(vx,tx)>=1788){const f=vx<tx;w.leg.push([f?1308:1788,yA],[f?1308:1788,412],[f?1788:1308,412],[f?1788:1308,yA])}w.leg.push([tx,yA],[tx,ty]);if(Math.random()<.4)w.leg.push([tx,ty===GWY[0]?GWY[1]:GWY[0]])}
   const[tx,ty]=w.leg[0],dx=tx-w.x,dy=ty-w.y,d=hyp(dx,dy),st=62*dt;if(d<=st){w.x=tx;w.y=ty;w.leg.shift();w.pause=Math.random()<.35?2+Math.random()*4:0}else if((w.pause||0)>0){w.pause-=dt;w.moving=false;continue}else{w.x+=dx/d*st;w.y+=dy/d*st;w.vx=dx/d;w.vy=dy/d}w.moving=true;w.walk=(w.walk||0)+dt*9;wearAt(w.x,w.y,.012*dt)}}
 const DRONE=[];
 function droneTick(dt){const n=era()>=7?3:0;while(DRONE.length<n)DRONE.push({x:1200+DRONE.length*500,y:600,tx:0,ty:0,w:0});DRONE.length=n;
@@ -17090,7 +17090,7 @@ LK.futCR=()=>{const b=CRB,w=b.x1-b.x0,h=b.y1-b.y0;if(!inView((b.x0+b.x1)/2,(b.y0
  if(B_('strang'))desk(CRDESK.caster.x,CRDESK.caster.y,t_('STRENG'),CAST.on,G.ctl==='caster'?1:null,seatsAt('strang'));
  for(const d of ctlDesks()){if((d.crane&&G.crane===d.crane)||G.ctl===d.id){const hw=max(24,(seatsAt(d.id==='furnace'?'ovn':'strang')*SEAT+20)/2);g.strokeStyle=rgba(C.good,.9);g.lineWidth=2.5;rr(d.x-hw,d.y-14,2*hw,42,8);g.stroke()}}return true};
 /* a plant laid down keeps standing where it is, cold and with its lights out; a plate says so */
-LK.futVeil=(x0,y0,x1,y1,cx,cy)=>{if(inView(cx,cy,90))lkTall(1e6,null,()=>laOff(cx,cy));return true};
+LK.futVeil=(x0,y0,x1,y1,cx,cy)=>{if(inView(cx,cy,90))lkTall(y1+1,null,()=>laOff(cx,cy));return true};
 /* the old furnaces on the reserve plots: the cold body as it was, under a clear dust cover held by a light frame */
 LK.futMB=()=>{for(const u of MBK){if(!mbOn(u)||u==='rj')continue;const G2=mbGeo(u);if(!G2)continue;const z=G2.z;if(!inView((z.x0+z.x1)/2,(z.y0+z.y1)/2,260))continue;if(MBC[u])try{g.drawImage(MBC[u],z.x0,z.y0,z.x1-z.x0,z.y1-z.y0)}catch(e){}LK.futVeil(0,0,0,0,G2.cx,G2.cy+(MBU[u].kind==='sm'?112:116))}return true};
 
