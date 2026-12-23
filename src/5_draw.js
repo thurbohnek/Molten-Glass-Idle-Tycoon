@@ -829,7 +829,7 @@ function gbRun(q,L,t,D,H){let dev=0,d=0;const sm=q.imageSmoothingEnabled,W=()=>{
  for(let i=0;i<=L.length;i++){if(D)while(d<D.length&&D[d].m<=i){W();q.imageSmoothingEnabled=sm;D[d++].f()}if(i===L.length)break;const a=L[i];
   if(H){const k=a[2]?1:t.a,X=a[2]?a[8]:a[8]*k+t.e,Y=a[2]?a[9]:a[9]*k+t.f;if(X>H[2]||Y>H[3]||X+a[10]*k<H[0]||Y+a[11]*k<H[1])continue}
   if(a[2]!==dev){if(a[2]){q.setTransform(1,0,0,1,0,0);dev=1}else W()}
-  if(!a[0]){q.fillStyle=a[12];q.fillRect(a[8],a[9],a[10],a[11]);continue}q.imageSmoothingEnabled=!!a[3];try{q.drawImage(a[0],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11])}catch(e){}}
+  if(!a[0]){q.fillStyle=a[12];q.fillRect(a[8],a[9],a[10],a[11]);continue}q.imageSmoothingEnabled=!!a[3];if(a[12]!=null)q.globalAlpha=a[12];/* (a picture's last value: how strong) */try{q.drawImage(a[0],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11])}catch(e){}if(a[12]!=null)q.globalAlpha=1}
  q.imageSmoothingEnabled=sm;W()}
 /* op: the list starts with the floor and covers the whole screen; else it is a see-through layer over what is drawn already */
 const gbStart=op=>{GB.L=[];GB.op=op;GB.D.length=0};
