@@ -14345,7 +14345,7 @@ function gkPitDraw(G,at){const p=POS.pit,g=ctx,st=PIT.state,n=PIT.n,pour=st==='p
 {const K0=drawKok;drawKok=function(){if(!G0())return K0();const p=POS.koklag;if(inView(p.x,p.y,90)){const nr=min(S.kok.ready,12),cool=S.kok.cool,nc=min(cool.length,6);
   gkB('panrack',p.x,p.y,[68,44,72,46],q=>{q.fillStyle='rgba(0,0,0,.3)';lkRR(q,-58,-26,124,64,4);q.fill();lkBox(q,-61,-30,122,64,7,GKC.wood,{r:2.5,front:GKC.wood2});gkWood(q,-59,-33,118,60,7.5,0,lkL(GKC.wood,.04));lkBox(q,-61,4,122,4,6,GKC.wood2,{z:7,r:1});for(const X of[-61,-22,18,57])lkBox(q,X,-30,4,62,5,GKC.wood2,{z:7,r:1})});
   for(let i=0;i<nr;i++)lehrPan(g,p.x-46+(i%6)*18.4,p.y-20+floor(i/6)*12-7,7.6,0,0);for(let i=0;i<nc;i++)lehrPan(g,p.x-46+(i%6)*18.4,p.y+14,7.6,0,clamp(cool[i]/coolT(),0,1)*.5);
-  labFix('koklag',t_('KOKILLER · {0} klare',S.kok.ready)+(cool.length?' · '+t_('{0} kjøles',cool.length):''),p.x,p.y-46,9.5,C.ui)}
+  labFix('koklag',t_('KOKILLER · {0} klare',S.kok.ready)+(cool.length?' · '+t_('{0} kjøles',cool.length):''),p.x,p.y-38,9.5,C.ui)}
  const k=POS.kokv;if(inView(k.x,k.y,70)&&S.kok.hot){const n=min(S.kok.hot,12);irGlow(k.x,k.y,56,30,'#ff8a34',.22);for(let i=0;i<n;i++)lehrPan(g,k.x-30+(i%4)*20,k.y-12+floor(i/4)*14,7.6,0,.5);labFix('kokv',t_('{0} varme',S.kok.hot),k.x,k.y+40,10,C.ui)}}}
 /* glows: hot bottles and the lehr glow far less than liquid steel */
 {const GC0=glowC;glowC=function(x,y,r,col,a){if(G0()&&!(x===F.x&&y===F.y))a*=.4;return GC0(x,y,r,col,a)}}
@@ -15650,7 +15650,7 @@ function mcMould(q,x,y,s,hot){const c=mcMouldS(clamp(Math.round((hot||0)*5),0,5)
 {const X0=SK.mould;SK.mould=function(q,x,y,S,fill,hot,o){if(!mcOld())return X0(q,x,y,S,fill,hot,o);mcMould(q,x,y,S/9,hot||0)}}
 {const X0=drawKok;drawKok=function(){if(!mcOld())return X0();const p=POS.koklag;if(inView(p.x,p.y,90)){const nr=min(S.kok.ready,12),cool=S.kok.cool,nc=min(cool.length,6);
   lkPut(lkCache('mcKR',140,100,70,52,q=>mcRack(q,-60,34,120,8,56,[43,22.5,3])),p.x,p.y);
-  const mx=i=>p.x-47+(i%6)*18+(i%6>2?4:0);for(let i=0;i<nr;i++)mcMould(g,mx(i),p.y-16+floor(i/6)*20.5,.82,0);for(let i=0;i<nc;i++)mcMould(g,mx(i),p.y+24.5,.82,clamp(cool[i]/coolT(),0,1)*.7);labFix('koklag',t_('KOKILLER · {0} klare',S.kok.ready)+(cool.length?' · '+t_('{0} kjøles',cool.length):''),p.x,p.y-46,9.5,C.ui)}
+  const mx=i=>p.x-47+(i%6)*18+(i%6>2?4:0);for(let i=0;i<nr;i++)mcMould(g,mx(i),p.y-16+floor(i/6)*20.5,.82,0);for(let i=0;i<nc;i++)mcMould(g,mx(i),p.y+24.5,.82,clamp(cool[i]/coolT(),0,1)*.7);labFix('koklag',t_('KOKILLER · {0} klare',S.kok.ready)+(cool.length?' · '+t_('{0} kjøles',cool.length):''),p.x,p.y-38,9.5,C.ui)}
  const k=POS.kokv;if(inView(k.x,k.y,70)&&S.kok.hot){for(let i=0,n=min(S.kok.hot,12);i<n;i++)mcMould(g,k.x-30+(i%4)*20,k.y-12+floor(i/4)*18,.82,.8);labFix('kokv',t_('{0} varme',S.kok.hot),k.x,k.y+44,10,C.molten)}}}
 /* the bottle machine's small stores: tins of mould grease with swabs, and flat cartons */
 const mcTin=()=>lkCache('mcTin',30,34,14,20,q=>{q.fillStyle='rgba(0,0,0,.28)';q.beginPath();q.ellipse(2,5,10,3.6,0,0,TAU);q.fill();lkCyl(q,0,3,7.6,13,'#3f8276',{k:.36,open:'#232629',bands:[[4,5,'#dcc27c',.3]]});q.strokeStyle='#8a6238';q.lineWidth=2.4;q.lineCap='round';q.beginPath();q.moveTo(1,-5);q.lineTo(8,-15);q.stroke();q.strokeStyle='#d6a66c';q.lineWidth=1.2;q.stroke();q.fillStyle='#ece4d0';q.beginPath();q.ellipse(1.4,-5.4,3,1.8,-.4,0,TAU);q.fill()});
@@ -15741,7 +15741,7 @@ DPG.push(A=>{if(!mcOld())return;if(slagOn()){const b=era()===5||era()===6;A(dpBo
  lkPut(lkCache('mcSt',140,90,70,50,q=>{const c='#9a7448';lkBox(q,-60,-22,120,50,4,'#6b4d2e',{r:2});lkBox(q,-60,-24,120,5,26,c,{r:1});q.fillStyle='rgba(30,16,6,.5)';q.fillRect(-55,-34,110,50);lkBox(q,-60,-22,5,48,20,c,{r:1});lkBox(q,55,-22,5,48,20,c,{r:1})}),x,y);
  for(let i=0;i<min(n,16);i++){const c=i%8,r=floor(c/4),l=floor(i/8);mcRod(x-38+(c%4)*25.6+l*2,y-22+r*20-l*6,1.05)}
  lkPut(lkCache('mcStF',140,40,70,10,q=>{lkBox(q,-60,20,120,5,18,'#a67e50',{r:1});q.fillStyle='rgba(30,14,4,.35)';q.fillRect(-59,18.6,118,1);for(const a of[-56,-20,18,54]){q.fillStyle='#4e3820';q.fillRect(a-1.6,14,3.2,11);q.fillStyle='#d9dfe2';q.fillRect(a-.7,16,1.3,1.3);q.fillRect(a-.7,21,1.3,1.3)}}),x,y);
- labFix('st'+s.id,t_('ELEKTRODER')+' · '+n,x,y-47,9.5,C.ui)}}
+ labFix('st'+s.id,t_('ELEKTRODER')+' · '+n,x,y-40,9.5,C.ui)}}
 /* ===== the tenders' panels (1927–1962: dials, valves and levers) and the first screens (1977–1991) ===== */
 const mcDialS=r=>lkCache('mcDi'+r,r*2+6,r*2+6,r+3,r+3,q=>{q.fillStyle='rgba(0,0,0,.35)';SK.circ(q,.6,1,r+1.3);q.fill();const t=q.createLinearGradient(-r,-r,r,r);t.addColorStop(0,'#f6e4b4');t.addColorStop(.5,'#a8843c');t.addColorStop(1,'#4b3814');q.fillStyle=t;SK.circ(q,0,0,r+1.2);q.fill();q.fillStyle='#fbf7ea';SK.circ(q,0,0,r);q.fill();q.strokeStyle='#4a4438';q.lineWidth=max(.4,r*.09);for(let i=0;i<=6;i++){const a=-PI*1.15+i/6*PI*1.3;q.beginPath();q.moveTo(Math.cos(a)*r*.7,Math.sin(a)*r*.7);q.lineTo(Math.cos(a)*r*.92,Math.sin(a)*r*.92);q.stroke()}q.fillStyle='rgba(255,255,255,.5)';q.beginPath();q.ellipse(-r*.3,-r*.45,r*.5,r*.26,-.5,0,TAU);q.fill()});
 function mcDial(x,y,r,k){lkPut(mcDialS(r),x,y);const a=-PI*1.15+clamp(k,0,1)*PI*1.3;SK.line(g,x,y,x+Math.cos(a)*r*.8,y+Math.sin(a)*r*.8,'#b8402c',max(.8,r*.18));g.fillStyle='#1d2326';SK.circ(g,x,y,r*.2);g.fill()}

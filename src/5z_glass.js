@@ -514,7 +514,7 @@ function gkPitDraw(G,at){const p=POS.pit,g=ctx,st=PIT.state,n=PIT.n,pour=st==='p
 {const K0=drawKok;drawKok=function(){if(!G0())return K0();const p=POS.koklag;if(inView(p.x,p.y,90)){const nr=min(S.kok.ready,12),cool=S.kok.cool,nc=min(cool.length,6);
   gkB('panrack',p.x,p.y,[68,44,72,46],q=>{q.fillStyle='rgba(0,0,0,.3)';lkRR(q,-58,-26,124,64,4);q.fill();lkBox(q,-61,-30,122,64,7,GKC.wood,{r:2.5,front:GKC.wood2});gkWood(q,-59,-33,118,60,7.5,0,lkL(GKC.wood,.04));lkBox(q,-61,4,122,4,6,GKC.wood2,{z:7,r:1});for(const X of[-61,-22,18,57])lkBox(q,X,-30,4,62,5,GKC.wood2,{z:7,r:1})});
   for(let i=0;i<nr;i++)lehrPan(g,p.x-46+(i%6)*18.4,p.y-20+floor(i/6)*12-7,7.6,0,0);for(let i=0;i<nc;i++)lehrPan(g,p.x-46+(i%6)*18.4,p.y+14,7.6,0,clamp(cool[i]/coolT(),0,1)*.5);
-  labFix('koklag',t_('KOKILLER · {0} klare',S.kok.ready)+(cool.length?' · '+t_('{0} kjøles',cool.length):''),p.x,p.y-46,9.5,C.ui)}
+  labFix('koklag',t_('KOKILLER · {0} klare',S.kok.ready)+(cool.length?' · '+t_('{0} kjøles',cool.length):''),p.x,p.y-38,9.5,C.ui)}
  const k=POS.kokv;if(inView(k.x,k.y,70)&&S.kok.hot){const n=min(S.kok.hot,12);irGlow(k.x,k.y,56,30,'#ff8a34',.22);for(let i=0;i<n;i++)lehrPan(g,k.x-30+(i%4)*20,k.y-12+floor(i/4)*14,7.6,0,.5);labFix('kokv',t_('{0} varme',S.kok.hot),k.x,k.y+40,10,C.ui)}}}
 /* glows: hot bottles and the lehr glow far less than liquid steel */
 {const GC0=glowC;glowC=function(x,y,r,col,a){if(G0()&&!(x===F.x&&y===F.y))a*=.4;return GC0(x,y,r,col,a)}}
