@@ -9605,7 +9605,7 @@ DPG.push(A=>{if(rjGone())return;const el=rjEra(),fut=FUT();if(fut)return;
 /* scrap and ore heaps */
 DPG.push(A=>{for(const s of SRC){if(!s.yard||!s.open()||FUT())continue;const n=min(170,yardT(s)*(s.kind==='ore'?1.6:2.2)),k=min(1,.4+n/150);if(n>4)A(dpMound(s.x,s.y,70*k,92*k,14+26*k))}});
 /* the furnace and its supply strip */
-DPG.push(A=>{const x=F.x,y=F.y,t=ET();
+DPG.push(A=>{const x=F.x,y=F.y,t=ET();if(era()<=6&&era()>=3)return;/* the glass tanks cast theirs from 5zc_modern */
  if(t==='conv'){const R=convR();A(dpProf(x,y,[[R*.3,R*.55],[R*.75,R*.9],[R*1.4,R*.9],[R*2.1,R*.5]]));A(dpBox(x-R*.18,y-6,R*.36,20,R*1.1))}
  else if(t==='sm')A(dpBox(x-85,y-105,170,210,56));else if(t==='eaf')A(dpCyl(x,y,90,52));else{A(dpCyl(x,y,64,62));if(FUT())A(dpBox(x-118,y-152,60,30,34))}
  if(FUT()){if(lv('kull'))A(dpBox(666,60,98,108,44));if(lv('o2'))A(dpBox(786,56,150,104,36));if(lv('kalk'))A(dpBox(928,68,112,56,34));return}
@@ -15390,96 +15390,142 @@ const mcRunning=()=>!F.stop&&F.state!=='idle';
 /* glass colour by era: [dark edge, body, hot, core], orange in 1927 and nearly white from the float furnace on */
 const MCNG={3:['#b8430c','#f07a1c','#ffb347','#ffe6a0'],4:['#c85a12','#ff9a34','#ffcb6a','#fff0bc'],5:['#e08a34','#ffc873','#ffe7ae','#fffbea'],6:['#e29a48','#ffd48a','#fff0c4','#fffdf4']};
 const mcG=()=>MCNG[clamp(era(),3,6)];
-const mcBrick=(q,x,y,w,h,c0,c1)=>{q.fillStyle=c0;q.fillRect(x,y,w,h);q.fillStyle=c1;const bw=11,bh=5.5;for(let j=0,yy=y;yy<y+h-.5;yy+=bh,j++)for(let xx=x-(j%2)*bw/2;xx<x+w;xx+=bw){const a=max(x,xx+.5),b=min(x+w,xx+bw-.5),hh=min(bh-.9,y+h-yy);if(b>a&&hh>0){q.globalAlpha=.55+.45*hsh(xx*3.1+yy*7.7);q.fillRect(a,yy+.4,b-a,hh)}}q.globalAlpha=1};
+/* ---------- the shared drawing tools of this file ---------- */
+/* a wall of brick seen from the front: one body of colour, lit from the left, with soft courses – never a grid of outlines */
+function mcBrk(q,x,y,w,h,col,o){o=o||{};const r=o.r||0,gr=q.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,lkL(col,.16));gr.addColorStop(.45,col);gr.addColorStop(1,lkL(col,-.3));q.save();lkRR(q,x,y,w,h,r);q.clip();q.fillStyle=gr;q.fillRect(x,y,w,h);
+ const bw=o.bw||12,bh=o.bh||5.6;for(let j=0,yy=y;yy<y+h;yy+=bh,j++){for(let xx=x-(j%2)*bw/2;xx<x+w;xx+=bw){const k=hsh(xx*3.1+yy*7.7);q.fillStyle=k>.5?`rgba(255,226,190,${(k-.5)*.3})`:`rgba(30,8,0,${(.5-k)*.34})`;q.fillRect(xx+.5,yy+.5,bw-1,bh-1);q.fillStyle='rgba(20,8,2,.2)';q.fillRect(xx-.4,yy,.8,bh)}q.fillStyle='rgba(20,8,2,.22)';q.fillRect(x,yy-.4,w,.8)}
+ if(o.foot!==0){const s=q.createLinearGradient(0,y,0,y+h);s.addColorStop(.25,'rgba(0,0,0,0)');s.addColorStop(1,`rgba(0,0,0,${o.foot||.36})`);q.fillStyle=s;q.fillRect(x,y,w,h)}q.restore()}
+/* the top of a brick body */
+function mcBrkT(q,x,y,w,h,col,r){const t=q.createLinearGradient(x,y,x+w*.7,y+h);t.addColorStop(0,lkL(col,.42));t.addColorStop(.6,lkL(col,.18));t.addColorStop(1,lkL(col,.02));q.save();lkRR(q,x,y,w,h,r||1.5);q.clip();q.fillStyle=t;q.fillRect(x,y,w,h);q.fillStyle='rgba(40,16,4,.14)';for(let a=x+9;a<x+w;a+=10)q.fillRect(a,y,.8,h);if(h>10)for(let b=y+7;b<y+h;b+=7)q.fillRect(x,b,w,.7);q.fillStyle='rgba(255,250,235,.45)';q.fillRect(x,y,w,1);q.restore()}
+/* a brick block: footprint front edge at yb, top face d deep on the screen, front H high on the screen */
+function mcBlk(q,x,yb,w,d,H,col,o){mcBrk(q,x,yb-H,w,H,lkL(col,-.12),o);mcBrkT(q,x,yb-H-d,w,d,col);q.fillStyle='rgba(255,240,215,.35)';q.fillRect(x+.5,yb-H-.4,w-1,1)}
+/* smooth insulation panels in steel frames (the furnace of 1977) */
+function mcPan(q,x,y,w,h,col,n){const gr=q.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,lkL(col,.4));gr.addColorStop(.5,col);gr.addColorStop(1,lkL(col,-.28));q.fillStyle=gr;q.fillRect(x,y,w,h);const s=q.createLinearGradient(0,y,0,y+h);s.addColorStop(0,'rgba(255,255,255,.16)');s.addColorStop(.3,'rgba(255,255,255,0)');s.addColorStop(1,'rgba(20,30,40,.36)');q.fillStyle=s;q.fillRect(x,y,w,h);
+ for(let i=1;i<n;i++){const a=x+w*i/n;q.fillStyle='rgba(20,32,40,.3)';q.fillRect(a-.6,y+1,1.2,h-2);q.fillStyle='rgba(255,255,255,.4)';q.fillRect(a+.6,y+1,.7,h-2)}}
+/* an upright steel beam */
+const mcPost=(q,x,y0,y1,w,col)=>{const gr=q.createLinearGradient(x-w/2,0,x+w/2,0);gr.addColorStop(0,lkL(col,.42));gr.addColorStop(.35,lkL(col,.12));gr.addColorStop(.5,lkL(col,-.35));gr.addColorStop(1,lkL(col,-.5));q.fillStyle='rgba(0,0,0,.24)';q.fillRect(x+w/2,y0+3,2.4,y1-y0-3);q.fillStyle=gr;q.fillRect(x-w/2,y0,w,y1-y0);q.fillStyle=lkL(col,.5);q.fillRect(x-w/2,y0,w,1.2)};
+/* pieces of clear cold cullet with a lit edge; one of five colours */
 const mcShard=(q,x,y,s,k)=>SK.chunk(q,x,y,s,hsh(k*3.3)*2,SK.SCRAPC[floor(hsh(k*1.7)*4.99)%5]);
+/* a pile of batch floating on the glass: four baked lumps, white where they are cold, sinking and going clear as they melt */
+const mcLump=(i,e)=>lkCache('mcLu'+i+(e>=6),30,24,15,12,q=>{const R=5+i*7;q.fillStyle='rgba(120,40,0,.4)';q.beginPath();q.ellipse(1.6,4,12,6.6,0,0,TAU);q.fill();for(let j=0;j<9;j++){const a=hsh(j*3.1+R)*TAU,r=hsh(j*5.3+R),x=Math.cos(a)*r*7,y=Math.sin(a)*r*3.4-1,s=4+3.6*hsh(j*7+R);const t=q.createRadialGradient(x-s*.4,y-s*.5,.3,x,y,s);t.addColorStop(0,'#fffdf4');t.addColorStop(.55,'#ece2cc');t.addColorStop(1,'#b9966a');q.fillStyle=t;q.beginPath();q.ellipse(x,y,s,s*.74,0,0,TAU);q.fill()}
+ for(let j=0;j<(e>=6?9:4);j++)mcShard(q,(hsh(j*2.7+R)-.5)*15,(hsh(j*4.9+R)-.5)*7-1,1.5+hsh(j+R),j+i)});
+/* one flame, baked: white at the port, yellow, then a soft orange end. It points down the screen from 0,0 */
+const mcFlame=()=>lkCache('mcFlame',48,104,24,2,q=>{for(let i=0;i<10;i++){const k=i/9,w=19*(1-k*.8),l=98*(1-k*.52),t=q.createLinearGradient(0,0,0,l);const c=k<.4?'255,140,40':k<.75?'255,205,96':'255,250,222';t.addColorStop(0,`rgba(${c},${.12+.16*k})`);t.addColorStop(.45,`rgba(${c},${.1+.15*k})`);t.addColorStop(1,`rgba(${c},0)`);q.fillStyle=t;q.beginPath();q.moveTo(-w*.34,0);q.bezierCurveTo(-w*1.05,l*.3,-w*1.0,l*.72,0,l);q.bezierCurveTo(w*1.0,l*.72,w*1.05,l*.3,w*.34,0);q.fill()}});
 
 /* ===== the tank furnace =====
-   Seen with the crown cut open between its arches, so the bath shows: batch drifts in from the dog-house (west), melts under the
-   flames and leaves as clear glass through the throat (container tanks) or the waist and canal (float). */
-const mcGeo=e=>(e||era())>=5?{x0:694,x1:866,y0:540,y1:660,n:5,w0:884,w1:924}:{x0:702,x1:848,y0:536,y1:664,n:3,w0:862,w1:912};
-const MCNH=20;/* how far the front wall comes down on the screen */
+   A long brick basin under a brick vault, seen from the front and a little above. The front half of the vault is cut away between its
+   ribs, so the bath shows: batch drifts in from the dog-house (west), melts under the flames and leaves as clear glass through the
+   throat (container tanks) or the waist and the canal (float). On the screen, from the top: the north regenerator and its port necks,
+   the vault's back with the inside wall and its ports under it, the bath (y0…y1), the front rim, the front wall with buckstays, and the
+   south regenerator in two halves with the skimming door between them. The feeder channel's glass lies at y 584. */
+const mcGeo=e=>(e||era())>=5?{x0:694,x1:866,y0:546,y1:638,n:5,w0:884,w1:924}:{x0:702,x1:848,y0:546,y1:638,n:3,w0:862,w1:912};
+const MCNH=54;/* the front wall: how far it comes down on the screen (foot at y 700) */
+const MCNP={3:{b:'#9c5238',s:'#5a4f48',in:'#c4744a',stack:'#8f4c36'},4:{b:'#b4704c',s:'#4f7564',in:'#cd8458',stack:'#9a583e'},5:{b:'#cdbb9b',s:'#5f8dab',in:'#e6cfa8',stack:'#c3cbd0'},6:{b:'#d8c9ac',s:'#2f8a82',in:'#eed9b2',stack:'#d5dcdf',pan:'#cdd6d8'}};
 const mcPort=(G,i)=>G.x0+(G.x1-G.x0)*(i+.5)/G.n;
-function mcBath(q,G,e){/* the still parts under the glass: shadow, regenerators, walls */
- const f=e>=5,{x0,x1,y0,y1,w0,w1,n}=G,W=10,brick=f?['#8d7c6c','#c3b39d']:e===4?['#7b4d39','#b57d5c']:['#6d3a28','#a75f41'],casing=f?'#5f7f90':e===4?'#5d6d62':'#4a4038';
- q.fillStyle='rgba(0,0,0,.34)';SK.rr(q,x0-20,y0-40,w1-x0+44,y1-y0+116,10);q.fill();
- /* regenerator chambers: north one behind, south one in front in two halves (the skimming door is between them) */
- const reg=(a,b,y,h)=>{mcBrick(q,a,y,b-a,h,brick[0],brick[1]);const gr=q.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'rgba(255,255,255,.16)');gr.addColorStop(1,'rgba(0,0,0,.18)');q.fillStyle=gr;q.fillRect(a,y,b-a,h);
-  mcBrick(q,a,y+h,b-a,15,mix(brick[0],'#000000',.35),mix(brick[1],'#000000',.35));q.strokeStyle='#22201e';q.lineWidth=1.2;q.strokeRect(a+.5,y+.5,b-a-1,h+14);
-  q.fillStyle=casing;q.fillRect(a,y+h-1.5,b-a,3);for(let x=a+8;x<b-3;x+=24)q.fillRect(x,y,3.4,h+15);
-  /* inspection doors low in the front */q.fillStyle='#1c1512';for(let x=a+18;x<b-8;x+=24)q.fillRect(x,y+h+5,6,7)};
- reg(x0+2,x1-2,y0-W-50,32);
- /* port necks: short brick ducts from the chambers through the breast walls */
- for(let i=0;i<n;i++){const x=mcPort(G,i),hw=f?8:12;mcBrick(q,x-hw,y0-W-19,2*hw,22,brick[0],brick[1]);q.strokeStyle='rgba(0,0,0,.45)';q.lineWidth=1;q.strokeRect(x-hw,y0-W-19,2*hw,20)}
- /* the basin: front face first, then the top of the walls */
- const face=(a,b,y)=>{mcBrick(q,a,y,b-a,MCNH,mix(brick[0],'#000000',.3),mix(brick[1],'#000000',.22));q.fillStyle=casing;for(let x=a+3;x<b-3;x+=(b-a-9)/max(1,Math.round((b-a)/22)))q.fillRect(x,y-2,3.6,MCNH+3);q.fillStyle='#1d1f23';q.fillRect(a,y+MCNH-2,b-a,2.4)};
- face(x0-W,x1+W,y1+W);
- const wall=(a,b,c,d,r)=>{q.fillStyle=f?'#dccfb8':'#c99a72';SK.rr(q,a,b,c,d,r);q.fill();q.save();SK.rr(q,a,b,c,d,r);q.clip();q.strokeStyle='rgba(60,30,16,.35)';q.lineWidth=.8;q.beginPath();for(let x=a;x<a+c;x+=9){q.moveTo(x,b);q.lineTo(x,b+W);q.moveTo(x,b+d-W);q.lineTo(x,b+d)}for(let y=b;y<b+d;y+=9){q.moveTo(a,y);q.lineTo(a+W,y);q.moveTo(a+c-W,y);q.lineTo(a+c,y)}q.stroke();q.restore();q.strokeStyle='#2b201a';q.lineWidth=1.3;SK.rr(q,a,b,c,d,r);q.stroke()};
- if(f){/* waist, then the conditioning end and the canal */face(w0-6,w1+8,644);wall(x1,570,w0-x1+4,60,2);wall(w0-8,552,w1-w0+16,92,6);wall(w1+2,580,26,40,2)}
- else{const cy=(y0+y1)/2;face(w0,w1-6,cy+50);wall(w0-9,cy-52,w1-w0+17,104,24);wall(w1,580,18,40,2)}
- wall(x0-W,y0-W,x1-x0+2*W,y1-y0+2*W,3);
- for(const[a,b]of[[x0+2,784],[816,x1-2]])reg(a,b,y1+W+MCNH+2,22);
- for(let i=0;i<n;i++){const x=mcPort(G,i),hw=f?8:12;if(x>786&&x<814&&!f)continue;mcBrick(q,x-hw,y1+W-2,2*hw,MCNH+5,mix(brick[0],'#000000',.12),mix(brick[1],'#000000',.08));q.strokeStyle='rgba(0,0,0,.45)';q.lineWidth=1;q.strokeRect(x-hw,y1+W-2,2*hw,MCNH+4)}
- /* skimming door in the middle of the front */
- q.fillStyle='#23262b';q.fillRect(790,y1+W-1,20,MCNH+2);q.fillStyle='#4a4f57';q.fillRect(792,y1+W+1,16,MCNH-3);
- /* the dog-house: an open pocket in the west wall */q.fillStyle='#8a5c42';q.fillRect(x0-W-6,572,W+8,56);q.fillStyle='#2a1a12';q.fillRect(x0-W-5,577,W+7,46)}
-function mcCrown(q,G,e){/* the crown's arches between the ports, tied across with steel rods and held by posts on both sides */
- const f=e>=5,{x0,x1,y0,y1,n}=G,w=f?9:12;for(let i=0;i<=n;i++){const x=clamp(x0+(x1-x0)*i/n,x0+w/2-3,x1-w/2+3),a=x-w/2;
-  q.fillStyle='rgba(60,20,4,.28)';q.fillRect(a+3,y0,w,y1-y0);
-  const gr=q.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,f?'#a99a84':'#8d5336');gr.addColorStop(.42,f?'#f2e8d4':'#dc9a6c');gr.addColorStop(1,f?'#8c7d69':'#74402a');q.fillStyle=gr;q.fillRect(a,y0-3,w,y1-y0+6);
-  q.strokeStyle='rgba(50,20,8,.45)';q.lineWidth=.8;q.beginPath();for(let y=y0+3;y<y1;y+=8){q.moveTo(a,y);q.lineTo(a+w,y)}q.stroke();q.strokeStyle='rgba(30,12,6,.6)';q.strokeRect(a,y0-3,w,y1-y0+6);
-  q.fillStyle='#2b2f35';q.fillRect(x-2.6,y0-15,5.2,13);q.fillRect(x-2.6,y1+3,5.2,13);q.fillStyle='#7d858f';q.fillRect(x-.7,y0-10,1.4,y1-y0+20)}}
-function mcTank(){const e=era(),G=mcGeo(),C4=mcG(),{x0,x1,y0,y1,n,w0,w1}=G,L=x1-x0,run=mcRunning(),cy=(y0+y1)/2,t=RM?0:T;
- const k=clamp(.55+.45*(F.bath+F.solid)/fcap(),0,1)*(run?1:.6),lvE=lv('kull')>0&&e>=4;
- vBlit(vCache('mcT|'+e,640,440,330,340,q=>mcBath(q,G,e)),0,0);
- /* the glass */
- const gr=g.createLinearGradient(x0,0,x1,0);gr.addColorStop(0,mix(C4[0],'#3a1206',1-k));gr.addColorStop(.35,mix(C4[1],'#5a1c08',1-k));gr.addColorStop(.68,mix(C4[3],'#8a3408',1-k));gr.addColorStop(1,mix(C4[2],'#702808',1-k));
- g.fillStyle=gr;g.fillRect(x0,y0,L,y1-y0);g.save();g.beginPath();g.rect(x0-14,y0,L+14,y1-y0);g.clip();
- /* slow convection streaks */g.strokeStyle=rgba('#ffffff',.14*k);g.lineWidth=3;for(let i=0;i<7;i++){const y=y0+10+i*(y1-y0-20)/6,o=((i*37+t*5)%80)-40;g.beginPath();g.moveTo(x0+L*.45+o,y);g.quadraticCurveTo(x0+L*.62+o,y+(i%2?5:-5),x0+L*.78+o,y);g.stroke()}
- /* the batch: loose piles pushed in at the dog-house (container tanks), a thin even blanket that breaks up into floes (float) */
- {const cov=clamp(.34+.26*F.solid/fcap(),.3,.6)*L,sp=run?.014:0,N=e>=5?40:24;
-  if(e>=5){const bw=(y1-y0)*.36;g.fillStyle='#e9e2d0';g.beginPath();g.moveTo(x0-12,cy-22);g.lineTo(x0+4,cy-bw);for(let i=0;i<=6;i++)g.lineTo(x0+cov*(.38+.1*hsh(i*3.7+floor(t*.1))),cy-bw+i*bw/3);g.lineTo(x0+4,cy+bw);g.lineTo(x0-12,cy+22);g.closePath();g.fill();
-   g.strokeStyle='rgba(120,100,70,.35)';g.lineWidth=1;const o=(t*2.4)%8;for(let x=x0-10+o;x<x0+cov*.36;x+=8){g.beginPath();g.moveTo(x,cy-bw+4);g.lineTo(x+2,cy+bw-4);g.stroke()}
-   for(let i=0;i<(e===6?46:18);i++){const p=(hsh(i*5.1)+t*2.4/(cov*.4))%1;mcShard(g,x0+p*cov*.4,cy+(hsh(i*2.3)-.5)*2*bw*.92,1.6+hsh(i)*1.6,i)}}
-  for(let i=0;i<N;i++){const u=i/N+t*sp,p=u%1,c=floor(u)+i*17,y=cy+(hsh(c*3.1)-.5)*(y1-y0-22)*min(1,.35+p*1.8),x=x0+(e>=5?.36:0)*cov+p*cov*(e>=5?.75:1),s=(e>=5?6:10)*(1-p*.82)*(.75+.5*hsh(c));
-   if(s<1.4)continue;g.fillStyle=rgba('#7a2a08',.35);SK.ell(g,x+1.5,y+2,s*1.15,s*.8);g.fill();g.fillStyle=mix('#efe7d4',C4[1],clamp(p*1.15-.15,0,1));SK.ell(g,x,y,s*1.1,s*.72,hsh(c*7)*3);g.fill();
-   if(p<.55){g.fillStyle='rgba(255,255,255,.5)';SK.ell(g,x-s*.25,y-s*.2,s*.45,s*.25);g.fill();if(hsh(c*9)>.35)mcShard(g,x+s*.3,y,1.8,c)}}}
- /* boost electrodes: molybdenum rods through the side walls into the glass; a still, warmer patch round each tip – no arc */
- if(lvE){const m=n*2;for(let i=0;i<m;i++){const x=x0+L*(i+.5)/m+(e>=5?3:0),q=RM?.8:.7+.3*Math.sin(t*1.1+i);for(const s of[-1,1]){const yw=s<0?y0:y1,yt=yw-s*21;glowIn(x,yt,15,C4[3],.55*q*k);g.fillStyle='#4b3a34';g.fillRect(x-2,min(yw,yt),4,21);g.fillStyle='#b9aaa0';g.fillRect(x-.8,min(yw,yt),1.4,21)}}}
- /* flames: one side fires while the other side's chambers take the waste heat, then they change over */
- {const P=RM?0:t%28,side=P<14?-1:1,ph=P%14,a=(ph<.8?ph/.8:ph>13.2?(14-ph)/.8:1)*(run?1:.25),fw=(e>=5?6:9.5)*(1+.22*lv('lans'));
-  for(let i=0;i<n;i++){const x=mcPort(G,i),yf=side<0?y0:y1,ln=(y1-y0)*(.72+(RM?0:.06*Math.sin(t*9+i*2.1)))*a,d=-side,o=RM?0:Math.sin(t*5+i)*3;
-   for(const[ww,ll,cc,al]of[[1.7,1,'#ffb040',.34],[1.05,.82,'#ffe08a',.5],[.5,.6,'#fffbe6',.75]]){g.fillStyle=rgba(cc,al*a);g.beginPath();g.moveTo(x-fw*.6,yf);g.bezierCurveTo(x-fw*ww*1.3,yf+d*ln*ll*.35,x-fw*ww+o,yf+d*ln*ll*.8,x+o*1.6,yf+d*ln*ll);g.bezierCurveTo(x+fw*ww+o,yf+d*ln*ll*.8,x+fw*ww*1.3,yf+d*ln*ll*.35,x+fw*.6,yf);g.closePath();g.fill()}
-   /* port mouths: white-hot on the firing side, dull on the other */
-   for(const s of[-1,1]){const on=s===side?a:.18;g.fillStyle=mix('#7a2c0c','#fff3c8',on*k);g.fillRect(x-fw*.75,s<0?y0:y1-4,fw*1.5,4)}}
-  G.side=side;G.fa=a}
+const mcPHw=e=>e>=5?9:13;
+function mcArch(q,x,y,hw,h){q.beginPath();q.moveTo(x-hw,y);q.lineTo(x-hw,y-h+hw*.7);q.quadraticCurveTo(x-hw,y-h,x,y-h);q.quadraticCurveTo(x+hw,y-h,x+hw,y-h+hw*.7);q.lineTo(x+hw,y);q.closePath()}
+/* the round working end of a container tank: its rim's outline */
+const mcWEnd=(q,G,d,o)=>{const x0=G.w0-6+d,x1=G.w1+2-d,y0=546+d,y1=624-d;q.beginPath();q.moveTo(x0,y0+(o||0));q.lineTo(x1-24,y0+(o||0));q.bezierCurveTo(x1+3,y0+(o||0),x1+3,y1+(o||0),x1-24,y1+(o||0));q.lineTo(x0,y1+(o||0));q.closePath()};
+/* everything behind the glass: north regenerator, port necks, vault, inside back wall */
+function mcBack(q,G,e){const{x0,x1,y0,n}=G,P_=MCNP[e],hw=mcPHw(e),L=x1-x0,cap=y0-26/* where the vault is cut */;
+ /* north regenerator */mcBlk(q,x0+4,512,L-8,18,30,P_.b);for(let i=0;i<=n*2;i++)mcPost(q,x0+8+(L-16)*i/(n*2),476,500,3,P_.s);q.fillStyle=lkL(P_.s,.1);q.fillRect(x0+4,480,L-8,2);
+ /* the vault from outside: a long half cylinder; light on its crest */
+ {const t=q.createLinearGradient(0,cap-32,0,cap+4);t.addColorStop(0,lkL(P_.b,-.2));t.addColorStop(.3,lkL(P_.b,.34));t.addColorStop(.62,lkL(P_.b,.1));t.addColorStop(1,lkL(P_.b,-.12));q.fillStyle=t;q.beginPath();q.moveTo(x0-10,cap+4);q.lineTo(x0-10,cap-24);q.quadraticCurveTo(x0-10,cap-32,x0-2,cap-32);q.lineTo(x1+2,cap-32);q.quadraticCurveTo(x1+10,cap-32,x1+10,cap-24);q.lineTo(x1+10,cap+4);q.closePath();q.save();q.fill();q.clip();
+  q.fillStyle='rgba(50,18,4,.17)';for(let j=0;j<6;j++){const y=cap-30+j*j*1.15+j*1.2;q.fillRect(x0-10,y,L+20,.8);for(let x=x0-10+(j%2)*7;x<x1+10;x+=14)q.fillRect(x,y,.8,2.4+j*2.3)}
+  const s=q.createLinearGradient(x0-10,0,x1+10,0);s.addColorStop(0,'rgba(255,240,215,.2)');s.addColorStop(.5,'rgba(0,0,0,0)');s.addColorStop(1,'rgba(0,0,0,.34)');q.fillStyle=s;q.fillRect(x0-10,cap-34,L+20,40);q.restore()}
+ /* port necks from the chamber down into the vault's back */
+ for(let i=0;i<n;i++){const x=mcPort(G,i),w=hw+3;q.fillStyle='rgba(0,0,0,.26)';q.fillRect(x+w,cap-34,4,17);mcBrk(q,x-w,cap-36,2*w,20,lkL(P_.b,-.04),{foot:.22});mcBrkT(q,x-w,cap-44,2*w,9,P_.b,2)}
+ /* the cut edge and the wall inside, lit by the melt */q.fillStyle=lkL(P_.in,.35);q.fillRect(x0-4,cap+1,L+8,5);q.fillStyle='rgba(120,40,0,.35)';for(let x=x0;x<x1;x+=9)q.fillRect(x,cap+1,.8,5)}
+/* the inside: back wall with ports and the bath, cold (hot=0) and running (hot=1) */
+function mcInside(q,G,e,hot){const{x0,x1,y0,y1,n}=G,P_=MCNP[e],C4=hot?MCNG[e]:['#33160c','#4c2110','#66311a','#7d4526'],L=x1-x0,cap=y0-20,hw=mcPHw(e);
+ const w=q.createLinearGradient(0,cap,0,y0);w.addColorStop(0,hot?mix(P_.in,'#e8742a',.42):lkL(P_.in,-.6));w.addColorStop(1,hot?mix(P_.in,'#ffc05c',.6):lkL(P_.in,-.46));q.fillStyle=w;q.fillRect(x0-2,cap,L+4,y0-cap+2);q.fillStyle=hot?'rgba(150,50,0,.22)':'rgba(0,0,0,.25)';for(let j=1;j<4;j++)q.fillRect(x0,cap+j*5.4,L,.8);for(let x=x0+5;x<x1;x+=10)q.fillRect(x,cap,.8,y0-cap);
+ const s=q.createLinearGradient(0,cap,0,cap+9);s.addColorStop(0,'rgba(60,14,0,.55)');s.addColorStop(1,'rgba(60,14,0,0)');q.fillStyle=s;q.fillRect(x0-2,cap,L+4,9);
+ for(let i=0;i<n;i++){const x=mcPort(G,i);q.fillStyle=hot?'#ffdf9e':lkL(P_.in,-.3);mcArch(q,x,y0,hw+2,17);q.fill();q.fillStyle=hot?'#8a2f0c':'#150a07';mcArch(q,x,y0,hw,14.5);q.fill()}
+ /* the glass: orange under the batch, nearly white and clear at the far end */
+ const gr=q.createLinearGradient(x0,0,x1,0);gr.addColorStop(0,C4[0]);gr.addColorStop(.36,C4[1]);gr.addColorStop(.7,C4[2]);gr.addColorStop(.88,C4[3]);gr.addColorStop(1,C4[2]);q.fillStyle=gr;q.fillRect(x0-16,y0,L+16,y1-y0+2);
+ /* deeper and darker towards the back and along the walls; the vault mirrored in the surface */
+ const d=q.createLinearGradient(0,y0,0,y1);d.addColorStop(0,hot?'rgba(150,46,0,.5)':'rgba(0,0,0,.5)');d.addColorStop(.2,hot?'rgba(190,70,0,.1)':'rgba(0,0,0,.1)');d.addColorStop(.6,'rgba(255,255,255,0)');d.addColorStop(1,hot?'rgba(120,34,0,.34)':'rgba(0,0,0,.4)');q.fillStyle=d;q.fillRect(x0-16,y0,L+16,y1-y0+2);
+ if(hot)for(let i=0;i<n;i++){const x=mcPort(G,i),t=q.createLinearGradient(0,y0,0,y0+46);t.addColorStop(0,'rgba(255,246,210,.6)');t.addColorStop(1,'rgba(255,246,210,0)');q.fillStyle=t;q.beginPath();q.moveTo(x-hw,y0);q.lineTo(x+hw,y0);q.lineTo(x+hw*.5,y0+46);q.lineTo(x-hw*.6,y0+46);q.fill()}
+ q.lineCap='round';for(let i=0;i<9;i++){const x=x0+L*(.42+.55*hsh(i*3.3)),y=y0+14+hsh(i*7.1)*(y1-y0-26),l=10+16*hsh(i*5);q.strokeStyle=hot?'rgba(255,255,244,.3)':'rgba(255,220,190,.14)';q.lineWidth=1.2+1.6*hsh(i);q.beginPath();q.moveTo(x-l/2,y);q.quadraticCurveTo(x,y+(i%2?3:-3),x+l/2,y);q.stroke()}q.lineCap='butt'}
+/* everything in front of the glass: ribs, end walls, rim, front wall, south regenerator, dog-house */
+function mcFront(q,G,e){const{x0,x1,y0,y1,n,w0,w1}=G,P_=MCNP[e],f=e>=5,hw=mcPHw(e),L=x1-x0,cap=y0-24,ft=y1+8+MCNH;
+ /* ribs of the vault: lit on the left, warm from below on the right */
+ for(let i=1;i<n;i++){const x=x0+L*i/n,w=f?5:7;q.fillStyle='rgba(120,34,0,.3)';q.fillRect(x+w/2,y0,5,y1-y0);const t=q.createLinearGradient(0,cap,0,y1);t.addColorStop(0,lkL(P_.b,.38));t.addColorStop(.3,lkL(P_.b,.14));t.addColorStop(1,lkL(P_.b,-.3));q.fillStyle=t;q.fillRect(x-w/2,cap,w,y1-cap+3);q.fillStyle='rgba(255,170,70,.55)';q.fillRect(x+w/2-1.4,cap+8,1.6,y1-cap-6);q.fillStyle='rgba(255,246,226,.4)';q.fillRect(x-w/2,cap,1,y1-cap);q.fillStyle='rgba(50,18,4,.3)';for(let y=cap+6;y<y1;y+=8)q.fillRect(x-w/2,y,w,.8)}
+ /* end walls: the vault's gables */
+ const gab=(x,w,k)=>{const t=q.createLinearGradient(0,cap-20,0,y1+8);t.addColorStop(0,lkL(P_.b,k+.24));t.addColorStop(1,lkL(P_.b,k-.12));q.fillStyle=t;lkRR(q,x,cap-20,w,y1+8-cap+20,3);q.fill();q.fillStyle='rgba(50,18,4,.2)';for(let y=cap-14;y<y1;y+=7)q.fillRect(x,y,w,.8);q.fillStyle='rgba(255,246,226,.35)';q.fillRect(x,cap-18,1.1,y1-cap+20)};
+ gab(x0-11,11,.08);gab(x1,11,-.16);
+ /* the dog-house: a pocket in the west wall where the batch goes in */
+ q.fillStyle='#2a130b';lkRR(q,x0-14,y0+28,15,42,2);q.fill();{const t=q.createLinearGradient(x0-14,0,x0+1,0);t.addColorStop(0,'rgba(255,150,60,.1)');t.addColorStop(1,'rgba(255,160,60,.85)');q.fillStyle=t;q.fillRect(x0-14,y0+30,15,38)}mcBlk(q,x0-20,y1+4,12,5,14,P_.b);
+ /* front rim and front wall */
+ mcBrkT(q,x0-11,y1-1,L+22,9,P_.b);q.fillStyle='rgba(255,190,90,.55)';q.fillRect(x0,y1-1.6,L,1.4);
+ if(P_.pan)mcPan(q,x0-11,y1+8,L+22,MCNH,P_.pan,8);else mcBrk(q,x0-11,y1+8,L+22,MCNH,lkL(P_.b,-.1),{foot:.44});q.fillStyle='rgba(255,240,215,.4)';q.fillRect(x0-10,y1+7.6,L+20,1);
+ /* buckstays and the long steel beams that hold the walls together */
+ const beam=(y,h)=>{const t=q.createLinearGradient(0,y,0,y+h);t.addColorStop(0,lkL(P_.s,.45));t.addColorStop(.4,P_.s);t.addColorStop(1,lkL(P_.s,-.5));q.fillStyle='rgba(0,0,0,.26)';q.fillRect(x0-12,y+h,L+24,2.4);q.fillStyle=t;q.fillRect(x0-12,y,L+24,h)};beam(y1+13,4.4);
+ for(let i=0;i<=n;i++){const x=clamp(x0+L*i/n,x0-6,x1+6)+(i===0?-5:i===n?5:0);mcPost(q,x,y1-6,ft,f?5:6,P_.s)}
+ /* south ports: necks rising from the chambers to the wall, each with a burner */
+ for(let i=0;i<n;i++){const x=mcPort(G,i);if(n===3&&i===1)continue;if(n===5&&i===2)continue;const w=hw+2;q.fillStyle='rgba(0,0,0,.28)';q.fillRect(x+w,y1+24,4,26);const tp=q.createLinearGradient(0,y1+14,0,y1+32);tp.addColorStop(0,lkL(P_.b,-.06));tp.addColorStop(1,lkL(P_.b,.36));q.fillStyle=tp;q.beginPath();q.moveTo(x-w+2,y1+16);q.lineTo(x+w-2,y1+16);q.lineTo(x+w,y1+31);q.lineTo(x-w,y1+31);q.fill();mcBrk(q,x-w,y1+31,2*w,20,P_.b,{foot:.3});q.fillStyle='#2a120a';mcArch(q,x,y1+46,4.5,10);q.fill()}
+ /* south regenerator: two low chambers with arched cleaning doors */
+ for(const[a,b]of[[x0+2,784],[816,x1-2]]){mcBlk(q,a,ft+7,b-a,9,17,P_.b,{foot:.5});q.fillStyle=lkL(P_.s,.05);q.fillRect(a,ft-9,b-a,1.8);for(let x=a+9;x<b-6;x+=15){q.fillStyle='#1d110c';mcArch(q,x,ft+5,3.6,9);q.fill();q.fillStyle='rgba(255,220,180,.25)';q.fillRect(x-3.6,ft+4.4,7.2,.8)}}
+ /* skimming door in the middle, with its sill */
+ q.fillStyle=lkL(P_.s,-.45);lkRR(q,785,y1+9,30,42,2);q.fill();lkBox(q,788,y1+10,24,3,38,lkL(P_.s,.1),{r:2});q.fillStyle='#160d0a';q.fillRect(792,y1+27,16,16);const dg=q.createLinearGradient(0,y1+27,0,y1+43);dg.addColorStop(0,'rgba(255,140,40,.25)');dg.addColorStop(1,'rgba(255,190,90,.95)');q.fillStyle=dg;q.fillRect(793,y1+33,14,10);q.fillStyle='#23262b';q.fillRect(790,y1+43,20,3);
+ /* the outlet end */
+ if(f){/* waist, conditioning end, canal */const bx=(a,b,c,d,H)=>{if(P_.pan){mcPan(q,a,d,b-a,H,P_.pan,2);mcBrkT(q,a,c,b-a,d-c,P_.b)}else{mcBrk(q,a,d,b-a,H,lkL(P_.b,-.12),{foot:.42});mcBrkT(q,a,c,b-a,d-c,P_.b)}q.fillStyle='rgba(255,246,226,.4)';q.fillRect(a+.5,d-.4,b-a-1,1)};
+  bx(w1,942,566,604,20);bx(x1+9,w0+2,560,612,40);bx(w0-8,w1+8,540,630,46);mcPost(q,w0-4,626,676,4.4,P_.s);mcPost(q,w1+4,626,676,4.4,P_.s)}
+ else{/* round working end: the wall below its rim */const H=44;q.save();mcWEnd(q,G,0,H);q.rect(w0-6,590,w1-w0-16,30+H);const t=q.createLinearGradient(w0-6,0,w1+2,0);t.addColorStop(0,lkL(P_.b,.02));t.addColorStop(.3,lkL(P_.b,.12));t.addColorStop(1,lkL(P_.b,-.5));q.fillStyle=t;q.fill();q.beginPath();q.moveTo(w0-6,585);q.lineTo(w1+4,585);q.lineTo(w1+4,585+H);q.bezierCurveTo(w1+3,610+H,w1-8,624+H,w1-22,624+H);q.lineTo(w0-6,624+H);q.fill();q.clip();
+  q.fillStyle='rgba(40,14,4,.24)';for(let j=0;j<9;j++){const y=614+j*6.4;q.beginPath();q.moveTo(w0-6,y);q.quadraticCurveTo(w1-10,y,w1+4,y-26);q.lineTo(w1+4,y-25);q.quadraticCurveTo(w1-10,y+1,w0-6,y+1);q.fill()}const s=q.createLinearGradient(0,630,0,668);s.addColorStop(0,'rgba(0,0,0,0)');s.addColorStop(1,'rgba(0,0,0,.42)');q.fillStyle=s;q.fillRect(w0-6,600,w1-w0+12,70);
+  /* a steel hoop round it */q.strokeStyle=lkL(P_.s,-.3);q.lineWidth=5;q.beginPath();q.moveTo(w0-6,641);q.lineTo(w1-22,641);q.quadraticCurveTo(w1+4,638,w1+4,604);q.stroke();q.strokeStyle=lkL(P_.s,.3);q.lineWidth=2.6;q.stroke();q.restore();
+  mcWEnd(q,G,0);const r=q.createLinearGradient(w0,546,w1,624);r.addColorStop(0,lkL(P_.b,.45));r.addColorStop(1,lkL(P_.b,.02));q.fillStyle=r;q.fill();q.strokeStyle='rgba(255,246,226,.4)';q.lineWidth=1;q.stroke();mcBlk(q,x1+9,650,w0-x1-10,60,24,lkL(P_.b,-.08))}
+ }
+/* the glass in the working end, cold and running */
+function mcEndGlass(q,G,e,hot){const{x1,w0,w1}=G,C4=hot?MCNG[e]:['#33160c','#4c2110','#66311a','#7d4526'];const gr=q.createLinearGradient(w0,552,w1,616);gr.addColorStop(0,C4[1]);gr.addColorStop(.45,C4[2]);gr.addColorStop(1,C4[1]);
+ if(e>=5){q.fillStyle='#3a1a0c';q.fillRect(x1+3,565,w0-x1+4,42);lkRR(q,w0-2,546,w1-w0+4,78,3);q.fill();q.fillRect(w1-2,575,26,20);q.fillStyle=gr;q.fillRect(x1+2,567,w0-x1+6,40);lkRR(q,w0,548,w1-w0,76,3);q.fill();q.fillRect(w1-4,577,30,17);q.fillStyle='rgba(120,40,0,.3)';q.fillRect(w0,548,w1-w0,5)}
+ else{mcWEnd(q,G,7);q.fillStyle='#3a1a0c';q.fill();mcWEnd(q,G,8.5);q.fillStyle=gr;q.fill();q.fillStyle=C4[1];q.fillRect(w1-8,577,26,14);q.save();mcWEnd(q,G,8.5);q.clip();q.fillStyle='rgba(120,30,0,.32)';q.fillRect(w0-6,554,w1-w0+8,6);q.restore()}
+ q.strokeStyle=hot?'rgba(255,255,240,.5)':'rgba(255,220,190,.16)';q.lineCap='round';q.lineWidth=1.8;q.beginPath();q.moveTo(w0+6,566);q.quadraticCurveTo(w0+20,560,w1-14,567);q.moveTo(w0+8,604);q.quadraticCurveTo(w0+18,609,w1-18,604);q.stroke();q.lineCap='butt'}
+/* the chimney both chambers draw to */
+function mcStack(q,e){const c=MCNP[e].stack,x=880,y=506;if(e>=5)lkCone(q,x,y,11,9.5,136,c,{bands:[[0,8,lkL(c,-.25)],[60,3],[122,6,MCNP[e].s]],open:'#17120f'});else{lkBox(q,x-14,y-8,28,16,16,c,{r:2});lkCone(q,x,y-2,11,8.5,136,c,{z:14,bands:[[40,2.4],[84,2.4],[127,8,lkL(c,-.2)]],open:'#17120f'});for(let i=6;i<130;i+=5){q.fillStyle='rgba(30,10,4,.16)';q.beginPath();q.ellipse(x,y-(i+16)*OK,11-i*.018,3.9,0,0,PI);q.ellipse(x,y-(i+17)*OK,11-i*.018,3.9,0,PI,0,true);q.fill()}}}
+function mcTank(){const e=era(),G=mcGeo(),C4=mcG(),{x0,x1,y0,y1,n,w0,w1}=G,L=x1-x0,run=mcRunning(),cy=608,t=RM?0:T,hw=mcPHw(e);
+ const k=clamp(.55+.45*(F.bath+F.solid)/fcap(),0,1)*(run?1:.6),lvE=lv('kull')>0&&e>=4,box=[640,430,960,716];
+ lkPut(lkCache('mcFB'+e,box[2]-box[0],box[3]-box[1],-box[0],-box[1],q=>{mcBack(q,G,e)}),0,0);
+ laHC('mcI'+e,670,520,950,650,k,(q,h)=>mcInside(q,G,e,h));
+ g.save();g.beginPath();g.rect(x0-13,y0,L+13,y1-y0);g.clip();
+ /* the melt turns slowly over: bright streaks that wander */if(!RM){g.strokeStyle=rgba('#fffdf0',.2*k);g.lineWidth=2.4;g.beginPath();for(let i=0;i<6;i++){const y=y0+16+i*(y1-y0-26)/5,o=((i*37+t*5)%80)-40;g.moveTo(x0+L*.48+o,y);g.quadraticCurveTo(x0+L*.62+o,y+(i%2?5:-5),x0+L*.76+o,y)}g.stroke()}
+ /* the electrodes: molybdenum rods standing in the glass; you see them through it, with a warmer patch round each. No arc, no sparks */
+ if(lvE)for(let i=0;i<n*2;i++){const x=x0+L*(i+.5)/(n*2)+(e>=5?2:0),q=RM?.8:.75+.25*Math.sin(t*1.1+i);for(const y of[y0+30,y1-18]){glowIn(x,y,17,'#fffbe0',.7*q*k);g.fillStyle='rgba(74,44,34,.5)';g.fillRect(x-1.7,y-9,3.4,16);g.fillStyle='rgba(255,240,215,.5)';g.fillRect(x-1.7,y-9,1,16)}}
+ /* the batch: loose piles pushed in at the dog-house (container tanks), a wide even blanket that breaks up into floes (float) */
+ {const f=e>=5,cov=clamp(.34+.26*F.solid/fcap(),.3,.6)*L*(f?1.1:1),sp=run&&!RM?.014:0,N=f?52:26;
+  for(let i=N-1;i>=0;i--){const u=i/N+t*sp,p=u%1,c=floor(u)+i*17,sd=(hsh(c*3.1)-.5)*2,wy=f?min(1,.55+p*2):min(1,.3+p*1.7),y=(f?lerp(cy,(y0+y1)/2,min(1,p*3)):cy-p*12)+sd*wy*((y1-y0)/2-9),x=x0-8+p*cov,s=(f?.86:1.12)*(1-p*.72)*(.75+.5*hsh(c));
+   if(p>.93)continue;const l=mcLump(((c%4)+4)%4,e);g.globalAlpha=clamp((1-p)*1.9,0,1);g.drawImage(l.e,x-l.ax*s,y-l.ay*s,l.w*s,l.h*s)}g.globalAlpha=1}
  g.restore();
- /* throat or waist, then the working end */
- const ge=g.createLinearGradient(w0,0,w1,0);ge.addColorStop(0,mix(C4[2],'#702808',1-k));ge.addColorStop(1,mix(C4[1],'#5a1c08',1-k));g.fillStyle=ge;
- if(e>=5){g.fillRect(x1-1,579,w0-x1+10,42);SK.rr(g,w0,560,w1-w0,76,4);g.fill();g.fillRect(w1-1,589,30,22);
-  /* water-cooled stirrers in the waist and the tweel, the gate that sets the flow */
-  for(let i=0;i<3;i++){const y=587+i*13,a=t*1.4+i;g.strokeStyle='#5b636d';g.lineWidth=2.4;g.beginPath();g.moveTo(875-Math.cos(a)*5,y-Math.sin(a)*3);g.lineTo(875+Math.cos(a)*5,y+Math.sin(a)*3);g.stroke()}
-  g.fillStyle='#3a3f46';g.fillRect(w1+7,576,6,48);g.fillStyle='#c9d2da';g.fillRect(w1+8,578,2,44)}
- else{SK.rr(g,w0,cy-43,w1-w0-1,86,16);g.fill();g.fillStyle=mix(C4[2],'#702808',1-k);g.fillRect(x1+2,cy-9,w0-x1,18);g.fillRect(w1-3,590,24,20);
-  /* the bridge wall over the throat */g.fillStyle='#7a4630';g.fillRect(x1+3,cy-12,9,24);g.strokeStyle='#2b140c';g.lineWidth=1;g.strokeRect(x1+3,cy-12,9,24);
-  g.strokeStyle=rgba('#ffffff',.2);g.lineWidth=2;g.beginPath();g.arc(w0+20,cy,20+(RM?0:2*Math.sin(t)),-1.2,1.2);g.stroke()}
- vBlit(vCache('mcC|'+e,680,515,200,175,q=>mcCrown(q,G,e)),0,0);
- glDirt('t'+e,[[x0+2,y0-60,L-4,47],[x0-10,y1+10,L+20,MCNH+38]],[[788,y1,812,y1+MCNH+12]]);
- /* port necks glow on the firing side */
- for(let i=0;i<n;i++){const x=mcPort(G,i),y=G.side<0?y0-19:y1+14;if(G.side>0&&x>786&&x<814&&e<5)continue;g.fillStyle=rgba('#ffb347',.55*G.fa);g.fillRect(x-3,y-4,6,8)}
- mcElec(G,lvE);mcCharger(G,e)
- /* the chimney both chambers draw to */;vBlit(vCache('mcS|'+(e>=5),850,400,60,125,q=>{const c=e>=5?['#8b939b','#d3dade']:['#7a4632','#b9775a'];SK2.cyl(q,880,506,11,0,136,c[0],c[1],22);SK2.cap(q,880,506-136*OK,11,c[0]);q.fillStyle='#17120f';SK.circ(q,880,506-136*OK,7);q.fill()}),0,0)}
-/* a soft spot inside the clipped bath */
+ /* flames: one side fires while the other side's chambers take the waste heat, then they change over */
+ {const P_=RM?0:t%28,side=P_<14?-1:1,ph=P_%14,a=(ph<.8?ph/.8:ph>13.2?(14-ph)/.8:1)*(run?1:0);G.side=side;G.fa=a;
+  if(a>.02){const fl=mcFlame(),ga=g.globalAlpha,co=g.globalCompositeOperation;for(let i=0;i<n;i++){const x=mcPort(G,i);if(side<0){g.fillStyle=rgba('#fff3c8',.95*a);mcArch(g,x,y0,hw-1.5,12.5);g.fill()}
+   const ln=(.8+(RM?0:.05*Math.sin(t*9+i*2.1)))*a,w=(e>=5?.62:.95)*(1+.14*min(4,lv('lans')))*(1+(RM?0:.05*Math.sin(t*6.3+i)));g.globalCompositeOperation='lighter';g.globalAlpha=ga*a*.8;g.save();g.translate(x,side<0?y0-5:y1-2);g.scale(w,-side*ln);g.drawImage(fl.e,-fl.ax,-fl.ay,fl.w,fl.h);g.restore();g.globalAlpha=ga;g.globalCompositeOperation=co}}}
+ lkPut(lkCache('mcFF'+e,box[2]-box[0],box[3]-box[1],-box[0],-box[1],q=>mcFront(q,G,e)),0,0);
+ laHC('mcE'+e,850,536,960,630,k,(q,h)=>mcEndGlass(q,G,e,h));
+ if(e>=5){/* water-cooled stirrers in the waist, and the tweel: the gate that sets the flow */
+  for(let i=0;i<2;i++){const y=578+i*18,a=t*(run?1.4:0)+i;g.strokeStyle='#5b636d';g.lineWidth=2.6;g.beginPath();g.moveTo(877-Math.cos(a)*5,y-Math.sin(a)*2.4);g.lineTo(877+Math.cos(a)*5,y+Math.sin(a)*2.4);g.stroke();g.fillStyle='#d9e0e6';g.fillRect(875.8,y-13,2.4,13)}
+  lkPut(lkCache('mcTw'+e,30,60,15,58,q=>{for(const s of[-11,8])lkBox(q,s,-2,3,3,70,MCNP[e].s,{r:1});lkBox(q,-9,-5,17,3,30,'#dfe6ea',{r:1,z:14});lkBox(q,-13,-3,26,4,6,MCNP[e].s,{r:1,z:68})}),935,596)}
+ glDirt('t'+e,[[x0+2,484,L-4,30],[x0-10,y1+12,L+20,MCNH-4]],[[786,y1,814,y1+58]]);
+ /* the firing side's port necks glow; the south burners' flames show in their arches */
+ if(G.fa>.02)for(let i=0;i<n;i++){const x=mcPort(G,i);if(G.side<0){glowIn(x,y0-52,13,'#ffa040',.5*G.fa)}else if(i!==(n>>1)){g.fillStyle=rgba('#ffc260',.95*G.fa);mcArch(g,x,y1+45,3.2,7.4);g.fill();glowIn(x,y1+42,13,'#ff9a3c',.6*G.fa)}}
+ mcElec(G,lvE);mcCharger(G,e);
+ /* what stands so high that people walk behind it: the chimney, and the north regenerator once more */
+ lkTall(503,[866,418,894,506],()=>lkPut(lkCache('mcST'+e,44,118,22,106,q=>{q.translate(-880,-506);mcStack(q,e)}),880,506));
+ lkTall(492,[x0,460,x1,492],()=>{const c=lkCache('mcFB'+e,box[2]-box[0],box[3]-box[1],-box[0],-box[1],q=>mcBack(q,G,e));g.drawImage(c.e,0,0,c.e.width,(492-box[1])*2,box[0],box[1],c.w,492-box[1])})}
+/* a soft spot of light */
 function glowIn(x,y,r,col,a){const c=glowSpr(col),ga=g.globalAlpha;g.globalAlpha=ga*min(1,a);try{g.drawImage(c,x-r,y-r,r*2,r*2)}catch(e){}g.globalAlpha=ga}
-/* electrode holders outside the walls, with cables to a busbar on each side; the feed comes from the boost transformer */
-function mcElec(G,on){if(!on)return;const e=era(),m=G.n*2,L=G.x1-G.x0;for(const s of[-1,1]){const yb=s<0?G.y0-14:G.y1+14;for(let i=0;i<m;i++){const x=G.x0+L*(i+.5)/m+(e>=5?3:0);g.strokeStyle='#17181b';g.lineWidth=2.6;g.beginPath();g.moveTo(x,yb);g.quadraticCurveTo(x+6,yb+s*7,x+4,yb+s*12);g.stroke();g.fillStyle='#b7793f';g.fillRect(x-3.4,yb-5,6.8,10);g.fillStyle='#e0b27c';g.fillRect(x-3.4,yb-5,6.8,2)}
-  g.fillStyle='#15171a';g.fillRect(G.x0-8,yb+s*12-2.5,L+10,5);g.fillStyle='#c08a4e';g.fillRect(G.x0-8,yb+s*12-1.2,L+10,1.6)}
- /* round the west end to the south side */g.strokeStyle='#17181b';g.lineWidth=4;g.beginPath();g.moveTo(G.x0-8,G.y0-26);g.lineTo(G.x0-20,G.y0-26);g.lineTo(G.x0-20,G.y1+26);g.lineTo(G.x0-8,G.y1+26);g.stroke();g.strokeStyle='#c08a4e';g.lineWidth=1.2;g.stroke()}
-/* the batch charger at the dog-house: a hopper and a pusher that shoves pile after pile in (container tanks); a wide blanket feeder (float) */
-function mcCharger(G,e){const x=G.x0-14,run=mcRunning()&&(F.state==='melt'||F.state==='refine'),p=run&&!RM?.5-.5*Math.cos(T*(e>=5?1.6:2.4)):.2;
- if(e<5){const px=x-12+10*p;g.fillStyle='#e9e2d0';SK.ell(g,px+13,600,8,15);g.fill();for(let i=0;i<5;i++)mcShard(g,px+10+hsh(i)*7,590+i*5,2,i);g.fillStyle='#59616b';g.fillRect(px-2,584,5,32);g.fillStyle='#8f98a3';g.fillRect(px-2,584,1.6,32);g.fillStyle='#3b4149';g.fillRect(x-30,597,px-x+30,6);
-  SK.box(g,x-42,580,24,40,'#5b6a5f','#1b201d',3);g.fillStyle='#2c332e';g.fillRect(x-38,585,16,30);g.fillStyle='#e9e2d0';SK.ell(g,x-30,600,6.5,12);g.fill();for(let i=0;i<4;i++)mcShard(g,x-33+hsh(i*3)*6,592+i*5,2,i+9)}
- else{const px=x-4+5*p;g.fillStyle='#e9e2d0';g.fillRect(x-8,574,16,52);g.fillStyle='#6d8795';g.fillRect(px,572,4,56);SK.box(g,x-24,568,18,64,'#6d8795','#22303a',3);g.fillStyle='#22303a';g.fillRect(x-20,573,10,54);g.fillStyle='#efe9da';g.fillRect(x-19,574,8,52);for(let i=0;i<(e===6?16:8);i++)mcShard(g,x-18+hsh(i)*6,577+hsh(i*7)*46,1.8,i)}}
+/* electrode holders low in the front wall: copper clamps on a busbar, fed from the boost transformer */
+function mcElec(G,on){if(!on)return;const e=era(),L=G.x1-G.x0;lkPut(lkCache('mcEl'+e,340,120,-640,-630,q=>{const y=G.y1+28;lkPipe(q,[[G.x0-26,560,0],[G.x0-26,y,0],[G.x0-4,y,0]],5,'#3a3432');q.fillStyle='rgba(0,0,0,.3)';q.fillRect(G.x0-8,y+3,L+14,3);const b=q.createLinearGradient(0,y-2.5,0,y+3);b.addColorStop(0,'#f6cf9c');b.addColorStop(.5,'#c98a4e');b.addColorStop(1,'#7c4c22');q.fillStyle=b;q.fillRect(G.x0-8,y-2.5,L+14,5.5);
+  for(let i=0;i<G.n*2;i++){const x=G.x0+L*(i+.5)/(G.n*2)+(e>=5?2:0);if(x>784&&x<816)continue;lkCyl(q,x,y-2,3.6,14,'#c98a4e',{top:'#f0c890'});lkCyl(q,x,y-10,1.6,10,'#aab3bb')}}),0,0)}
+const cy0=608;
+/* the batch charger at the dog-house: a hopper with a pusher that shoves pile after pile in (container tanks); a wide blanket feeder (float) */
+function mcCharger(G,e){const x=G.x0-14,run=mcRunning()&&(F.state==='melt'||F.state==='refine'),f=e>=5,p=run&&!RM?.5-.5*Math.cos(T*(f?1.6:2.4)):.2,col=f?MCNP[e].s:'#6b8072';
+ /* the pile in the mouth, then the pusher plate */{const l=mcLump(1,e),l2=mcLump(2,e);for(const[dy,c]of f?[[-13,l],[-4,l2],[5,l],[14,l2]]:[[-7,l],[6,l2]])lkPut(c,x-1+p*5,cy0+dy)}
+ g.fillStyle='rgba(0,0,0,.3)';g.fillRect(x-16+8*p,cy0-(f?19:13),4,f?42:30);g.fillStyle='#8f98a3';g.fillRect(x-19+8*p,cy0-(f?22:16),4.4,f?42:30);g.fillStyle='#d6dde3';g.fillRect(x-19+8*p,cy0-(f?22:16),1.4,f?42:30);g.fillStyle='#4a525b';g.fillRect(x-34,cy0-2,16+8*p,5);g.fillStyle='#9aa3ad';g.fillRect(x-34,cy0-2,16+8*p,1.4);
+ lkPut(lkCache('mcHo'+e,70,96,46,62,q=>{const h=f?46:38,w=f?22:28,d=f?52:36,yy=f?-22:-14;for(const a of[0,w-5])lkBox(q,-w-16+a,yy+d-6,5,6,18,'#59616b',{r:1});lkBox(q,-w-18,yy,w+4,d,h-14,col,{r:3,z:10});/* open top full of batch */const Y=yy-(h-4)*OK;q.fillStyle='#1b201d';lkRR(q,-w-15,Y+3,w-2,d-6,2);q.fill();q.save();lkRR(q,-w-15,Y+3,w-2,d-6,2);q.clip();for(let i=0;i<(f?9:6);i++){const l=mcLump(i%4,e);q.drawImage(l.e,-w/2-16-l.ax*.8+(hsh(i)-.5)*6,Y+4+i*(d-8)/(f?9:6)-l.ay*.6,l.w*.8,l.h*.8)}q.restore();if(!f)eaHaz(q,-w-16,yy+d-h*OK+2+13,w,3.4)}),x,cy0)}
 {const X0=drawFurnace;drawFurnace=function(){if(!mcF())return X0();if(inView(F.x,F.y,260))mcTank()}}
+/* shadows of the furnace: vault, chambers, working end, chimney (5o_depth's old furnace shapes are for eras 0–2 only) */
+DPG.push(A=>{if(!mcF())return;const G=mcGeo();A(dpBox(G.x0-10,520,G.x1-G.x0+20,184,54));A(dpBox(G.w0-8,560,G.w1-G.w0+14,112,34));A(dpProf(880,506,[[0,12],[150,9]]));A(dpBox(G.x0-46,cy0-10,30,34,24))});
 /* the round hearth under the old furnace becomes a rectangular floor (called from bakeOn, 2_gfx.js) */
 function mcPlat(f){if(!mcF())return false;f.fillStyle=era()>=5?'rgba(210,216,214,.10)':'rgba(0,0,0,.18)';SK.rr(f,640,466,310,304,8);f.fill();f.strokeStyle='rgba(245,197,24,.35)';f.lineWidth=2;f.strokeRect(642,468,306,300);return true}
 {const X0=rebuildSolids;rebuildSolids=function(){X0();if(!mcF())return;const i=SOLIDS.findIndex(s=>s.r===98&&s.x===POS.F.x);if(i>=0)SOLIDS[i]={x:688,y:490,w:216,h:214}}}
@@ -15761,7 +15807,7 @@ const mcWave=(s,on)=>on?.55+(RM?0:.12*Math.sin(T*.9+s*1.7)+.05*Math.sin(T*4.1+s)
 
 /* ===== an old tank on its reserve plot (engine: a laid-down arc furnace): the same tank, cold and empty ===== */
 {const X0=mbSprite;mbSprite=function(u){const M=MBU[u];if(M.kind!=='eaf')return X0(u);const o=mbGeo(u),z=o.z,K=2,W2=z.x1-z.x0,H2=z.y1-z.y0,c=document.createElement('canvas');c.width=W2*K;c.height=H2*K;const q=c.getContext('2d'),e=M.e,G=mcGeo(e),s=.82;
- q.scale(K,K);q.translate(o.cx-z.x0-808*s,o.cy-z.y0-606*s);q.scale(s,s);mcBath(q,G,e);q.fillStyle='#4a3a30';q.fillRect(G.x0,G.y0,G.x1-G.x0,G.y1-G.y0);if(e>=5)q.fillRect(G.w0,560,G.w1-G.w0,76);else{SK.rr(q,G.w0,557,G.w1-G.w0-1,86,16);q.fill()}for(let i=0;i<26;i++)mcShard(q,G.x0+6+hsh(i)*(G.x1-G.x0-12),G.y0+6+hsh(i*3)*(G.y1-G.y0-12),3,i);mcCrown(q,G,e);
+ q.scale(K,K);q.translate(o.cx-z.x0-808*s,o.cy-z.y0-606*s);q.scale(s,s);mcBack(q,G,e);mcInside(q,G,e,0);for(let i=0;i<26;i++)mcShard(q,G.x0+6+hsh(i)*(G.x1-G.x0-12),G.y0+10+hsh(i*3)*(G.y1-G.y0-16),3,i);mcFront(q,G,e);mcEndGlass(q,G,e,0);
  q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-atop';q.fillStyle='rgba(70,74,82,.5)';q.fillRect(0,0,c.width,c.height);q.fillStyle='rgba(12,14,18,.3)';q.fillRect(0,0,c.width,c.height);q.globalCompositeOperation='source-over';return c}}
 
 /* ===== words ===== */

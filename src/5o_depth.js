@@ -48,7 +48,7 @@ DPG.push(A=>{if(rjGone())return;const el=rjEra(),fut=FUT();if(fut)return;
 /* scrap and ore heaps */
 DPG.push(A=>{for(const s of SRC){if(!s.yard||!s.open()||FUT())continue;const n=min(170,yardT(s)*(s.kind==='ore'?1.6:2.2)),k=min(1,.4+n/150);if(n>4)A(dpMound(s.x,s.y,70*k,92*k,14+26*k))}});
 /* the furnace and its supply strip */
-DPG.push(A=>{const x=F.x,y=F.y,t=ET();
+DPG.push(A=>{const x=F.x,y=F.y,t=ET();if(era()<=6&&era()>=3)return;/* the glass tanks cast theirs from 5zc_modern */
  if(t==='conv'){const R=convR();A(dpProf(x,y,[[R*.3,R*.55],[R*.75,R*.9],[R*1.4,R*.9],[R*2.1,R*.5]]));A(dpBox(x-R*.18,y-6,R*.36,20,R*1.1))}
  else if(t==='sm')A(dpBox(x-85,y-105,170,210,56));else if(t==='eaf')A(dpCyl(x,y,90,52));else{A(dpCyl(x,y,64,62));if(FUT())A(dpBox(x-118,y-152,60,30,34))}
  if(FUT()){if(lv('kull'))A(dpBox(666,60,98,108,44));if(lv('o2'))A(dpBox(786,56,150,104,36));if(lv('kalk'))A(dpBox(928,68,112,56,34));return}
