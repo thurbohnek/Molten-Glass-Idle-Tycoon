@@ -1,5 +1,21 @@
 # CHANGES – Claude (nyeste øverst)
 
+## 2026-12-23 – Molten 7.16.8–7.18.0 er tatt inn, og hele spillet har fått ny grafikk (gren `claude/glass-look`)
+Motoren er flettet fra Molten `33e4cc3..ff385df`. Ni agenter tegnet hver sin del på nytt som glassverk. Moltens stålfiler (`5p_arc`, `5p_iron`, `5p_late`, `5p_mills`, `5p_rest`) er ikke med.
+- **Fra motoren:** dybde, lys og skygger (`5o_depth`, `5p_look`), kvalitetstrinn (`5q_quality`), Battery saver, bakken som ett hvilebilde, vask som ser søl, bestillingskort som krymper, Mars (`5n_*`) og byskipet (`5r_*`). Felles tegneverktøy ligger i `5p_kit.js`.
+- **1885–1905:** rund pottovn med lys i hullene, flammer i tankovnene, blanderom, batch-tårn, hestevogn.
+- **1927–1977:** fire tankovner i snitt, glasskanaler, flaskemaskin, paneler og nedlagte ovner.
+- **Produktlinjer og biprodukter:** planglass, plateglass, herding, fiber, skjermglass, glassknuser, varmtvannskjel og filtre.
+- **1991–2100:** hver epoke har sin egen ovn. Månen og bane-fabrikken er tegnet på nytt.
+- **Bakke, folk, kjøretøy:** jord, brostein, betong og hvite haller etter epoke. Elv, vei og landskap i stedet for svart kant. Nedlagte tomter er parker. Kvinner i staben fra 1962.
+- **Mars:** glassby med kobolt i stedet for sjeldne metaller. Kvinner, menn og familier; barn bare hjemme, på torget og i mathallen.
+- **Byskip og reise:** skip av glass, seks planeter med egen sand og eget glass, og et nytt hjem med den første ovnen på stranden.
+- **Rettet:** gulvruter som viste samme hjørne, svart område rundt verket når kameraet står stille, stum lyd ved tapping, gulvsmuss i full styrke i lyse haller, sjefer som gikk gjennom flaskemaskinen, skiltet MOTHBALLED over spilleren, to navneskilt som ble skjult.
+- **Tegnearbeid:** skjermflater malt per bilde på nært hold 9,96 → 4,83 (1885), 7,11 → 4,59 (1955) og 4,10 → 2,09 (2035), målt mot `774cb3a`.
+- **Tester:** flowtest6 792 tilstander uten feil, padlabel alle 15 epoker, endgame, helpertest6, harness6 60 og resten av hurtigtestene består. Nye fra Molten: batterytest, groundtest, cleantest, payfps, soundtest, marstest, marswalk, marsbugs, voyagetest, planetwalk. zoomtest6 er fortsatt utdatert.
+- **Ikke prøvd:** ekte telefon. Ingen har spilt reisen helt fram til det nye hjemmet; prøvespilleren kom til planet 3.
+- **Til den felles chatten:** ikonet, `.github/play/notes.json` og butikktekstene er fortsatt stålspillets.
+
 ## 22.12 – Molten 7.16.5–7.16.7 taken over; the whole game checked by six agents (branch claude/glass-era1)
 - **From Molten:** late builds ×1.5 → ×5.5 (LATEK), second copy of the save (`glass.save6b`, new tests/savebackup.js), goal line from 1927 no longer points at heaps you cannot carry from, wider toasts, larger signs on desks, switches and the pot card.
 - **Words from 2024 on:** `eraTexts()` never read `ERATXT[99]`, so eras 8–14 showed the 1885 names (LEHR, GATHER, Gatherer). Now applied before the era's own words.
