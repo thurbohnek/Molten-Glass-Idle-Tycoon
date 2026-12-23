@@ -279,7 +279,7 @@ function potArt(q,R,hot,cold){const r=R*1.28,B=cold?GKC.cold:GKC.brick,B2=cold?G
  for(let i=0;i<5;i++){const[X,Y,s]=potHole(R,i);gkArch(q,X,Y+8,4.5+9*s,17,cold?-1:.35+.65*k,{col:cold?'#a39a90':'#d0936c'})}
  /* the stoke hole in front, below the ledge, with its iron door open and the coal in front of it */
  {const X=0,Y=gkPF+r*gkPK+2.5;if(!cold)gkWarm(q,X,Y-6,26,.5);gkArch(q,X,Y-1,17,13,cold?-1:.55,{col:'#8d8172',e:3});if(!cold){q.strokeStyle='#2a2420';q.lineWidth=1.3;for(let i=-2;i<3;i++){q.beginPath();q.moveTo(i*3.2,Y-1);q.lineTo(i*3.2,Y-8);q.stroke()}}
-  q.fillStyle='#33363c';lkRR(q,10.5,Y-13,7.5,13,1.4);q.fill();q.fillStyle='rgba(255,255,255,.2)';q.fillRect(11,Y-12.4,1,11.6);if(!cold){for(let i=0;i<34;i++){const a=hsh(i*3.1)*TAU,u=Math.sqrt(hsh(i*7.7)),x=-30+Math.cos(a)*u*13,y=Y+7+Math.sin(a)*u*4.5-(1-u)*7;q.fillStyle='#0f0e10';q.beginPath();q.arc(x+.5,y+.8,2.4,0,TAU);q.fill();q.fillStyle=['#2c2b2f','#3a393f','#222125'][i%3];q.beginPath();q.arc(x,y,2.2,0,TAU);q.fill();q.fillStyle='rgba(210,220,235,.3)';q.fillRect(x-1,y-1.2,1.2,.8)}}}
+  q.fillStyle='#33363c';lkRR(q,10.5,Y-13,7.5,13,1.4);q.fill();q.fillStyle='rgba(255,255,255,.2)';q.fillRect(11,Y-12.4,1,11.6);if(!cold)gkCoal(q,-31,Y+6,13,5,11,2)}
  gkWear(q,-r*1.2,-112,r*2.4,112+gkPF+r*.7,cold?.9:.55,R)}
 function potFurnace(g,cx,cy,R,t,o){o=o||{};const hot=o.hot||0,run=o.blow||0,cold=o.cold,r=R*1.28,hs=Math.round(clamp(.25+.75*hot,0,1)*3),b=[r*1.35,150,r*1.35,r*.9+14],art=()=>gkB('pot'+R+(cold?'c':hs),cx,cy,b,q=>potArt(q,R,hs/3,cold),g);
  if(cold||g!==ctx)return art();
@@ -460,9 +460,9 @@ function bottleShop(){if(!G0()||F.stop||!inView(F.x+130,F.y,190))return;const R=
     for(const a of[a0,a1])lkBox(f,cx+Math.cos(a)*Rc-14,cy+Math.sin(a)*Rc-9,28,18,18,'#a5957f',{r:2})}}
   return BK0(f,id,st)}}
 /* 1885: the batch comes on barrow planks and the trays stand on stone: no rails in the cone and on the way to it (the engine's floor bakes tracks) */
-{const T0=lfTrack;lfTrack=function(f,a,b,c,o){if(era()===0&&!FUT()&&!rjClosed()){if(c===POS.torpA||c===POS.torpB){plankWay(f,[a,c+3],[b,c+3]);return}
+{const T0=lfTrack;lfTrack=function(f,a,b,c,o){const e=era();if(e<3&&!FUT()&&(o&&o.v||e===0&&!rjClosed())){if(e===0&&(c===POS.torpA||c===POS.torpB)){plankWay(f,[a,c+3],[b,c+3]);return}
   if(o&&o.v&&c===POS.tap.x){for(let y=a,j=0;y<b;y+=22,j++)for(let i=0;i<2;i++){const h=hsh(j*3+i*7);f.fillStyle='rgba(14,9,6,.4)';SK.rr(f,c-30+i*31,y+1.5,30,21,3);f.fill();f.fillStyle=h>.5?'#7d7164':'#71665a';SK.rr(f,c-31+i*31,y,30,20,3);f.fill();f.fillStyle='rgba(255,236,206,.16)';f.fillRect(c-29+i*31,y+.6,26,1.4)}return}
-  if(c===POS.oreTrainY){/* a cart road with ruts */f.save();const y=c;f.fillStyle='rgba(58,42,28,.5)';SK.rr(f,a,y-27,b-a,60,14);f.fill();for(const o2 of[-22,3,-1,25]){f.fillStyle='rgba(24,15,9,.45)';f.fillRect(a+6,y+o2,b-a-12,3.6);f.fillStyle='rgba(255,224,180,.12)';f.fillRect(a+6,y+o2+3.6,b-a-12,1.2)}for(let i=0;i<90;i++){f.fillStyle=hsh(i*3)>.5?'rgba(216,197,149,.3)':'rgba(30,20,12,.3)';f.fillRect(a+hsh(i*7.1)*(b-a),y-24+hsh(i*2.3)*54,2+hsh(i)*3,1.6)}f.restore();return}}
+  if(e===0&&c===POS.oreTrainY){/* a cart road with ruts */f.save();const y=c;f.fillStyle='rgba(58,42,28,.5)';SK.rr(f,a,y-27,b-a,60,14);f.fill();for(const o2 of[-22,3,-1,25]){f.fillStyle='rgba(24,15,9,.45)';f.fillRect(a+6,y+o2,b-a-12,3.6);f.fillStyle='rgba(255,224,180,.12)';f.fillRect(a+6,y+o2+3.6,b-a-12,1.2)}for(let i=0;i<90;i++){f.fillStyle=hsh(i*3)>.5?'rgba(216,197,149,.3)':'rgba(30,20,12,.3)';f.fillRect(a+hsh(i*7.1)*(b-a),y-24+hsh(i*2.3)*54,2+hsh(i)*3,1.6)}f.restore();return}}
  return T0(f,a,b,c,o)}}
 {const RV0=SK.railV;SK.railV=function(f,x,y0,y1,w){if(G0()&&x===POS.tap.x){lfTrack(f,y0,y1,x,{v:1});return}return RV0(f,x,y0,y1,w)}}
 
