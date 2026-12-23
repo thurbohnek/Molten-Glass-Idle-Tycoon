@@ -100,6 +100,7 @@ function obBuild(){if(OB.ui!==null)return OB.ui;OB.ui=false;try{const st=documen
   '#obk .oc>svg{width:30px;height:30px;color:#1b6a63}#obk .ob1{min-width:0}#obk .ob1 b{display:block;font-size:13.5px;font-weight:800}#obk .ob1 span{display:block}#obk .ob1 .op{color:var(--coin);font-weight:800}#obk .ob1 small{color:var(--uidim);font-size:11px}'+
   '#obk .os{font-style:normal;color:#c98612;letter-spacing:1px;white-space:nowrap}#obk .os u{text-decoration:none;color:rgba(31,50,54,.2)}#obk .mbtn{min-height:40px;min-width:64px}#obk .mbtn[disabled]{opacity:.45}'+
   '#obk .oc.run{border-color:#e3a33c;background:#fdf3dc}#obk .oc.urg{border-color:#d9701c}#obk .opb{grid-column:1/-1;height:7px;border-radius:4px;background:rgba(31,50,54,.14);overflow:hidden;margin-top:4px}#obk .opb i{display:block;height:100%;background:linear-gradient(90deg,#d9701c,#f3b54a)}#obk .on{color:var(--uidim);font-size:11px;margin:8px 0 0}'+
+  '#stage.obon #toast{bottom:calc(env(safe-area-inset-bottom,0px) + max(118px,var(--obt,118px)))}'+
   '#stage.intro #obBtn,#stage.cine #obBtn,#stage.intro #obk,#stage.cine #obk{opacity:0!important;pointer-events:none!important}'+
   '@media (max-height:520px) and (min-width:600px){#obk{width:min(780px,calc(100% - 24px));padding:6px 12px 8px;font-size:12px}#obk h2{font-size:16px}#obk .or0{position:absolute;left:118px;top:10px;margin:0}#obk .ol.busy .mbtn{display:none}#obk .ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}#obk .ol .oc{grid-template-columns:26px minmax(0,1fr);align-content:space-between;padding:6px 8px;margin-top:6px}#obk .ol .oc>svg{width:24px;height:24px}#obk .ol .oc .mbtn{grid-column:1/-1;min-height:36px;margin-top:3px}#obk .on{display:none}}';
  document.head.appendChild(st);const b=document.createElement('button'),p=document.createElement('div');b.id='obBtn';b.type='button';b.setAttribute('aria-label','Order book');p.id='obk';p.setAttribute('role','dialog');p.setAttribute('aria-label','Order book');stage.appendChild(b);stage.appendChild(p);
@@ -116,12 +117,12 @@ function obHtml(){const c=S.ct,o=CT.offer;let h='<div class="oh"><h2>Order book<
  h+='</div>';if(S.ord&&ordOn()&&!S.ord.done)h+='<p class="on">A building site has its own order running as well. It counts by itself.</p>';
  return h+'<p class="on">'+(c?'One order at a time. Everything sold of these goods counts, also what the hands deliver.':'Take one order at a time. Goods without an order are sold as always, at the ordinary price. '+CT_CFG.stars+' stars give +1 reputation. A late order costs nothing.')+'</p>'}
 function obUI(now){OB.uiT=.25;const u=obBuild();if(!u)return;const play=G.mode==='play'&&!END.on&&!G.mars/* the book stays at the works */,c=S.ct;
- try{const seen=S.earned>0||!!c;/* from the first sale on */u.b.classList.toggle('on',play&&seen);if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
+ try{const seen=S.earned>0||!!c;/* from the first sale on */u.b.classList.toggle('on',play&&seen);stage.classList.toggle('obon',play&&seen);if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
   /* the button: how many orders are open, or how the running one goes */
   const f=c?clamp(c.got/c.n,0,1):0,bh=c?obIco('book')+'<span>'+fmt(c.got)+' / '+fmt(c.n)+' t<small>'+ctMmss(c.left)+' left</small></span><i class="pb"><b style="width:'+Math.round(f*100)+'%"></b></i>':obIco('book')+'<span>Orders</span><em>'+obOpenN()+'</em>';
   if(u.bh!==bh){u.bh=bh;u.b.innerHTML=bh;u.b.classList.toggle('late',!!c&&c.left<30)}
   /* above the building-site card when that one is shown (automated eras) */
-  const oc=$('ord'),lift=oc.classList.contains('on')&&oc.offsetHeight>1?oc.offsetHeight+6:0;if(u.lift!==lift){u.lift=lift;u.b.style.marginBottom=lift+'px'}
+  const oc=$('ord'),lift=oc.classList.contains('on')&&oc.offsetHeight>1?oc.offsetHeight+6:0;if(u.lift!==lift){u.lift=lift;u.b.style.marginBottom=lift+'px';stage.style.setProperty('--obt',100+lift+'px')/* the toast stays above the button */}
   u.p.classList.toggle('on',OB.open&&play);if(!OB.open){u.h='';return}
   /* between the goal bar and the bottom row (status line, 2× button), whatever the screen */
   const s=stage.getBoundingClientRect(),g=$('goal').getBoundingClientRect(),q=$('stat').getBoundingClientRect(),x=$('bxBtn').getBoundingClientRect();

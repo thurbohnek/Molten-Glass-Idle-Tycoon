@@ -1270,7 +1270,7 @@ const EN={
  'tab§Produksjon':'Production','tab§2× inntekt':'2× income','tab§Statistikk':'Stats','tab§Innstillinger':'Settings','tab§Kjøpsruter':'Pads',
  'Bærer {0}/{1}: {2}':'Carrying {0}/{1}: {2}','Fiks flaskehalsen: {0} – {1}':'Fix the bottleneck: {0} – {1}','Spar til {0}: {1} igjen':'Save up for {0}: {1} to go','Takk for at du så videoen!':'Thanks for watching!','<b>2× inntekt i 10 minutter</b> er slått på.<br>Tiden som er igjen står i menyen.':'<b>2× income for 10 minutes</b> is on.<br>The time left is shown in the menu.','Doblet!':'Doubled!','Du fikk <b>+{0}</b> ekstra.<br>Til sammen {1} mens du var borte.':'You got <b>+{0}</b> extra.<br>{1} in total while you were away.','Velkommen tilbake':'Welcome back','Mens du var borte tjente verket <b>{0}</b>.<br>Se en kort video for å doble det?':'While you were away the mill earned <b>{0}</b>.<br>Watch a short video to double it?','▶ Doble':'▶ Double it','+{0} · doblet!':'+{0} · doubled!',
  /* --- the ending --- */
- 'Verket er komplett':'The mill is complete','170 år med stål – fra Bessemer til kald elektrolyse':'170 years of steel – from Bessemer to electrowinning','Hopp over':'Skip',
+ 'Verket er komplett':'The mill is complete','Hopp over':'Skip',
  'Charger':'Heats','Stål støpt':'Steel cast','Varer solgt':'Products sold','CO₂ per tonn stål':'CO₂ per tonne of steel',
  'Verk nr. {0}':'Mill no. {0}','Ditt stålverk':'Your steel mill','Fortsett':'Keep running','Avslutningen':'The ending','{0} t {1} min':'{0} h {1} min','{0} min':'{0} min',
  'CO₂: {0} t per tonn stål':'CO₂: {0} t per tonne of steel',
@@ -1476,7 +1476,7 @@ const EN={
  'tap-til-tap {0}':'tap-to-tap {0} in real life','trenger {0}':'needs {0}','Chargen: {0}–{1} % råjern, resten skrap':'The charge: {0}–{1}% hot metal, the rest scrap',
  'Ny råjernsovn: {0}!':'New iron furnace: {0}!','{0} er bygget!':'{0} is built!',
  'Omleggingen: Råjernsverket legges ned – nå blir det skrap og lysbue':'The conversion: the ironworks closes – from now on it is scrap and electric arc',
- '{0} masseljern ligger klare for salg ved malmtoget':'{0} pig iron are ready for sale at the ore train','Malmhjelperne får nye jobber · +{0} tilbake':'The ore helpers get new jobs · +{0} refunded',
+ 'Malmhjelperne får nye jobber · +{0} tilbake':'The ore helpers get new jobs · +{0} refunded',
  'Nytt verk! Inntekt ×{0}':'New Mill! Income ×{0}','Nytt spill startet':'New game started','Ingen tom øse under tappen':'No empty ladle under the tap','Trenger en tom øse under tappen':'Need an empty ladle under the tap',
  'Verksnivå {0}! Bonus +{1}':'Mill level {0}! Bonus +{1}','Kranen kjører selv igjen':'The crane runs by itself again','Du styrer {0} ({1})':'You are driving the {0} ({1})',
  'Mens du var borte: +{0}':'While you were away: +{0}',
@@ -1495,7 +1495,7 @@ const EN={
  'Venter på torpedovogn':'Waiting for a torpedo car','{0} t/min råjern':'{0} t/min hot metal','Mangler {0}':'Missing {0}','Nok forsyning':'Supply OK','Mangler {0}anlegg':'Missing {0} plant',
  'Flaskehals: øsekranen':'Bottleneck: the ladle crane','Behandler':'Treating','Flaskehals: øseovn':'Bottleneck: ladle furnace','Venter på stål':'Waiting for steel',
  'Mangler kokiller!':'No moulds!','Flaskehals: blokkstøping':'Bottleneck: ingot casting','Stigstøper':'Bottom pouring','Støper':'Casting',
- 'Bryteren står på Streng':'The switch is set to Caster','Auto: stålet går til strengen':'Auto: the steel goes to the caster',
+ 'Bryteren står på Streng':'The switch is set to Caster',
  /* v7.6: the ladle car and both casting lines on auto */
  'Auto: tar overskuddet':'Auto: takes the surplus','Tappeautomatikk':'Tap automation','øsevogn':'ladle car','Øsevogna kommer':'Ladle car on its way','Under tappen – fylles':'Under the tap – filling','Under tappen – klar':'Under the tap – ready','Under tappen':'Under the tap','Kjører til øseovnen':'To the ladle furnace','I øseovnen':'In the ladle furnace','Kjører til øsestolen':'To the ladle stand','Henter tom øse':'Picking up an empty ladle','Kjører tom øse til tappen':'Empty ladle to the tap','{0} % i bruk':'{0} % busy','på øsestolen':'on the ladle stand','på øsevogna':'on the ladle car','Flaskehals: strenger':'Bottleneck: strands',
  'Støper · {0} strenger':'Casting · {0} strands','Støper · {0} strenger · {1} m/min':'Casting · {0} strands · {1} m/min','{0} av {1} strenger · {2} m/min':'{0} of {1} strands · {2} m/min','Støpefart {0} m/min ({1} % av maks)':'Casting speed {0} m/min ({1} % of max)','Venter på øsekranen':'Waiting for the ladle crane','Bryteren står på Blokk':'The switch is set to Ingots','Flaskehals':'Bottleneck','Valseprogram: Armering':'Mill program: Rebar',
@@ -14768,6 +14768,7 @@ function obBuild(){if(OB.ui!==null)return OB.ui;OB.ui=false;try{const st=documen
   '#obk .oc>svg{width:30px;height:30px;color:#1b6a63}#obk .ob1{min-width:0}#obk .ob1 b{display:block;font-size:13.5px;font-weight:800}#obk .ob1 span{display:block}#obk .ob1 .op{color:var(--coin);font-weight:800}#obk .ob1 small{color:var(--uidim);font-size:11px}'+
   '#obk .os{font-style:normal;color:#c98612;letter-spacing:1px;white-space:nowrap}#obk .os u{text-decoration:none;color:rgba(31,50,54,.2)}#obk .mbtn{min-height:40px;min-width:64px}#obk .mbtn[disabled]{opacity:.45}'+
   '#obk .oc.run{border-color:#e3a33c;background:#fdf3dc}#obk .oc.urg{border-color:#d9701c}#obk .opb{grid-column:1/-1;height:7px;border-radius:4px;background:rgba(31,50,54,.14);overflow:hidden;margin-top:4px}#obk .opb i{display:block;height:100%;background:linear-gradient(90deg,#d9701c,#f3b54a)}#obk .on{color:var(--uidim);font-size:11px;margin:8px 0 0}'+
+  '#stage.obon #toast{bottom:calc(env(safe-area-inset-bottom,0px) + max(118px,var(--obt,118px)))}'+
   '#stage.intro #obBtn,#stage.cine #obBtn,#stage.intro #obk,#stage.cine #obk{opacity:0!important;pointer-events:none!important}'+
   '@media (max-height:520px) and (min-width:600px){#obk{width:min(780px,calc(100% - 24px));padding:6px 12px 8px;font-size:12px}#obk h2{font-size:16px}#obk .or0{position:absolute;left:118px;top:10px;margin:0}#obk .ol.busy .mbtn{display:none}#obk .ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}#obk .ol .oc{grid-template-columns:26px minmax(0,1fr);align-content:space-between;padding:6px 8px;margin-top:6px}#obk .ol .oc>svg{width:24px;height:24px}#obk .ol .oc .mbtn{grid-column:1/-1;min-height:36px;margin-top:3px}#obk .on{display:none}}';
  document.head.appendChild(st);const b=document.createElement('button'),p=document.createElement('div');b.id='obBtn';b.type='button';b.setAttribute('aria-label','Order book');p.id='obk';p.setAttribute('role','dialog');p.setAttribute('aria-label','Order book');stage.appendChild(b);stage.appendChild(p);
@@ -14784,12 +14785,12 @@ function obHtml(){const c=S.ct,o=CT.offer;let h='<div class="oh"><h2>Order book<
  h+='</div>';if(S.ord&&ordOn()&&!S.ord.done)h+='<p class="on">A building site has its own order running as well. It counts by itself.</p>';
  return h+'<p class="on">'+(c?'One order at a time. Everything sold of these goods counts, also what the hands deliver.':'Take one order at a time. Goods without an order are sold as always, at the ordinary price. '+CT_CFG.stars+' stars give +1 reputation. A late order costs nothing.')+'</p>'}
 function obUI(now){OB.uiT=.25;const u=obBuild();if(!u)return;const play=G.mode==='play'&&!END.on&&!G.mars/* the book stays at the works */,c=S.ct;
- try{const seen=S.earned>0||!!c;/* from the first sale on */u.b.classList.toggle('on',play&&seen);if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
+ try{const seen=S.earned>0||!!c;/* from the first sale on */u.b.classList.toggle('on',play&&seen);stage.classList.toggle('obon',play&&seen);if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
   /* the button: how many orders are open, or how the running one goes */
   const f=c?clamp(c.got/c.n,0,1):0,bh=c?obIco('book')+'<span>'+fmt(c.got)+' / '+fmt(c.n)+' t<small>'+ctMmss(c.left)+' left</small></span><i class="pb"><b style="width:'+Math.round(f*100)+'%"></b></i>':obIco('book')+'<span>Orders</span><em>'+obOpenN()+'</em>';
   if(u.bh!==bh){u.bh=bh;u.b.innerHTML=bh;u.b.classList.toggle('late',!!c&&c.left<30)}
   /* above the building-site card when that one is shown (automated eras) */
-  const oc=$('ord'),lift=oc.classList.contains('on')&&oc.offsetHeight>1?oc.offsetHeight+6:0;if(u.lift!==lift){u.lift=lift;u.b.style.marginBottom=lift+'px'}
+  const oc=$('ord'),lift=oc.classList.contains('on')&&oc.offsetHeight>1?oc.offsetHeight+6:0;if(u.lift!==lift){u.lift=lift;u.b.style.marginBottom=lift+'px';stage.style.setProperty('--obt',100+lift+'px')/* the toast stays above the button */}
   u.p.classList.toggle('on',OB.open&&play);if(!OB.open){u.h='';return}
   /* between the goal bar and the bottom row (status line, 2× button), whatever the screen */
   const s=stage.getBoundingClientRect(),g=$('goal').getBoundingClientRect(),q=$('stat').getBoundingClientRect(),x=$('bxBtn').getBoundingClientRect();
@@ -15316,7 +15317,7 @@ Object.assign(EN,{'LD-KONVERTER':'MACHINE TANK','LD-konverter':'Machine tank fur
  'Tre Søderberg-elektroder og lukket topp. Koksen er bare reduksjonsmiddel – energien er strøm.':'Sand, soda ash and limestone fall from bins into a weigh car and then into a turning drum. No more shovels: better mixed batch, and more of it.',
  'Ny råjernsovn: {0}!':'New in the mixing room: {0}!','Råjernsverk':'Mixing room','Ingen ekstern energi – oksidasjonen gir varmen':'A machine shapes the glass now','Større chargeringsbånd':'Bigger bucket elevator','Større bånd':'Bigger elevator','CHARGERER':'FILLING','Raffinerer … <span>{0} °C</span>':'Fining: the bubbles rise out … <span>{0} °C</span>','chargeringen':'the cullet place','Klar – full charge til ovnen':'Ready – plenty of cullet for the furnace',
  'Omleggingen: Råjernsverket legges ned – nå blir det skrap og lysbue':'The mixing room closes: from now on the batch comes ready mixed from the new batch plant','Råjernsverket ble lagt ned ved omleggingen. Stålet lages nå av skrap.':'The old mixing room is closed. The batch now comes ready mixed from the batch plant.',
- '{0} er revet · +{1} t skrap til skrapplassen':'{0} taken down · +{1} t of cullet to the cullet yard','+{0} t skrap':'+{0} t cullet','Mens ovnen smelter/blåser, trenger den mer enn anlegget klarer, så den går saktere. Snittet er lavere fordi ovnen også lader og tapper. Oppgrader anlegget til minst {0} t/min.':'While the furnace melts it needs more than this can deliver, so it melts slower. The average is lower because the furnace is also filled and emptied. Upgrade to at least {0} t/min.','Anlegget holder følge med ovnen. Snittet er lavere enn kapasiteten fordi ovnen også lader og tapper.':'This keeps up with the furnace. The average is lower than the capacity because the furnace is also filled and emptied.','{0} masseljern solgt · +{1}':'{0} sacks of washed sand sold · +{1}','{0} masseljern ligger klare for salg ved malmtoget':'{0} sacks of washed sand are ready for sale at the sand siding','{0} masseljern ligger igjen for salg.':'{0} sacks of washed sand are left for sale.',
+ '{0} er revet · +{1} t skrap til skrapplassen':'{0} taken down · +{1} t of cullet to the cullet yard','+{0} t skrap':'+{0} t cullet','Mens ovnen smelter/blåser, trenger den mer enn anlegget klarer, så den går saktere. Snittet er lavere fordi ovnen også lader og tapper. Oppgrader anlegget til minst {0} t/min.':'While the furnace melts it needs more than this can deliver, so it melts slower. The average is lower because the furnace is also filled and emptied. Upgrade to at least {0} t/min.','Anlegget holder følge med ovnen. Snittet er lavere enn kapasiteten fordi ovnen også lader og tapper.':'This keeps up with the furnace. The average is lower than the capacity because the furnace is also filled and emptied.','{0} masseljern solgt · +{1}':'{0} sacks of washed sand sold · +{1}','{0} masseljern ligger igjen for salg.':'{0} sacks of washed sand are left for sale.',
  'malmtoget':'the sand siding','Råjernet går til salg (bryter)':'Washed sand goes to sale (switch)','Bryter: råjern til salg':'Switch: washed sand to sale','venter på råjern':'waiting for batch','Flaskehals: torpedovogner':'Bottleneck: the batch wagons',
  'Øseovn':'Finishing shop','øseovn':'finishing shop','Flaskehals: øseovn':'Bottleneck: the finishing shop','I øseovnen':'In the finishing shop','i øseovnen':'in the finishing shop','Kjører til øseovnen':'On the way to the finishing shop',
  'Bedre metallurgi':'Smoother lips','Raskere behandling':'Faster finishing','Ny øsekran':'Quicker carriers','øsekran':'carriers','Flaskehals: øsekranen':'Bottleneck: the carriers','øser':'trays','øsevogn':'tray cart','Øsevogna kommer':'The tray cart is on its way',
@@ -16161,7 +16162,7 @@ Object.assign(EN,{
  'Fordelervarme':'Canal heating','Slaggvakt':'Bubble detector','EM-omrøring':'Glass stirrers','Hurtigstreng':'Extra top rollers','Inspeksjonsbue':'Optical scanner','Produktpass':'Product passport','Linjefart':'Draw speed','Sløyfebuffer':'Holding vessel','Robotcelle':'Cover glass cell','Robotfart':'Salt bath speed',
  'Sekvensstøping':'No stop between cars','Rullebane':'Conveyor','+{0} % valsefart':'+{0}% speed','Jevnere overheting':'Steadier heat','Færre feilemner':'Fewer faults','Finner og sliper feil':'Finds and trims faults','Støp rett til armering':'A sheet that touches nothing','Bøyer og sveiser kurver':'Tough glass for phones',
  'Emnehjelper':'Sheet hand','Valseverkshjelper':'Plate hand','Bråkjølingshjelper':'Toughening hand','Valstrådhjelper':'Spool hand','Netthjelper':'Weaving hand','Bøyehjelper':'Glazing hand','Strengoperatør':'Float operator','Valseoperatør':'Cutting operator','Bråkjølingsoperatør':'Toughening operator','Valstrådoperatør':'Fibre operator','Sveiseoperatør':'Loom operator','Bøyeoperatør':'Glazing operator',
- 'Støping':'Glass goes to','Streng':'Sheet','STRENG':'SHEET','streng':'lane','strengen':'the ribbon','strenger':'lanes','Valseprogram':'Glass mix','Valseprogram: Armering':'Mix is set to Plate','Valseprogram: Valstråd':'Mix is set to Fibre','Emner går til salg (meny)':'Sheets are being sold (menu)','Bryteren står på Streng':'The switch is set to Sheet','Auto: stålet går til strengen':'Auto: the glass goes to the sheet line','Auto: tar overskuddet':'Auto: takes what is left over',
+ 'Støping':'Glass goes to','Streng':'Sheet','STRENG':'SHEET','streng':'lane','strengen':'the ribbon','strenger':'lanes','Valseprogram':'Glass mix','Valseprogram: Armering':'Mix is set to Plate','Valseprogram: Valstråd':'Mix is set to Fibre','Emner går til salg (meny)':'Sheets are being sold (menu)','Bryteren står på Streng':'The switch is set to Sheet','Auto: tar overskuddet':'Auto: takes what is left over',
  'Flaskehals: strenger':'Bottleneck: ribbon width','Støper · {0} strenger':'Running · {0} lanes','Støper · {0} strenger · {1} m/min':'Running · {0} lanes · {1} m/min','{0} av {1} strenger · {2} m/min':'{0} of {1} lanes · {2} m/min','{0} av {1} strenger i bruk':'{0} of {1} lanes in use','Støpefart {0} m/min ({1} % av maks)':'Ribbon speed {0} m/min ({1}% of top speed)','Stålnivå {0} %':'Glass level {0}%','Skjermrør på':'Pouring spout on','Skjermrør parkert':'Pouring spout parked','{0} emner på kjølesenga':'{0} panes on the tables',
  'For varmt i fordeleren – lavere støpefart':'The glass is too hot – the ribbon runs slower','For kaldt – dysene gror igjen':'Too cold – the glass flows badly','Overheting {0} °C · {1} % feil':'Glass +{0} °C · {1}% faults','Overheting':'Canal heat','Emnefeil':'Faulty panes','ΔT {0} °C':'+{0} °C','{0} slipt':'{0} trimmed','{0} % feil':'{0}% faults','Fordeler {0} °C · vindu 20–40 °C':'Canal +{0} °C · best at 20–40 °C',
  'Venter på strengen':'Waiting for hot glass','Valsebytte – sløyfa tar strengen':'Changing the pull rollers – the vessel holds the glass','Strengen går fortere enn valsene – {0} % kappes':'Glass to spare: {0}% to sheets','Klar for endeløs linje':'Ready for the display glass line','Linja kommer med UHP-ovnen':'This line comes with a stronger furnace',
@@ -17588,7 +17589,7 @@ const hwBADR=/\bsteel\w*|\biron\w*|\bingots?\b|\bbillets?\b|\bscrap\b|\bladles?\
 const hwBad=s=>typeof s==='string'&&hwBADR.test(s.replace(hwFINE,' '));
 const hwEN={
  'Verket er komplett':'The glassworks is complete',
- '170 år med stål – fra Bessemer til kald elektrolyse':'165 years of glass – from the pot furnace to sol-gel glass',
+ 
  'Hopp over':'Close',
  'CO₂ per tonn stål':'CO₂ per tonne of glass',
  'CO₂: {0} t per tonn stål':'CO₂: {0} t per tonne of glass',
@@ -17781,7 +17782,7 @@ const hwEN={
  'Skrapkranen henter skrap selv.':'The wheelers now fetch cullet by themselves.',
  'Ny råjernsovn: {0}!':'New batch plant: {0}!',
  'Omleggingen: Råjernsverket legges ned – nå blir det skrap og lysbue':'The change: the old mixing yard closes – batch now comes ready mixed from the batch plant',
- '{0} masseljern ligger klare for salg ved malmtoget':'{0} washed sand is ready for sale at the sand carts',
+ 
  'Ingen tom øse under tappen':'No empty tray at the furnace',
  'Trenger en tom øse under tappen':'Needs an empty tray at the furnace',
  'Flaskehals: skrap til ovnen':'Bottleneck: cullet to the furnace',
@@ -17799,7 +17800,7 @@ const hwEN={
  'Flaskehals: øsekranen':'Bottleneck: the carriers',
  'Flaskehals: øseovn':'Bottleneck: finishing shop',
  'Bryteren står på Streng':'The switch is set to Sheet line',
- 'Auto: stålet går til strengen':'Auto: the glass goes to the sheet line',
+ 
  'øsevogn':'tray cart',
  'Øsevogna kommer':'Tray cart on its way',
  'Kjører til øseovnen':'To the finishing shop',

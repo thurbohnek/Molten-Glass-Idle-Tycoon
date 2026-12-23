@@ -11,7 +11,7 @@ const hwBADR=/\bsteel\w*|\biron\w*|\bingots?\b|\bbillets?\b|\bscrap\b|\bladles?\
 const hwBad=s=>typeof s==='string'&&hwBADR.test(s.replace(hwFINE,' '));
 const hwEN={
  'Verket er komplett':'The glassworks is complete',
- '170 år med stål – fra Bessemer til kald elektrolyse':'165 years of glass – from the pot furnace to sol-gel glass',
+ 
  'Hopp over':'Close',
  'CO₂ per tonn stål':'CO₂ per tonne of glass',
  'CO₂: {0} t per tonn stål':'CO₂: {0} t per tonne of glass',
@@ -204,7 +204,7 @@ const hwEN={
  'Skrapkranen henter skrap selv.':'The wheelers now fetch cullet by themselves.',
  'Ny råjernsovn: {0}!':'New batch plant: {0}!',
  'Omleggingen: Råjernsverket legges ned – nå blir det skrap og lysbue':'The change: the old mixing yard closes – batch now comes ready mixed from the batch plant',
- '{0} masseljern ligger klare for salg ved malmtoget':'{0} washed sand is ready for sale at the sand carts',
+ 
  'Ingen tom øse under tappen':'No empty tray at the furnace',
  'Trenger en tom øse under tappen':'Needs an empty tray at the furnace',
  'Flaskehals: skrap til ovnen':'Bottleneck: cullet to the furnace',
@@ -222,7 +222,7 @@ const hwEN={
  'Flaskehals: øsekranen':'Bottleneck: the carriers',
  'Flaskehals: øseovn':'Bottleneck: finishing shop',
  'Bryteren står på Streng':'The switch is set to Sheet line',
- 'Auto: stålet går til strengen':'Auto: the glass goes to the sheet line',
+ 
  'øsevogn':'tray cart',
  'Øsevogna kommer':'Tray cart on its way',
  'Kjører til øseovnen':'To the finishing shop',
