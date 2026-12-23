@@ -48,7 +48,7 @@ DPG.push(A=>{if(rjGone())return;const el=rjEra(),fut=FUT();if(fut)return;
 /* scrap and ore heaps */
 DPG.push(A=>{for(const s of SRC){if(!s.yard||!s.open()||FUT())continue;const n=min(170,yardT(s)*(s.kind==='ore'?1.6:2.2)),k=min(1,.4+n/150);if(n>4)A(dpMound(s.x,s.y,70*k,92*k,14+26*k))}});
 /* the furnace and its supply strip */
-DPG.push(A=>{const x=F.x,y=F.y,t=ET();if(era()<=6&&era()>=3)return;/* the glass tanks cast theirs from 5zc_modern */
+DPG.push(A=>{const x=F.x,y=F.y,t=ET();if(FUT()||era()>=3&&era()<=6||era()===7&&t==='conv')return;/* 5ze_late and 5zc_modern cast these */
  if(t==='conv'){const R=convR();A(dpProf(x,y,[[R*.3,R*.55],[R*.75,R*.9],[R*1.4,R*.9],[R*2.1,R*.5]]));A(dpBox(x-R*.18,y-6,R*.36,20,R*1.1))}
  else if(t==='sm')A(dpBox(x-85,y-105,170,210,56));else if(t==='eaf')A(dpCyl(x,y,90,52));else A(dpCyl(x,y,64,62));
  if(lv('kalk')){const n=min(3,1+floor(lv('kalk')/6));for(let i=0;i<n;i++)A(dpCyl(948+i*36,86,15,52))}
@@ -63,13 +63,7 @@ DPG.push(A=>{const f=FUT(),p=POS.pit,k=POS.koklag;
 DPG.push(A=>{if(AUTO())dpWalls(A,CRB.x0,CRB.y0,CRB.x1,CRB.y1,10,16)});
 /* mothballed furnaces on the reserve plots */
 DPG.push(A=>{for(const u of MBK){if(!mbOn(u)||u==='rj')continue;const q=mbGeo(u);if(!q)continue;const M=MBU[u];if(M.kind==='conv')A(dpProf(q.cx,q.cy,[[M.R*.3,M.R*.5],[M.R*.75,M.R*.9],[M.R*1.4,M.R*.9],[M.R*2.1,M.R*.5]]));else if(M.kind==='sm')A(dpBox(q.cx-84,q.cy-68,168,136,46));else if(M.kind==='eaf'){A(dpBox(q.cx-95,q.cy-60,142,138,40));A(dpBox(q.cx+44,q.cy-36,48,86,26))}else A(dpCyl(q.cx,q.cy,78,46))}});
-/* the plants of eras 6–10 in the west */
-DPG.push(A=>{
- if(B_('h2')&&mbSt('dri')!=='gone'){const q=P4G,h=q.hall,s=q.shaft;A(dpBox(h.x0,h.y0,h.x1-h.x0,h.y1-h.y0,42));for(const t of q.tank.slice(0,nTank()))A(dpCyl(t.x,t.y,t.r,54));A(dpProf(s.x,s.y,[[0,s.R],[36,s.R],[130,s.R*.72]]));A(dpCyl(q.stack.x,q.stack.y,12,130));A(dpCyl(q.bin.x,q.bin.y,q.bin.r,50));{/* as big as the heap is; none when the yard is empty */const f=Math.round(clamp(S.dri.pel/pelCap(),0,1)*14)/14,k=Math.sqrt(f);if(f)A(dpMound(q.pile.x,q.pile.y,24+86*k,14+50*k,8+22*f))}}
- if(B_('esf')&&mbSt('esf')!=='gone'){const E=ESFG;A(dpBox(E.x0,E.y0,E.x1-E.x0,E.y1-E.y0,44));A(dpBox(E.trafo.x0,E.trafo.y,E.trafo.x1-E.trafo.x0,E.trafo.h,26));for(const x of E.bins)A(dpCyl(x,E.binY,22,50))}
- if(B_('moe')&&mbSt('moe')!=='gone'){const m=P5G.moe;A(dpBox(m.hx0,m.hy0,m.hx1-m.hx0,m.hy1-m.hy0,42));A(dpBox(m.yx0,m.hy0+6,m.yx1-m.yx0,66,34));A(dpBox(m.yx0,m.hy0+86,m.yx1-m.yx0,66,34));A(dpBox(m.yx0,m.hy1-50,m.yx1-m.yx0,46,28));A(dpCyl(m.o2.x,m.o2.y,m.o2.r,56));A(dpBox(-940,1276,46,40,24))}
- if(B_('pls')&&mbSt('pls')!=='gone'){const q=P5G.pls,c=q.cond;A(dpCyl(q.silo.x,q.silo.y,q.silo.r,66));A(dpCyl(q.R.x,q.R.y,q.R.r,52));A(dpBox(c.x0,c.y0,c.x1-c.x0,c.y1-c.y0,38));A(dpCyl(q.stack.x,q.stack.y,12,110))}
- if(B_('ew')){const w=P5G.ew,r=w.rect;A(dpCyl(w.leach.x,w.leach.y,w.leach.r,44));A(dpBox(r.x0,r.y0,r.x1-r.x0,r.y1-r.y0,36));A(dpBox(w.hx0,w.hy0,w.hx1-w.hx0,w.hy1-w.hy0,40))}});
+/* (the plants of eras 6–10 in the west cast their shadows from 5ze_late) */
 /* the laser sorting yard, and the low glazed walls round the bays (eras 8 →) */
 DPG.push(A=>{if(!FUT())return;const p=POS.y0,q=POS.y1,x=p.x,y0=p.y-60;A(dpBox(x-50,p.y-112,100,44,32));A(dpBox(x-16,y0-4,32,160,16));for(const[a,b]of[[-80,30],[-80,94],[80,30],[80,94]])A(dpBox(x+a-17,p.y+b-17,34,34,20));A(dpBox(x-24,y0+148,48,30,20));A(dpBox(x-36,y0+15,20,30,40));A(dpBox(x+16,y0+15,20,30,40));
  for(const[a,b]of[[-40,-50],[40,-50],[-40,50],[40,50]])A(dpCyl(q.x+a,q.y+b,32,50));
