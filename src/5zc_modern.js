@@ -327,7 +327,7 @@ function mcSupply(){if(!inView(800,170,400))return;const e=era(),lim=F.lim,u=s=>
    if(n>1){q.fillStyle='#55636a';q.fillRect(948,60,36*(n-1),4)}}),0,0);
   g.fillStyle=on?'#5fd38d':'#6d7579';SK.circ(g,1031,178,2.4);g.fill();if(lim==='kalk')limTag(928,68,112,56)}}
 const G0side=()=>(RM?0:T%28)<14?-1:1;
-{const X0=drawSupply;drawSupply=function(){const e=era();if(e<2||e>7)return X0();mcSupply()}}
+{const X0=drawSupply;drawSupply=function(){const e=era();if(e<3||e>7)return X0();mcSupply()}}
 
 /* ===== beside the furnace: the cullet spill cart, the skimming chute, burner tips and electrodes ===== */
 function mcSpill(){const x=POS.pot.x,y=POS.pot.y,f=clamp(S.pot/potMax(),0,1),big=era()===5||era()===6,w=big?88:52,h=big?58:40;if(inView(x,y,120)){

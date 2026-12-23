@@ -12506,7 +12506,7 @@ function lfClear(f,z,K,m,X0,X1){const w=z.x1-z.x0,h=z.y1-z.y0,r=seeded(31+ZONES.
 /* the fixed things on the floor: same places and sizes as bakeOn() in 2_gfx */
 function lfThings(f,m){const r=seeded(7),cl=rjClosed(),gn=rjGone(),hz=hazPat(f);
  lfBay(f,POS.y0.x-96,POS.y0.y-122,192,244,m);{const p=POS.y1,on=lv('yard2');lfBay(f,p.x-96,p.y-122,192,244,m,{off:!on,fill:on?null:'rgba(24,16,12,.16)'});if(!on){f.font=`800 12px ${FONT}`;f.textAlign='center';f.fillStyle='rgba(255,246,226,.42)';f.fillText(t_('SKRAPHAUG 2'),p.x,p.y)}}
- if(!gn){const p=POS.ore;lfBay(f,p.x-96,p.y-122,192,244,m);lfTrack(f,WXL0+10,WXL0+660,POS.oreTrainY,{g:9,w:17,st:16,old:cl});f.fillStyle='rgba(24,14,9,.26)';SK.rr(f,-236,590,200,70,8);f.fill();SK.rr(f,POS.skip.x-54,POS.skip.y-48,108,96,10);f.fill()}
+ if(!gn){const p=POS.ore;lfBay(f,p.x-96,p.y-122,192,244,m);lfTrack(f,WXL0+10,WXL0+660,POS.oreTrainY,{g:9,w:17,st:16,old:cl});f.fillStyle='rgba(24,14,9,.26)';SK.rr(f,POS.skip.x-54,POS.skip.y-48,108,96,10);f.fill()}
  const rail=(y,x0,x1)=>lfTrack(f,x0,x1,y,{old:cl});
  if(era()===7){rail(POS.torpA,ESFG.tapX-80,POS.torpX1+70);rail(POS.torpB,ESFG.tapX+60,POS.torpX1-60)}
  else if(era()<5){if(!gn){rail(POS.torpA,-340,POS.torpX1+70);rail(POS.torpB,-340,POS.torpX1-60);if(cl){f.fillStyle='rgba(112,110,105,.4)';f.fillRect(-340,POS.torpA-16,POS.torpX1+410,54)}}}
@@ -15170,7 +15170,7 @@ function tbLimeBin(q){q.fillStyle='rgba(0,0,0,.28)';lkRR(q,-15,-10,37,34,3);q.fi
    Scum and broken glass raked off the furnace go into an iron tub and are wheeled away. */
 {const D0=drawSlag;drawSlag=function(x,y,s,k){if(FUT())return D0(x,y,s,k);k=k||0;ctx.save();ctx.translate(x,y);ctx.scale(s,s);const p=SHAPES[k&7],c=['#5f7f70','#7a8a78','#8a7a58','#5a7480'][k&3];poly(p,.3);ctx.fillStyle='rgba(10,12,14,.6)';ctx.fill();poly(p,0);ctx.fillStyle=c;ctx.fill();ctx.fillStyle='rgba(232,226,206,.5)';ctx.beginPath();ctx.ellipse(-.2,-.25,.42,.24,.4,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(.15,.05,.3,.09);ctx.restore()}}
 {const O0=drawOvnSide;drawOvnSide=function(){if(!tbOn())return O0();if(!slagOn()||!inView(780,900,320))return;const x=POS.pot.x,y=POS.pot.y,f=clamp(S.pot/potMax(),0,1),b=F.SB,sy=POS.slagp;
- const tub=(x,y,f)=>{const n=Math.round(f*4);dpB(x-28,y-14,56,28,18);gkB('stub'+n,x,y,[36,34,40,28],q=>{q.fillStyle='rgba(0,0,0,.3)';lkRR(q,-27,-10,62,34,5);q.fill();for(const X of[-18,18]){lkCyl(q,X,16,5,4,'#1d1f23')}lkBox(q,-29,-15,58,33,18,GKC.iron,{z:4,r:4,front:'#4a4f56'});irRivBox(q,-29,18-22*OK,58,18*OK);const Y=-15-22*OK;q.fillStyle='#1c1e22';lkRR(q,-25,Y+3.5,50,26,2);q.fill();if(n){q.save();q.beginPath();q.rect(-25,Y-14,50,43.5);q.clip();gkCullet(q,0,Y+19,24,9,4+n*5,9,3.6);q.restore()}q.fillStyle='rgba(255,255,255,.25)';q.fillRect(-25,Y+29,50,1.1)})};
+ const tub=(x,y,f)=>{const n=Math.round(f*4);dpB(x-28,y-14,56,28,18);lkTall(y+16,null,()=>gkB('stub'+n,x,y,[36,34,40,28],q=>{q.fillStyle='rgba(0,0,0,.3)';lkRR(q,-27,-10,62,34,5);q.fill();for(const X of[-18,18]){lkCyl(q,X,16,5,4,'#1d1f23')}lkBox(q,-29,-15,58,33,18,GKC.iron,{z:4,r:4,front:'#4a4f56'});irRivBox(q,-29,18-22*OK,58,18*OK);const Y=-15-22*OK;q.fillStyle='#1c1e22';lkRR(q,-25,Y+3.5,50,26,2);q.fill();if(n){q.save();q.beginPath();q.rect(-25,Y-14,50,43.5);q.clip();gkCullet(q,0,Y+19,24,9,4+n*5,9,3.6);q.restore()}q.fillStyle='rgba(255,255,255,.25)';q.fillRect(-25,Y+29,50,1.1)}))};
  gkB('scum',sy.x,sy.y,[74,52,74,52],q=>{for(let i=0;i<9;i++){const a=i/9*TAU;gkCullet(q,Math.cos(a)*56,Math.sin(a)*36+4,10,4.4,13,i*3,3)}});
  if(!(b&&b.t/6>.42&&b.t/6<.6))tub(x,y,b&&b.t/6>=.6?0:f);
  if(b){const k=b.t/6,go=k<.4,p=go?ease(k/.4):k<.6?1:1-ease((k-.6)/.4),bx=lerp(sy.x,x+4,p),by=lerp(sy.y,y+44,p),an=go?Math.atan2(y+44-sy.y,x+4-sy.x):Math.atan2(sy.y-y-44,sy.x-x-4);barrowMan('tsk',bx,by,an,go?null:'cullet2',k>=.4&&k<.6)}
@@ -15688,7 +15688,7 @@ function mcSupply(){if(!inView(800,170,400))return;const e=era(),lim=F.lim,u=s=>
    if(n>1){q.fillStyle='#55636a';q.fillRect(948,60,36*(n-1),4)}}),0,0);
   g.fillStyle=on?'#5fd38d':'#6d7579';SK.circ(g,1031,178,2.4);g.fill();if(lim==='kalk')limTag(928,68,112,56)}}
 const G0side=()=>(RM?0:T%28)<14?-1:1;
-{const X0=drawSupply;drawSupply=function(){const e=era();if(e<2||e>7)return X0();mcSupply()}}
+{const X0=drawSupply;drawSupply=function(){const e=era();if(e<3||e>7)return X0();mcSupply()}}
 
 /* ===== beside the furnace: the cullet spill cart, the skimming chute, burner tips and electrodes ===== */
 function mcSpill(){const x=POS.pot.x,y=POS.pot.y,f=clamp(S.pot/potMax(),0,1),big=era()===5||era()===6,w=big?88:52,h=big?58:40;if(inView(x,y,120)){

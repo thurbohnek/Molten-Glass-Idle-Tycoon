@@ -112,7 +112,7 @@ function lfClear(f,z,K,m,X0,X1){const w=z.x1-z.x0,h=z.y1-z.y0,r=seeded(31+ZONES.
 /* the fixed things on the floor: same places and sizes as bakeOn() in 2_gfx */
 function lfThings(f,m){const r=seeded(7),cl=rjClosed(),gn=rjGone(),hz=hazPat(f);
  lfBay(f,POS.y0.x-96,POS.y0.y-122,192,244,m);{const p=POS.y1,on=lv('yard2');lfBay(f,p.x-96,p.y-122,192,244,m,{off:!on,fill:on?null:'rgba(24,16,12,.16)'});if(!on){f.font=`800 12px ${FONT}`;f.textAlign='center';f.fillStyle='rgba(255,246,226,.42)';f.fillText(t_('SKRAPHAUG 2'),p.x,p.y)}}
- if(!gn){const p=POS.ore;lfBay(f,p.x-96,p.y-122,192,244,m);lfTrack(f,WXL0+10,WXL0+660,POS.oreTrainY,{g:9,w:17,st:16,old:cl});f.fillStyle='rgba(24,14,9,.26)';SK.rr(f,-236,590,200,70,8);f.fill();SK.rr(f,POS.skip.x-54,POS.skip.y-48,108,96,10);f.fill()}
+ if(!gn){const p=POS.ore;lfBay(f,p.x-96,p.y-122,192,244,m);lfTrack(f,WXL0+10,WXL0+660,POS.oreTrainY,{g:9,w:17,st:16,old:cl});f.fillStyle='rgba(24,14,9,.26)';SK.rr(f,POS.skip.x-54,POS.skip.y-48,108,96,10);f.fill()}
  const rail=(y,x0,x1)=>lfTrack(f,x0,x1,y,{old:cl});
  if(era()===7){rail(POS.torpA,ESFG.tapX-80,POS.torpX1+70);rail(POS.torpB,ESFG.tapX+60,POS.torpX1-60)}
  else if(era()<5){if(!gn){rail(POS.torpA,-340,POS.torpX1+70);rail(POS.torpB,-340,POS.torpX1-60);if(cl){f.fillStyle='rgba(112,110,105,.4)';f.fillRect(-340,POS.torpA-16,POS.torpX1+410,54)}}}
