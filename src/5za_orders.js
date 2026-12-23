@@ -193,7 +193,7 @@ function oaInfo(id){if(id==='dial'){if(!oaPots())return null;const w=oaMelt();re
  if(!oaCullOn())return null;const k=(oaCullK()-1)*100;return{t:'Cullet in the melt',d:'Cullet is broken glass. It has already been melted once, so it melts more easily than new batch: about 2.5 to 3 % less energy for every 10 % more cullet. Bring cullet to the furnace to melt a little faster.',n:'Now '+Math.round(oaCullet()*100)+' % cullet (this furnace takes '+Math.round(oaCullMin()*100)+' to '+Math.round(oaCullMax()*100)+' %) · melts '+dsep(k.toFixed(1))+' % faster'}}
 
 /* ===== pot setting: drawn on the furnace's front, west of the middle ===== */
-const oaSpot=()=>{const P0=POTZ(convR()),a=PI*4/6;return[F.x+Math.cos(a)*P0.rad*.99,F.y-P0.wall*.58*OK+Math.sin(a)*P0.rad*.32,F.y+P0.rad*.36]};
+const oaSpot=()=>{const h=potHole(convR(),3);/* the working hole south-west (5z_glass.js) */return[F.x+h[0],F.y+h[1]+1,F.y+gkPF+POTZ(convR()).rad*gkPK*h[2]+8]};
 function oaClayPot(g,x,y,s,hot){g.save();g.translate(x,y);g.scale(s,s);if(hot){const q=g.createRadialGradient(0,-8,2,0,-8,30);q.addColorStop(0,'rgba(255,225,160,.55)');q.addColorStop(1,'rgba(255,150,50,0)');g.fillStyle=q;SK.circ(g,0,-8,30);g.fill()}
  g.beginPath();g.moveTo(-11,-18);g.quadraticCurveTo(-12,-2,-8.5,0);g.lineTo(8.5,0);g.quadraticCurveTo(12,-2,11,-18);g.closePath();g.fillStyle=hot?'#ffe6ae':'#b99a72';g.fill();g.strokeStyle=hot?'#ffb45a':'#7a5a38';g.lineWidth=1.4;g.stroke();g.beginPath();g.ellipse(0,-18,11,3.6,0,0,TAU);g.fillStyle=hot?'#fff6da':'#8a6a48';g.fill();g.stroke();g.restore()}
 function oaPotScene(){const p=S.pw;if(!p||!p.c||!oaPots()||!inView(F.x,F.y,200))return;const[x,y,fl]=oaSpot(),u=p.s?clamp(p.s/OA.set,0,1):0,t=RM?0:T;
@@ -209,7 +209,7 @@ function oaPotScene(){const p=S.pw;if(!p||!p.c||!oaPots()||!inView(F.x,F.y,200))
  oaClayPot(g,lerp(cx,x,b),lerp(cy-2,y+9,b),lerp(1.15,.6,b),true);
  for(const[k,dx,dy,f]of[['potC',-24,26,'u'],['potD',36,14,'l']])drawPerson(gPer(k,f,0),cx+dx,cy+dy,bob,mv?Math.sin(t*8+dx)*3:0,'#4a5a6a',false);
  for(const[dx,dy]of[[-24,26],[36,14]])SK.line(g,cx+dx,cy+dy-16,cx+(dx<0?-6:10),cy-2,'#8a9098',2)}
-{const C2=SK2.converter;SK2.converter=function(g2,cx,cy,R,t,o){C2(g2,cx,cy,R,t,o);if(cx===F.x&&cy===F.y&&G0()&&!(o&&o.ld))oaPotScene()}}
+{const C2=SK2.converter;SK2.converter=function(g2,cx,cy,R,t,o){C2(g2,cx,cy,R,t,o);if(cx===F.x&&cy===F.y&&G0()&&!(o&&o.ld))lkTall(F.y+gkPF+6,null,oaPotScene)}}
 /* the note over the furnace while a pot is cracked */
 function oaPotTag(){const p=S.pw;if(!p.c||!inView(F.x,F.y,160))return;const s=p.s?'Setting a new pot …':'Cracked pot · come and help',x=F.x,y=F.y-128,w=p.s?138:184,k=RM||p.s?1:.75+.25*Math.sin(T*5);
  ctx.fillStyle='rgba(8,14,14,.35)';rr(x-w/2+1,y-11,w,26,9);ctx.fill();ctx.fillStyle='#fbf8ee';rr(x-w/2,y-13,w,26,9);ctx.fill();ctx.strokeStyle=rgba('#d9701c',k);ctx.lineWidth=2;rr(x-w/2,y-13,w,26,9);ctx.stroke();txt(s,x,y+.5,11.5,'#1f3236',800);LOBS.push({x:x-w/2,y:y-13,w,h:26})}

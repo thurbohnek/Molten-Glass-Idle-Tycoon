@@ -362,6 +362,6 @@ LK.crnDriver=(c,col)=>{const p=LK.crnCabPt(c);if(!p||!inView(p.x,p.y,40))return;
  const X=c.x-mvG(c).g0-mvG(c).w-9,Y=rb-MVH+(crnStyle()==='e0'?8:9);g.save();if(crnStyle()!=='e0'){lkRR(g,X-7.4,Y-6,14.8,9,1.8);g.clip()}lkPut(mvS('drv'+col,-8,-10,8,10,q=>{mvR(q,-5,0,10,9,3.4,lkL(col,0));mvC(q,0,-2,3.8,'#e9b48c');q.fillStyle='#f6f4ee';q.beginPath();q.arc(0,-2.8,4.2,PI,0);q.fill()}),X,Y+1);g.restore()};
 
 /* =================================== SHADOWS OF WHAT STANDS STILL =================================== */
-DPG.push(A=>{if(!LOOK)return;for(const c of CRANES){if(!c.built())continue;const z=mvH(c.id)/OK,d=c.d;for(const y of crnRails(c.id,d)){const r=dpRect(d.x0-22,y-2,d.x1-d.x0+44,4,z);A([r,r.map(p=>[p[0]+.01,p[1]])]);for(const x of mvCols(c.id,y<d.y0))A(dpBar(x,y,0,x,y,z,3.5))}}});
+DPG.push(A=>{if(!LOOK||era()<3)return;for(const c of CRANES){if(!c.built())continue;const z=mvH(c.id)/OK,d=c.d;for(const y of crnRails(c.id,d)){const r=dpRect(d.x0-22,y-2,d.x1-d.x0+44,4,z);A([r,r.map(p=>[p[0]+.01,p[1]])]);for(const x of mvCols(c.id,y<d.y0))A(dpBar(x,y,0,x,y,z,3.5))}}});
 
 

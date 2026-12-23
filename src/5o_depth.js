@@ -36,33 +36,16 @@ function dpPath(q,c){for(let i=1;i<c.length;i++){const H=dpHull(c[i-1].concat(c[
 const dpWalls=(A,x0,y0,x1,y1,r,h)=>{DPS.cut.push([x0,y0,x1,y1]);/* the walls are painted on the floor: their own tops stay lit */A(dpBox(x0,y0+r,4,y1-y0-2*r,h));A(dpBox(x1-4,y0+r,4,y1-y0-2*r,h));A(dpBox(x0+r,y0,x1-x0-2*r,4,h));A(dpBox(x0+r,y1-4,x1-x0-2*r,4,h))};
 const DPG=[];/* groups: fn(add) – each adds the casters of its part of the works */
 const dpTry=(L,f)=>{try{f(L)}catch(e){if(!DPS.err){DPS.err=1;console.error('depth',e)}}};
-/* the ironworks (eras 0–2, closed later) */
-DPG.push(A=>{if(rjGone())return;const el=rjEra(),fut=FUT();if(fut)return;
- if(el){A(dpProf(RJX,RJY,[[0,76],[74,76]]));for(const[x,y]of[[0,-27],[-26,14],[26,14]])A(dpBar(RJX+x,RJY+y,74,RJX+x,RJY+y,215,12));for(let i=0;i<3;i++)A(dpBox(-478+i*80,190,56,44,34))}
- else{A(dpProf(RJX,RJY,[[0,54],[70,64],[160,54],[250,44],[300,26]]));
-  const n=lv('cowper')?min(4,1+floor(lv('cowper')/5)):0;if(!n)A(dpBox(-300,200,64,40,34));for(let i=0;i<n;i++)A(dpProf(-470+i*70,240,[[0,24],[150,24],[172,12]]))}
- A(dpCyl(-150,426,24,112));
- {const n=lv('koks')?min(3,1+floor(lv('koks')/6)):0;for(let i=0;i<n;i++)A(dpCyl(-690+i*52,214,22,82));if(!n)A(dpMound(-616,192,48,24,12))}
- A(dpBar(-540,228,30,-540,640,30,6));A(dpBar(-540,640,30,-500,664,30,6));
- A(dpBox(-49,632,18,268,14))});
-/* scrap and ore heaps */
-DPG.push(A=>{for(const s of SRC){if(!s.yard||!s.open()||FUT())continue;const n=min(170,yardT(s)*(s.kind==='ore'?1.6:2.2)),k=min(1,.4+n/150);if(n>4)A(dpMound(s.x,s.y,70*k,92*k,14+26*k))}});
+/* the mixing room, the heaps and the furnaces of eras 0–2 cast their shadows from 5zb_tanks.js (gkCast) */
 /* the furnace and its supply strip */
-DPG.push(A=>{const x=F.x,y=F.y,t=ET();if(FUT()||era()>=3&&era()<=6||era()===7&&t==='conv')return;/* 5ze_late and 5zc_modern cast these */
+DPG.push(A=>{const x=F.x,y=F.y,t=ET();if(era()<=6||FUT()||t==='conv')return;/* 5zb_tanks, 5zc_modern and 5ze_late cast the glass furnaces */
  if(t==='conv'){const R=convR();A(dpProf(x,y,[[R*.3,R*.55],[R*.75,R*.9],[R*1.4,R*.9],[R*2.1,R*.5]]));A(dpBox(x-R*.18,y-6,R*.36,20,R*1.1))}
  else if(t==='sm')A(dpBox(x-85,y-105,170,210,56));else if(t==='eaf')A(dpCyl(x,y,90,52));else A(dpCyl(x,y,64,62));
  if(lv('kalk')){const n=min(3,1+floor(lv('kalk')/6));for(let i=0;i<n;i++)A(dpCyl(948+i*36,86,15,52))}
  if(lv('o2')){A(dpCyl(820,98,30,56));for(let i=0,n=min(8,2+floor(lv('o2')/3));i<n;i++)A(dpBox(858+(i%4)*19,66+floor(i/4)*19,15,15,26))}
  if(lv('kull')){A(dpCyl(700,96,30,62));A(dpCyl(748,150,13,30))}});
 /* ladle furnace, ingot casting, mould store */
-DPG.push(A=>{const f=FUT(),p=POS.pit,k=POS.koklag;
- if(era()>=3)return;/* 5zc_modern */if(B_('lf')){const c=POS.lf;A(dpCyl(c.x,c.y,44,50));for(let i=0,n=2+min(4,floor(lv('lfq')/3));i<n;i++)A(dpBox(c.x-70+i*24,POS.bins.y-26,20,20,34));for(let i=0;i<2;i++)A(dpCyl(c.x+58+i*26,c.y-52,11,18))}
- A(dpBox(p.x-120,p.y-84,240,168,f?16:14));A(dpBox(k.x-60,k.y-30,120,64,18))});
-/* (the product lines and the by-products cast their shadows from 5zd_lines and 5zi_byprod) */
-/* the control room's walls */
-DPG.push(A=>{if(AUTO())dpWalls(A,CRB.x0,CRB.y0,CRB.x1,CRB.y1,10,16)});
-/* mothballed furnaces on the reserve plots */
-DPG.push(A=>{for(const u of MBK){if(!mbOn(u)||u==='rj')continue;const q=mbGeo(u);if(!q)continue;const M=MBU[u];if(M.kind==='conv')A(dpProf(q.cx,q.cy,[[M.R*.3,M.R*.5],[M.R*.75,M.R*.9],[M.R*1.4,M.R*.9],[M.R*2.1,M.R*.5]]));else if(M.kind==='sm')A(dpBox(q.cx-84,q.cy-68,168,136,46));else if(M.kind==='eaf'){A(dpBox(q.cx-95,q.cy-60,142,138,40));A(dpBox(q.cx+44,q.cy-36,48,86,26))}else A(dpCyl(q.cx,q.cy,78,46))}});
+/* (forehearth, racks and mould store: 5zb_tanks and 5zc_modern) */
 /* (the plants of eras 6–10 in the west cast their shadows from 5ze_late) */
 /* the laser sorting yard, and the low glazed walls round the bays (eras 8 →) */
 DPG.push(A=>{if(!FUT())return;const p=POS.y0,q=POS.y1,x=p.x,y0=p.y-60;A(dpBox(x-50,p.y-112,100,44,32));A(dpBox(x-16,y0-4,32,160,16));for(const[a,b]of[[-80,30],[-80,94],[80,30],[80,94]])A(dpBox(x+a-17,p.y+b-17,34,34,20));A(dpBox(x-24,y0+148,48,30,20));A(dpBox(x-36,y0+15,20,30,40));A(dpBox(x+16,y0+15,20,30,40));
@@ -125,7 +108,7 @@ function dpDraw2(){dpSync();dpTiles(cssW/zoom,cssH/zoom);gbFlush();/* 5_draw: fl
  for(const c of L)dpPath(ctx,c);
  ctx.fillStyle=dpLook().mv;ctx.fill();
  /* the crane bridges high up: both girders and the trolley as a weaker shadow beside the crane */
- ctx.beginPath();for(const c of CRANES){if(!c.built())continue;const q=crnGeo(c),d=c.d,o=34;if(!inView(c.x+o,(d.y0+d.y1)/2,(d.y1-d.y0)/2+60))continue;
+ ctx.beginPath();for(const c of CRANES){if(!c.built()||era()<3&&c.id!=='strip')continue;/* eras 0–2: men with barrows, no bridges */const q=crnGeo(c),d=c.d,o=34;if(!inView(c.x+o,(d.y0+d.y1)/2,(d.y1-d.y0)/2+60))continue;
   const R=(x,y,w,h)=>{ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath()},w=q.g1-q.g0+2;R(c.x+o-q.g1-1,d.y0,w,d.y1-d.y0-4);R(c.x+o+q.g0-1,d.y0,w,d.y1-d.y0-4);R(c.x+o-q.TW,c.y+4,2*q.TW,26)}
  ctx.fillStyle=dpLook().cr;ctx.fill()}
 /* recorded by the draw functions (world pass only) for the next frame */

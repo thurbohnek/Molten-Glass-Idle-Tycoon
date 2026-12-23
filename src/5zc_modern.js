@@ -421,7 +421,7 @@ function mcSupply(){if(!inView(800,170,400))return;const e=era(),lim=F.lim,u=s=>
    lkBox(q,975,150,18,40,16,m5?'#9fb0b6':'#74867a',{r:2})}),984,196);
   laLamp(g,1031,141,2.4,'#5fd38d',on);if(lim==='kalk')limTag(928,36,112,108)}}
 const G0side=()=>(RM?0:T%28)<14?-1:1;
-{const X0=drawSupply;drawSupply=function(){const e=era();if(e<2||e>7)return X0();mcSupply()}}
+{const X0=drawSupply;drawSupply=function(){const e=era();if(e<3||e>7)return X0();mcSupply()}}
 DPG.push(A=>{const e=era();if(e<3||e>6)return;if(lv('kull'))A(dpBox(680,92,70,54,46));if(lv('o2')){A(dpBar(790,78,40,930,78,40,6));for(let i=0,n=min(3,1+floor(lv('o2')/7));i<n;i++)A(dpBox(790+i*46,130,40,20,36))}if(lv('kalk')){const n=min(3,1+floor(lv('kalk')/6));for(let i=0;i<n;i++)A(dpCyl(948+i*36,90,15,100));A(dpBox(930,112,108,34,46));A(dpBar(984,192,12,644,192,12,8));A(dpBar(644,192,12,644,580,12,8))}
  if(e>=5){const C=CSG;A(dpBox(C.xc,C.y-24,C.xf-C.xc-70,54,30));A(dpBox(30,C.y-16,C.xs-30,34,14));A(dpBox(150,150,206,84,34));for(let i=0;i<4;i++)A(dpCyl(178+i*50,186,20,170));A(dpBox(368,168,72,78,96));A(dpBox(64,126,84,64,44));A(dpBar(404,246,24,404,C.y-20,20,14))}else A(dpBox(POS.drop.x-31,POS.drop.y-24,62,56,30))});
 
