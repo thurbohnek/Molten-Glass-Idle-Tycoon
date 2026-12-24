@@ -132,12 +132,12 @@ function dbSites(){const L=[],e=era(),fut=FUT(),Ec=E_();
    site('spray','water',()=>B_('strang'),[{x:1610,y:TD.y0-12,rx:34,ry:10,w:1},{x:1610,y:TD.y1+14,rx:34,ry:12,w:1},{x:1560,y:TD.y1+26,rx:20,ry:12,w:.6}],{r:.0016,act:()=>CAST.flow?1:0});
    site('cbed','scale',()=>B_('strang'),line([[1648,680],[1648,1000],[1770,1000],[1770,680]],64,[10],22,7),{r:.0012,act:()=>CAST.flow?1:0})}
   if(B_('vv')){/* the reheat furnace's discharge + descaler: primary scale comes off in sheets */
-   site('desc','scale',()=>B_('vv'),[{x:2292,y:560,rx:16,ry:14,w:1},{x:2292,y:640,rx:16,ry:14,w:1},{x:2290,y:600,rx:12,ry:30,w:.8}],{r:.004,act:()=>NODE.gjv.cur||NODE.vv.cur?1:0});
+   site('desc','scale',()=>B_('vv'),[{x:1592,y:1376,rx:16,ry:14,w:1},{x:1592,y:1456,rx:16,ry:14,w:1},{x:1590,y:1416,rx:12,ry:30,w:.8}],{r:.004,act:()=>NODE.gjv.cur||NODE.vv.cur?1:0});
    const st=[];for(const[x,k]of STANDS){st.push({x:x+(hsh(x)-.5)*8,y:600+(k==='H'?-38:38),rx:16,ry:10,w:1,ang:0});st.push({x,y:600+(k==='H'?44:-44),rx:12,ry:8,w:.6,ang:0})}
    for(let x=2316;x<2636;x+=44)st.push({x,y:600+(hsh(x*.7)<.5?-18:18),rx:20,ry:7,w:.8,ang:0});site('mill','scale',()=>B_('vv'),st,{r:.003,act:()=>NODE.vv.cur?1:0});
    site('kb','scale',()=>B_('vv'),line([[2646,430],[2646,786],[2892,786],[2892,430]],58,[12],26,8),{r:.0012,act:()=>rate('o:vv')>.01?1:0})}
-  if(B_('tc'))site('tc','water',()=>B_('tc'),[{x:2940,y:640,rx:26,ry:16,w:1},{x:3020,y:642,rx:30,ry:14,w:1},{x:3100,y:636,rx:24,ry:16,w:.8},{x:3010,y:560,rx:30,ry:12,w:.7},{x:3120,y:600,rx:16,ry:22,w:.6}],{r:.003,act:()=>NODE.tc.cur?1:0});
-  if(B_('stel'))site('stel','scale',()=>B_('stel'),[{x:2650,y:176,rx:26,ry:9,w:1},{x:2650,y:124,rx:26,ry:9,w:.8},{x:2712,y:170,rx:22,ry:8,w:.7},{x:2900,y:196,rx:60,ry:8,w:.5}],{r:.0024,act:()=>NODE.stel.cur?1:0});
+  if(B_('tc'))site('tc','water',()=>B_('tc'),[{x:2240,y:1456,rx:26,ry:16,w:1},{x:2320,y:1458,rx:30,ry:14,w:1},{x:2400,y:1452,rx:24,ry:16,w:.8},{x:2310,y:1376,rx:30,ry:12,w:.7},{x:2420,y:1416,rx:16,ry:22,w:.6}],{r:.003,act:()=>NODE.tc.cur?1:0});
+  if(B_('stel'))site('stel','scale',()=>B_('stel'),[{x:1950,y:1924,rx:26,ry:9,w:1},{x:1950,y:1872,rx:26,ry:9,w:.8},{x:2012,y:1918,rx:22,ry:8,w:.7},{x:2200,y:1944,rx:60,ry:8,w:.5}],{r:.0024,act:()=>NODE.stel.cur?1:0});
   /* supplies: lime carryback under the inclined belt and round the silos, coal/carbon round the silo and blow tank */
   if(lv('kalk')){const h5=e1Belt();site('lime','lime',()=>lv('kalk')>0,line(h5,58,[12,-12],24,9).concat(ring(984,112,18,40,4,18,.7)),{r:.003,act:()=>clamp(rate('s:kalk')/max(1e-6,supCap('kalk')*60),0,1)>.02?1:0})}
   if(lv('kull'))site('coal','coal',()=>lv('kull')>0,ring(700,100,34,52,4,18,.8).concat(ring(748,154,18,34,3,14,.8)),{r:.0024,act:()=>clamp(rate('s:kull')/max(1e-6,supCap('kull')*60),0,1)>.02?1:0});

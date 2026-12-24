@@ -85,11 +85,11 @@ Object.assign(EN,{
  'Alt drives av solkraft. Returslepere frakter metallet hjem. Bygg solspeilfeltet for å fullføre verket.':'Everything runs on solar power. Return tugs bring the metal home. Build the solar mirror array to complete the works.',
  'Raffineriet styres fra kontrollrommet for asteroidedrift. Trykk for å lukke.':'The refinery is run from the asteroid operations room. Tap to close.'});
 /* ---------- geometry (world units) ---------- */
-const NEG={y0:1572,y1:2376,edge:2388,sy0:2440,
- L:{y:2160,mag0:-706,mag1:-626,mel:{x:-562,r:40},tun0:-514,tun1:-474,cas0:-462,cas1:-150,st0:-104,st1:300,cool0:330,cool1:650,coil0:700,cdx:50,chute:946},
+const NEG={y0:3236,y1:4040,edge:4052,sy0:4100,
+ L:{y:3824,mag0:-198,mag1:-118,mel:{x:-54,r:40},tun0:-6,tun1:34,cas0:46,cas1:358,st0:404,st1:808,cool0:838,cool1:1158,coil0:1208,cdx:50,chute:1454},
  pad:{x:1420,y:2150,r:150},tower:{x:1588,y:2004,w:34,h:120},
- holoM:{x:2043,y:2150,r:92},holoA:{x:2603,y:2150,r:92},ctl:{x0:430,y0:1640,x1:770,y1:1780},
- hall:{x0:2952,y0:2032,x1:3488,y1:2296},etube:2170,
+ holoM:{x:2043,y:2150,r:92},holoA:{x:2603,y:2150,r:92},ctl:{x0:938,y0:3304,x1:1278,y1:3444},
+ hall:{x0:2252,y0:3292,x1:2788,y1:3556},etube:3430,
  /* space: the lunar vista (left) and the asteroid (right) */
  moon:{x0:-1620,x1:1560,hx:-30,hy:2790,earth:{x:-520,y:2700,r:130},lpad:{x:930,y:3040},hab:{x:60,y:2960},reac:{x0:-430,y:3110,dx:120},sol:{x0:-1520,y0:2940},pit:{x:-1080,y:3260}},
  ast:{x:3000,y:2930,r:250,st:{x:2240,y:2900},mir:{x:2060,y:2620}}};
