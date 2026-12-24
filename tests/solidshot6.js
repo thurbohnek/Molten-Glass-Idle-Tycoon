@@ -24,7 +24,7 @@ for(const [name,code] of Object.entries(STATES)){if(process.env.SOLONLY&&!new Re
   const cv=document.querySelector('canvas');let e=cv;while(e){e.style&&(e.style.visibility='visible');e=e.parentElement}
   for(const el of document.querySelectorAll('body *'))if(el!==cv&&!el.contains(cv))el.style.visibility='hidden';
   const o=document.createElement('canvas');o.id='ov';o.style.cssText='position:fixed;left:0;top:0;pointer-events:none;z-index:99;visibility:visible';o.width=innerWidth;o.height=innerHeight;document.body.appendChild(o)},code);
- const EN=+name.slice(3),TL=EN>=11?[[-1190,1750],[-1190,2150],[-300,1950],[600,1950],[1450,1950],[2300,1950],[3200,1950],[600,2700],[2600,2900]]:EN>=8?[[-1190,1350],[-1190,1750],[-1190,2150],[-380,1350],[600,1350]]:name.startsWith('era')?[[-1190,330],[-1190,860],[-380,560],[600,560]]:[[-380,560],[600,560],[1500,560],[2300,560],[3100,560],[3800,560]];
+ const EN=+name.slice(3),TL=EN>=11?[[200,3500],[1000,3500],[1700,3000],[2500,3300],[100,3000],[900,3000]]:EN>=8?[[100,3000],[900,3000],[1700,3000],[-420,860],[600,560]]:name.startsWith('era')?[[-420,330],[-420,860],[104,1700],[600,560]]:[[104,1700],[600,560],[1500,560],[1600,1500],[2300,1700],[3000,1900]];
  for(let t=0;t<TL.length;t++){
   await p.evaluate(([x,y])=>{const W=window.__smelt;W.setZoom(.9);W.P.x=x;W.P.y=y;W.cam.x=x;W.cam.y=y},TL[t]);await p.waitForTimeout(400);
   await p.evaluate(()=>{const W=window.__smelt;const z=W.zoom,cam=W.cam;

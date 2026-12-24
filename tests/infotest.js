@@ -29,9 +29,9 @@ const O=await p.evaluate(()=>{const W=window.__smelt,P=W.POS,S=W.S,L=W.LADLES[0]
   ['switch','sw',sw.x,sw.y,sw.x,sw.y-140],['sale ring','ring',P.bil1.x,P.bil1.y,P.bil1.x-120,P.bil1.y-70],['drop / charging','drop',P.drop.x,P.drop.y,P.drop.x-120,P.drop.y+100],
   ['TAP ring','tap',P.tapPad.x,P.tapPad.y,P.tapPad.x+120,P.tapPad.y+40],['scrap pile','src',P.y0.x,P.y0.y,P.y0.x+150,P.y0.y+60],['store (hot-top)','src',P.hette.x,P.hette.y,P.hette.x,P.hette.y+170],
   ['product pile','pile',W.PR.ingot.pile.x,W.PR.ingot.pile.y,W.PR.ingot.pile.x-100,W.PR.ingot.pile.y+140],['slag pot','src',P.pot.x,P.pot.y,P.pot.x-120,P.pot.y+80],
-  ['ladle','ladle',L.x,L.y,L.x+150,L.y+30],['torpedo car','torp',T.x,[P.torpA,P.torpB].find(y=>{const h=W.hitInfo(T.x,y);return h&&h.type==='torp'})||P.torpA,T.x,P.torpB+110],['crane','crane',kr.x,kr.y,kr.x,kr.y+140],
-  ['steel furnace','furnace',P.F.x,P.F.y+40,P.F.x-160,P.F.y+180],['iron furnace','rjf',P.rjF.x,P.rjF.y-60,P.rjF.x+170,P.rjF.y+60],['ore train','misc',-560,P.oreTrainY,-560,P.oreTrainY-160],
-  ['hot-metal ladle','misc',P.hmL.x,P.hmL.y,P.hmL.x-130,P.hmL.y+40],['zone (ladle furnace)','zone',1270,350,1180,500],['plot (next build)','zone',2400,800,2350,700]]});
+  ['ladle','ladle',L.x,L.y,L.x+150,L.y+30],(()=>{/* the wagon stands T.x along its line */const q=[W.tlPt(T.x,true),W.tlPt(T.x,false)].find(q=>{const h=W.hitInfo(q[0],q[1]);return h&&h.type==='torp'})||W.tlPt(T.x,true);return['torpedo car','torp',q[0],q[1],q[0]+110,q[1]+110]})(),['crane','crane',kr.x,kr.y,kr.x,kr.y+140],
+  ['steel furnace','furnace',P.F.x,P.F.y+40,P.F.x-160,P.F.y+180],['iron furnace','rjf',P.rjF.x,P.rjF.y-60,P.rjF.x+170,P.rjF.y+60],['ore train','misc',-76,P.oreTrainY,40,P.oreTrainY-60],
+  ['hot-metal ladle','misc',P.hmL.x,P.hmL.y,P.hmL.x-130,P.hmL.y+40],['zone (ladle furnace)','zone',1270,350,1180,500],['plot (next build)','zone',W.ZN[W.nextBuild().z].x1-50,W.ZN[W.nextBuild().z].y1-40,W.ZN[W.nextBuild().z].x1-50,W.ZN[W.nextBuild().z].y1-190]]});
 let prevKey=null;
 for(let [lab,type,wx,wy,px,py] of O){let[x,y]=await aim(wx,wy,px,py);
  /* torpedo cars move: re-read the first car's position right before the tap */

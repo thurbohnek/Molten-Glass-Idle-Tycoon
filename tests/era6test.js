@@ -9,7 +9,7 @@ const fresh=()=>{H.store.clear();const W=H.boot();W.S.heats=99;W.S.st.slagT=999;
 const run=(W,s)=>{for(let i=0;i<s/DT;i++)W.update(DT)};
 const maxAll=W=>{for(let k=0;k<2;k++)for(const u of W.UP)if(W.upOpen(u))W.setLv(u.id,u.max)};
 {const W=fresh();W.build('kob');ok(W.WXL===W.WXL0,'before the quay: the world still starts at '+W.WXL);
- W.build('kai');ok(W.WXL===W.WX0&&!W.blockedPt(-1200,560,10),'the hydrogen plant is the next build: the world grows left to '+W.WXL+' and its plot is walkable');
+ W.build('kai');ok(W.WXL===W.WX0&&!W.blockedPt(W.ZN.dri.x0+60,W.ZN.dri.y1-40,10),'the hydrogen plant is the next build: the world grows left to '+W.WXL+' and its plot is walkable');
  ok(W.vis(W.PAD.prestige),'Nytt verk is still offered from the quay on');
  const b=W.PAD.build;ok(W.vis(b)&&W.nextBuild().id==='h2'&&W.inZone(W.ZN.dri,b.x,b.y,26),'build pad for the hydrogen plant in its plot');
  const c5=W.co2t();maxAll(W);const c5m=W.co2t();

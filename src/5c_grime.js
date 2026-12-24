@@ -28,7 +28,7 @@ function grimeInit(){if(GZ)return;GZ=[];
  /* hot spots: burn marks and spatter at the tap hole and slag pot, the ingot pit, oil under the parked trucks, scale under the rolls,
     red dust round the blast furnace */
  const H=[[POS.F.x+92,POS.F.y+30,120,1,2.2,()=>era()<8],[POS.slagp.x,POS.slagp.y,80,1,1.6,()=>slagOn()],[POS.pit.x,POS.pit.y,120,1,1.5,()=>true],
-  [POS.truck1.x,POS.truck1.y+20,46,1,.5,()=>true],[POS.truck2.x,POS.truck2.y,60,1,.5,()=>B_('stel')],[-368,570,200,2,1.1,()=>!rjClosed()],
+  [POS.truck1.x,POS.truck1.y+20,46,1,.5,()=>true],[POS.truck2.x,POS.truck2.y,60,1,.5,()=>B_('stel')],[POS.rjF.x-68,POS.rjF.y+10,200,2,1.1,()=>!rjClosed()],
   [2380,600,60,1,1.4,()=>B_('vv')],[2480,600,60,1,1.4,()=>B_('vv')],[2580,600,60,1,1.2,()=>B_('vv')],[2680,600,60,1,1,()=>B_('vv')],[2155,470,70,1,.8,()=>B_('vv')]];
  GHOT=H.map(([x,y,r,kind,rate,on])=>{const idx=[],w=[];for(let yy=y-r;yy<=y+r;yy+=GC)for(let xx=x-r;xx<=x+r;xx+=GC){const d=hyp(xx-x,yy-y);if(d>r)continue;const k=gcell(xx,yy);if(k<0)continue;
    idx.push(k);w.push((1-d/r)*(.4+gnoise(floor((xx-GX0)/GC)+7,floor(yy/GC)+3)))}return{kind,rate,on,idx:Int32Array.from(idx),w:Float32Array.from(w)}})}
@@ -87,7 +87,7 @@ function drand(k){let h=dirtSeed()^0x9e3779b9;const s=String(k);for(let i=0;i<s.
 const CLEANCB=[];/* fn(x,y,R) called for every cleaned spot (sweeper) */
 /* ---------- puddles of cooling water: they spread while the water runs and dry up when the plant stops ---------- */
 const PUD=[[2990,700,70,()=>B_('tc')&&!!NODE.tc&&!!NODE.tc.cur],[3070,520,46,()=>B_('tc')],[1560,980,60,()=>B_('strang')&&CAST.flow>0],[1650,1040,40,()=>B_('strang')],
- [760,1060,54,()=>era()>=3&&era()<8],[2700,700,44,()=>B_('vv')&&!!NODE.vv.cur],[-1180,2300,60,()=>B_('ew')],[2560,1180,46,()=>AUTO()&&B_('vv')]].map(([x,y,r,on])=>({x,y,r,on,p:0}));
+ [760,1060,54,()=>era()>=3&&era()<8],[2700,700,44,()=>B_('vv')&&!!NODE.vv.cur],[1772,3144,60,()=>B_('ew')],[2560,1180,46,()=>AUTO()&&B_('vv')]].map(([x,y,r,on])=>({x,y,r,on,p:0}));
 function puddleTick(dt){for(const q of PUD){let on=false;try{on=q.on()}catch(e){}q.p=clamp(q.p+(on?dt/40:-dt/90),0,1)}}
 function drawPuddles(){if(FUT())return;for(const q of PUD){if(q.p<.02||!inView(q.x,q.y,q.r))continue;const r=q.r*(.4+.6*q.p),a=q.p;
  ctx.fillStyle=`rgba(46,62,76,${.42*a})`;ctx.beginPath();ctx.ellipse(q.x,q.y,r,r*.55,0,0,TAU);ctx.fill();
@@ -139,7 +139,7 @@ const GWR=[{x:[1052,1308,1788,2008],y:[308,1124]},{x:[1308,2208,2448],y:[1124,17
 const WALK=[];
 function walkTick(dt){const n=era()>=7?0:4;while(WALK.length<n)WALK.push({x:GWR[0].x[floor(Math.random()*4)],y:GWR[0].y[0],tx:0,ty:0,leg:[],stack:[],moving:true,boss:1,col:['#2c3442','#3b3f48','#3a332c','#28313a'][WALK.length%4]});/* (14.12, Ørjan) the walkers are the bosses doing their round */WALK.length=n;
  for(const w of WALK){if(!w.leg.length){/* where the two rounds meet (x 1308, y 1124) a walker may change to the other */if(w.x===1308&&w.y===1124)w.rd=B_('vv')&&Math.random()<.5?1:0;const R=GWR[w.rd||0],GWY=R.y,xs=R.x,tx=xs[floor(Math.random()*xs.length)],ty=GWY[Math.random()<.5?0:1],vx=w.x;
-   /* along the cross gangway, then down the side gangway */const yA=GWY.includes(w.y)?w.y:(Math.abs(w.y-GWY[0])<Math.abs(w.y-GWY[1])?GWY[0]:GWY[1]);w.leg=[[vx,yA]];/* (glass) the bottle machine stands across the upper gangway in eras 3–6: down the side aisle, past the front of it and up again */if(yA===GWY[0]&&era()>=3&&era()<=6&&min(vx,tx)<=1308&&max(vx,tx)>=1788){const f=vx<tx;w.leg.push([f?1308:1788,yA],[f?1308:1788,412],[f?1788:1308,412],[f?1788:1308,yA])}w.leg.push([tx,yA],[tx,ty]);if(Math.random()<.4)w.leg.push([tx,ty===GWY[0]?GWY[1]:GWY[0]])}
+   /* along the cross gangway, then down the side gangway */const yA=GWY.includes(w.y)?w.y:(Math.abs(w.y-GWY[0])<Math.abs(w.y-GWY[1])?GWY[0]:GWY[1]);w.leg=[[vx,yA]];/* (glass) the bottle machine stands across the upper gangway in eras 3–6: down the side aisle, past the front of it and up again */if(yA===GWY[0]&&era()>=3&&era()<=6&&!w.rd&&min(vx,tx)<=1308&&max(vx,tx)>=1788){const f=vx<tx;w.leg.push([f?1308:1788,yA],[f?1308:1788,412],[f?1788:1308,412],[f?1788:1308,yA])}w.leg.push([tx,yA],[tx,ty]);if(Math.random()<.4)w.leg.push([tx,ty===GWY[0]?GWY[1]:GWY[0]])}
   const[tx,ty]=w.leg[0],dx=tx-w.x,dy=ty-w.y,d=hyp(dx,dy),st=62*dt;if(d<=st){w.x=tx;w.y=ty;w.leg.shift();w.pause=Math.random()<.35?2+Math.random()*4:0}else if((w.pause||0)>0){w.pause-=dt;w.moving=false;continue}else{w.x+=dx/d*st;w.y+=dy/d*st;w.vx=dx/d;w.vy=dy/d}w.moving=true;w.walk=(w.walk||0)+dt*9;wearAt(w.x,w.y,.012*dt)}}
 const DRONE=[];
 function droneTick(dt){const n=era()>=7?3:0;while(DRONE.length<n)DRONE.push({x:1200+DRONE.length*500,y:600,tx:0,ty:0,w:0});DRONE.length=n;

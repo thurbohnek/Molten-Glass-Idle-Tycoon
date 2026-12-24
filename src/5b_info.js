@@ -406,8 +406,8 @@ function hitInfo(wx,wy){if(G.mars)return MR_.tr?null:mrHit(wx,wy);/* (5n) */
   if(inR(wx,wy,WSX-2,TD.y0-8,30,TD.y1-TD.y0+16))return c('wsu',WSX+13,TUR.y);
   if(inR(wx,wy,1570,TD.y0-8,82,TD.y1-TD.y0+16))return c('cutter',CUTX(),TUR.y);
   if(inR(wx,wy,1652,668,110,326))return c('bed',1707,830)}
- if(!rjClosed()||PILE.pig.length){if(inR(wx,wy,-56,630,32,280))return{type:'misc',key:'misc:pigm',id:'pigm',x:-40,y:760}}
- if(!rjClosed()&&Math.abs(wy-POS.oreTrainY)<26&&wx>WXL0+10&&wx<-150)return{type:'misc',key:'misc:train',id:'train',x:wx,y:POS.oreTrainY};
+ if(!rjClosed()||PILE.pig.length){if(inR(wx,wy,428,1738,32,280))return{type:'misc',key:'misc:pigm',id:'pigm',x:444,y:1868}}
+ if(!rjClosed()&&Math.abs(wy-POS.oreTrainY)<26&&wx>WXL&&wx<334)return{type:'misc',key:'misc:train',id:'train',x:wx,y:POS.oreTrainY};
  if(inR(wx,wy,POS.truck1.x-48,POS.truck1.y-110,96,260))return{type:'ring',key:'ring:bil1',o:TGm.bil1,x:POS.truck1.x,y:POS.truck1.y};
  if(B_('tog')&&Math.abs(wy-POS.railY)<30&&wx>ZN.utlast.x0)return{type:'ring',key:'ring:tog',o:TGm.tog,x:wx,y:POS.railY};
  if(B_('kai')&&wx>QX&&wy>QY)return{type:'ring',key:'ring:kai',o:TGm.kai,x:wx,y:wy};
@@ -572,17 +572,19 @@ function p5Nums(id){switch(id){
  case'cond':return t_('{0} % vann tilbake',Math.round(waterK()*100));case'pipes':return t_('{0} t/min H₂',tf(rate('f:h2>pls')));
  case'leach':case'tankh':return status('ew')?status('ew').t:'';case'harv':return t_('{0} t/min',tf(rate('harv')))+' · '+upNums(UPm.harv);case'stack':return t_('{0} t',tf(S.rj.hearth));
  case'line':return t_(nTorp()===1?'{0} vogn':'{0} vogner',nTorp())+' · '+torpCap()+' t';case'feed':return ET()==='ind'?t_('Platebinge {0}/{1} t',tf(S.hm),hmCap()):t_('{0} t/min inn',tf(rate('holdin')))}return''}
+/* is the point beside this line of corners */
+function near5(p,x,y,r){for(let i=1;i<p.length;i++)if(segD(x,y,p[i-1],p[i])<r)return true;return false}
 function p5Hit(wx,wy){const o=(id,x,y)=>({type:'p5',key:'p5:'+id,id,x,y}),g5=P5G;
  if(era()>=8&&(ET()==='hold'||ET()==='ind')&&inR(wx,wy,686,610,64,84))return o('feed',716,650);
  if(B_('moe')&&mbSt('moe')!=='gone'&&!mbOn('moe')){const m=g5.moe;if(inR(wx,wy,m.yx0,m.hy0,m.yx1-m.yx0,m.hy1-m.hy0))return o('rect',(m.yx0+m.yx1)/2,(m.hy0+m.hy1)/2);
-  if(Math.abs(wy-m.tapY)<12&&wx>m.hx0&&wx<g5.A)return o('launder',wx,m.tapY);if(era()===8&&Math.abs(wx-P5.an.x)<16&&wy>m.hy0&&wy<m.hy1)return o('robot',P5.an.x,(m.cy0+m.cy1)/2);
+  if(Math.abs(wy-m.tapY)<12&&wx>m.hx0&&wx<m.tx)return o('launder',wx,m.tapY);if(era()===8&&Math.abs(wx-P5.an.x)<16&&wy>m.hy0&&wy<m.hy1)return o('robot',P5.an.x,(m.cy0+m.cy1)/2);
   if(inR(wx,wy,m.hx0,m.hy0,m.hx1-m.hx0,m.hy1-m.hy0))return o('hall',(m.hx0+m.hx1)/2,(m.hy0+m.hy1)/2);if(hyp(wx-m.o2.x,wy-m.o2.y)<m.o2.r+6||inR(wx,wy,444,2960,46,40))return o('o2',m.o2.x,m.o2.y)}
  if(B_('pls')&&mbSt('pls')!=='gone'&&!mbOn('pls')){const q=g5.pls;if(hyp(wx-q.silo.x,wy-q.silo.y)<q.silo.r+8)return o('silo',q.silo.x,q.silo.y);if(hyp(wx-q.R.x,wy-q.R.y)<q.R.r+8)return o('reactor',q.R.x,q.R.y);
-  if(inR(wx,wy,q.cond.x0,q.cond.y0-30,q.cond.x1-q.cond.x0,q.cond.y1-q.cond.y0+30))return o('cond',(q.cond.x0+q.cond.x1)/2,(q.cond.y0+q.cond.y1)/2);if(Math.abs(wx+1603)<10&&wy>270&&wy<1650)return o('pipes',-1603,wy)}
+  if(inR(wx,wy,q.cond.x0,q.cond.y0-30,q.cond.x1-q.cond.x0,q.cond.y1-q.cond.y0+30))return o('cond',(q.cond.x0+q.cond.x1)/2,(q.cond.y0+q.cond.y1)/2);if(typeof PIPEH!=='undefined'&&near5(PIPEH,wx,wy,10))return o('pipes',wx,wy)}
  if(B_('ew')){const w=g5.ew;if(hyp(wx-w.leach.x,wy-w.leach.y)<w.leach.r+8)return o('leach',w.leach.x,w.leach.y);if(inR(wx,wy,w.rect.x0,w.rect.y0,w.rect.x1-w.rect.x0,w.rect.y1-w.rect.y0))return o('rect',(w.rect.x0+w.rect.x1)/2,(w.rect.y0+w.rect.y1)/2);
   if(inR(wx,wy,w.stack.x-25,w.stack.y-30,50,60))return o('stack',w.stack.x,w.stack.y);if(era()>=10){const gy=w.hy0+16+P5.hv.row*76+29;if(Math.abs(wy-gy)<14&&wx>w.hx0&&wx<w.hx1)return o('harv',wx,gy)}
   if(inR(wx,wy,w.hx0,w.hy0,w.hx1-w.hx0,w.hy1-w.hy0))return o('tankh',(w.hx0+w.hx1)/2,(w.hy0+w.hy1)/2)}
- if(era()>=8&&(Math.abs(wx-g5.A-14)<30&&wy>692&&wy<TL.yF+20||Math.abs(wy-707)<30&&wx>g5.A&&wx<680))return o('line',wx,wy);
+ if(era()>=8&&(near5(TL.A,wx,wy,24)||near5(TL.B,wx,wy,24)))return o('line',wx,wy);
  for(const u of['esf','dri','moe','pls'])if(mbOn(u)&&inZone(ZN[MBU[u].own],wx,wy,0)){const c=ownC(u);return{type:'mb',key:'mb:'+u,u,x:c.cx,y:c.cy}}
  return null}
 

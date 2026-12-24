@@ -22,7 +22,7 @@ const stand=(W,d,s)=>{const P=W.P,x=d.x,y=d.y;W.G.padsArmed=true;d.lock=false;W.
  ok(W.era()===8&&W.ET()==='hold','standing on the build pad starts era 8: an induction holding furnace in the melt shop');
  ok(W.S.mb.ld&&(W.S.mb.ld.st==='mb'||W.S.mb.ld.st==='gone')&&W.mbOn('esf')&&W.mbOn('dri'),'the LD converter is laid down ('+(W.S.mb.ld&&W.S.mb.ld.st)+'), the ESF and the DRI plant are laid down where they stand');
  ok(!W.stOn('dri')&&!W.stOn('esf')&&W.vis(W.PAD.dem_esf)&&W.vis(W.PAD.dem_dri)&&W.vis(W.PAD.rst_dri)&&!W.payable(W.PAD.rst_dri),'their pads give way to Demolish (and a locked Restart for the H₂ plant)');
- ok(W.WH===2400&&W.blockedPt(0,1800,0)&&!W.blockedPt(-1200,1800,14),'the world grows down in the plot column only (L-shaped)');
+ {const z=W.ZN.moe;ok(W.WH>=z.y1&&!W.blockedPt(z.x0+20,z.y0+30,10),'the world grows down over the row of the new melting halls (to '+W.WH+')')}
  ok(W.POS.torpX0===0&&W.TL.yF===W.P5G.moe.fill&&W.TORPS.length===W.nTorp(),'transfer cars fill at the hall\'s tap ('+W.TORPS.length+' cars)');
  ok(!W.scrapUse()&&!W.UPm.kran.req()&&W.status('skrap').lv===0,'the scrap yard rests');
  maxAll(W);run(W,240);
