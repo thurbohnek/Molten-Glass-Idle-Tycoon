@@ -17,14 +17,18 @@ function flLv(){const p=zoom*dpr,l=p>=.72?0:p>=.34?1:p>=.15?2:3;if(l!==FLJ.l&&!z
 /* the cells of a sharpness in view, m units more on each side: [i, j, distance]. The view is a slanted window on the square ground */
 function flView(l,m){const W=FLW<<l,H=FLH<<l,hw=cssW/2/zoom+m,hh=cssH/2/zoom+m,o=[],i1=floor((cam.x+hw-WX0)/W);
  for(let i=floor((cam.x-hw-WX0)/W);i<=i1;i++){const a=max(WX0+i*W-cam.x,-hw),b=min(WX0+(i+1)*W-cam.x,hw),j1=floor((cam.y+hh-VSL*a)/H);for(let j=floor((cam.y-hh-VSL*b)/H);j<=j1;j++)o.push([i,j,hyp(WX0+(i+.5)*W-cam.x,(j+.5)*H-cam.y)])}return o}
-/* the next piece of a cell; true when the cell is done */
+/* the next step of a cell; true when the cell is done. A piece is painted coat by coat (lfBake) on a spare canvas and laid in the cell when it is
+   whole, so a half painted piece is never seen */
+const FLS={cv:null,q:null,k:0,at:-1,n:-1,ph:0};
 function flPiece(l,i,j){const k=flK(l,i,j),W=FLW<<l,H=FLH<<l,N=1<<l;let c=FLC.get(k);
  if(!c){const cap=flCap();let e=null;if(FLC.size>=cap){let o=null;for(const q of FLC.values())if(q.u<FLJ.fr-1&&(!o||q.u<o.u))o=q;if(o){FLC.delete(o.k);e=o.cv}}if(!e){e=document.createElement('canvas');e.width=FLW+1;e.height=FLH+1}
   FLC.set(k,c={k,l,i,j,cv:e,x:WX0+i*W,y:j*H,W,H,gen:-1,at:-1,n:0,ok:false,u:FLJ.fr,v:0})}
- if(c.at!==FLJ.n){c.at=FLJ.n;c.n=0}const f=c.cv.getContext('2d'),a=c.n%N,b=floor(c.n/N),s=1/N,X0=c.x+a*FLW,Y0=c.y+b*FLH,ex=a===N-1?N:0,ey=b===N-1?N:0;c.n++;c.v++;
+ if(c.at!==FLJ.n){c.at=FLJ.n;c.n=0}if(!FLS.cv){FLS.cv=document.createElement('canvas');FLS.cv.width=FLW+1;FLS.cv.height=FLH+1;FLS.q=FLS.cv.getContext('2d')}
+ const f=FLS.q,a=c.n%N,b=floor(c.n/N),s=1/N,X0=c.x+a*FLW,Y0=c.y+b*FLH,ex=a===N-1?N:0,ey=b===N-1?N:0,px=a*FLW*s,py=b*FLH*s,pw=(FLW+ex)*s,ph=(FLH+ey)*s;if(FLS.k!==k||FLS.at!==FLJ.n||FLS.n!==c.n){FLS.k=k;FLS.at=FLJ.n;FLS.n=c.n;FLS.ph=0}
  if(f){FLJ.cell=1;const t0=performance.now();f.save();f.setTransform(1,0,0,1,0,0);f.globalAlpha=1;f.globalCompositeOperation='source-over';f.setLineDash([]);f.lineCap='butt';f.lineJoin='miter';f.imageSmoothingEnabled=true;f.imageSmoothingQuality=l?'medium':'low';
-  f.beginPath();f.rect(a*FLW*s,b*FLH*s,(FLW+ex)*s,(FLH+ey)*s);f.clip();f.setTransform(s,0,0,s,-c.x*s,-c.y*s);
-  try{lfBake(f,X0,Y0,X0+FLW+ex,Y0+FLH+ey,s)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;FLJ.np=(FLJ.np|0)+1;if(d>FLJ.mx)FLJ.mx=d}
+  f.beginPath();f.rect(0,0,pw,ph);f.clip();f.setTransform(s,0,0,s,-X0*s,-Y0*s);
+  try{lfBake(f,X0,Y0,X0+FLW+ex,Y0+FLH+ey,s,FLS.ph)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;FLJ.np=(FLJ.np|0)+1;if(d>FLJ.mx)FLJ.mx=d}
+ if(f&&++FLS.ph<LFPH)return false;FLS.n=-1;if(f){const q=c.cv.getContext('2d');if(q)q.drawImage(FLS.cv,0,0,Math.ceil(pw),Math.ceil(ph),px,py,Math.ceil(pw),Math.ceil(ph))}c.n++;c.v++;
  if(c.n<N*N)return false;c.ok=true;c.gen=FLJ.n;return true}
 const flCap=()=>max(26,(FLJ.vis||0)+12);
 function*flJob(){const m=lfMat();for(const k of[m,m+1])if(!LFT[k])yield*lfTileG(k);/* the other materials are not needed any more */for(let i=0;i<8;i++)if(i!==m&&i!==m+1&&LFT[i]){LFT[i].width=LFT[i].height=1;LFT[i]=null;for(let q=0;q<4;q++)LFP[i*4+q]=null}

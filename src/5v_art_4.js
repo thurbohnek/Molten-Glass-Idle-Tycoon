@@ -3,7 +3,7 @@
    in a turning dome on a desert mountain. city (2070): a whole city under linked glass domes by the sea – the finale.
    GA.<id>(q,w,h,st,t): st 0…5, whole = finished stages, fraction = the one that grows. Finished stages are painted once into canvases
    (stage n and n+1); the picture between them is n with n+1 let through a growing opening. Light, people and machines are drawn live. */
-var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[];
+var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[],GA_STEP=GA_STEP||{on:0,end:0};
 var g4Free=(()=>{
 const PI=Math.PI,TT=PI*2,{sin,cos,floor,ceil,abs,sqrt,min,max,exp,pow,hypot,round}=Math;
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,k)=>a+(b-a)*k,
@@ -33,14 +33,16 @@ function brush(q,W,H_,d,o){let im;const iw=ceil(W*d),ih=ceil(H_*d);try{im=q.getI
 let GRN=null;function grain(q,W,H_,a){if(!GRN){GRN=document.createElement('canvas');GRN.width=GRN.height=160;const z=GRN.getContext('2d'),m=z.createImageData(160,160),r=seed(5);for(let i=0;i<m.data.length;i+=4){const v=r()<.5?0:255;m.data[i]=m.data[i+1]=m.data[i+2]=v;m.data[i+3]=r()*46}z.putImageData(m,0,0)}
  q.save();q.globalCompositeOperation='source-atop';q.globalAlpha=a;q.fillStyle=q.createPattern(GRN,'repeat');q.fillRect(0,0,W,H_);q.restore()}
 /* ---------- caches: only for the picture that is shown ---------- */
-const K={id:'',L:{},m:{},at:0};let tm=0;
-function free(){for(const k in K.L){K.L[k].c.width=K.L[k].c.height=0}K.L={};K.m={};K.id=''}
+const K={id:'',L:{},m:{},at:0};let tm=0,KS=[];/* KS: the scenes that keep their canvases, two big or three small ones; K = the one that is drawn */
+const freeK=s=>{for(const k in s.L)s.L[k].c.width=s.L[k].c.height=0;s.L={};s.m={}};
+function free(){for(const s of KS)freeK(s);KS=[];K.L={};K.m={};K.id=''}
 const now=()=>Date.now();
-function open(id,q,w,h){const m=q.getTransform?q.getTransform():{a:1,b:0},d=cl(round(hypot(m.a,m.b)*4)/4,1,2.5),k=id+'|'+w+'|'+h+'|'+d;if(k!==K.id){free();K.id=k}K.d=d;K.w=w;K.h=h;K.at=now();
- if(!tm)tm=setInterval(()=>{if(now()-K.at>15000){free();clearInterval(tm);tm=0}},5000);return d}
+function open(id,q,w,h){const m=q.getTransform?q.getTransform():{a:1,b:0},d=cl(ceil(hypot(m.a,m.b)*4-.1)/4,1,2),k=id+'|'+w+'|'+h;let s=KS.find(e=>e.id===k&&e.d>=d*.8&&e.d<=d*1.7);if(!s){const big=w*h*d*d>5.5e5,n=big?1:2;KS.sort((a,b)=>b.at-a.at);KS=KS.filter((e,i)=>i<n&&(big||!e.big)||(freeK(e),false));KS.push(s={id:k,d,big,L:{},m:{},at:0})}
+ K.id=k;K.L=s.L;K.m=s.m;K.d=s.d;K.w=w;K.h=h;K.at=s.at=now();
+ if(!tm)tm=setInterval(()=>{const n=now();KS=KS.filter(s=>n-s.at<8000||(freeK(s),false));if(!KS.length){free();clearInterval(tm);tm=0}},4000);return s.d}
 /* a canvas of its own, painted by f when its key changes */
 function lay(n,key,f,o){o=o||{};let e=K.L[n];if(e&&e.k===key)return e;const w=o.w||K.w,h=o.h||K.h,d=(o.d||1)*K.d;if(!e){e=K.L[n]={c:document.createElement('canvas')};e.q=e.c.getContext('2d')}
- const W=ceil(w*d),Hh=ceil(h*d);if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.k=key;e.w=w;e.h=h;e.d=d;e.q.save();f(e.q,d);e.q.restore();return e}
+ const W=ceil(w*d),Hh=ceil(h*d);if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{if(e.bad)e.c.width=W;e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.k=null;e.bad=1;e.w=w;e.h=h;e.d=d;e.q.save();f(e.q,d);e.q.restore();e.k=key;e.bad=0;if(GA_STEP.on&&performance.now()>GA_STEP.end)throw GA_STEP;return e}
 const drop=n=>{const e=K.L[n];if(e){e.c.width=e.c.height=0;delete K.L[n]}};
 const put=(q,e,a,x,y)=>{if(a!=null){if(a<.004)return;q.globalAlpha=min(1,a)}q.drawImage(e.c,x||0,y||0,e.w,e.h);if(a!=null)q.globalAlpha=1};
 /* stage n and n+1 of a layer, the next one let through clip(q,f); then the light of the hour is laid over it */
