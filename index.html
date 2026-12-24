@@ -11210,7 +11210,7 @@ DPG.push(A=>{for(const id of['tog','kai']){if(!B_(id))continue;const G=MVGY[id],
 /* =================================== THE QUAY (floor bake) ===================================
    f = the floor in world coordinates, t = wgTier(). Called after the water: stone face, capping, fenders, ladders, bollards along y = QY and
    down the west side; the rails under the gantries and the buffer stop where the line begins. */
-function lfQuayWall(f,t){const W=WW-QX,st=['#a89878','#aaa292','#cfd3ca','#eef2ef'][t],hb=min(WH,WHM)-QY,HF=26,k=f.createLinearGradient(0,QY,0,QY+HF);k.addColorStop(0,lkL(st,-.16));k.addColorStop(.62,lkL(st,-.4));k.addColorStop(1,'#26413f');f.fillStyle=k;f.fillRect(QX,QY,W,HF);
+function lfQuayWall(f,t){const W=WW-QX,st=['#a89878','#aaa292','#cfd3ca','#eef2ef'][t],hb=136/* further south the shore is a beach */,HF=26,k=f.createLinearGradient(0,QY,0,QY+HF);k.addColorStop(0,lkL(st,-.16));k.addColorStop(.62,lkL(st,-.4));k.addColorStop(1,'#26413f');f.fillStyle=k;f.fillRect(QX,QY,W,HF);
  /* courses of stone, or cast panels from 1962 */f.fillStyle='rgba(10,16,14,.3)';if(t<2)for(let j=0;j<3;j++){f.fillRect(QX,QY+8+j*8,W,1);for(let x=QX+(j&1?20:0);x<WW;x+=40)f.fillRect(x,QY+j*8,1,8)}else for(let x=QX;x<WW;x+=70)f.fillRect(x,QY,1.4,HF);
  f.fillStyle='rgba(70,110,80,.4)';f.fillRect(QX,QY+HF-5,W,5);f.fillStyle='rgba(6,20,26,.32)';f.fillRect(QX,QY+HF,W,9);f.fillStyle=lkL(st,-.35);f.fillRect(QX,QY+HF,5,hb-HF);
  const cap=(x,y,w,h)=>{f.fillStyle='rgba(24,20,14,.22)';f.fillRect(x-2,y-2,w>h?w:h>w?w:w,2);f.fillStyle=st;f.fillRect(x,y,w,h);f.fillStyle='rgba(255,255,255,.45)';w>h?f.fillRect(x,y,w,1.6):f.fillRect(x,y,1.6,h);f.fillStyle='rgba(30,28,22,.36)';if(w>h)for(let a=x+40;a<x+w;a+=40)f.fillRect(a,y,1,h);else for(let a=y+40;a<y+h;a+=40)f.fillRect(x,a,w,1)};cap(QX-14,QY-14,W+14,14);cap(QX-14,QY,14,hb);
@@ -16595,10 +16595,11 @@ function byCrusher(P,X,y0,y1,l,run){const ym=(y0+y1)/2,t=RM||!run?0:T,f=Math.rou
  ldB('byd',mx-8,my-26,mx+mw+12,my+26,(q,P)=>{ldLie(q,mx+3,mx+mw-3,my,15,P.f?'#cfd8df':P.k===2?'#b5c2cb':'#8fa79b',{face:1})});g.fillStyle='rgba(12,22,24,.75)';const ph=(t*.8)%1;g.beginPath();for(let c=0;c<3;c++)for(let i=0;i<5;i++)for(let j=0;j<5;j++){const a=((j+ph)/5)*PI,yy=my-Math.cos(a)*13,xx=mx+8+c*21+i*3.5,R=.7+c*.45;g.moveTo(xx+R,yy);g.ellipse(xx,yy,R,max(.2,R*Math.sin(a)),0,0,TAU)}g.fill();
  ldB('byr',mx-8,my-26,mx+mw+12,my+26,(q,P)=>{for(const x of[mx+3,mx+mw/3,mx+mw*2/3,mx+mw-6])ldLie(q,x,x+3,my,15.8,P.d)});
  if(run&&!RM){g.fillStyle='#d5ebe6';for(let c=0;c<3;c++)for(let k=0;k<3;k++){const q=(T*1.4+k/3+c*.2)%1;g.fillRect(mx+8+c*24+k*4,my+16+q*18,1.4,1.8)}}}
-function byHeat(P,X,y0,y1,l,arc){const ym=(y0+y1)/2,on=arc>0,WB=min(WH,WHM)-12,hx=X.x0+38,hw=92,lk=Math.round(min(1,l/10)*10)/10,hot=P.f?'#f0a878':'#c8683c',cold=P.f?'#8fc4ea':'#5a9ac0';
- ldB('byh'+lk,X.x0-8,y0-34,X.x1+10,WB+8,(q,P)=>{bySlab(q,P,X,y0,y1);
+function byHeat(P,X,y0,y1,l,arc){const ym=(y0+y1)/2,on=arc>0,WB=ZN.byp.y1+16,hx=X.x0+38,hw=92,lk=Math.round(min(1,l/10)*10)/10,hot=P.f?'#f0a878':'#c8683c',cold=P.f?'#8fc4ea':'#5a9ac0';
+ ldB('byh'+lk,X.x0-8,y0-34,X.x1+14,WB+24,(q,P)=>{bySlab(q,P,X,y0,y1);
   /* exhaust gas in from the furnace side: wide lagged duct */ldLie(q,X.x0-2,hx+6,ym-20,9,P.f?'#dfe6eb':P.k===2?'#c9d1d6':'#9a9488',{b:[[X.x0+8,3,'#7d7a72'],[X.x0+26,3,'#7d7a72']]});
   /* hot water out to the homes, cool water back */for(const[py,vx,c]of[[ym+2,X.x1-14,hot],[ym+26,X.x1-34,cold]])lkPipe(q,[[hx+hw-4,py,0],[vx,py,0],[vx,WB,0]],6.5,c);
+  /* they go underground in a concrete chamber outside the wall */{const x=X.x1-46,y=WB-6;q.fillStyle='rgba(20,28,24,.28)';q.fillRect(x+3,y+4,48,19);lkBox(q,x,y,46,18,9,P.f?'#eef2f3':'#b9beb8',{r:2});q.fillStyle='#3a4446';lkRR(q,x+6,y-6.4,34,11,1.6);q.fill();q.fillStyle=lkL(P.a,.1);lkRR(q,x+7,y-5.6,15,9.4,1.2);q.fill();lkRR(q,x+24,y-5.6,15,9.4,1.2);q.fill()}
   /* boiler: tube bundle behind an open side, and a steam drum on top */ldBx(q,P,hx,ym+14,hw,24,62,P.b,{r:5,ac:P.a,riv:9});q.fillStyle='#120e0c';lkRR(q,hx+7,ym-14,hw-14,40,4);q.fill();q.fillStyle='rgba(255,255,255,.3)';q.fillRect(hx+9,ym+26,hw-18,1);
   for(const x of[hx+16,hx+hw-24])ldBx(q,P,x,ym-38,9,7,7,P.f?P.r:P.d,{r:1.5});ldLie(q,hx+9,hx+hw-11,ym-49,9.5,P.f?'#eef2f5':P.k===2?'#c9d1d6':P.t,{face:1,b:[[hx+24,3,P.d],[hx+hw-32,3,P.d]]});lkPipe(q,[[hx+50,ym-58,0],[hx+50,ym-66,0]],4,P.r);
   ldGau(q,hx+hw-15,ym-26,5.4,lk);
@@ -16652,6 +16653,10 @@ Object.assign(EN,{'Slagg til sement':'Cullet crusher','Fjernvarme':'Waste-heat b
  for(const n of[3,4,5,6,7]){const E=ERATXT[n]||(ERATXT[n]={en:{},ix:{}});E.en=E.en||{};E.ix=E.ix||{};E.en['CO₂-fangst']='Dust filter';E.en['Digital tvilling']='Scale model of the works';E.ix.up=Object.assign(E.ix.up||{},{twin:['Scale model: the whole works in small on a table. The operators plan each day around it, so all glass sells a little better.'],co2:['Dust filter: the exhaust gas is drawn through long cloth bags. Dust stays in the bags, is shaken down and goes back into the batch. Cleaner works get a better price.']})}}
 delete ERATXT[7].ix.up.twin;ERATXT[7].en['Digital tvilling']='Computer model';
 eraTxt=-1;
+/* a place kept for a machine that is not bought yet: taped corners, a dashed line and pale stripes on the floor */
+siteBox=function(x,y,w,h){const t=wgTier(),c=t>1?'#2f8f83':'#f0dfae';g.save();g.fillStyle=t>1?'rgba(47,143,131,.07)':'rgba(240,223,174,.06)';SK.rr(g,x,y,w,h,5);g.fill();g.clip();g.strokeStyle=rgba(c,.13);g.lineWidth=5;g.beginPath();for(let a=-h;a<w;a+=22){g.moveTo(x+a,y+h);g.lineTo(x+a+h,y)}g.stroke();g.restore();
+ g.strokeStyle=rgba(c,.5);g.lineWidth=1.4;g.setLineDash([7,6]);g.strokeRect(x,y,w,h);g.setLineDash([]);const k=min(14,w/4,h/4);g.strokeStyle=rgba(t>1?'#d99a2b':c,.85);g.lineWidth=3;g.beginPath();for(const[X,Y,a,b]of[[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){g.moveTo(X+a*k,Y);g.lineTo(X,Y);g.lineTo(X,Y+b*k)}g.stroke()};
+{const f0=drawEndless;drawEndless=function(){if(!lv('endless')&&zoneBuilt(ZN.endl)&&inView(1768,2204,760)){const E=ELG,y=E.y;siteBox(ELF.x-34,ELF.y-34,68,68);siteBox(E.loop0,y-40,E.heat1-E.loop0,80);siteBox(E.st0-14,y-40,E.stN*E.stD-8,80);siteBox(E.q0,y-30,E.shear+12-E.q0,60);siteBox(1800,y-22,E.bund0-1812,44);siteBox(E.bund0,y-34,E.end-E.bund0,68)}return f0()}}
 /* ======================= 5v_art_2 – painted pictures of three great projects: tower (1955), hall (1962), cable (1977) =======================
    GA.<id>(q,w,h,st,t): the whole scene on q in w×h CSS px. st 0…5 = whole stages done, the fraction grows; t = seconds (a constant: a still).
    Everything that stands still is baked in layers (lay), keyed by size, time of day and growth in small steps; only people, machines, water
@@ -18210,12 +18215,12 @@ const GPL=[
   {n:'The coating',t:5800,shape:'insulator',col:'copper',kn:'Glass insulator',x:'Fresh glass fibre is very strong until something scratches it. So it gets its coat of plastic within moments of being drawn.'},
   {n:'The cable',t:7000,shape:'float',col:'cobalt',kn:'Buoy globe',x:'Only a few hair-thin fibres lie in the middle. All the rest is there to guard them from water, anchors and fishing gear.'},
   {n:'Shore to shore',t:8200,shape:'preform',col:'clear',kn:'Last splice rod',x:'A ship lays it over the stern, day and night. The first real glass cable across an ocean came into use in 1988, with boosters along the sea bed.'}]},
- {id:'pyramid',era:7,yr:1991,n:'The Pyramid and Glass Garden',fr:'gable',d:'A clear pyramid stands in the courtyard of a museum. Around it grows a garden that never needs rain.',stages:[
+ {id:'pyramid',era:7,yr:1991,n:'The Pyramid and Glass Garden',fr:'gable',d:'Clear pyramids grow into one great crystal in the courtyard of a museum. Around it stands a garden that never needs rain.',stages:[
   {n:'The clear glass',t:3900,shape:'glassblock',col:'clear',kn:'Water-clear block',x:'Ordinary glass looks green at the edge because of iron in the sand. For this one the purest sand is found, to make it clear as water.'},
   {n:'The net behind',t:4900,shape:'insulator',col:'clear',kn:'Glass node',x:'Thin rods and cables behind the panes carry the load. What is pulled tight can be far slimmer than what is pressed together.'},
   {n:'The diamonds',t:6000,shape:'prism',col:'clear',kn:'Cut diamond',x:'The panes are cut as diamonds and set edge to edge. The soft joints between them give a little when the sun warms one side.'},
   {n:'The glass garden',t:7200,shape:'vase',col:'gold',kn:'Ruby flower',x:'Reeds and flowers are blown and pulled by hand. Cobalt gives the blue, copper the green, and a trace of gold the ruby red.'},
-  {n:'The tip',t:8400,shape:'finial',col:'clear',kn:'The tip',x:'The tip is the smallest piece and goes on last. Four faces meet in one point there, and it shows if a single one is out of true.'}]},
+  {n:'The tip',t:8400,shape:'finial',col:'clear',kn:'The tip',x:'The tip is the smallest piece and goes on last. All the faces meet in one point there, and it shows if a single one is out of true.'}]},
  {id:'solar',era:8,yr:2024,n:'The Sun Tower in the Desert',fr:'arch',d:'A field of mirrors turns its thousand faces to the sun, and hands all of it to one tower.',stages:[
   {n:'The mirror field',t:4100,shape:'mirror',col:'clear',kn:'Field mirror',x:'Each mirror is thin and very clear glass with silver on the back. The clearer the glass, the less sun is lost on the way through.'},
   {n:'The sun followers',t:5200,shape:'lens',col:'clear',kn:'Sun sensor lens',x:'All day the mirrors turn with the sun. Every one has its own angle, so that they all meet at the same spot on the tower.'},
@@ -18492,7 +18497,7 @@ function gpLayRoll(u,W,H){const wide=W>=560,w=wide?min(820,W-56):W-16,rh=wide?27
   GPU.rows.push(q)});
  const act=gpAct()||(GPU.id&&gpIsOpen(GPU.id)?GPU.id:null)||(GPL.find(p=>gpIsOpen(p.id)&&!gpDone(p.id))||GPL[0]).id,ix=GPU.id&&gpIsOpen(GPU.id)?GPM[GPU.id].era:GPM[act].era;GPU.sc.scrollTop=max(0,26+ix*rh-(H-60-rh)*.35)}
 const gpWag=n=>'<svg viewBox="0 0 44 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h34l4-4"/><circle cx="10" cy="17.500" r="3"/><circle cx="29" cy="17.500" r="3"/>'+[0,1,2,3].slice(0,n).map(i=>'<path d="M'+(6+i*7.4)+' 13l2-9h4l-2 9z" fill="#7fd0c1" stroke="#1f7a72"/>').join('')+'</svg>';
-function gpLaySite(u,W,H){const id=GPU.id,land=W>H*1.15||W>=700&&H<620,cw=land?Math.round(W*.52):W,ch=land?H:Math.round(clamp(H-478,H*.36,H*.5));
+function gpLaySite(u,W,H){const id=GPU.id,land=W>H*1.15||W>=700&&H<620,cw=land?Math.round(W*(gpDone(id)?.62:.52)):W,ch=land?H:Math.round(gpDone(id)?clamp(H-290,H*.5,H*.68):clamp(H-478,H*.36,H*.5));/* a finished building gets the larger picture */
  u.innerHTML='<div class="site"><canvas class="big"></canvas><div class="cap"></div><button class="rb" style="left:10px" type="button" data-a="back" aria-label="All projects">‹</button><div class="pl'+(land?'':' por')+'"></div><button class="rb" style="right:10px" type="button" data-a="x" aria-label="Close">×</button><div class="ov"></div></div>';
  GPU.big=u.querySelector('.big');GPU.pl=u.querySelector('.pl');GPU.cap=u.querySelector('.cap');GPU.ov=u.querySelector('.ov');GPU.cw=cw;GPU.ch=ch;GPU.land=land;const cin=!!GPS.cine;
  gpCv(GPU.big,cin?W:cw,cin?H:land?H:ch+22,0,0,gpD());GPU.pl.style.cssText=land?'left:'+cw+'px;right:0;top:0;bottom:0;padding-right:62px':'left:0;right:0;top:'+ch+'px;bottom:0';GPU.cap.style.cssText='left:18px;right:'+(land?W-cw+18:60)+'px;bottom:'+(land?16:H-ch+12)+'px';

@@ -24,10 +24,11 @@ function byCrusher(P,X,y0,y1,l,run){const ym=(y0+y1)/2,t=RM||!run?0:T,f=Math.rou
  ldB('byd',mx-8,my-26,mx+mw+12,my+26,(q,P)=>{ldLie(q,mx+3,mx+mw-3,my,15,P.f?'#cfd8df':P.k===2?'#b5c2cb':'#8fa79b',{face:1})});g.fillStyle='rgba(12,22,24,.75)';const ph=(t*.8)%1;g.beginPath();for(let c=0;c<3;c++)for(let i=0;i<5;i++)for(let j=0;j<5;j++){const a=((j+ph)/5)*PI,yy=my-Math.cos(a)*13,xx=mx+8+c*21+i*3.5,R=.7+c*.45;g.moveTo(xx+R,yy);g.ellipse(xx,yy,R,max(.2,R*Math.sin(a)),0,0,TAU)}g.fill();
  ldB('byr',mx-8,my-26,mx+mw+12,my+26,(q,P)=>{for(const x of[mx+3,mx+mw/3,mx+mw*2/3,mx+mw-6])ldLie(q,x,x+3,my,15.8,P.d)});
  if(run&&!RM){g.fillStyle='#d5ebe6';for(let c=0;c<3;c++)for(let k=0;k<3;k++){const q=(T*1.4+k/3+c*.2)%1;g.fillRect(mx+8+c*24+k*4,my+16+q*18,1.4,1.8)}}}
-function byHeat(P,X,y0,y1,l,arc){const ym=(y0+y1)/2,on=arc>0,WB=min(WH,WHM)-12,hx=X.x0+38,hw=92,lk=Math.round(min(1,l/10)*10)/10,hot=P.f?'#f0a878':'#c8683c',cold=P.f?'#8fc4ea':'#5a9ac0';
- ldB('byh'+lk,X.x0-8,y0-34,X.x1+10,WB+8,(q,P)=>{bySlab(q,P,X,y0,y1);
+function byHeat(P,X,y0,y1,l,arc){const ym=(y0+y1)/2,on=arc>0,WB=ZN.byp.y1+16,hx=X.x0+38,hw=92,lk=Math.round(min(1,l/10)*10)/10,hot=P.f?'#f0a878':'#c8683c',cold=P.f?'#8fc4ea':'#5a9ac0';
+ ldB('byh'+lk,X.x0-8,y0-34,X.x1+14,WB+24,(q,P)=>{bySlab(q,P,X,y0,y1);
   /* exhaust gas in from the furnace side: wide lagged duct */ldLie(q,X.x0-2,hx+6,ym-20,9,P.f?'#dfe6eb':P.k===2?'#c9d1d6':'#9a9488',{b:[[X.x0+8,3,'#7d7a72'],[X.x0+26,3,'#7d7a72']]});
   /* hot water out to the homes, cool water back */for(const[py,vx,c]of[[ym+2,X.x1-14,hot],[ym+26,X.x1-34,cold]])lkPipe(q,[[hx+hw-4,py,0],[vx,py,0],[vx,WB,0]],6.5,c);
+  /* they go underground in a concrete chamber outside the wall */{const x=X.x1-46,y=WB-6;q.fillStyle='rgba(20,28,24,.28)';q.fillRect(x+3,y+4,48,19);lkBox(q,x,y,46,18,9,P.f?'#eef2f3':'#b9beb8',{r:2});q.fillStyle='#3a4446';lkRR(q,x+6,y-6.4,34,11,1.6);q.fill();q.fillStyle=lkL(P.a,.1);lkRR(q,x+7,y-5.6,15,9.4,1.2);q.fill();lkRR(q,x+24,y-5.6,15,9.4,1.2);q.fill()}
   /* boiler: tube bundle behind an open side, and a steam drum on top */ldBx(q,P,hx,ym+14,hw,24,62,P.b,{r:5,ac:P.a,riv:9});q.fillStyle='#120e0c';lkRR(q,hx+7,ym-14,hw-14,40,4);q.fill();q.fillStyle='rgba(255,255,255,.3)';q.fillRect(hx+9,ym+26,hw-18,1);
   for(const x of[hx+16,hx+hw-24])ldBx(q,P,x,ym-38,9,7,7,P.f?P.r:P.d,{r:1.5});ldLie(q,hx+9,hx+hw-11,ym-49,9.5,P.f?'#eef2f5':P.k===2?'#c9d1d6':P.t,{face:1,b:[[hx+24,3,P.d],[hx+hw-32,3,P.d]]});lkPipe(q,[[hx+50,ym-58,0],[hx+50,ym-66,0]],4,P.r);
   ldGau(q,hx+hw-15,ym-26,5.4,lk);
@@ -81,3 +82,7 @@ Object.assign(EN,{'Slagg til sement':'Cullet crusher','Fjernvarme':'Waste-heat b
  for(const n of[3,4,5,6,7]){const E=ERATXT[n]||(ERATXT[n]={en:{},ix:{}});E.en=E.en||{};E.ix=E.ix||{};E.en['CO₂-fangst']='Dust filter';E.en['Digital tvilling']='Scale model of the works';E.ix.up=Object.assign(E.ix.up||{},{twin:['Scale model: the whole works in small on a table. The operators plan each day around it, so all glass sells a little better.'],co2:['Dust filter: the exhaust gas is drawn through long cloth bags. Dust stays in the bags, is shaken down and goes back into the batch. Cleaner works get a better price.']})}}
 delete ERATXT[7].ix.up.twin;ERATXT[7].en['Digital tvilling']='Computer model';
 eraTxt=-1;
+/* a place kept for a machine that is not bought yet: taped corners, a dashed line and pale stripes on the floor */
+siteBox=function(x,y,w,h){const t=wgTier(),c=t>1?'#2f8f83':'#f0dfae';g.save();g.fillStyle=t>1?'rgba(47,143,131,.07)':'rgba(240,223,174,.06)';SK.rr(g,x,y,w,h,5);g.fill();g.clip();g.strokeStyle=rgba(c,.13);g.lineWidth=5;g.beginPath();for(let a=-h;a<w;a+=22){g.moveTo(x+a,y+h);g.lineTo(x+a+h,y)}g.stroke();g.restore();
+ g.strokeStyle=rgba(c,.5);g.lineWidth=1.4;g.setLineDash([7,6]);g.strokeRect(x,y,w,h);g.setLineDash([]);const k=min(14,w/4,h/4);g.strokeStyle=rgba(t>1?'#d99a2b':c,.85);g.lineWidth=3;g.beginPath();for(const[X,Y,a,b]of[[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){g.moveTo(X+a*k,Y);g.lineTo(X,Y);g.lineTo(X,Y+b*k)}g.stroke()};
+{const f0=drawEndless;drawEndless=function(){if(!lv('endless')&&zoneBuilt(ZN.endl)&&inView(1768,2204,760)){const E=ELG,y=E.y;siteBox(ELF.x-34,ELF.y-34,68,68);siteBox(E.loop0,y-40,E.heat1-E.loop0,80);siteBox(E.st0-14,y-40,E.stN*E.stD-8,80);siteBox(E.q0,y-30,E.shear+12-E.q0,60);siteBox(1800,y-22,E.bund0-1812,44);siteBox(E.bund0,y-34,E.end-E.bund0,68)}return f0()}}
