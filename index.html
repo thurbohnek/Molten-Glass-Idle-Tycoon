@@ -17433,16 +17433,18 @@ function gpGround(z,e){const w=z.x1-z.x0,h=z.y1-z.y0,c=lkCache('gpgr'+e,w,h,0,0,
   for(let i=0;i<5;i++){q.strokeStyle='rgba(50,38,20,'+(e?.05:.12)+')';q.lineWidth=7;q.beginPath();q.moveTo(0,h-88+i*22);q.bezierCurveTo(w*.3,h-94+i*24,w*.7,h-80+i*18,w,h-92+i*24);q.stroke()}
   /* the marked bay for the wagon */q.strokeStyle=e===0?'rgba(255,248,220,.35)':e===3?'#3fc4cc':'rgba(255,255,255,.75)';q.lineWidth=4;q.setLineDash([20,11]);lkRR(q,26,h-138,w-52,104,12);q.stroke();q.setLineDash([]);q.restore();q.strokeStyle='rgba(60,46,20,.5)';q.lineWidth=5;lkRR(q,5,5,w-10,h-10,17);q.stroke();q.strokeStyle='rgba(255,250,230,.55)';q.lineWidth=1.6;lkRR(q,3,2.5,w-9,h-9,17);q.stroke()});ctx.drawImage(c.e,z.x0,z.y0,w,h)}
 /* the show shelf: a small model for every project that stands, the prize of the yard */
-function gpShelf(q,e,ids){const c=GPYC[e],W=440,H=150;gpShd(q,8,3,W/2,10);lkBox(q,-W/2,-16,W,16,14,c[1],{r:3});const g=q.createLinearGradient(0,-H,0,-20);g.addColorStop(0,e===3?'#e9f8f8':'#fbf3dc');g.addColorStop(1,e===3?'#bfe0e2':'#d7c69c');q.fillStyle=g;lkRR(q,-W/2+3,-H,W-6,H-22,5);q.fill();
- for(let i=0;i<13;i++){const up=i<7,n=up?7:6,dx=(W-24)/n,x=-W/2+12+dx*((up?i:i-7)+.5),y=up?-90:-28,on=ids.indexOf(GPL[i].id)>=0;if(i===0||i===7){const l=q.createLinearGradient(0,y,0,y+7);l.addColorStop(0,c[0]);l.addColorStop(1,c[2]);q.fillStyle='rgba(60,40,14,.16)';q.fillRect(-W/2+5,y+6,W-10,6);q.fillStyle=l;q.fillRect(-W/2+5,y,W-10,6)}
-  q.fillStyle='rgba(60,40,14,'+(on?.3:.12)+')';q.beginPath();q.ellipse(x+2,y+1,dx*.4,2.6,0,0,TAU);q.fill();q.save();q.translate(x,y);const k=GPL[i].id==='tower'||GPL[i].id==='scope'?.46:.52;q.scale(k,k);if(on)gpModel(q,GPL[i].id,5,'real',0);else{q.globalAlpha=.75;gpModel(q,GPL[i].id,0,'wood',1)}q.restore()}
- q.strokeStyle=c[2];q.lineWidth=5;lkRR(q,-W/2+3,-H,W-6,H-22,5);q.stroke();q.strokeStyle=c[0];q.lineWidth=2;lkRR(q,-W/2+2,-H-1,W-5,H-21,5);q.stroke();
- q.fillStyle='rgba(255,255,255,.17)';for(const[x,w]of[[-160,38],[30,10],[52,40]]){q.beginPath();q.moveTo(x,-23);q.lineTo(x+66,-H+2);q.lineTo(x+66+w,-H+2);q.lineTo(x+w,-23);q.fill()}const l=q.createLinearGradient(0,-H-14,0,-H+1);l.addColorStop(0,c[0]);l.addColorStop(1,c[2]);q.fillStyle=l;lkRR(q,-W/2-8,-H-13,W+16,14,4);q.fill()}
+/* three glass cases, each on its own foot, so they step down with the slope */
+const GPCASE=[[[0,1,2],[3,4]],[[5,6],[7,8]],[[9,10],[11,12]]];
+function gpShelf(q,e,ids,n){const c=GPYC[e],W=138,H=134,R=GPCASE[n];gpShd(q,7,3,W/2,8);lkBox(q,-W/2,-14,W,14,12,c[1],{r:3});const g=q.createLinearGradient(0,-H,0,-18);g.addColorStop(0,e===3?'#e9f8f8':'#fbf3dc');g.addColorStop(1,e===3?'#bfe0e2':'#d7c69c');q.fillStyle=g;lkRR(q,-W/2+3,-H,W-6,H-20,5);q.fill();
+ R.forEach((row,j)=>{const y=j?-24:-79,dx=(W-14)/row.length;const l=q.createLinearGradient(0,y,0,y+6);l.addColorStop(0,c[0]);l.addColorStop(1,c[2]);q.fillStyle='rgba(60,40,14,.16)';q.fillRect(-W/2+5,y+5,W-10,5);q.fillStyle=l;q.fillRect(-W/2+5,y,W-10,5);
+  row.forEach((i,m)=>{const x=-W/2+7+dx*(m+.5),id=GPL[i].id,on=ids.indexOf(id)>=0;q.fillStyle='rgba(60,40,14,'+(on?.3:.12)+')';q.beginPath();q.ellipse(x+2,y+1,dx*.38,2.4,0,0,TAU);q.fill();q.save();q.translate(x,y);const k=id==='tower'||id==='scope'?.42:row.length>2?.4:.5;q.scale(k,k);if(on)gpModel(q,id,5,'real',0);else{q.globalAlpha=.8;gpModel(q,id,0,'wood',1)}q.restore()})});
+ q.strokeStyle=c[2];q.lineWidth=5;lkRR(q,-W/2+3,-H,W-6,H-20,5);q.stroke();q.strokeStyle=c[0];q.lineWidth=2;lkRR(q,-W/2+2,-H-1,W-5,H-19,5);q.stroke();
+ q.fillStyle='rgba(255,255,255,.18)';for(const[x,w]of[[-56,26],[-22,7]]){q.beginPath();q.moveTo(x,-21);q.lineTo(x+56,-H+2);q.lineTo(x+56+w,-H+2);q.lineTo(x+w,-21);q.fill()}const l=q.createLinearGradient(0,-H-13,0,-H+1);l.addColorStop(0,c[0]);l.addColorStop(1,c[2]);q.fillStyle=l;lkRR(q,-W/2-5,-H-12,W+10,13,4);q.fill()}
 /* the table under the model */
 function gpTable(q,e){const c=GPYC[e];gpShd(q,8,6,104,20);if(e===3){lkCyl(q,0,2,64,20,'#e4eef0');q.fillStyle='#0f2a30';q.beginPath();q.ellipse(0,-10.400,52,17,0,0,TAU);q.fill();const g=q.createRadialGradient(0,-10,4,0,-10,52);g.addColorStop(0,'rgba(120,255,245,.95)');g.addColorStop(1,'rgba(40,160,180,.1)');q.fillStyle=g;q.beginPath();q.ellipse(0,-10.400,48,15,0,0,TAU);q.fill();return}for(const x of[-84,70]){lkBox(q,x,-14,13,12,36,c[2],{r:2})}lkBox(q,-100,-36,200,46,8,c[1],{r:4});q.fillStyle=e?'rgba(255,255,255,.35)':'rgba(255,240,205,.3)';lkRR(q,-92,-37,184,36,3);q.fill()}
 /* the whole yard: called every frame with the world's transform on (it lies on the slant, everything on it stands upright) */
 function gpDrawYard(){const z=gpZ();if(!z||!inView((z.x0+z.x1)/2,(z.y0+z.y1)/2,480))return;const e=gpLook(),X=z.x0,Y=z.y0,id=gpYardId(),a=gpSt(id),fr=gpFrac(id),n=gpDone(id)?1:clamp(a.t/gpNeed(id),0,1),ids=GPL.filter(p=>gpDone(p.id)).map(p=>p.id);gpGround(z,e);
- gpPut('sh'+e+ids.join(''),X+244,Y+142,460,162,q=>gpShelf(q,e,ids));
+ for(let i=0;i<3;i++)gpPut('sh'+i+e+ids.join(''),X+88+i*156,Y+160,154,150,q=>gpShelf(q,e,ids,i));
  /* more panes wait on the frame the more glass has come */
  const pn=1+Math.round(n*5);gpPut('af'+e+pn,X+98,Y+334,190,100,q=>gpAFrame(q,e,pn));
  /* the model of the site */{const mx=X+302,my=Y+286,mk=GPMAT[['wood','plaster','white','holo'][e]]&&['wood','plaster','white','holo'][e],k=Math.round(fr*20)/20;gpPut('tb'+e,mx,my,220,60,q=>gpTable(q,e));const mh=e===3?my-14:my-26;
@@ -17461,7 +17463,7 @@ function gpDrawYard(){const z=gpZ();if(!z||!inView((z.x0+z.x1)/2,(z.y0+z.y1)/2,4
 /* a tap on the ring, the model or the shelf */
 function gpTap(wx,wy){const z=gpZ();if(!z||G.crane||wx<z.x0||wx>z.x1||wy<z.y0||wy>z.y1)return false;const r=gpRing(),x=wx-z.x0,y=wy-z.y0;if(hyp(wx-r.x+62,wy-r.y)<46||x>190&&x<420&&y>120&&y<365||y<180&&y>10){return gpOpen(gpFull(gpYardId())&&gpIsOpen(gpYardId())?gpYardId():null)}return false}
 /* what cannot be walked through */
-const gpSolids=()=>{const z=gpZ();if(!z)return[];const X=z.x0,Y=z.y0;return[{x:X+28,y:Y+118,w:434,h:26},{x:X+16,y:Y+314,w:166,h:26},{x:X+198,y:Y+246,w:210,h:50},{x:X+24,y:Y+394,w:140,h:32},{x:X+300,y:Y+494,w:26,h:20},{x:X+456,y:Y+494,w:26,h:20},{x:X+60,y:Y+538,w:290,h:66}]};
+const gpSolids=()=>{const z=gpZ();if(!z)return[];const X=z.x0,Y=z.y0;return[{x:X+18,y:Y+136,w:452,h:26},{x:X+16,y:Y+314,w:166,h:26},{x:X+198,y:Y+246,w:210,h:50},{x:X+24,y:Y+394,w:140,h:32},{x:X+300,y:Y+494,w:26,h:20},{x:X+456,y:Y+494,w:26,h:20},{x:X+60,y:Y+538,w:290,h:66}]};
 
 /* ===== 8. hooks ===== */
 /* a load at the counter: the site's share is not paid for now, it goes on the wagon */
