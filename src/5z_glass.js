@@ -780,7 +780,7 @@ pkDraw=function(cv,o){const dpr=min(2,window.devicePixelRatio||1),W=64;cv.width=
  ['Restart a mothballed plant','LOCKED: a later furnace needs it first.'],null,['Finished','A small green glass tile with a check mark: nothing more to buy there.'],null];
  W2.forEach((w,i)=>{if(w&&gkPK[i]){gkPK[i][1]=w[0];gkPK[i][2]=w[1]}})}
 {const PM0=padKeyMenu;padKeyMenu=function(){PM0();const n=document.querySelector('#mPadList .pknote');if(n)n.textContent='What moves: only a tile you can buy glows and glints, and NEXT blinks softly. A tile that stands still cannot be bought yet.'}
- for(const b of qa('.mtabs button[data-tab="pads"]'))b.addEventListener('click',()=>padKeyMenu())}
+ for(const b of qa('.mtabs button[data-tab="help"]'))b.addEventListener('click',()=>padKeyMenu())}
 Object.assign(EN,{'KART':'PLAN','Kart':'Works Plan'});
 
 /* names on the Works Plan, in the price list and in the figures */

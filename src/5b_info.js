@@ -496,7 +496,7 @@ function infoFor(h){if(!h)return null;const sn=x=>t_(SUPN[x]);
 const INFO={on:false,key:null,h:null,side:null,closedKey:null,closedT:-1e9,t:0};
 function placeInfo(keep){const el=$('info'),h=INFO.h;if(!INFO.on||!h)return;
  const st=stage.getBoundingClientRect(),H=st.height,bh=el.offsetHeight||60;
- const topY=max(HUDM.top||70,8);let botLim=H-(HUDM.bot||50);
+ const topY=max(HUDM.it||HUDM.top||70,8);let botLim=H-(HUDM.ib||HUDM.bot||50);
  const cb=$('craneBtn');if(cb&&!cb.hidden){const r=cb.getBoundingClientRect();if(r.height>0)botLim=min(botLim,r.top-st.top-8)}
  if(!keep||!INFO.side){const sy=ws(h.x,h.y)[1],cTop=topY+bh/2,cBot=botLim-bh/2;INFO.side=Math.abs(sy-cTop)>=Math.abs(sy-cBot)?'top':'bot'}
  if(INFO.side==='top'){el.style.top=topY+'px';el.style.bottom='';$('toast').style.bottom=''}

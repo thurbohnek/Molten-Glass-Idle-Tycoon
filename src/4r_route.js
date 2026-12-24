@@ -1,6 +1,6 @@
 /* ---------- (19.12, Ørjan) menu tabs + production route ----------
-   The menu is split in tabs: Production (route choices, where helpers deliver, prices), 2× income, Stats, Settings.
-   Every choice of the production route sits on the Production tab as a card with buttons and a line saying what the
+   (24.12) The menu is the works office: a front page ('home') with cards that open a page each (setTab; 5w_hud.js has the pictures).
+   Every choice of the production route sits on the Goods page ('prod') as a card with buttons and a line saying what the
    chosen option does. The same choices are the yellow-green switches in the works (stand on one to flip it).
    A choice that has just become possible is announced with a card ("Show me" opens the menu at it), a red dot on the
    menu button and the Production tab, a NEW tag on its card and a pulsing ring round its switch in the works, until
@@ -21,11 +21,14 @@ const RTS={
 for(const k in TOGN)if(k!=='rj')RTS['tg:'+k]=RTO(()=>TOGON[k](),()=>S.tg[k]?1:0,v=>{S.tg[k]=v},()=>t_(TOGN[k]),tgOpt(k));
 const rtList=()=>Object.keys(RTS).filter(id=>{try{return RTS[id].on()}catch(e){return false}});
 const rtNew=()=>{S.rtNew=S.rtNew||{};return S.rtNew};
-let mTab='prod';const qa=q=>{try{return Array.from(document.querySelectorAll(q)||[])}catch(e){return[]}};
-function setTab(t){mTab=t;for(const b of qa('.mtabs button'))b.setAttribute('aria-selected',b.dataset.tab===t?'true':'false');
+let mTab='home';const qa=q=>{try{return Array.from(document.querySelectorAll(q)||[])}catch(e){return[]}};
+function setTab(t){mTab=t;const hm=t==='home',tb=qa('.mtabs')[0];if(tb)tb.hidden=!hm;$('mBack').hidden=hm;$('mTitle').textContent='Works office';
+ for(const b of qa('.mtabs button'))if(b.dataset.tab===t)$('mTitle').textContent=b.querySelector('b').textContent;
  for(const p of qa('.mpane'))p.hidden=p.dataset.pane!==t;try{menu.scrollTop=0}catch(e){}
- if(t==='prod')routeMenu();if(t==='inc')try{monMenu()}catch(e){}}
-for(const b of qa('.mtabs button'))b.addEventListener('click',()=>{setTab(b.dataset.tab);if(menu.classList.contains('on'))syncMenu()});
+ if(t==='prod')routeMenu();if(t==='inc')try{monMenu()}catch(e){}hudPage(t)}
+for(const b of qa('.mtabs button'))b.addEventListener('click',()=>{setTab(b.dataset.tab);if(menu.classList.contains('on'))syncMenu();sfx('tick',300);try{$('mBack').focus({preventScroll:true})}catch(e){}});
+function menuBack(){const t=mTab;setTab('home');try{qa('.mtabs button[data-tab="'+t+'"]')[0].focus()}catch(e){}}
+$('mBack').addEventListener('click',menuBack);$('mClose').addEventListener('click',()=>{openMenu(false);try{mBtn.focus()}catch(e){}});
 /* the production tab: one card per choice */
 function routeMenu(){const ids=rtList(),nw=rtNew();
  $('mRouteHelp').textContent=ids.length?'You choose where the glass goes. Change it here – some of them also have a green switch in the works.':'Later in the game you can choose where the glass goes – the choices show up here.';
@@ -36,7 +39,7 @@ function routeMenu(){const ids=rtList(),nw=rtNew();
 $('mRoute').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-i2]');if(!b)return;const c=b.closest('.rcard'),id=c.dataset.r,r=RTS[id];
  r.set(r.opts[+b.dataset.i2][0]);delete rtNew()[id];sfx('tick',300);save();syncMenu()});
 function menuDots(){const n=rtList().some(id=>rtNew()[id]);mBtn.classList.toggle('new',n);const t=qa('.mtabs button[data-tab="prod"]')[0];if(t)t.classList.toggle('new',n)}
-/* looking at the Production tab for a moment counts as seen */
+/* looking at the Goods page for a moment counts as seen */
 let _rtLook=0;function routeLookTick(dt){if(menu.classList.contains('on')&&mTab==='prod'){_rtLook+=dt;if(_rtLook>2.5){const nw=rtNew();let ch=0;for(const id in nw){delete nw[id];ch=1}if(ch){save();menuDots()}}}else _rtLook=0}
 /* announce a choice that has just become possible (and, once, the ones an old save already has) */
 let _rtT=0,_rtEra=-1,_rtQ=0;
@@ -49,6 +52,6 @@ function routeTick(dt){routeLookTick(dt);_rtQ+=dt;_rtT+=dt;if(_rtT<2)return;_rtT
  for(const id of fresh){S.rtSeen[id]=1;rtNew()[id]=1}save();menuDots();
  const nm=fresh.map(id=>'<b>'+RTS[id].title()+'</b>: '+RTS[id].opts.map(o=>o[1]).join(' / ')).join('<br>');
  showModal(fresh.length>1?'You can choose the production route':'New choice: '+RTS[fresh[0]].title(),
-  'You decide where the glass goes.<br>'+nm+'<br><br>Change it any time in the menu under <b>Production</b>'+(fresh.some(id=>SWm[id])?' – or stand on the green switch in the works.':'.'),'Show me',()=>{closeModal();openMenu(true);setTab('prod');
+  'You decide where the glass goes.<br>'+nm+'<br><br>Change it any time in the menu under <b>Goods</b>'+(fresh.some(id=>SWm[id])?' – or stand on the green switch in the works.':'.'),'Show me',()=>{closeModal();openMenu(true);setTab('prod');
    setTimeout(()=>{const c=qa('.rcard[data-r="'+fresh[0]+'"]')[0];if(c){c.classList.add('flash');try{c.scrollIntoView({block:'center'})}catch(e){}}},60)});
  $('mdNo').textContent='Later'}

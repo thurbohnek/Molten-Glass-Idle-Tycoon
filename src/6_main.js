@@ -9,15 +9,8 @@
    studio.config.json) and runs first; the title card starts when it is gone. */
 function drawIntro(){ctx.setTransform(dpr,0,0,dpr,0,0);drawTitle(G.introT)}
 const kitIntroOn=()=>{try{return !!(window.Studio&&Studio.intro&&Studio.intro.active)}catch(e){return false}};
-/* the game's title card, glowing like a fresh tap */
-function drawTitle(t){ctx.fillStyle=C.bg;ctx.fillRect(0,0,cssW,cssH);const cx=cssW/2,cy=cssH/2-10,a=clamp(t/.35,0,1)*(1-clamp((t-1.25)/.35,0,1));
- ctx.globalAlpha=a;const fs=min(54,cssW*.13),g=ctx.createRadialGradient(cx,cy,10,cx,cy,cssW*.6);g.addColorStop(0,'rgba(255,122,26,.28)');g.addColorStop(1,'rgba(255,122,26,0)');ctx.fillStyle=g;ctx.fillRect(0,0,cssW,cssH);
- ctx.font=`800 ${fs}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';const lg=ctx.createLinearGradient(0,cy-fs*1.1,0,cy+fs*.4);lg.addColorStop(0,C.moltenhi);lg.addColorStop(1,C.molten);
- ctx.shadowColor='rgba(255,122,26,.7)';ctx.shadowBlur=RM?0:18;ctx.fillStyle=lg;ctx.fillText('MOLTEN',cx,cy-fs*.55);ctx.fillStyle='#bfeee2';ctx.shadowBlur=0;ctx.fillText('GLASS',cx,cy+fs*.45);
- ctx.fillStyle=C.hazard;ctx.fillRect(cx-fs*1.3,cy+fs*1.05,fs*2.6,4);
- txt('IDLE · GLASS TYCOON',cx,cy+fs*1.05+22,13,C.uidim,800);txt('© 2026 Studio.grane',cx,cssH-30,11,C.uidim,500);ctx.globalAlpha=1}
 function endIntro(){if(G.mode!=='intro')return;G.mode='play';stage.classList.remove('intro');/* What's new: once per update, only for players who already had a works (new players just mark it as seen) */whatsNew();try{cv.focus({preventScroll:true})}catch(e){}
- if(G.offline>0)toast(t_('Mens du var borte: +{0}',kr(G.offline)));else if(S.bonusGiven&&!S.heats){toast(t_('Nytt verk! Nå starter du helt fra malmen: masovn, torpedovogner og Bessemer-konverter.'));toast(t_('Startbonus fra forrige verk: +{0}',kr(S.bonusGiven)),true);S.bonusGiven=false;save()}else if(!S.heats&&!S.ph)toast(ERA[0].yr+' · '+t_('Fase 1: Masovn og Bessemer-konverter'),true);
+ if(G.offline>0){if(!awayCard(G.offline,G.offAway))toast(t_('Mens du var borte: +{0}',kr(G.offline)))}else if(S.bonusGiven&&!S.heats){toast(t_('Nytt verk! Nå starter du helt fra malmen: masovn, torpedovogner og Bessemer-konverter.'));toast(t_('Startbonus fra forrige verk: +{0}',kr(S.bonusGiven)),true);S.bonusGiven=false;save()}else if(!S.heats&&!S.ph)toast(ERA[0].yr+' · '+t_('Fase 1: Masovn og Bessemer-konverter'),true);
  /* every new game (first start, reset or a new mill) opens with the How to play card */
  if(!S.introSeen&&!S.heats)showStart();
  /* once per player: everything in the plant can be tapped for an explanation */
@@ -47,7 +40,7 @@ const pUp=e=>{if(e.pointerId!==J.id)return;if(J.on&&e.type==='pointerup'&&J.drag
   const pin=G.pin;if(pin&&Math.hypot(J.ox-pin.x,J.oy-pin.y)<pin.r){G.free=false;buzz(6)}else if(G.mars){if(!MR_.tr&&!J.closed)mrTap(wx,wy)}else if(!J.closed&&!padUnlock(wx,wy)&&!deskTap(wx,wy))goTo(wx,wy)}J.on=false;J.drag=false};cv.addEventListener('pointerup',pUp);cv.addEventListener('pointercancel',pUp);cv.addEventListener('lostpointercapture',pUp);
 const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
 addEventListener('keydown',e=>{const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.isContentEditable))return;/* typing in a text field (restore code, feedback) never moves the worker */initAudio();if(G.mode==='intro'&&(e.key===' '||e.key==='Enter'||KM[e.code])){endIntro()}
- if(e.key==='Escape'){if(INFO.on){hideInfo();if(!G.modal&&!G.mapOn&&!menu.classList.contains('on'))return}if(G.modal)closeModal();else if(G.mapOn){openMap(false);try{$('mapBtn').focus()}catch(_){}}else if(OB.open)obOpen(false);else if(menu.classList.contains('on')){openMenu(false);try{mBtn.focus()}catch(_){}}return}
+ if(e.key==='Escape'){if(INFO.on){hideInfo();if(!G.modal&&!G.mapOn&&!menu.classList.contains('on'))return}if(G.modal)closeModal();else if(G.mapOn){openMap(false);try{$('mapBtn').focus()}catch(_){}}else if(OB.open){obOpen(false);try{$('obBtn').focus()}catch(_){}}else if(menu.classList.contains('on')&&mTab!=='home')menuBack();else if(menu.classList.contains('on')){openMenu(false);try{mBtn.focus()}catch(_){}}return}
  if(G.modal||menu.classList.contains('on')||G.mapOn)return;if(e.code==='KeyK'){if(!G.mars)toggleCrane();return}if(e.key==='+'||e.code==='Equal'||e.code==='NumpadAdd'){setUZ(UZ*1.15);return}if(e.key==='-'||e.code==='Minus'||e.code==='NumpadSubtract'){setUZ(UZ/1.15);return}if((e.code==='Space'||e.code==='Enter')&&G.mode!=='intro'&&document.activeElement===cv||e.code==='KeyE'){if(G.mars?mrTap(MR_.P.x,MR_.P.y,1):padUnlock()){e.preventDefault();return}}const k=KM[e.code];if(k){keys[k]=1;e.preventDefault()}if(e.code==='KeyM')toggleMute()});
 addEventListener('keyup',e=>{const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;const k=KM[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;J.on=false});
@@ -91,7 +84,7 @@ setInterval(()=>{if(!document.hidden)save()},15000);/* (23.12, battery) not whil
 /* money while away in the same session: the loop stops while the app is in the background, so coming back after more than a minute pays
    what an offline start would have paid (same formula as the offline earnings at start-up) */
 function backPay(){const t0=G.hidAt;G.hidAt=0;if(!t0||G.mode!=='play'||G.adBusy)return;const s=(Date.now()-t0)/1000;if(s<=60||helpers.length<2||!(S.rate>0))return;
- const add=floor(S.rate*min(s,offCap())*offShare());if(add<=0)return;S.money+=add;earnAway(add);toast(t_('Mens du var borte: +{0}',kr(add)));save();/* coming back from the background also offers the video to double it (not only a cold start) */try{G.offline=add;G.offAway=s;MON.offerDone=false;S.offPend={a:add,t:Date.now(),w:s};save();offerOffline();offerSoon()}catch(e){}}addEventListener('pagehide',save);
+ const add=floor(S.rate*min(s,offCap())*offShare());if(add<=0)return;S.money+=add;earnAway(add);if(!awayCard(add,s))toast(t_('Mens du var borte: +{0}',kr(add)));save();/* coming back from the background also offers the video to double it (not only a cold start) */try{G.offline=add;G.offAway=s;MON.offerDone=false;S.offPend={a:add,t:Date.now(),w:s};save();offerOffline();offerSoon()}catch(e){}}addEventListener('pagehide',save);
 /* resize only when the size really changed (the address bar on phones fires many events; setting cv.width clears the canvas) */
 function resize(){const r=stage.getBoundingClientRect(),w=max(200,r.width),h=max(300,r.height),d=min(qCap(),window.devicePixelRatio||1)/* qCap: 2, less on a phone that cannot keep up (5q) */;if(resize.ok&&w===cssW&&h===cssH&&d===dpr)return;resize.ok=1;cssW=w;cssH=h;dpr=d;
  cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);BZ=clamp(min(cssW/400,cssH/1000),.6,1.3);zoom=BZ*UZ;if(typeof setUZ==='function'&&G.mode==='play')try{setUZ(UZ)}catch(e){}}
@@ -115,7 +108,7 @@ function setUZ(v){UZ=clamp(v,uzMin(),2.6);/* (19.12, Ørjan) a little closer: 1.
  cv.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();setUZ(pin.z*D(e.touches)/max(1,pin.d));const m=M(e.touches);keep(pin.w,m[0],m[1])}},{passive:false});
  const end=e=>{if(e.touches.length<2)pin=null};cv.addEventListener('touchend',end);cv.addEventListener('touchcancel',end);
  cv.addEventListener('wheel',e=>{if(G.mapOn||END.on)return;e.preventDefault();const w=at(e.clientX,e.clientY);setUZ(UZ*Math.exp(-(e.deltaMode===1?e.deltaY*16:e.deltaY)*(e.ctrlKey?.01:.0015)));keep(w,e.clientX,e.clientY)},{passive:false})}
-applyLangDom();resize();setUZ(UZ);addEventListener('resize',resize);try{new ResizeObserver(resize).observe(stage)}catch(e){}
+applyLangDom();resize();setUZ(UZ);addEventListener('resize',()=>{resize();HUDM.t=-9});try{new ResizeObserver(resize).observe(stage)}catch(e){}
 syncMenu();
 let last=performance.now(),lastIn=performance.now();
 /* frame pacing (battery; every picture costs the same, so fewer pictures is what saves). Full = 60 fps, or every picture of a 90 Hz screen:

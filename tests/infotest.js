@@ -73,7 +73,7 @@ for(let [lab,type,wx,wy,px,py] of O){let[x,y]=await aim(wx,wy,px,py);
  const ov=o.on&&o.a.left<o.t.right&&o.t.left<o.a.right&&o.a.top<o.t.bottom&&o.t.top<o.a.bottom;ok(o.on&&!ov,LANG+': bubble and toast do not overlap');await p.evaluate(()=>document.getElementById('toast').classList.remove('on'))}
 /* English only: the menu has no language switch, and the DOM text is English */
 {await p.click('#menuBtn');await p.waitForTimeout(200);
- const m=await p.evaluate(()=>({sw:!!document.getElementById('mLangNo')||!!document.getElementById('mLangEn'),map:document.querySelector('#mapBtn span').textContent,lang:document.documentElement.lang,txt:document.getElementById('menu').textContent}));
- ok(!m.sw&&m.map==='PLAN'&&m.lang==='en'&&!/Språk|Lyd|Vibrasjon/.test(m.txt),LANG+': no language switch in the menu, English DOM text (map button "'+m.map+'")');await p.click('#menuBtn')}
+ const m=await p.evaluate(()=>({sw:!!document.getElementById('mLangNo')||!!document.getElementById('mLangEn'),map:document.querySelector('#mapBtn .lb').textContent,lang:document.documentElement.lang,txt:document.getElementById('menu').textContent}));
+ ok(!m.sw&&m.map==='Works'&&m.lang==='en'&&!/Språk|Lyd|Vibrasjon/.test(m.txt),LANG+': no language switch in the menu, English DOM text (map button "'+m.map+'")');await p.click('#menuBtn')}
 ok(errs.length===0,LANG+': no page errors '+JSON.stringify(errs.slice(0,3)));await ctx.close()}
 await b.close();console.log(bad?'FAIL '+bad:'PASS');process.exitCode=bad?1:0})();

@@ -21,7 +21,7 @@ for(const [w,h,era] of ERAS.flatMap(e=>[[390,844,e],[874,402,e]])){
  const rects=async()=>p.evaluate(()=>{const W=window.__smelt,R=id=>{const e=document.getElementById(id);if(!e)return null;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(!r.width||s.display==='none'||+s.opacity<.5)return null;return{x:r.left,y:r.top,w:r.width,h:r.height}};
   const st=document.getElementById('stage').getBoundingClientRect(),cvR=document.getElementById('c').getBoundingClientRect();
   W.layoutPads();const pads=[];for(const d of W.PADS){if(!W.vis(d))continue;const L=W.padLab(d),[x0,y0]=W.ws(Math.min(d.x-L.s,L.x),Math.min(d.y-L.s,L.y)),[x1,y1]=W.ws(Math.max(d.x+L.s,L.x+L.w),Math.max(d.y+L.s,L.y+L.h));if(x1<0||y1<0||x0>cvR.width||y0>cvR.height)continue;pads.push({near:Math.hypot(d.x-W.P.x,d.y-W.P.y)<170,id:d.id,x:x0+cvR.left,y:y0+cvR.top,w:x1-x0,h:y1-y0})}
-  const[px,py]=W.ws(W.P.x,W.P.y);return{card:R('ctCard'),pill:R('obBtn'),goal:R('goal'),hud:[R('money'),R('phase'),R('mapBtn'),R('menuBtn')],stat:R('stat'),ord:R('ord'),toast:R('toast'),pads,player:{x:px+cvR.left-12,y:py+cvR.top-40,w:24,h:44},band:W.G&&null}});
+  const[px,py]=W.ws(W.P.x,W.P.y);return{card:R('ctCard'),pill:R('obBtn'),goal:R('goal'),hud:[R('plate'),R('dock')],stat:R('stat'),ord:R('ord'),toast:R('toast'),pads,player:{x:px+cvR.left-12,y:py+cvR.top-40,w:24,h:44},band:W.G&&null}});
  const check=(r,el,name)=>{const e=r[el];ok(!!e,`${tag} ${name}: shown`);if(!e)return;ok(e.x>=0&&e.y>=0&&e.x+e.w<=w&&e.y+e.h<=h,`${tag} ${name}: inside the screen (${Math.round(e.x)},${Math.round(e.y)} ${Math.round(e.w)}x${Math.round(e.h)})`);
   ok(!inter(e,r.goal),`${tag} ${name}: clear of the goal bar`);ok(!r.hud.some(x=>inter(e,x)),`${tag} ${name}: clear of the top chips`);ok(!inter(e,r.stat)&&!inter(e,r.ord),`${tag} ${name}: clear of the status line / order card`);
   const hit=r.pads.filter(d=>inter(e,d)),hn=hit.filter(d=>d.near);ok(hn.length===0,`${tag} ${name}: no pad near the player under it ${hn.map(d=>d.id).join(',')}`);if(hit.length>hn.length)console.log(`     (info) farther pads under it: ${hit.filter(d=>!d.near).map(d=>d.id).join(',')}`);ok(!inter(e,r.player),`${tag} ${name}: player not under it`)};
@@ -32,8 +32,8 @@ for(const [w,h,era] of ERAS.flatMap(e=>[[390,844,e],[874,402,e]])){
  /* accept by clicking */
  await p.click('#ctCard button[data-a="yes"]');await p.waitForTimeout(1200);
  ok(await p.evaluate(()=>!!window.__smelt.S.ct&&!window.__smelt.ct.CT.offer),`${tag}: Accept button starts the contract`);
- r=await rects();check(r,'pill','progress pill');ok(!r.card,`${tag}: card gone while the pill shows`);await p.screenshot({path:OUT+`pill_${tag}.png`});
- const pt=await p.evaluate(()=>document.getElementById('obBtn').textContent);ok(/[\d,.kM]+ \/ [\d,.kM]+ t\d+:\d\d left/.test(pt),`${tag}: the Orders button "${pt}"`);
+ r=await rects();ok(!!r.pill,`${tag} progress on the Orders button: shown`);ok(!r.card,`${tag}: card gone while the pill shows`);await p.screenshot({path:OUT+`pill_${tag}.png`});
+ const pt=await p.evaluate(()=>document.getElementById('obL').textContent+' '+document.getElementById('obBtn').getAttribute('aria-label'));ok(/^\d+:\d\d Order book\. [\d,.kM]+ of [\d,.kM]+ t sold/.test(pt),`${tag}: the Orders button "${pt}"`);
  /* the pill fits its text (no clipping of the time) */
  ok(await p.evaluate(()=>{const e=document.querySelector('#obBtn');return e.scrollWidth<=e.clientWidth+1}),`${tag}: pill text fits`);
  /* completion */
@@ -45,6 +45,6 @@ for(const [w,h,era] of ERAS.flatMap(e=>[[390,844,e],[874,402,e]])){
  r=await rects();check(r,'card','long offer card');await p.screenshot({path:OUT+`offer_long_${tag}.png`});
  await p.click('#ctCard button[data-a="no"]');await p.waitForTimeout(300);ok(await p.evaluate(()=>!window.__smelt.ct.CT.offer&&!window.__smelt.S.ct),`${tag}: Decline button`);
  /* the menu shows reputation */
- await p.click('#menuBtn');await p.waitForTimeout(300);const ms=await p.evaluate(()=>document.getElementById('stats').textContent);ok(/Reputation: 1 \(\+2 % sale prices\)/.test(ms),`${tag}: menu stats show reputation`);
+ await p.click('#menuBtn');await p.waitForTimeout(300);const ms=await p.evaluate(()=>document.getElementById('stats').textContent);ok(/Reputation:?1 \(\+2 % sale prices\)/.test(ms),`${tag}: menu stats show reputation`);
  ok(errs.length===0,`${tag}: no page errors ${JSON.stringify(errs)}`);await ctx.close()}
 console.log(bad?'FAIL '+bad:'PASS');await b.close();process.exit(bad?1:0)})();

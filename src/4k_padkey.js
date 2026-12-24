@@ -40,5 +40,5 @@ const PK=[
 function padKeyMenu(){const L=$('mPadList');if(!L)return;L.innerHTML='';
  for(const[o,h,t]of PK){const r=document.createElement('div');r.className='pk';const cv=document.createElement('canvas');r.appendChild(cv);const d=document.createElement('div');d.innerHTML='<b>'+h+'</b><span>'+t+'</span>';r.appendChild(d);L.appendChild(r);try{pkDraw(cv,o)}catch(e){}}
  const n=document.createElement('p');n.className='pknote';n.textContent='What moves: the dashed frame creeps slowly round every pad that is not finished. Only the yellow ring (you can buy) pulses, and NEXT blinks softly. A pad with nothing moving except the frame cannot be bought yet.';L.appendChild(n)}
-/* (19.12, Ørjan) its own tab between Stats and Settings */
-for(const b of qa('.mtabs button[data-tab="pads"]'))b.addEventListener('click',padKeyMenu);
+/* on the Help page */
+for(const b of qa('.mtabs button[data-tab="help"]'))b.addEventListener('click',padKeyMenu);

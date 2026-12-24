@@ -929,14 +929,14 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
  if(G.chFx>0&&!RM){ctx.globalAlpha=clamp(G.chFx,0,1)*.4;ctx.strokeStyle=C.hazard;ctx.lineWidth=12;ctx.strokeRect(6,6,cssW-12,cssH-12);ctx.globalAlpha=1}
  mrTrans();futReveal();/* era 7 → 8: the future look's light sweep, once per save (5e) */
  if(false){ctx.fillStyle='rgba(255,255,255,.08)';circ(J.ox,J.oy,JR);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=2;ctx.stroke();const dx=J.x-J.ox,dy=J.y-J.oy,m=hyp(dx,dy),k=m>JR?JR/m:1;ctx.fillStyle=G.crane?'rgba(224,176,32,.9)':'rgba(245,197,24,.85)';circ(J.ox+dx*k,J.oy+dy*k,22);ctx.fill()}
- else if(!S.moved&&!END.on&&!G.modal&&!(tOn>0)){const a=.6+.4*Math.sin(T*4);ctx.globalAlpha=a;txt(t_('Trykk for å gå · sveip for å se deg rundt'),cssW/2,cssH-132/* above the Orders button */,15,C.ui,800,'center',4);ctx.globalAlpha=1}}
+ else if(!S.moved&&!END.on&&!G.modal&&!(tOn>0)){const a=.6+.4*Math.sin(T*4);ctx.globalAlpha=a;txt(t_('Trykk for å gå · sveip for å se deg rundt'),(cssW-HUDM.r)/2,cssH-HUDM.ib-14/* above the dock */,15,C.ui,800,'center',4);ctx.globalAlpha=1}}
 /* goal arrow: above pads and their labels, or at the screen edge pointing the way */
 /* where am I: when the player is off screen (after a swipe, or while steering a crane), a small bubble with his
    picture sits at the screen edge and points to him; tap it to bring the camera back */
-function drawPin(){G.pin=null;if(G.mode!=='play')return;const pp=G.mars?MR_.P:P,[sx,sy]=ws(pp.x,pp.y-18),R=22,m=R+8,top=max(124,HUDM.top+10)+R*.4,bot=cssH-max(56,HUDM.bot+6)-R*.4;
- if(sx>-6&&sx<cssW+6&&sy>top-30&&sy<bot+40)return;
- const cx0=cssW/2,cy0=(top+bot)/2,dx=sx-cx0,dy=sy-cy0;let t=1e9;
- if(dx>0)t=min(t,(cssW-m-cx0)/dx);else if(dx<0)t=min(t,(m-cx0)/dx);if(dy>0)t=min(t,(bot-cy0)/dy);else if(dy<0)t=min(t,(top-cy0)/dy);
+function drawPin(){G.pin=null;if(G.mode!=='play')return;const pp=G.mars?MR_.P:P,[sx,sy]=ws(pp.x,pp.y-18),R=22,m=R+8,W1=cssW-HUDM.r,top=max(HUDM.it||124,HUDM.top)+10+R*.4,bot=cssH-max(56,HUDM.ib+6)-R*.4;
+ if(sx>-6&&sx<W1+6&&sy>top-30&&sy<bot+40)return;
+ const cx0=W1/2,cy0=(top+bot)/2,dx=sx-cx0,dy=sy-cy0;let t=1e9;
+ if(dx>0)t=min(t,(W1-m-cx0)/dx);else if(dx<0)t=min(t,(m-cx0)/dx);if(dy>0)t=min(t,(bot-cy0)/dy);else if(dy<0)t=min(t,(top-cy0)/dy);
  const bx=cx0+dx*t,by=cy0+dy*t,a=Math.atan2(dy,dx),pu=RM?0:Math.sin(T*4)*1.5;G.pin={x:bx,y:by,r:R+6};
  ctx.save();ctx.translate(bx,by);
  /* pointer toward the player */
@@ -957,10 +957,10 @@ function drawPin(){G.pin=null;if(G.mode!=='play')return;const pp=G.mars?MR_.P:P,
  if(pf){ctx.fillStyle='#1d2a36';rr(-R*.34,-2.2,R*.68,4.6,2);ctx.fill();ctx.fillStyle=FPAL.c;ctx.fillRect(-R*.24,-1.4,R*.2,1.2)}
  else{ctx.fillStyle='#2a2a2a';circ(-3.6,0.5,1.4);ctx.fill();circ(3.6,0.5,1.4);ctx.fill()}
  ctx.restore();ctx.restore()}
-const PADT={};function arrow(tx,ty){const[sx,sy]=ws(tx,ty),m=34,top=max(124,HUDM.top+10),bot=cssH-max(56,HUDM.bot+6);/* (19.12, Ørjan) see-through, so nothing under it is hidden */ctx.fillStyle=rgba(C.hazard,.6);ctx.strokeStyle='rgba(17,17,17,.55)';ctx.lineWidth=2.5;ctx.lineJoin='round';
+const PADT={};function arrow(tx,ty){const[sx,sy]=ws(tx,ty),m=34,W1=cssW-HUDM.r,top=max(HUDM.it||124,HUDM.top)+10,bot=cssH-max(56,HUDM.ib+6);/* (19.12, Ørjan) see-through, so nothing under it is hidden */ctx.fillStyle=rgba(C.hazard,.6);ctx.strokeStyle='rgba(17,17,17,.55)';ctx.lineWidth=2.5;ctx.lineJoin='round';
  const isPad=PADS.some(d=>vis(d)&&d.x===tx&&d.y===ty);
- if(sx>m&&sx<cssW-m&&sy>top&&sy<bot){/* (18.12, Ørjan) on a pad the tip sits on the pad's top edge (it hung 86 units up, over the pad above in a row) */const b=RM?0:Math.abs(Math.sin(T*5))*7,y=isPad?sy-24*zoom-18-b:sy-52*zoom-20-b;ctx.beginPath();ctx.moveTo(sx,y+16);ctx.lineTo(sx-14,y);ctx.lineTo(sx-6,y);ctx.lineTo(sx-6,y-14);ctx.lineTo(sx+6,y-14);ctx.lineTo(sx+6,y);ctx.lineTo(sx+14,y);ctx.closePath();ctx.stroke();ctx.fill()}
- else{const cx=clamp(sx,m,cssW-m),cy=clamp(sy,top,bot),a=Math.atan2(sy-cssH/2,sx-cssW/2),p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
+ if(sx>m&&sx<W1-m&&sy>top&&sy<bot){/* (18.12, Ørjan) on a pad the tip sits on the pad's top edge (it hung 86 units up, over the pad above in a row) */const b=RM?0:Math.abs(Math.sin(T*5))*7,y=isPad?sy-24*zoom-18-b:sy-52*zoom-20-b;ctx.beginPath();ctx.moveTo(sx,y+16);ctx.lineTo(sx-14,y);ctx.lineTo(sx-6,y);ctx.lineTo(sx-6,y-14);ctx.lineTo(sx+6,y-14);ctx.lineTo(sx+6,y);ctx.lineTo(sx+14,y);ctx.closePath();ctx.stroke();ctx.fill()}
+ else{const cx=clamp(sx,m,W1-m),cy=clamp(sy,top,bot),a=Math.atan2(sy-cssH/2,sx-W1/2),p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
 /* ======================= Consteel line (era 5), top-down with a light oblique for the tall gas-cleaning plant =======================
    open charging section (oscillating pan conveyor, loaded by the magnet crane) → dynamic seal → preheating tunnel with
    post-combustion air injectors; the off-gas runs back through the tunnel and leaves at its charging end up the duct to the

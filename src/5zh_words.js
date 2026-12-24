@@ -904,24 +904,19 @@ hwFallback();
   pgrade:[0,['One colour','Old glass of one colour: less sorting.'],['Mixed','Cheaper glass in mixed colours: more per contract, but more sorting and power.']]};
  for(const k in R){const r=RTS[k];if(r)r.opts.forEach((o,i)=>{const n=R[k][i+1];if(n&&(hwBad(o[1])||hwBad(o[2])))R[k].hit=1});
   if(r&&R[k].hit)r.opts.forEach((o,i)=>{const n=R[k][i+1];if(n){o[1]=n[0];o[2]=n[1]}})}}
-{const L=qa('#menu .mpane[data-pane="pads"] h2')[0];if(L)L.textContent='What the tiles mean'}
 
 /* ===== style of the menus that are the game's own (GLASS-TEMA.md) ===== */
 {const st=document.createElement('style');st.textContent=`
-#hwbook{margin:2px -14px 10px;padding:10px 14px 12px 30px;position:relative;background:repeating-linear-gradient(transparent 0 27px,rgba(47,95,148,.10) 27px 28px),linear-gradient(90deg,#e3d6b6 0 18px,#cdbd97 18px 20px,#fdf9ec 20px)}
-#hwbook .hwt{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.15;color:#24403f}#hwbook .hws{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--uidim);margin:1px 0 8px}
-#hwbook .hwtabs{display:flex;gap:4px;margin:0 0 6px}#hwbook .hwtabs button{flex:1;min-height:38px;font-family:var(--serif);font-weight:700;font-size:13.5px;border:1px solid rgba(31,50,54,.25);border-bottom-width:3px;border-radius:8px 8px 0 0;background:#efe6cd;color:#53686a;cursor:pointer}
-#hwbook .hwtabs button[aria-selected="true"]{background:#fffdf4;color:#1f7a72;border-bottom-color:#1f7a72}
-#hwbook .hwr{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted rgba(31,50,54,.3);padding:6px 0;min-height:46px;font:inherit;color:var(--ui);cursor:pointer}
-#hwbook .hwr svg{width:30px;height:34px;display:block}#hwbook .hwr b{display:block;font-size:13px;line-height:1.2}#hwbook .hwr small{display:block;font-size:11px;color:var(--uidim);line-height:1.25}
-#hwbook .hwr em{font-style:normal;font-weight:800;font-size:12px;white-space:nowrap;color:var(--uidim);text-align:right}#hwbook .hwr.can em{color:#fff;background:#1f7a72;border-radius:8px;padding:5px 8px}#hwbook .hwr.max{opacity:.62}#hwbook .hwr.max em{color:var(--good)}
+.hwbook{margin:-10px -14px 10px;padding:10px 14px 12px 30px;position:relative;background:repeating-linear-gradient(transparent 0 27px,rgba(47,95,148,.10) 27px 28px),linear-gradient(90deg,#e3d6b6 0 18px,#cdbd97 18px 20px,#fdf9ec 20px)}
+.hwbook .hwt{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.15;color:#24403f}.hwbook .hws{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--uidim);margin:1px 0 8px}
+.hwbook .hwtabs{display:flex;gap:4px;margin:0 0 6px}.hwbook .hwtabs button{flex:1;min-height:38px;font-family:var(--serif);font-weight:700;font-size:13.5px;border:1px solid rgba(31,50,54,.25);border-bottom-width:3px;border-radius:8px 8px 0 0;background:#efe6cd;color:#53686a;cursor:pointer}
+.hwbook .hwtabs button[aria-selected="true"]{background:#fffdf4;color:#1f7a72;border-bottom-color:#1f7a72}
+.hwbook .hwr{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted rgba(31,50,54,.3);padding:6px 0;min-height:46px;font:inherit;color:var(--ui);cursor:pointer}
+.hwbook .hwr svg{width:30px;height:34px;display:block}.hwbook .hwr b{display:block;font-size:13px;line-height:1.2}.hwbook .hwr small{display:block;font-size:11px;color:var(--uidim);line-height:1.25}
+.hwbook .hwr em{font-style:normal;font-weight:800;font-size:12px;white-space:nowrap;color:var(--uidim);text-align:right}.hwbook .hwr.can em{color:#fff;background:#1f7a72;border-radius:8px;padding:5px 8px}.hwbook .hwr.max{opacity:.62}.hwbook .hwr.max em{color:var(--good)}
 #hwfog{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:none}
-#eracard{border-top-width:1px!important;padding:0 16px 12px!important;overflow:hidden}
-#eracard small{margin:0 -16px 10px!important;padding:9px 16px 8px;background:linear-gradient(100deg,#1b6a63,#3aa097);color:#f3fbf6!important;font-family:var(--serif);font-size:13px!important;letter-spacing:.03em!important}
-#eracard b{font-size:20px!important}
 #modal.hwcold .box{max-width:350px;padding-top:12px}#hwsteps{display:flex;gap:4px;margin:2px 0 10px}#hwsteps div{flex:1;font-size:10.5px;font-weight:700;line-height:1.2;color:var(--uidim);text-align:center}#hwsteps svg{display:block;width:100%;height:54px;margin-bottom:3px}
-#modal .hwnote{display:block;margin-top:8px;font-size:12px;font-style:italic;font-family:var(--serif)}
-#modal.start .box{border-top-color:#e3a33c}`;try{document.head.appendChild(st)}catch(e){}}
+#modal .hwnote{display:block;margin-top:8px;font-size:12px;font-style:italic;font-family:var(--serif)}`;try{document.head.appendChild(st)}catch(e){}}
 
 /* ===== the furnace card and cold repair: the glass fogs over and is wiped clear =====
    One still picture of fogged glass is painted once; the hand only rubs it away, so each frame is a few strokes. No fog with
@@ -944,7 +939,7 @@ function hwWipe(){const F0=hwF;if(!F0)return;const now=performance.now(),dt=min(
  if(t>IN+HOLD+WIPE+.3){F0.c.style.display='none';hwF=null;return}requestAnimationFrame(hwWipe)}
 /* the card: every new furnace gets one (the engine shows it only from the control rooms on) */
 const HWCARDQ={sm:1,ld:1,uhp:1,consteel:1};
-{const C0=eraCard;eraCard=function(b){C0();const e=era(),E=E_(),nf=e<=10;$('ecY').textContent=(nf?'New furnace':'New at the works')+' · '+E.yr;
+{const C0=eraCard;eraCard=function(b){C0();const e=era(),E=E_(),nf=e<=10;$('ecY').textContent=nf?'New furnace · No. '+(e+1):'New at the works';
   if(b&&b.id){$('ecT').textContent=t_(E.n);$('ecP').textContent=ixs(IX.era[e]);$('ecQ').textContent='';$('ecD').textContent='The new furnace stands where the old one stood. Tap to close.'}hwFog()}}
 {const O0=onBuild;onBuild=function(b,...a){const r=O0(b,...a);if(b&&HWCARDQ[b.id])eraCard(b);return r}}
 
@@ -962,7 +957,7 @@ function hwStep(k){const br=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" h
 {const D0=doPrestige;doPrestige=function(){const n=S.pres.n;D0();if(S.pres.n>n)hwFog()}}
 
 /* ===== the Pattern Book: everything the works can have made better, on three pages ===== */
-const HWPAGES=[['furnace','Furnace'],['crew','Crew'],['ware','Ware']],HWFU=['ovn','sup','rj','rjsup','skrap','moe','pls','ew','esf','dri','cr'],HWCR=['carry','speed','hspeed','hcap','night','shiftl','operator','renh'];
+const HWPAGES=[['furnace','Furnace'],['ware','Ware']],HWFU=['ovn','sup','rj','rjsup','skrap','moe','pls','ew','esf','dri','cr'],HWCR=['carry','speed','hspeed','hcap','night','shiftl','operator','renh'];
 let hwPage='furnace';
 function hwArt(pg,l,m){const f=clamp(m?l/m:0,0,1);/* a small ink drawing, filled with glass as the level rises */
  if(pg==='crew')return`<svg viewBox="0 0 30 34" aria-hidden="true"><path d="M8 11h14l-1-4q-6-4-12 0z" fill="#53686a"/><circle cx="15" cy="13" r="4.6" fill="#fdf9ec" stroke="#24403f" stroke-width="1.3"/><path d="M5 32q0-13 10-13t10 13z" fill="${f>0?'#8fd0c2':'#fdf9ec'}" stroke="#24403f" stroke-width="1.3"/></svg>`;
@@ -974,12 +969,11 @@ function hwRows(pg){const out=[];for(const d of PADS){if(d.kind!=='up'&&d.kind!=
   if(!open)continue;c=l<m?cost(d)-(S.paid[paidKey(d)]||0):0}catch(e){continue}
   out.push({d,n:padName(d).replace(/\u00AD/g,''),l,m,c,sub,max:l>=m,can:l<m&&c<=S.money})}
  return out.sort((a,b)=>a.max-b.max||a.c-b.c)}
-function hwBook(){const P0=qa('#menu .mpane[data-pane="pads"]')[0];if(!P0||!P0.insertBefore)return;let B=$('hwbook');if(!B||!B.parentNode){B=document.createElement('div');B.id='hwbook';P0.insertBefore(B,P0.firstChild);
+/* two of the pages are 'Furnaces & builds' in the works office; the crew has its own page there ('Staff') */
+function hwBook(pg){const crew=pg==='crew',id=crew?'hwcrew':'hwbook',P0=qa('#menu .mpane[data-pane="'+(crew?'staff':'pads')+'"]')[0];if(!P0||!P0.insertBefore)return;let B=$(id);if(!B||!B.parentNode){B=document.createElement('div');B.id=id;B.className='hwbook';P0.insertBefore(B,P0.firstChild);
   B.addEventListener('click',ev=>{const t=ev.target.closest('[data-pg]');if(t){hwPage=t.dataset.pg;hwBook();return}const r=ev.target.closest('[data-pad]');if(!r)return;const d=PADS.find(q=>q.id===r.dataset.pad);if(d&&d.x>-9000){openMenu(false);goTo(d.x,d.y)}})}
- const R=hwRows(hwPage);B.innerHTML='<div class="hwt">Pattern Book</div><div class="hws">What can be made better at the works. Tap a line to walk there.</div><div class="hwtabs" role="tablist">'+HWPAGES.map(([k,n])=>'<button type="button" role="tab" data-pg="'+k+'" aria-selected="'+(k===hwPage)+'">'+n+'</button>').join('')+'</div>'
-  +(R.length?R.map(r=>'<button type="button" class="hwr'+(r.max?' max':r.can?' can':'')+'" data-pad="'+r.d.id+'">'+hwArt(hwPage,r.l,r.m)+'<span><b>'+r.n+'</b><small>'+(r.d.kind==='hire'?r.sub:t_('Nivå {0}/{1}',r.l,r.m)+(r.sub?' · '+r.sub:''))+'</small></span><em>'+(r.max?'✓':kr(Math.ceil(r.c)))+'</em></button>').join(''):'<p class="mhelp">Nothing on this page yet.</p>')}
-for(const b of qa('.mtabs button[data-tab="pads"]'))b.addEventListener('click',hwBook);
-EN['tab§Kjøpsruter']='Pattern Book';
+ const R=hwRows(crew?'crew':hwPage);B.innerHTML=(crew?'<div class="hwt">The crew book</div><div class="hws">Hands to take on, and what they can learn. Tap a line to walk there.</div>':'<div class="hwt">Pattern Book</div><div class="hws">What can be made better at the works. Tap a line to walk there.</div><div class="hwtabs" role="tablist">'+HWPAGES.map(([k,n])=>'<button type="button" role="tab" data-pg="'+k+'" aria-selected="'+(k===hwPage)+'">'+n+'</button>').join('')+'</div>')
+  +(R.length?R.map(r=>'<button type="button" class="hwr'+(r.max?' max':r.can?' can':'')+'" data-pad="'+r.d.id+'">'+hwArt(crew?'crew':hwPage,r.l,r.m)+'<span><b>'+r.n+'</b><small>'+(r.d.kind==='hire'?r.sub:t_('Nivå {0}/{1}',r.l,r.m)+(r.sub?' · '+r.sub:''))+'</small></span><em>'+(r.max?'✓':kr(Math.ceil(r.c)))+'</em></button>').join(''):'<p class="mhelp">Nothing on this page yet.</p>')}
 
 /* ===== signs and tags on the floor: enamel signs for the stations, paper tags for everything that changes =====
    The same sizes and places as the engine's plates, so the label layout does not move. */
