@@ -905,7 +905,7 @@ for(const st in HIRE){const hp=HIREPOS[st];PADS.push({id:'hire_'+st,kind:'hire',
 PADS.push({id:'build',kind:'build',x:0,y:0},{id:'prestige',kind:'prestige',x:PRESPAD.x,y:PRESPAD.y});
 for(const u of MBK){PADS.push({id:'dem_'+u,kind:'demol',u,x:-9999,y:-9999,st:'rj'});if(MBU[u].re)PADS.push({id:'rst_'+u,kind:'restart',u,x:-9999,y:-9999,st:'rj'})}
 /* pad position of a mothballed plant's Demolish / Restart pad */
-function mbPadPos(d){if(d.u==='rj'){d.x=-366;d.y=940;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
+function mbPadPos(d){if(d.u==='rj'){d.x=118;d.y=2048;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
 /* a pad the player can pay into now (a locked Restart pad is shown but takes no money) */
 const payable=d=>d.kind!=='prestige'&&vis(d)&&!(d.kind==='restart'&&!restartOK(d.u));
 const PAD=Object.fromEntries(PADS.map(d=>[d.id,d]));

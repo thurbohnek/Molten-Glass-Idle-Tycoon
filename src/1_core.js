@@ -523,7 +523,7 @@ const MBU={
  moe:{n:'Smelteelektrolyse',yr:2024,from:'pls',when:()=>era()>=9,own:'moe',dem:8e9,up:4e5,scrap:450},
  pls:{n:'Hydrogenplasma-reaktor',yr:2035,from:'ind',own:'pls',dem:2e10,up:8e5,scrap:500}};
 /* Demolish / Restart pads of the plants laid down on their own plots */
-const OWNP={esf:{dem:{x:-1478,y:1056}},dri:{rst:{x:-1478,y:548},dem:{x:-1322,y:548}},moe:{dem:{x:-1478,y:1488}},pls:{dem:{x:-1478,y:1910}}};
+const OWNP={esf:{dem:{x:-710,y:1056}},dri:{rst:{x:-710,y:548},dem:{x:-554,y:548}},moe:{dem:{x:-94,y:3172}},pls:{dem:{x:690,y:3174}}};
 const MBK=Object.keys(MBU);
 const MBPLOTS=['mbp0','mbp1','mbp2','mbp3','mbp4'];
 const mbSt=u=>(S.mb&&S.mb[u]&&S.mb[u].st)||'';
