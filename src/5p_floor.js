@@ -206,13 +206,9 @@ function lfQuay(f,t){if(typeof lfQuayWall==='function')return lfQuayWall(f,t);co
  /* the stone face, wet at the foot */{const g2=f.createLinearGradient(0,QY,0,QY+20);g2.addColorStop(0,lkL(st,-.2));g2.addColorStop(.6,lkL(st,-.42));g2.addColorStop(1,'#26413f');f.fillStyle=g2;f.fillRect(QX,QY,WW-QX,20);f.fillStyle='rgba(10,16,14,.35)';for(let j=0;j<2;j++){f.fillRect(QX,QY+7+j*7,WW-QX,1);for(let x=QX+(j?18:0);x<WW;x+=36)f.fillRect(x,QY+j*7,1,7)}f.fillStyle='rgba(6,20,26,.35)';f.fillRect(QX,QY+20,WW-QX,6)}
  const cap=(x,y,w,h)=>{f.fillStyle=st;f.fillRect(x,y,w,h);f.fillStyle='rgba(255,255,255,.4)';w>h?f.fillRect(x,y,w,1.4):f.fillRect(x,y,1.4,h);f.fillStyle='rgba(30,28,22,.4)';if(w>h)for(let a=x+36;a<x+w;a+=36)f.fillRect(a,y,1,h);else for(let a=y+36;a<y+h;a+=36)f.fillRect(x,a,w,1)};cap(QX-13,QY-13,WW-QX+13,13);cap(QX-13,QY,13,124);
  for(let x=QX+50;x<WW;x+=140){lkBox(f,x-24,QY-1,8,5,-0,'#5a4028');f.fillStyle='#4a3424';f.fillRect(x-24,QY-2,8,22);f.fillStyle='rgba(255,220,180,.25)';f.fillRect(x-24,QY-2,2,22);lkCyl(f,x+7,QY-7,6,11,t<2?'#4b504e':'#6c7f7b',{k:.5});lkCyl(f,x+7,QY-7,8,3,t<2?'#4b504e':'#6c7f7b',{z:10,k:.5})}}
-/* a piece of the ground: the land X0…Y1, s = px per unit (5q cuts the piece out and has set the transform). ph = which of its LFPH coats
-   (one a frame, so that no single step is long): 0 land and paving, 1 plots and tracks, 2 what stands up */
-const LFPH=3;
-function lfBake(f,X0,Y0,X1,Y1,s,ph){if(typeof eraTexts==='function')eraTexts();const t=wgTier();glSync();if(LFO.t!==t){if(LFO.n){LFO.n.width=1;LFO.n=null}LFO.t=t}
- if(ph===0){glLand(f,t,X0,Y0,X1,Y1,s);glPave(f,t,X0,Y0,X1,Y1,s);return}
- if(ph===1){if(X1>WX0-60&&X0<WW+60&&Y1>-60&&Y0<WHMAX+60){lfPlots(f,t,X0,X1,Y0,Y1,s);lfThings(f,t);flowBake(f)}return}
- glUp(f,t,X0,Y0,X1,Y1,s);
+/* a piece of the ground: the land X0…Y1, s = px per unit (5q cuts the piece out and has set the transform) */
+function lfBake(f,X0,Y0,X1,Y1,s){if(typeof eraTexts==='function')eraTexts();const t=wgTier();glSync();if(LFO.t!==t){if(LFO.n){LFO.n.width=1;LFO.n=null}LFO.t=t}
+ glLand(f,t,X0,Y0,X1,Y1,s);glPave(f,t,X0,Y0,X1,Y1,s);if(X1>WX0-60&&X0<WW+60&&Y1>-60&&Y0<WHMAX+60){lfPlots(f,t,X0,X1,Y0,Y1,s);lfThings(f,t);flowBake(f)}glUp(f,t,X0,Y0,X1,Y1,s);
  for(const z of ZONES)if(wgIsHall(z)&&z.x1>X0-20&&z.x0<X1+20&&z.y1>Y0-60&&z.y0<Y1+60)lfHallUp(f,z,t)}
 /* 5j's mask (8 px cells): 1 = plain slabs, 2 = something lies there */
 let lfMask=null;

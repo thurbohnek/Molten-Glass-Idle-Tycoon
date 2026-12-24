@@ -9673,13 +9673,9 @@ function lfQuay(f,t){if(typeof lfQuayWall==='function')return lfQuayWall(f,t);co
  /* the stone face, wet at the foot */{const g2=f.createLinearGradient(0,QY,0,QY+20);g2.addColorStop(0,lkL(st,-.2));g2.addColorStop(.6,lkL(st,-.42));g2.addColorStop(1,'#26413f');f.fillStyle=g2;f.fillRect(QX,QY,WW-QX,20);f.fillStyle='rgba(10,16,14,.35)';for(let j=0;j<2;j++){f.fillRect(QX,QY+7+j*7,WW-QX,1);for(let x=QX+(j?18:0);x<WW;x+=36)f.fillRect(x,QY+j*7,1,7)}f.fillStyle='rgba(6,20,26,.35)';f.fillRect(QX,QY+20,WW-QX,6)}
  const cap=(x,y,w,h)=>{f.fillStyle=st;f.fillRect(x,y,w,h);f.fillStyle='rgba(255,255,255,.4)';w>h?f.fillRect(x,y,w,1.4):f.fillRect(x,y,1.4,h);f.fillStyle='rgba(30,28,22,.4)';if(w>h)for(let a=x+36;a<x+w;a+=36)f.fillRect(a,y,1,h);else for(let a=y+36;a<y+h;a+=36)f.fillRect(x,a,w,1)};cap(QX-13,QY-13,WW-QX+13,13);cap(QX-13,QY,13,124);
  for(let x=QX+50;x<WW;x+=140){lkBox(f,x-24,QY-1,8,5,-0,'#5a4028');f.fillStyle='#4a3424';f.fillRect(x-24,QY-2,8,22);f.fillStyle='rgba(255,220,180,.25)';f.fillRect(x-24,QY-2,2,22);lkCyl(f,x+7,QY-7,6,11,t<2?'#4b504e':'#6c7f7b',{k:.5});lkCyl(f,x+7,QY-7,8,3,t<2?'#4b504e':'#6c7f7b',{z:10,k:.5})}}
-/* a piece of the ground: the land X0…Y1, s = px per unit (5q cuts the piece out and has set the transform). ph = which of its LFPH coats
-   (one a frame, so that no single step is long): 0 land and paving, 1 plots and tracks, 2 what stands up */
-const LFPH=3;
-function lfBake(f,X0,Y0,X1,Y1,s,ph){if(typeof eraTexts==='function')eraTexts();const t=wgTier();glSync();if(LFO.t!==t){if(LFO.n){LFO.n.width=1;LFO.n=null}LFO.t=t}
- if(ph===0){glLand(f,t,X0,Y0,X1,Y1,s);glPave(f,t,X0,Y0,X1,Y1,s);return}
- if(ph===1){if(X1>WX0-60&&X0<WW+60&&Y1>-60&&Y0<WHMAX+60){lfPlots(f,t,X0,X1,Y0,Y1,s);lfThings(f,t);flowBake(f)}return}
- glUp(f,t,X0,Y0,X1,Y1,s);
+/* a piece of the ground: the land X0…Y1, s = px per unit (5q cuts the piece out and has set the transform) */
+function lfBake(f,X0,Y0,X1,Y1,s){if(typeof eraTexts==='function')eraTexts();const t=wgTier();glSync();if(LFO.t!==t){if(LFO.n){LFO.n.width=1;LFO.n=null}LFO.t=t}
+ glLand(f,t,X0,Y0,X1,Y1,s);glPave(f,t,X0,Y0,X1,Y1,s);if(X1>WX0-60&&X0<WW+60&&Y1>-60&&Y0<WHMAX+60){lfPlots(f,t,X0,X1,Y0,Y1,s);lfThings(f,t);flowBake(f)}glUp(f,t,X0,Y0,X1,Y1,s);
  for(const z of ZONES)if(wgIsHall(z)&&z.x1>X0-20&&z.x0<X1+20&&z.y1>Y0-60&&z.y0<Y1+60)lfHallUp(f,z,t)}
 /* 5j's mask (8 px cells): 1 = plain slabs, 2 = something lies there */
 let lfMask=null;
@@ -10313,18 +10309,14 @@ function flLv(){const p=zoom*dpr,l=p>=.72?0:p>=.34?1:p>=.15?2:3;if(l!==FLJ.l&&!z
 /* the cells of a sharpness in view, m units more on each side: [i, j, distance]. The view is a slanted window on the square ground */
 function flView(l,m){const W=FLW<<l,H=FLH<<l,hw=cssW/2/zoom+m,hh=cssH/2/zoom+m,o=[],i1=floor((cam.x+hw-WX0)/W);
  for(let i=floor((cam.x-hw-WX0)/W);i<=i1;i++){const a=max(WX0+i*W-cam.x,-hw),b=min(WX0+(i+1)*W-cam.x,hw),j1=floor((cam.y+hh-VSL*a)/H);for(let j=floor((cam.y-hh-VSL*b)/H);j<=j1;j++)o.push([i,j,hyp(WX0+(i+.5)*W-cam.x,(j+.5)*H-cam.y)])}return o}
-/* the next step of a cell; true when the cell is done. A piece is painted coat by coat (lfBake) on a spare canvas and laid in the cell when it is
-   whole, so a half painted piece is never seen */
-const FLS={cv:null,q:null,k:0,at:-1,n:-1,ph:0};
+/* the next piece of a cell; true when the cell is done */
 function flPiece(l,i,j){const k=flK(l,i,j),W=FLW<<l,H=FLH<<l,N=1<<l;let c=FLC.get(k);
  if(!c){const cap=flCap();let e=null;if(FLC.size>=cap){let o=null;for(const q of FLC.values())if(q.u<FLJ.fr-1&&(!o||q.u<o.u))o=q;if(o){FLC.delete(o.k);e=o.cv}}if(!e){e=document.createElement('canvas');e.width=FLW+1;e.height=FLH+1}
   FLC.set(k,c={k,l,i,j,cv:e,x:WX0+i*W,y:j*H,W,H,gen:-1,at:-1,n:0,ok:false,u:FLJ.fr,v:0})}
- if(c.at!==FLJ.n){c.at=FLJ.n;c.n=0}if(!FLS.cv){FLS.cv=document.createElement('canvas');FLS.cv.width=FLW+1;FLS.cv.height=FLH+1;FLS.q=FLS.cv.getContext('2d')}
- const f=FLS.q,a=c.n%N,b=floor(c.n/N),s=1/N,X0=c.x+a*FLW,Y0=c.y+b*FLH,ex=a===N-1?N:0,ey=b===N-1?N:0,px=a*FLW*s,py=b*FLH*s,pw=(FLW+ex)*s,ph=(FLH+ey)*s;if(FLS.k!==k||FLS.at!==FLJ.n||FLS.n!==c.n){FLS.k=k;FLS.at=FLJ.n;FLS.n=c.n;FLS.ph=0}
+ if(c.at!==FLJ.n){c.at=FLJ.n;c.n=0}const f=c.cv.getContext('2d'),a=c.n%N,b=floor(c.n/N),s=1/N,X0=c.x+a*FLW,Y0=c.y+b*FLH,ex=a===N-1?N:0,ey=b===N-1?N:0;c.n++;c.v++;
  if(f){FLJ.cell=1;const t0=performance.now();f.save();f.setTransform(1,0,0,1,0,0);f.globalAlpha=1;f.globalCompositeOperation='source-over';f.setLineDash([]);f.lineCap='butt';f.lineJoin='miter';f.imageSmoothingEnabled=true;f.imageSmoothingQuality=l?'medium':'low';
-  f.beginPath();f.rect(0,0,pw,ph);f.clip();f.setTransform(s,0,0,s,-X0*s,-Y0*s);
-  try{lfBake(f,X0,Y0,X0+FLW+ex,Y0+FLH+ey,s,FLS.ph)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;FLJ.np=(FLJ.np|0)+1;if(d>FLJ.mx)FLJ.mx=d}
- if(f&&++FLS.ph<LFPH)return false;FLS.n=-1;if(f){const q=c.cv.getContext('2d');if(q)q.drawImage(FLS.cv,0,0,Math.ceil(pw),Math.ceil(ph),px,py,Math.ceil(pw),Math.ceil(ph))}c.n++;c.v++;
+  f.beginPath();f.rect(a*FLW*s,b*FLH*s,(FLW+ex)*s,(FLH+ey)*s);f.clip();f.setTransform(s,0,0,s,-c.x*s,-c.y*s);
+  try{lfBake(f,X0,Y0,X0+FLW+ex,Y0+FLH+ey,s)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;FLJ.np=(FLJ.np|0)+1;if(d>FLJ.mx)FLJ.mx=d}
  if(c.n<N*N)return false;c.ok=true;c.gen=FLJ.n;return true}
 const flCap=()=>max(26,(FLJ.vis||0)+12);
 function*flJob(){const m=lfMat();for(const k of[m,m+1])if(!LFT[k])yield*lfTileG(k);/* the other materials are not needed any more */for(let i=0;i<8;i++)if(i!==m&&i!==m+1&&LFT[i]){LFT[i].width=LFT[i].height=1;LFT[i]=null;for(let q=0;q<4;q++)LFP[i*4+q]=null}
