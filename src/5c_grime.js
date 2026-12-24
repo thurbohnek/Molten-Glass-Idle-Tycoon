@@ -29,7 +29,7 @@ function grimeInit(){if(GZ)return;GZ=[];
     red dust round the blast furnace */
  const H=[[POS.F.x+92,POS.F.y+30,120,1,2.2,()=>era()<8],[POS.slagp.x,POS.slagp.y,80,1,1.6,()=>slagOn()],[POS.pit.x,POS.pit.y,120,1,1.5,()=>true],
   [POS.truck1.x,POS.truck1.y+20,46,1,.5,()=>true],[POS.truck2.x,POS.truck2.y,60,1,.5,()=>B_('stel')],[-368,570,200,2,1.1,()=>!rjClosed()],
-  [2380,600,60,1,1.4,()=>B_('vv')],[2480,600,60,1,1.4,()=>B_('vv')],[2580,600,60,1,1.2,()=>B_('vv')],[2680,600,60,1,1,()=>B_('vv')],[2155,470,70,1,.8,()=>B_('vv')]];
+  [1680,1416,60,1,1.4,()=>B_('vv')],[1780,1416,60,1,1.4,()=>B_('vv')],[1880,1416,60,1,1.2,()=>B_('vv')],[1980,1416,60,1,1,()=>B_('vv')],[1455,1286,70,1,.8,()=>B_('vv')]];
  GHOT=H.map(([x,y,r,kind,rate,on])=>{const idx=[],w=[];for(let yy=y-r;yy<=y+r;yy+=GC)for(let xx=x-r;xx<=x+r;xx+=GC){const d=hyp(xx-x,yy-y);if(d>r)continue;const k=gcell(xx,yy);if(k<0)continue;
    idx.push(k);w.push((1-d/r)*(.4+gnoise(floor((xx-GX0)/GC)+7,floor(yy/GC)+3)))}return{kind,rate,on,idx:Int32Array.from(idx),w:Float32Array.from(w)}})}
 const GK=.8/1800;/* a dusty wall in an old hall at full rate goes from clean to ~80 % in half an hour */
@@ -86,8 +86,8 @@ function dirtSeed(){if(!S.dirtSeed)S.dirtSeed=1+floor(Math.random()*2147483646);
 function drand(k){let h=dirtSeed()^0x9e3779b9;const s=String(k);for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),0x01000193)}h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;return (h>>>0)/4294967296}
 const CLEANCB=[];/* fn(x,y,R) called for every cleaned spot (sweeper) */
 /* ---------- puddles of cooling water: they spread while the water runs and dry up when the plant stops ---------- */
-const PUD=[[2990,700,70,()=>B_('tc')&&!!NODE.tc&&!!NODE.tc.cur],[3070,520,46,()=>B_('tc')],[1560,980,60,()=>B_('strang')&&CAST.flow>0],[1650,1040,40,()=>B_('strang')],
- [760,1060,54,()=>era()>=3&&era()<8],[2700,700,44,()=>B_('vv')&&!!NODE.vv.cur],[-1180,2300,60,()=>B_('ew')],[2560,1180,46,()=>AUTO()&&B_('vv')]].map(([x,y,r,on])=>({x,y,r,on,p:0}));
+const PUD=[[2290,1516,70,()=>B_('tc')&&!!NODE.tc&&!!NODE.tc.cur],[2370,1336,46,()=>B_('tc')],[1560,980,60,()=>B_('strang')&&CAST.flow>0],[1650,1040,40,()=>B_('strang')],
+ [760,1060,54,()=>era()>=3&&era()<8],[2000,1516,44,()=>B_('vv')&&!!NODE.vv.cur],[-1180,2300,60,()=>B_('ew')],[1860,2288,46,()=>AUTO()&&B_('vv')]].map(([x,y,r,on])=>({x,y,r,on,p:0}));
 function puddleTick(dt){for(const q of PUD){let on=false;try{on=q.on()}catch(e){}q.p=clamp(q.p+(on?dt/40:-dt/90),0,1)}}
 function drawPuddles(){if(FUT())return;for(const q of PUD){if(q.p<.02||!inView(q.x,q.y,q.r))continue;const r=q.r*(.4+.6*q.p),a=q.p;
  ctx.fillStyle=`rgba(46,62,76,${.42*a})`;ctx.beginPath();ctx.ellipse(q.x,q.y,r,r*.55,0,0,TAU);ctx.fill();

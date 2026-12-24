@@ -367,8 +367,7 @@ function hitInfo(wx,wy){if(G.mars)return MR_.tr?null:mrHit(wx,wy);/* (5n) */
  if(lfRoof)return{type:'zone',key:'zone:lf',z:ZN.lf,x:POS.lf.x,y:POS.lf.y};
  if(carOn()&&inR(wx,wy,POS.rail.x0,POS.tap.y-30,POS.rail.x1-POS.rail.x0,60))return lcar;
  for(const t of TORPS){if(rjClosed()&&era()<7)continue;const onA=t.st==='go'||t.st==='pour'||(t.st==='fill'&&fillQ()[0]===t&&Math.abs(t.x-POS.torpX0)<3);
-  if(era()>=8){const[x,y]=tlPt(t.x,onA);if(hyp(wx-x,wy-y)<46)return{type:'torp',key:'torp:'+t.i,t,x,y};continue}const y=onA?POS.torpA:POS.torpB;
-  if(Math.abs(wx-t.x)<70&&Math.abs(wy-y)<26)return{type:'torp',key:'torp:'+t.i,t,x:t.x,y}}
+  const[x,y]=tlPt(t.x,onA);if(hyp(wx-x,wy-y)<46)return{type:'torp',key:'torp:'+t.i,t,x,y}}
  for(const c of CRANES){if(c.built()&&hyp(wx-c.x,wy-c.y)<30)return{type:'crane',key:'crane:'+c.id,c,x:c.x,y:c.y}}
  for(let k=0;k<WALK.length;k++){const w=WALK[k];if(hyp(wx-w.x,wy-(w.y-14))<18)return{type:'boss',key:'boss:'+k,x:w.x,y:w.y}}
  for(const h of helpers){if(!inCab(h)&&hyp(wx-h.x,wy-(h.y-14))<(h.agv?22:18))return{type:h.agv?'agv':'helper',key:(h.agv?'agv:':'helper:')+h.gi,h,x:h.x,y:h.y}}
