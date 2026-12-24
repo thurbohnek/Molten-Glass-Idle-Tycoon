@@ -10510,8 +10510,8 @@ function lfBush(f,x,y,s,c){f.fillStyle='rgba(18,20,8,.3)';f.beginPath();f.ellips
 function lfTree(f,x,y,s,c){f.fillStyle='rgba(18,20,8,.3)';f.beginPath();f.ellipse(x+s*.8,y+s*.16,s*1.2,s*.4,.12,0,TAU);f.fill();f.fillStyle=lkSide(f,x,s*.16,'#6a4c32');f.fillRect(x-s*.13,y-s*1.1,s*.26,s*1.15);for(const[a,b,q]of[[-.5,-1.15,.62],[.52,-1.2,.6],[0,-1.05,.6],[.02,-1.75,.78]])lkBallT(f,x+a*s,y+b*s,0,s*q,c)}
 
 /* ---------- plots, and the fixed things on the ground ---------- */
-function lfPlots(f,t,X0,X1,Y0,Y1,s){const KO=clrKO();for(const z of ZONES){if(!zoneShown(z)||z.x1<X0-60||z.x0>X1+20||z.y1<Y0-20||z.y0>Y1+60)continue;if(zoneClr(z)){lfClear(f,z,KO,t);continue}
-  if(!zoneBuilt(z)&&!z.rj){lfPegs(f,z,t);continue}if(wgIsHall(z))lfHallBake(f,z,t,s);else lfYard(f,z,t)}}
+function lfPlots(f,t,X0,X1,Y0,Y1,s){const KO=clrKO();for(let z of ZONES){if(!zoneShown(z)||z.x1<X0-60||z.x0>X1+20||z.y1<Y0-20||z.y0>Y1+60)continue;if(zoneClr(z)){lfClear(f,z,KO,t);continue}if(z.id==='utlast')z=Object.assign({},z,{y1:QY-13,blt:1});/* the harbour plot ends at the quay */
+  if(!zoneBuilt(z.blt?ZN.utlast:z)&&!z.rj){lfPegs(f,z,t);continue}if(wgIsHall(z))lfHallBake(f,z,t,s);else lfYard(f,z,t)}}
 /* a slab under a plant */
 function lfBed(f,t,x,y,w,h){f.fillStyle='rgba(30,26,20,.2)';lkRR(f,x+2,y+3,w,h,8);f.fill();f.fillStyle=['rgba(120,100,72,.6)','rgba(120,118,110,.55)','rgba(232,238,232,.6)','rgba(255,255,255,.62)'][t];lkRR(f,x,y,w,h,8);f.fill();f.strokeStyle='rgba(255,255,255,.35)';f.lineWidth=1.2;lkRR(f,x+.6,y+.6,w-1.2,h-1.2,8);f.stroke()}
 function lfThings(f,t){const r=seeded(7),cl=rjClosed(),gn=rjGone(),e=era(),K=WGC[t],bed=(x,y,w,h)=>lfBed(f,t,x,y,w,h);
@@ -10668,7 +10668,7 @@ const GLRD={x0:1862,x1:1934};/* the works' road, from the public road in the nor
 function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zoneShown(z)?0:zoneClr(z)?3:zoneBuilt(z)||z.rj?2:1),key=t+'|'+era()+'|'+WXL+'|'+WH+'|'+st.join('')+'|'+FLOW.key;if(LND.key===key)return false;LND.key=key;LND.t=t;
  const R=LND.R=[],L=(x0,y0,x1,y1,r)=>R.push([min(x0,x1),min(y0,y1),max(x0,x1),max(y0,y1),r||16]);
  LND.Z=ZONES.filter((z,i)=>st[i]);
- ZONES.forEach((z,i)=>{if(st[i]!==2)return;const m=k=>(WGYARD[z.id]?26:30)+floor(hsh(z.x0*.13+z.y1*.7+k*3.3)*4)*9;L(max(WXL-20,z.x0-m(0)),max(-6,z.y0-m(1)),z.x1+m(2),z.y1+m(3),22)});
+ ZONES.forEach((z,i)=>{if(st[i]!==2)return;const m=k=>(WGYARD[z.id]?26:30)+floor(hsh(z.x0*.13+z.y1*.7+k*3.3)*4)*9;L(max(WXL-20,z.x0-m(0)),max(-6,z.y0-m(1)),z.x1+m(2),z.id==='utlast'?QY:z.y1+m(3),22)});
  /* lanes under the way of the glass and the batch, the roads, and short links between neighbours */
  const way=(p,w)=>{for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],dx=Math.abs(a[0]-b[0]),dy=Math.abs(a[1]-b[1]);if(dx<3||dy<3)L(min(a[0],b[0])-w,min(a[1],b[1])-w,max(a[0],b[0])+w,max(a[1],b[1])+w,12);else{const n=Math.ceil(hyp(dx,dy)/40);for(let k=0;k<=n;k++){const x=lerp(a[0],b[0],k/n),y=lerp(a[1],b[1],k/n);if(!glPav(x,y,-8))L(x-w,y-w,x+w,y+w,w)}}}};
  for(const f of FLOW.paths)way(f.p,34);if(era()!==5&&era()!==6)way(TL.A,38);
@@ -10676,6 +10676,8 @@ function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zon
  for(let i=0,n=R.length;i<n;i++)for(let j=0;j<n;j++){const a=R[i],b=R[j],g=b[0]-a[2],y0=max(a[1],b[1]),y1=min(a[3],b[3]);if(g>0&&g<90&&y1-y0>90)L(a[2]-24,y0+14,b[0]+24,y1-14,10);const h=b[1]-a[3],x0=max(a[0],b[0]),x1=min(a[2],b[2]);if(h>0&&h<90&&x1-x0>90)L(x0+14,a[3]-24,x1-14,b[1]+24,10)}
  /* the outer edge as points with their outward direction */
  const E=LND.E=[];for(const r of R){const P=(x,y,a,b)=>{let c=0;for(const q of R)if(q!==r&&glIn(q,x+a*2,y+b*2,0)){c=1;break}if(!c)E.push([x,y,a,b])},k=r[4]*.4;for(let x=r[0]+k;x<=r[2]-k;x+=15){P(x,r[1],0,-1);P(x,r[3],0,1)}for(let y=r[1]+k;y<=r[3]-k;y+=15){P(r[0],y,-1,0);P(r[2],y,1,0)}}
+ /* planted beds along the edge of the late yards: [x, y, along x?, kind] */
+ LND.B=[];if(t>1)try{const K=clrKO();for(const e of E){const[x,y,a,b]=e,X=x-a*13,Y=y-b*13,h=b?34:7,v=b?7:34;if(hsh(x*.37+y*.61)>.5)continue;if(![[-h,-v],[h,-v],[h,v],[-h,v]].every(q=>glPav(X+q[0],Y+q[1],-1))||LND.Z.some(z=>X+h>z.x0-3&&X-h<z.x1+3&&Y+v>z.y0-3&&Y-v<z.y1+3))continue;if(X>GLRD.x0-50&&X<GLRD.x1+50&&Y<340||LND.B.some(q=>hyp(q[0]-X,q[1]-Y)<104)||!lfFree(K,X,Y,30,20))continue;LND.B.push([X,Y,b?1:0,LND.B.length])}}catch(e){LND.key=''}
  glPlan(t);return true}
 /* ---------- what stands on the land: {y, b:[x0,y0,x1,y1] on the floor picture, f(q), s:[obstacles], k:[x0,y0,x1,y1] ground nothing grows on} ---------- */
 function glFree(x0,y0,x1,y1){for(const r of LND.R)if(x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])return false;for(const z of LND.Z)if(x0<z.x1+14&&x1>z.x0-14&&y0<z.y1+14&&y1>z.y0-14)return false;for(const d of LND.D)if(d.k&&x0<d.k[2]&&x1>d.k[0]&&y0<d.k[3]&&y1>d.k[1])return false;return true}
@@ -10781,8 +10783,9 @@ const GLS=92;function glScat(X0,Y0,X1,Y1){const o=[];for(let j=floor(Y0/GLS);j<=
   if(x<X0||x>X1||y<Y0||y>Y1||glSea(x,y,34)||glPav(x,y,34))continue;let bad=y>-316&&y<14||y<10&&x>GLRD.x0-60&&x<GLRD.x1+60||y>1500&&y<1620&&x>WW-60;for(const z of LND.Z)if(x>z.x0-24&&x<z.x1+24&&y>z.y0-24&&y<z.y1+24)bad=true;if(!bad)for(const d of LND.D)if(d.k&&x>d.k[0]-16&&x<d.k[2]+16&&y>d.k[1]-8&&y<d.k[3]+22){bad=true;break}if(!bad&&glField(x,y))bad=true;if(bad)continue;
   const u=hsh(i*5.1+j*2.9),k=glPav(x,y-84,8)?4:u<.42?0:u<.56?1:u<.7?2:u<.9?4:5;/* close in front of the works only bushes, or they would hide it */o.push([x,y,k===4?20+h*60:24+hsh(i+j*3)*13,k])}return o.sort((a,b)=>a[1]-b[1])}
 /* the farmland far outside: blocks of fields. → [x0,y0,x1,y1,kind] or null */
-const GLFW=760,GLFH=560;function glBlock(i,j){const x0=i*GLFW,y0=j*GLFH,x1=x0+GLFW,y1=y0+GLFH;if(x1>-1160&&x0<3900&&y1>-420&&y0<WHMAX+260)return null;const h=hsh(i*31.7+j*17.9);if(h<.3||glSea(x1+60,y1+60,0)||glSea(x1,y0,60))return null;if(x1>WW&&y0<1640&&y1>1480)return null;return[x0+26,y0+22,x1-26,y1-22,floor((h-.3)/.7*5.99)]}
-const glField=(x,y)=>{const b=glBlock(floor(x/GLFW),floor(y/GLFH));return b&&x>b[0]-20&&x<b[2]+20&&y>b[1]-20&&y<b[3]+20};
+const GLFW=820,GLFH=560,glFO=j=>hsh(j*4.7+2)*GLFW;/* every row of fields starts at another place */
+function glBlock(i,j){const h=hsh(i*31.7+j*17.9),k=n=>hsh(i*7.3+j*13.1+n),x0=i*GLFW+glFO(j),y0=j*GLFH,x1=x0+GLFW,y1=y0+GLFH;if(x1>-1160&&x0<3900&&y1>-420&&y0<WHMAX+260)return null;if(h<.42||glSea(x1+60,y1+60,0)||glSea(x1,y0,60))return null;if(x1>WW&&y0<1640&&y1>1480)return null;return[x0+20+k(1)*150,y0+18+k(2)*110,x1-20-k(3)*150,y1-18-k(4)*110,floor((h-.42)/.58*5.99)]}
+const glField=(x,y)=>{const b=glBlock(floor((x-glFO(floor(y/GLFH)))/GLFW),floor(y/GLFH));return b&&x>b[0]-20&&x<b[2]+20&&y>b[1]-20&&y<b[3]+20};
 
 /* ---------- painting a piece of land: X0…Y1 in the world, s = pixels per unit ---------- */
 const GLT=[];function glPat(t,lv){const k=t*4+lv;if(GLT[k])return GLT[k];const m=1<<lv,c=document.createElement('canvas');c.width=c.height=512/m;const q=c.getContext('2d');if(!q)return LFG[t][0];q.scale(1/m,1/m);lfLandG(q,t,512,512,90+t);const p=ctx.createPattern(c,'repeat');try{p.setTransform(new DOMMatrix([m,0,0,m,0,0]))}catch(e){return GLT[k]=LFG[t][0]}return GLT[k]=p||LFG[t][0]}
@@ -10790,7 +10793,7 @@ function glLand(f,t,X0,Y0,X1,Y1,s){const W=X1-X0,H=Y1-Y0,lo=s<.5,lv=s>=.9?0:s>=.
  /* broad light and shade, and patches of long grass and flowers */
  for(let j=floor(Y0/260)-1;j<=floor(Y1/260)+1;j++)for(let i=floor(X0/300)-1;i<=floor(X1/300)+1;i++){const h=hsh(i*7.7+j*3.1),x=(i+hsh(i+j*5.3))*300,y=(j+hsh(i*2.7+j))*260;lfSpot(f,x,y,190+h*130,100+h*60,h<.34?['#cfc07a','#cdd482','#dcecae','#eef8d6'][t]:h<.7?['#4d5426','#4a6a34','#5f8f50','#86b67a'][t]:['#a89a4e','#a8b866','#b7d790','#d0ebb8'][t],h<.7?.2:.16)}
  if(!lo){const Q=64;for(let j=floor(Y0/Q)-1;j<=floor(Y1/Q)+1;j++)for(let i=floor(X0/Q)-1;i<=floor(X1/Q)+1;i++){const h=hsh(i*5.9+j*8.3),n=glN(i*Q,j*Q+900,420);if(h>.1+max(0,n-.5)*1.1)continue;const x=(i+hsh(i*4.1+j))*Q,y=(j+hsh(i+j*6.1))*Q,c=[['#f4ead0','#e6c04c'],['#f6f2e2','#d8604a'],['#ffffff','#f0c84a'],['#ffffff','#c9a0dc']][t][h*1e3&1];for(let k=0;k<11;k++){const X=x+(hsh(k+i*3)-.5)*56,Y=y+(hsh(k*3+j)-.5)*34;f.fillStyle='rgba(60,80,34,.5)';f.fillRect(X+.3,Y+1.6,1,3);f.fillStyle=c;f.fillRect(X-.6,Y,2.4,2.1)}}}
- /* fields */for(let j=floor(Y0/GLFH);j<=floor(Y1/GLFH);j++)for(let i=floor(X0/GLFW);i<=floor(X1/GLFW);i++){const b=glBlock(i,j);if(b)glFieldP(f,t,b,lo)}
+ /* fields */for(let j=floor(Y0/GLFH);j<=floor(Y1/GLFH);j++)for(let i=floor((X0-glFO(j))/GLFW);i<=floor((X1-glFO(j))/GLFW);i++){const b=glBlock(i,j);if(b)glFieldP(f,t,b,lo)}
  /* the canal or the public road along the north side, 1200 units long, repeated */if(Y1>-300&&Y0<0)for(let i=floor((X0-WX0)/1200);WX0+i*1200<X1;i++)f.drawImage(lfStrip('n',t),WX0+i*1200,-300);
  /* the cart road to the sand pit */if(t<2&&X0<-200&&Y1>2140&&Y0<2240){const ty=POS.oreTrainY;f.fillStyle='rgba(206,184,132,.75)';f.fillRect(-420,ty-24,130,50);for(const o of[-15,13]){f.fillStyle='rgba(84,62,32,.4)';f.fillRect(-420,ty+o,140,4)}}
  lfWater(f,X0,Y0,X1,Y1)}
@@ -10812,9 +10815,12 @@ function glEdge(f,t,X0,Y0,X1,Y1,s,U){const P=(x,y,i)=>{if(glN(x+y,i*9,300)<.5||x
  for(let y=60,i=0;y<WH;y+=34,i++){if(X0<WXL+80&&X1>WXL-80&&!(y>2100&&y<2270)&&!(y>1540&&y<1660))P(WXL-6+(hsh(i)-.5)*40,y,i);if(X1>WW-80&&y<QY-60&&(y<1490||y>1630))P(WW+6+(hsh(i+9)-.5)*40,y,i+400)}
  for(let x=WXL+20,i=0;x<QX-120;x+=34,i++)if(Y1>WH-90&&Y0<WH+90)P(x,WH+(hsh(i+5)-.5)*46,i+900);
  if(Y0<60&&Y1>-40){const w=t<2?96:120;for(let x=520;x<2040;x+=w){for(const[a,b]of x+w>1846&&x<1950?[[x,1846],[1950,x+w]]:[[x,x+w]])if(b-a>8&&b>X0-20&&a<X1+20)U.push([12,()=>{f.fillStyle='rgba(20,18,12,.28)';f.fillRect(a+3,7,b-a,12);lfWall(f,a,3,b-a,9,t,[26,24,16,12][t])}])}}}
+/* a bed with a stone kerb: clipped shrubs and flowers, a small tree in every second one */
+function glBed(q,b,t){const[x,y,v,n]=b,w=v?68:13,h=v?13:68,x0=x-w/2,y0=y-h/2;q.fillStyle='rgba(24,34,26,.24)';lkRR(q,x0+2.5,y0+3,w,h,4);q.fill();lkBox(q,x0,y0,w,h,4,t===2?'#d3d9d0':'#f2f7f5',{r:3});q.fillStyle='#5d4a34';lkRR(q,x0+2,y0-.4,w-4,h-4,2.5);q.fill();for(let i=0;i<9;i++){const X=v?x0+5+i*7.2:x+(i&1?2:-2),Y=v?y-1+(i&1?1.6:-1.6):y0+5+i*7,k=(i+n)%3;if(k)lkBallT(q,X,Y-2,0,4.3,LFTR[t]);else{for(const o of[-2.4,0,2.4]){q.fillStyle=['#e7796a','#f3cf5c','#ffffff','#b58ad0'][(n+i)%4];SK.circ(q,X+o,Y-2+Math.abs(o)*.6,1.7);q.fill()}}}
+ if(n&1)gup(q,x,f=>glTree(f,x,y,13,t,n%4===1?0:1))}
 /* everything that stands up, from the back to the front */
 function glUp(f,t,X0,Y0,X1,Y1,s){const U=[];for(const d of LND.D)if(d.b[0]<X1&&d.b[2]>X0&&d.b[1]<Y1&&d.b[3]>Y0)d.y<-9e5?d.f(f):U.push([d.y,()=>d.f(f)]);
- for(const a of glScat(X0-80,Y0-70,X1+80,Y1+170))U.push([a[1],()=>gup(f,a[0],q=>glTree(q,a[0],a[1],a[2],t,a[3]))]);glEdge(f,t,X0,Y0,X1,Y1,s,U);
+ for(const a of glScat(X0-80,Y0-70,X1+80,Y1+170))U.push([a[1],()=>gup(f,a[0],q=>glTree(q,a[0],a[1],a[2],t,a[3]))]);glEdge(f,t,X0,Y0,X1,Y1,s,U);for(const b of LND.B||[])if(b[0]>X0-60&&b[0]<X1+60&&b[1]>Y0-40&&b[1]<Y1+90)U.push([b[1]+6,()=>glBed(f,b,t)]);
  /* reeds along the natural shore */if(s>=.25&&X1>QX-20&&X0<QX+240&&Y1>QY+110)for(let y=max(QY+130,floor((Y0-10)/7)*7),i;y<Y1+40;y+=7){i=floor(y/7);if(glN(y,70,190)<.45)continue;const x=glSX(y)+(hsh(i)-.35)*22;U.push([y,()=>glReed(f,x,y,i,t)])}
  U.sort((a,b)=>a[0]-b[0]);for(const u of U)u[1]()}
 

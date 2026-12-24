@@ -165,8 +165,8 @@ function lfBush(f,x,y,s,c){f.fillStyle='rgba(18,20,8,.3)';f.beginPath();f.ellips
 function lfTree(f,x,y,s,c){f.fillStyle='rgba(18,20,8,.3)';f.beginPath();f.ellipse(x+s*.8,y+s*.16,s*1.2,s*.4,.12,0,TAU);f.fill();f.fillStyle=lkSide(f,x,s*.16,'#6a4c32');f.fillRect(x-s*.13,y-s*1.1,s*.26,s*1.15);for(const[a,b,q]of[[-.5,-1.15,.62],[.52,-1.2,.6],[0,-1.05,.6],[.02,-1.75,.78]])lkBallT(f,x+a*s,y+b*s,0,s*q,c)}
 
 /* ---------- plots, and the fixed things on the ground ---------- */
-function lfPlots(f,t,X0,X1,Y0,Y1,s){const KO=clrKO();for(const z of ZONES){if(!zoneShown(z)||z.x1<X0-60||z.x0>X1+20||z.y1<Y0-20||z.y0>Y1+60)continue;if(zoneClr(z)){lfClear(f,z,KO,t);continue}
-  if(!zoneBuilt(z)&&!z.rj){lfPegs(f,z,t);continue}if(wgIsHall(z))lfHallBake(f,z,t,s);else lfYard(f,z,t)}}
+function lfPlots(f,t,X0,X1,Y0,Y1,s){const KO=clrKO();for(let z of ZONES){if(!zoneShown(z)||z.x1<X0-60||z.x0>X1+20||z.y1<Y0-20||z.y0>Y1+60)continue;if(zoneClr(z)){lfClear(f,z,KO,t);continue}if(z.id==='utlast')z=Object.assign({},z,{y1:QY-13,blt:1});/* the harbour plot ends at the quay */
+  if(!zoneBuilt(z.blt?ZN.utlast:z)&&!z.rj){lfPegs(f,z,t);continue}if(wgIsHall(z))lfHallBake(f,z,t,s);else lfYard(f,z,t)}}
 /* a slab under a plant */
 function lfBed(f,t,x,y,w,h){f.fillStyle='rgba(30,26,20,.2)';lkRR(f,x+2,y+3,w,h,8);f.fill();f.fillStyle=['rgba(120,100,72,.6)','rgba(120,118,110,.55)','rgba(232,238,232,.6)','rgba(255,255,255,.62)'][t];lkRR(f,x,y,w,h,8);f.fill();f.strokeStyle='rgba(255,255,255,.35)';f.lineWidth=1.2;lkRR(f,x+.6,y+.6,w-1.2,h-1.2,8);f.stroke()}
 function lfThings(f,t){const r=seeded(7),cl=rjClosed(),gn=rjGone(),e=era(),K=WGC[t],bed=(x,y,w,h)=>lfBed(f,t,x,y,w,h);
