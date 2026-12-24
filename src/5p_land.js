@@ -26,7 +26,7 @@ function lfWater(f,X0,Y0,X1,Y1){const t=wgTier(),W=GLW[t];if(X1<QX-140||Y1<1700)
 const glIn=(r,x,y,m)=>x>r[0]-m&&x<r[2]+m&&y>r[1]-m&&y<r[3]+m;
 const glPav=(x,y,m)=>{m=m||0;for(const r of LND.R)if(glIn(r,x,y,m))return true;return false};
 const GLRD={x0:1862,x1:1934};/* the works' road, from the public road in the north to the first despatch */
-function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zoneShown(z)?0:zoneClr(z)?3:zoneBuilt(z)||z.rj?2:1),key=t+'|'+era()+'|'+WXL+'|'+WH+'|'+st.join('')+'|'+FLOW.key;if(LND.key===key)return false;LND.key=key;LND.t=t;
+function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zoneShown(z)?0:zoneClr(z)?3:zoneBuilt(z)||z.rj||z.mbu&&mbOn(z.mbu)?2:1),key=t+'|'+era()+'|'+WXL+'|'+WH+'|'+st.join('')+'|'+FLOW.key;if(LND.key===key)return false;LND.key=key;LND.t=t;
  const R=LND.R=[],L=(x0,y0,x1,y1,r)=>R.push([min(x0,x1),min(y0,y1),max(x0,x1),max(y0,y1),r||16]);
  LND.Z=ZONES.filter((z,i)=>st[i]);LND.X=[];/* the workshop's plot, while it is not in ZONES (5t_bench) */try{if(!ZN.bench&&bnZoneOn()){LND.X.push(BNZ);L(BNZ.x0-26,BNZ.y0-26,BNZ.x1+34,BNZ.y1+30,18)}}catch(e){}
  ZONES.forEach((z,i)=>{if(st[i]!==2)return;const m=k=>(WGYARD[z.id]?26:30)+floor(hsh(z.x0*.13+z.y1*.7+k*3.3)*4)*9;L(max(WXL-20,z.x0-m(0)),max(-6,z.y0-m(1)),z.x1+m(2),z.id==='utlast'?QY:z.y1+m(3),22)});

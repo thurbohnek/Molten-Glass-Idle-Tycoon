@@ -53,12 +53,12 @@ const GPL=[
   {n:'The coating',t:5800,shape:'insulator',col:'copper',kn:'Glass insulator',x:'Fresh glass fibre is very strong until something scratches it. So it gets its coat of plastic within moments of being drawn.'},
   {n:'The cable',t:7000,shape:'float',col:'cobalt',kn:'Buoy globe',x:'Only a few hair-thin fibres lie in the middle. All the rest is there to guard them from water, anchors and fishing gear.'},
   {n:'Shore to shore',t:8200,shape:'preform',col:'clear',kn:'Last splice rod',x:'A ship lays it over the stern, day and night. The first real glass cable across an ocean came into use in 1988, with boosters along the sea bed.'}]},
- {id:'pyramid',era:7,yr:1991,n:'The Pyramid and Glass Garden',fr:'gable',d:'A clear pyramid stands in the courtyard of a museum. Around it grows a garden that never needs rain.',stages:[
+ {id:'pyramid',era:7,yr:1991,n:'The Pyramid and Glass Garden',fr:'gable',d:'Clear pyramids grow into one great crystal in the courtyard of a museum. Around it stands a garden that never needs rain.',stages:[
   {n:'The clear glass',t:3900,shape:'glassblock',col:'clear',kn:'Water-clear block',x:'Ordinary glass looks green at the edge because of iron in the sand. For this one the purest sand is found, to make it clear as water.'},
   {n:'The net behind',t:4900,shape:'insulator',col:'clear',kn:'Glass node',x:'Thin rods and cables behind the panes carry the load. What is pulled tight can be far slimmer than what is pressed together.'},
   {n:'The diamonds',t:6000,shape:'prism',col:'clear',kn:'Cut diamond',x:'The panes are cut as diamonds and set edge to edge. The soft joints between them give a little when the sun warms one side.'},
   {n:'The glass garden',t:7200,shape:'vase',col:'gold',kn:'Ruby flower',x:'Reeds and flowers are blown and pulled by hand. Cobalt gives the blue, copper the green, and a trace of gold the ruby red.'},
-  {n:'The tip',t:8400,shape:'finial',col:'clear',kn:'The tip',x:'The tip is the smallest piece and goes on last. Four faces meet in one point there, and it shows if a single one is out of true.'}]},
+  {n:'The tip',t:8400,shape:'finial',col:'clear',kn:'The tip',x:'The tip is the smallest piece and goes on last. All the faces meet in one point there, and it shows if a single one is out of true.'}]},
  {id:'solar',era:8,yr:2024,n:'The Sun Tower in the Desert',fr:'arch',d:'A field of mirrors turns its thousand faces to the sun, and hands all of it to one tower.',stages:[
   {n:'The mirror field',t:4100,shape:'mirror',col:'clear',kn:'Field mirror',x:'Each mirror is thin and very clear glass with silver on the back. The clearer the glass, the less sun is lost on the way through.'},
   {n:'The sun followers',t:5200,shape:'lens',col:'clear',kn:'Sun sensor lens',x:'All day the mirrors turn with the sun. Every one has its own angle, so that they all meet at the same spot on the tower.'},
