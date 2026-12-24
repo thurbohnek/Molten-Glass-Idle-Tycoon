@@ -34,7 +34,7 @@ let W=fresh();
  const p0=W.BASEP(),k0=W.ct.repK(),rt0=W.S.rate,m0=W.S.money,cash=c.cash,r0=W.S.rep|0;c.got=c.n-.01;W.ct.ctSold({k:c.k,t:1},W.TGm.bil1);W.update(DT);
  ok(!W.S.ct&&W.S.rep===r0+1,'completed: contract closed, reputation '+r0+' → '+W.S.rep);ok(W.S.money-m0>=cash-1,'paid +'+Math.round(W.S.money-m0)+' (reward '+cash+')');
  ok(C_(W).card==='done','reward card shown');run(W,11,true);ok(W.S.rate<rt0*1.5,'the reward does not inflate the income rate (S.rate '+Math.round(rt0)+' → '+Math.round(W.S.rate)+'), so offline pay stays fair');const p1=W.BASEP(),k1=W.ct.repK();ok(Math.abs(k1-(1+CFG.rep*(r0+1)))<1e-9&&Math.abs(p1/p0-k1/k0)<1e-9,'base sale price (BASEP, all buyers) ×'+(p1/p0).toFixed(4)+' from +1 reputation');
- ok(W.S.st.ctDone===1,'counted in the stats');W.syncMenu();ok(/Reputation: <b>1<\/b> \(\+2 % sale prices\)/.test(W.ct.ctStats()),'menu stats line: '+W.ct.ctStats().replace(/<[^>]+>/g,''));
+ ok(W.S.st.ctDone===1,'counted in the stats');W.syncMenu();ok(/Reputation: <b>1<\/b> \(\+0\.5 % sale prices\)/.test(W.ct.ctStats()),'menu stats line: '+W.ct.ctStats().replace(/<[^>]+>/g,''));
  run(W,CFG.done+1,true);ok(C_(W).card==null,'reward card closes by itself')}
 /* 6: failure: nothing lost */
 {W.S.ctNext=0;let o=null;for(let k=0;k<20&&!o;k++){run(W,CFG.retry+2,true,true);o=C_(W).offer}W.ct.ctAccept();const c=W.S.ct;c.n=1e12;c.left=5;const r0=W.S.rep,m0=W.S.money;run(W,6,true);
@@ -51,15 +51,15 @@ let W=fresh();
 /* 8: save/load round trip (running contract, reputation, offer timer); a pending offer is not restored */
 {const c=W.S.ct||(W.ct.CT.offer={kind:'std',k:'rebar',n:500,dur:360,cash:12345,ttl:45},W.ct.ctAccept(),W.S.ct);c.got=123;c.left=200;W.S.rep=7;W.S.ctNext=99;W.save();
  const W2=H.boot();const c2=W2.S.ct;ok(c2&&c2.k==='rebar'&&c2.n===500&&c2.got===123&&c2.left===200&&c2.cash===12345&&W2.S.rep===7,'save/load keeps the contract ('+(c2&&c2.got)+'/'+(c2&&c2.n)+', '+(c2&&c2.left)+' s) and reputation '+W2.S.rep);
- ok(Math.abs(W2.ct.repK()-1.14)<1e-9,'repK after load ×'+W2.ct.repK());
+ ok(Math.abs(W2.ct.repK()-1.035)<1e-9,'repK after load ×'+W2.ct.repK());
  /* broken fields are dropped */
  const raw=JSON.parse(H.store.get('glass.save6'));raw.ct={kind:'nope',k:'x',n:-1};raw.rep='abc';raw.ctNext=-5;H.store.set('glass.save6',JSON.stringify(raw));const W3=H.boot();ok(W3.S.ct===null&&W3.S.rep===0&&W3.S.ctNext===CFG.first,'malformed contract / reputation are dropped');
  /* a New Mill keeps the reputation, ends the contract */
  W2.S.earned=W2.S.life=W2.S.lvE=1e14;W2.doPrestige();ok(W2.S.rep===7&&!W2.S.ct,'New Mill keeps reputation 7, the contract ends');
  for(let i=0;i<30;i++)W2.update(DT);ok(W2.S.ctNext>0&&isFinite(W2.S.ctNext)&&!W2.ct.CT.offer,'after a New Mill the offer timer is valid ('+W2.S.ctNext+')')}
-/* 9: reputation curve: +2 % per point, diminishing after 20 */
-{const V=H.boot(),K=r=>{V.S.rep=r;return V.ct.repK()};ok(Math.abs(K(0)-1)<1e-9&&Math.abs(K(1)-1.02)<1e-9&&Math.abs(K(20)-1.4)<1e-9,'rep 0/1/20 → ×1 / ×1.02 / ×1.4');
- ok(K(21)-K(20)<.02&&K(40)>K(30)&&K(40)<1.4+.02*20,'past 20 each point gives less (40 → ×'+K(40).toFixed(3)+')')}
+/* 9: reputation curve: +0.5 % per point, diminishing after 30 */
+{const V=H.boot(),K=r=>{V.S.rep=r;return V.ct.repK()};ok(Math.abs(K(0)-1)<1e-9&&Math.abs(K(1)-1.005)<1e-9&&Math.abs(K(30)-1.15)<1e-9,'rep 0/1/30 → ×1 / ×1.005 / ×1.15');
+ ok(K(61)-K(60)<.004&&K(90)>K(60)&&K(90)<1+.005*90,'past 30 each point gives less (90 → ×'+K(90).toFixed(3)+')')}
 /* 10: new products from later eras work automatically (data-driven) */
 {const V=fresh(4);V.PR.lens={n:'Linseglass',p:40};V.ct.CT.seen=200;for(let i=0;i<10;i++)V.ct.ctSold({k:'lens',t:500},V.TGm.bil1);ok(V.ct.ctProducts().some(p=>p.k==='lens'),'a new product key (lens) is offered once it sells');
  V.ct.ctSold({k:'slag',t:1e6},V.TGm.slagp);ok(!V.ct.ctProducts().some(p=>p.k==='slag'),'slag is never a contract product')}

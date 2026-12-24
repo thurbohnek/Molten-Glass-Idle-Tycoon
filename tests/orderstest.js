@@ -28,12 +28,12 @@ const sane=o=>o.n>0&&isFinite(o.n)&&o.cash>0&&isFinite(o.cash)&&o.dur>0&&o.st>=1
  const m0=W.S.money,cash=c.cash;let paid=0;while(W.S.ct&&W.S.ct.got<W.S.ct.n)paid+=sell('ingot',2);W.update(DT);
  ok(!W.S.ct&&Math.abs(W.S.money-m0-paid-cash)<1.5,'filled: goods '+paid.toFixed(0)+' + extra pay '+cash);ok(W.S.st.ctStar===1&&(W.S.rep|0)===0&&W.S.st.ctDone===1,'one star, not yet a reputation point');
  for(const st of[1,2]){W.S.ct={kind:'std',k:'ingot',b:'brew',n:2,got:0,dur:60,left:60,cash:5,st};sell('ingot',2);W.update(DT)}
- ok(W.S.rep===1&&W.S.st.ctStar===0&&W.BASEP()>1.0199,'four stars = +1 reputation, sale prices ×'+W.BASEP().toFixed(3));
+ ok(W.S.rep===1&&W.S.st.ctStar===0&&W.BASEP()>1.0049,'four stars = +1 reputation, sale prices ×'+W.BASEP().toFixed(3));
  W.S.st.ctStar=3;W.S.ct={kind:'std',k:'ingot',b:'brew',n:2,got:0,dur:60,left:60,cash:5,st:2};sell('ingot',2);W.update(DT);ok(W.S.rep===2&&W.S.st.ctStar===1,'stars left over are kept')}
 
 /* 3: the extra pay is a bonus: a share of the goods' value */
 {const W=fresh(),A=W.ct;let off=0;W.update(DT);for(let i=0;i<60;i++)for(let k=0;k<3;k++){const o=A.obMake(k),v=o.n*A.obUnit(o.k),s=o.cash/v;if(Math.abs(s-A.OA.sizes[k].p)>.05)off++}
- ok(!off,'extra pay is 18 / 26 / 36 % of the ordinary value')}
+ ok(!off,'extra pay is 12 / 18 / 26 % of the ordinary value')}
 
 /* 4: the deadline, giving up */
 {const W=fresh(),A=W.ct;W.update(DT);A.obTake(0);W.S.money=500;W.S.rep=3;W.S.ct.left=1;run(W,2);ok(!W.S.ct&&W.S.money===500&&W.S.rep===3,'out of time: closed, nothing lost');

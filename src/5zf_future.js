@@ -213,5 +213,5 @@ function ffStats(){const st=S.st,m=floor((st.play||0)/60),pd=st.prod||{},K=(k,v)
  o.push(K('Playing time',m>=60?t_('{0} t {1} min',floor(m/60),m%60):m+' min'),K(era()>10?'Stage':'Furnace',year()+' · '+t_(E_().n)),K('Melts',fmt(S.heats||0))+(st.steelT>0?' · '+K('Glass made',tons(st.steelT)):''));if(st.scrap>0)o.push(K('Cullet melted',fmt(st.scrap)+' t'));
  const it=PRK.filter(k=>k!=='pig'&&on(k)).map(k=>K(t_(PR[k].n),fmt(pd[k])));for(const k of['scoil'])if(pd[k]>0)it.push(K(t_(PR[k].n),fmt(pd[k])));if(it.length)o.push(it.join(' · '));
  if(lv('pass')&&AUTO())o.push(K('Green price','×'+dsep(greenK().toFixed(2))));if(st.ord)o.push(K('Orders delivered',st.ord));
- o.push(K('Sold',fmt(st.sold||0))+' · '+K('Income',kr(S.rate*60,'/min')),K('Earned in total',kr(S.life)),K('Campaigns finished',S.pres.n)+' · '+K('Expertise',S.pres.pts)+' (×'+L1(1+.5*S.pres.pts)+')'+ctStats());return o.join('<br>')}
+ o.push(K('Sold',fmt(st.sold||0))+' · '+K('Income',kr(S.rate*60,'/min')),K('Earned in total',kr(S.life)),K('Campaigns finished',S.pres.n)+' · '+K('Expertise',S.pres.pts)+' (×'+L1(1+PRES_K*S.pres.pts)+')'+ctStats());return o.join('<br>')}
 {const X0=syncMenu;syncMenu=function(...a){const r=X0(...a);if(!G0()&&!NO_())try{$('stats').innerHTML=ffStats()}catch(e){}return r}}

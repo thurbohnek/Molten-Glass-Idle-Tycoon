@@ -52,7 +52,7 @@ const bnCol=id=>{id=BN_CAL[id]||id;return BN_COLS.find(c=>c.id===id)||BN_COLS[0]
 const BNN=60,BNZ={x0:556,y0:1132,x1:1044,y1:1536},BNR={x:800,y:1446,r:42};
 const BNW_=[.12,.2,.15,.28,.1,.15];/* what each step counts */
 const BNS=['Gather','Blow','Turn','Shape','Colour','Anneal'],BNK={blow:'Blow',press:'Press',spin:'Spin',draw:'Draw'};
-const BNPAY={full:4,win:600e3,k:[1,1,1,1,.6,.4,.25],lo:22,hi:78,floor:7};/* full-pay pieces in each ten minutes, seconds of income */
+const BNPAY={full:4,win:600e3,k:[1,1,1,1,.6,.4,.25],lo:7,hi:24,floor:7,mCap:.15,m0:.02,m1:.06/* the sales bonus: at most +15 %. It was +50 %, and with the projects on top the game ran out in five hours */};/* full-pay pieces in each ten minutes, seconds of income */
 const BNTIER=[0,0,0,1,1,2,2,2,3,3,4,4,4];
 /* what the tools of each time do: as = help towards the outline, cr = how fast the glass cools */
 const BNA=[{as:.1,cr:.082},{as:.22,cr:.075},{as:.32,cr:.07},{as:.46,cr:.062},{as:.6,cr:.055}];
@@ -555,7 +555,7 @@ function bnStart(id){sfx('tap');bnNew(bnShape(id),null)}
 function bnFinish(){let q=0;for(let i=0;i<6;i++)q+=BNW_[i]*(BN.sc[i]||0);q=clamp(q,0,1);const b=bnS(),sh=BN.sh,col=BN.col||'clear',j=BN.job,st=bnStars(q),w=!j&&sh.id===b.w,miss=j&&q<(+j.min||0),old=(b.c[sh.id]||{})[col]||0;
  const m0=max(1,b.m.t>0?1+b.m.v:1),pay=miss?Math.round(bnPay(q,sh)*.4):bnPay(q,sh,w);S.money+=pay;earnAway(pay);b.e.push(Date.now());b.n++;
  /* the bonus: a better piece gives more and lasts longer; several in a row add up to +50 % */
- if(q>=.4){b.m.v=min(.5,(b.m.t>0?b.m.v:0)*.75+.05+.2*q*q);b.m.t=min(600,b.m.t*.5+120+120*q)}
+ if(q>=.4){b.m.v=min(BNPAY.mCap,(b.m.t>0?b.m.v:0)*.75+BNPAY.m0+BNPAY.m1*q*q);b.m.t=min(600,b.m.t*.5+120+120*q)}
  if(q>old&&q>=.4)(b.c[sh.id]||(b.c[sh.id]={}))[col]=Math.round(q*1000)/1000;if(w){b.w0=b.w;b.w=null}
  BN.res={q,st,pay,col,w,miss,rec:q>old&&q>=.4,first:!old&&q>=.4,took:0,t:BN.el};BN.view='show';BN.t=0;BN.fade=RM?0:1;bnBack('show');sfx(st>=2?'level':'ready');setTimeout(()=>{if(BN.on&&BN.res)sfx('coin')},350);buzz(st>=2?[14,40,14]:12);if(st>=2)bnSpark(BN.shw.x,BN.shw.y*.6,30,'#ffe28a',{v:200});
  try{kitEv('bench',{shape:sh.id,q:Math.round(q*100)})}catch(e){}try{save()}catch(e){}bnResUi()}

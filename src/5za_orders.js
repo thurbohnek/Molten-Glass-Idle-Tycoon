@@ -11,11 +11,12 @@
 /* ===== 1. order book: data ===== */
 const OA={
  sizes:[/* m: order size as a share of what the works sells in the time; p: extra pay as a share of the goods' value */
-  {n:'Small order',dur:180,m:[.45,.65],p:.18,st:1},
-  {n:'Standard order',dur:300,m:[.8,1.05],p:.26,st:2},
-  {n:'Large order',dur:480,m:[1.2,1.45],p:.36,st:5}],
+  {n:'Small order',dur:150,m:[.35,.5],p:.12,st:1},
+  {n:'Standard order',dur:300,m:[.55,.75],p:.18,st:2},
+  {n:'Large order',dur:540,m:[.75,.95],p:.26,st:4},
+  {n:'Grand order',dur:720,m:[.9,1.1],p:.35,st:5}],/* opens with a good name (5s_reputation.js) */
  ttl:[200,360],      /* an open order is replaced by a new one after this many seconds of play */
- floor:[15,45,120],   /* the least extra pay, in seconds of the works' whole income */
+ floor:[8,25,70,130],   /* the least extra pay, in seconds of the works' whole income */
  refill:20,          /* the place of a taken order is filled again after this many seconds */
  start:.35,          /* before any sale is measured: tonnes a minute per tonne of furnace size */
  stand:1.2,again:120,/* standing still at despatch with empty hands opens the book: after s seconds, at most every s seconds */
@@ -44,7 +45,7 @@ const oaNum=(v,lo,hi,d)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):d;
 function obLoad(){const o=S.ob&&typeof S.ob==='object'?S.ob:{},r={};if(o.r&&typeof o.r==='object')for(const k in o.r)if(PR[k]&&k!=='slag'&&isFinite(o.r[k])&&o.r[k]>0)r[k]=+o.r[k];
  S.ob={r,o:OA.sizes.map((z,i)=>{const q=Array.isArray(o.o)?o.o[i]:null;
   if(!q||typeof q!=='object'||!(oaNum(q.ttl,0,1e4,-1)>=0))return{ttl:0};if(!q.k)return{ttl:min(+q.ttl,OA.refill)};
-  return PR[q.k]&&isFinite(q.n)&&q.n>0&&isFinite(q.dur)&&q.dur>0&&isFinite(q.cash)&&q.cash>=0?{k:q.k,b:obBuyerName(q.b)?q.b:'any',n:+q.n,dur:+q.dur,cash:+q.cash,st:clamp(q.st|0,1,5),ttl:min(+q.ttl,OA.ttl[1])}:{ttl:0}})};
+  return PR[q.k]&&isFinite(q.n)&&q.n>0&&isFinite(q.dur)&&q.dur>0&&isFinite(q.cash)&&q.cash>=0?{k:q.k,b:obBuyerName(q.b)?q.b:'any',n:+q.n,dur:+q.dur,cash:+q.cash,st:clamp(q.st|0,1,5),ttl:min(+q.ttl,OA.ttl[1]),...rpKeep(q)}:{ttl:0}})};
  S.st.ctStar=clamp(S.st.ctStar|0,0,CT_CFG.stars-1);const p=S.pw&&typeof S.pw==='object'?S.pw:{};S.pw={w:oaNum(p.w,0,1,0),c:p.c===1?1:0,t:oaNum(p.t,0,OA.heal,OA.heal),n:oaNum(p.n,0,1e9,0)|0,s:0};OB.S=S}
 /* what the works sells now: tonnes a second per product. Measured sales first, then the last measured ones, then a guess from the furnace */
 function obRates(){if(CT.seen>=CT_CFG.warm){const p=ctProducts();if(p.length){S.ob.r=Object.fromEntries(p.map(q=>[q.k,q.r]));return S.ob.r}}
@@ -101,15 +102,15 @@ function obBuild(){if(OB.ui!==null)return OB.ui;OB.ui=false;try{const st=documen
  document.head.appendChild(st);const b=$('obBtn'),p=document.createElement('div');p.id='obk';p.setAttribute('role','dialog');p.setAttribute('aria-label','Order book');stage.appendChild(p);
  b.addEventListener('click',()=>{initAudio();if(G.mode==='play')obOpen(!OB.open)});
  p.addEventListener('pointerdown',e=>{CT.inp=1;e.stopPropagation()});
- p.addEventListener('click',e=>{const a=e.target&&e.target.closest?e.target.closest('button'):null;if(!a||a.disabled)return;const k=a.dataset.a;initAudio();if(k==='x')obOpen(false);else if(k==='take'){if(obTake(+a.dataset.n))obOpen(false)}else if(k==='urg'){if(ctAccept())obOpen(false)}else if(k==='drop')obDrop()});
+ p.addEventListener('click',e=>{const a=e.target&&e.target.closest?e.target.closest('button'):null;if(!a||a.disabled)return;const k=a.dataset.a;initAudio();if(k==='x')obOpen(false);else if(k==='take'){if(obTake(+a.dataset.n))obOpen(false)}else if(k==='urg'){if(ctAccept())obOpen(false)}else if(k==='drop')obDrop();else if(k==='hand')rpMake()});
  /* a touch on the works closes the book, like the menu */cv.addEventListener('pointerdown',()=>{if(OB.open)obOpen(false)},true);
  OB.ui={b,p}}catch(e){OB.ui=false}return OB.ui}
 const obGoods=o=>o.kind==='sea'?'<span>'+fmt(o.n)+' t shipped by sea</span>':'<span>'+fmt(o.n)+' t of '+t_(PR[o.k].n).toLowerCase()+'</span>',obB=id=>OBUYm[id]||OANY;
 function obHtml(){const c=S.ct,o=CT.offer;let h='<div class="oh"><h2>Order book</h2>'+'<button class="ox" type="button" data-a="x" aria-label="Close">×</button></div><div class="or0">Reputation <b>'+(S.rep|0)+'</b> (+'+repPct()+' % sale prices) · '+obStars(S.st.ctStar|0,CT_CFG.stars)+'</div>';
  if(c)h+='<div class="oc run">'+obIco(obB(c.b).i)+'<div class="ob1"><b>'+(obBuyerName(c.b)||'Your order')+'</b>'+obGoods(c)+'<small data-t="run"></small></div><button class="mbtn" type="button" data-a="drop">Give up</button><div class="opb"><i data-t="bar"></i></div></div>';
  else if(o)h+='<div class="oc urg">'+obIco(obB(o.b).i)+'<div class="ob1"><b>Urgent · '+(obBuyerName(o.b)||'Buyer')+'</b>'+obGoods(o)+'<span class="op">Extra pay +'+kr(o.cash)+'</span><small>Within '+Math.round(o.dur/60)+' min · +1 reputation</small></div><button class="mbtn go" type="button" data-a="urg">Take</button></div>';
- h+='<div class="ol'+(c?' busy':'')+'">';S.ob.o.forEach((q,i)=>{if(!q.k)return;const z=OA.sizes[i];h+='<div class="oc">'+obIco(obB(q.b).i)+'<div class="ob1"><b>'+obBuyerName(q.b)+' '+obStars(q.st)+'</b>'+obGoods(q)+'<span class="op">Extra pay +'+kr(q.cash)+'</span><small>'+z.n+' · within '+Math.round(q.dur/60)+' min</small></div><button class="mbtn go" type="button" data-a="take" data-n="'+i+'"'+(c?' disabled':'')+'>Take</button></div>'});
- h+='</div>';if(S.ord&&ordOn()&&!S.ord.done)h+='<p class="on">A building site has its own order running as well. It counts by itself.</p>';
+ h+=rpHand();h+='<div class="ol'+(c?' busy':'')+'">';S.ob.o.forEach((q,i)=>{if(!q.k)return;const z=OA.sizes[i];h+='<div class="oc">'+obIco(obB(q.b).i)+'<div class="ob1"><b>'+obBuyerName(q.b)+' '+obStars(q.st)+'</b>'+obGoods(q)+'<span class="op">Extra pay +'+kr(q.cash)+'</span>'+rpLine(q)+'<small>'+z.n+' · within '+Math.round(q.dur/60)+' min</small></div><button class="mbtn go" type="button" data-a="take" data-n="'+i+'"'+(c?' disabled':'')+'>Take</button></div>'});
+ h+='</div>';if(S.ord&&ordOn()&&!S.ord.done)h+='<p class="on">A building site has its own order running as well. It counts by itself.</p>';h+=rpMore();
  return h+'<p class="on">'+(c?'One order at a time. Everything sold of these goods counts, also what the hands deliver.':'Take one order at a time. Goods without an order are sold as always, at the ordinary price. '+CT_CFG.stars+' stars give +1 reputation. A late order costs nothing.')+'</p>'}
 function obUI(now){OB.uiT=.25;const u=obBuild();if(!u)return;const play=G.mode==='play',c=S.ct;
  try{const seen=S.earned>0||!!c;if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
