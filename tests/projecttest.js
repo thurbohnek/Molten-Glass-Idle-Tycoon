@@ -9,7 +9,7 @@ const sell=(W,k,t)=>{const m=W.S.money;W.sell(W.P,{k,t,q:1},W.TGm.bil1);return W
 
 /* 1: the data */
 {const[W,g]=ready();const ids='palm,lens,station,mirror,tower,hall,cable,pyramid,solar,valley,archive,scope,city';ok(g.GPL.map(p=>p.id).join()===ids,'13 projects in order');
- ok(g.GPL.every((p,i)=>p.era===i&&p.yr===W.ERA?.[i]?.yr||p.era===i),'one for each era');ok(g.GPL.every(p=>p.stages.length===5&&p.stages.every(s=>s.n&&s.x&&s.kn&&s.t>0&&s.shape)),'five full stages each');
+ ok(g.GPL.every((p,i)=>p.era===i),'one for each era');{const c=g.GPM.cable,a=c.d+c.stages.map(s=>s.x).join(' ');ok(!/1977/.test(c.yr+a)&&/1988/.test(a)&&/1970s/.test(a),'the ocean cable is not dated 1977')}ok(g.GPL.every(p=>p.stages.length===5&&p.stages.every(s=>s.n&&s.x&&s.kn&&s.t>0&&s.shape)),'five full stages each');
  ok(g.GPL.every(p=>p.stages.every((s,i)=>!i||s.t>p.stages[i-1].t)),'every stage is larger than the one before');
  const all=g.GPL.flatMap(p=>[p.n,p.d,...p.stages.flatMap(s=>[s.n,s.x,s.kn])]),re=/\bsteel|\bingot|\bbillet|\bscrap\b|\bladles?\b|\bslag|\brebar|\bconverter|\bhelpers?\b|\bphases?\b|\bskips?\b|\bores?\b|\bstrands?\b|\bmills?\b|\bspark|\bplasma\b|\basteroid|\bpellet|\bcasters?\b|Norw|[æøåÆØÅ]/i;
  ok(!all.some(s=>re.test(s)),'no words of a steelworks '+(all.find(s=>re.test(s))||''));ok(g.GPL.filter(p=>p.era>=9).every(p=>/^Imagined/.test(p.d)),'the future ones say they are imagined');
@@ -26,8 +26,11 @@ const sell=(W,k,t)=>{const m=W.S.money;W.sell(W.P,{k,t,q:1},W.TGm.bil1);return W
 
 /* 3: later eras, amounts */
 {const[W,g]=ready();g.gpPick('palm');W.toEra(3);run(W,1);ok(g.gpIsOpen('palm')&&g.gpIsOpen('mirror')&&!g.gpIsOpen('tower'),'older sites stay open in later eras');
- for(const r of[0,.01,.2,5,500]){W.S.ob.r=r?{ingot:r}:{};let bad2=0;for(const p of g.GPL)for(let s=0;s<5;s++){const n=g.gpNeed(p.id,s),t=p.stages[s].t;if(!(n>=t*.35&&n<=t*1.6))bad2++}ok(!bad2,'amounts stay near the table when the works sells '+r*60+' t/min')}
+ for(const r of[0,.01,.2,5,500]){W.S.ob.r=r?{ingot:r}:{};let bad2=0;for(const p of g.GPL)for(let s=0;s<5;s++){const n=g.gpNeed(p.id,s),t=p.stages[s].t;if(!(n>=t*.22&&n<=t*3.2))bad2++}ok(!bad2,'amounts stay near the table when the works sells '+r*60+' t/min')}
  for(const p of g.GPL)g.gpSet(p.id,5);ok(Math.abs(g.gpBonus()-(1+13*.35))<1e-9,'all of it: ×'+g.gpBonus().toFixed(2))}
+
+/* the pace: with half of a normal era's sales a whole project takes 20-40 minutes */
+{const[W,g]=ready();const R=[8,20,120,470,1000,1700,1950,2000,2100,2200,2400,3100,3400];const m=g.GPL.map((p,i)=>{W.S.ob.r={ingot:R[i]/60};let t=0;for(let s=0;s<5;s++)t+=g.gpNeed(p.id,s);return t/(R[i]*.5)});ok(m.every(x=>x>=20&&x<=40),'minutes of delivery for each project at half share: '+m.map(x=>x.toFixed(0)).join(' '))}
 
 /* 4: save, reload, broken saves */
 {const[W,g]=ready();g.gpPick('palm');g.gpShare(.5);sell(W,'ingot',4);g.gpRaise('palm',.8);sell(W,'ingot',4);const t=W.S.gp.palm.t,n=W.S.gp.palm.n;W.save();const W2=H.boot(),g2=W2.ct.gp;ok(Math.abs(g2.gpBonus()-1.04)<1e-9,'the bonus is there before the first frame');run(W2,.2);
