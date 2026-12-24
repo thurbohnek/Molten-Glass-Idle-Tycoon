@@ -5,9 +5,9 @@ const F='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.ht
 await p.evaluate(()=>{const W=window.__smelt;if(W.G.mode!=='play')W.endIntro();W.S.moved=true;W.G.modal&&W.closeModal()});
 /* the policy itself: f(ms since the last touch) → pictures wanted, on a 60 Hz and a 90 Hz screen */
 const g=await p.evaluate(()=>{const W=window.__smelt,G=W.G,q=W.QL,o={};const now=()=>performance.now();const cls=x=>x>30?30:x>10?60:90;dispatchEvent(new Event('touchstart'));const t=now();G.go=G.fling=null;W.J.on=false;W.P.vx=W.P.vy=0;W.P.moving=false;G.payAt=-1e9;
- const at=ms=>cls(W.frameGap(t+ms));const h0=q.hi;q.hi=false;o.touch=at(100);o.look=at(5000);o.rest=at(7000);G.payAt=t+7000;o.pay=at(7100);G.payAt=-1e9;G.go={};o.walk=at(9000);G.go=null;W.MR_.go={};o.mwalk=at(9000);W.MR_.go=null;G.fling={};o.fling=at(9000);G.fling=null;
+ const at=ms=>cls(W.frameGap(t+ms));const h0=q.hi;q.hi=false;o.touch=at(100);o.look=at(5000);o.rest=at(7000);G.payAt=t+7000;o.pay=at(7100);G.payAt=-1e9;G.go={};o.walk=at(9000);G.go=null;G.fling={};o.fling=at(9000);G.fling=null;
  G.modal=()=>{};o.card=at(100);G.modal=null;q.hi=true;o.h_touch=at(100);o.h_still=at(4000);G.payAt=t+3900;o.h_pay=at(4000);G.payAt=-1e9;G.go={};o.h_walk=at(4000);G.go=null;q.hi=h0;return o});
-ok(JSON.stringify(g)===JSON.stringify({touch:60,look:60,rest:30,pay:60,walk:60,mwalk:60,fling:60,card:30,h_touch:90,h_still:60,h_pay:90,h_walk:90}),'pacing '+JSON.stringify(g));
+ok(JSON.stringify(g)===JSON.stringify({touch:60,look:60,rest:30,pay:60,walk:60,fling:60,card:30,h_touch:90,h_still:60,h_pay:90,h_walk:90}),'pacing '+JSON.stringify(g));
 const rate=async ms=>{const f=()=>p.evaluate(()=>[window.__smelt.G.drawN,performance.now(),window.__smelt.S.st.play]);const a=await f();await p.waitForTimeout(ms);const z=await f();const s=(z[1]-a[1])/1000;return{fps:(z[0]-a[0])/s,sim:(z[2]-a[2])/s}};
 await p.waitForTimeout(7000);let r=await rate(3000);ok(r.fps>24&&r.fps<33,'resting: '+r.fps.toFixed(1)+' pictures/s');ok(Math.abs(r.sim-1)<.05,'the works runs at full speed at rest ('+r.sim.toFixed(2)+')');
 /* the switch, by hand in Settings */

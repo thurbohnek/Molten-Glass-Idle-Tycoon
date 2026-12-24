@@ -1,82 +1,50 @@
-/* ---------- Molten Glass: eras 11 to 14: glass ribbon, freight, Moon, orbit, ending ----------
+/* ---------- Molten Glass: eras 11 and 12: glass ribbon, freight ----------
    Loaded after 5z_glass.js. See GLASS-KART.md for what each engine station is in the glassworks.
    Era 11 (2060) the ribbon line: glass plates are softened, drawn down paper-thin and wound on rolls with a film between the layers.
    Era 12 (2070) the freight terminal: driverless electric trucks load in a covered hall and leave over a bridge.
-   Era 13 (2085) the lunar glassworks: a mirror field focuses sunlight on moondust until it melts; glass and solar-cell glass come out.
-   Era 14 (2100) the orbital fibre works: long shining fibres drawn in weightlessness and wound on spools; the solar mirrors light it.
    Positions, solids, rates and save fields are the engine's (5g_new_eras.js); only the drawings and the words are replaced here. */
 
 /* ===== texts ===== */
 Object.assign(EN,{
- 'BÅNDSTØPING':'RIBBON LINE','MÅNEDRIFT':'LUNAR CONTROL','ASTEROIDEDRIFT':'ORBIT CONTROL','MAGLEV-TERMINAL':'FREIGHT TERMINAL','MÅNEBASE':'LUNAR GLASSWORKS','ASTEROIDERAFFINERI':'ORBITAL FIBRE WORKS','MAGLEV':'FREIGHT','maglev':'freight terminal',
- 'Båndstøping':'Flexible glass ribbon','Maglev-frakt':'Automated freight','Månebase':'Lunar glassworks','Asteroideraffineri':'Orbital fibre works',
- 'Båndstøpeanlegg':'Ribbon line','Endeløs valsing':'Thinning rolls','Endeløs valselinje':'Thinning rolls','Maglev':'Freight terminal','Maglev-terminal':'Automated freight terminal','Solspeil':'Solar mirrors','Solspeilfelt':'Solar mirrors',
- 'fase§Båndstøping':'Glass ribbon','fase§Endeløs valsing':'Thinning rolls','fase§Asteroideraffineri':'Orbital fibre','fase§Solspeil':'Solar mirrors','fase§Månebase':'Lunar glass','fase§Maglev':'Freight terminal',
- 'kart§Båndstøping':'Ribbon line','kart§Månebase':'Lunar glass','kart§Asteroideraffineri':'Orbital fibre',
- 'Stålkveil':'Glass ribbon','Romstål':'Lunar glass','Nikkelstål fra asteroide':'Orbital fibre',
- 'Båndfart':'Drawing speed','Induksjonsfordeler':'Softening oven','Ekstra haspel':'Extra winder','Tynnere bånd':'Thinner ribbon','Kapselfart':'Smarter routes','Rørvakuum':'Loading robots','Oppskytningstakt':'More launches',
- 'Solcellefelt':'Mirror field','Regolittgravere':'Moondust diggers','Flere reaktorer':'More solar furnaces','Lastelandere':'Cargo landers','Skjærelasere':'Fibre lines','Magnetseparatorer':'Glass purifiers','Induksjonssmelter':'Preform furnaces','Returslepere':'Cargo shuttles',
+ 'BÅNDSTØPING':'RIBBON LINE','MAGLEV-TERMINAL':'FREIGHT TERMINAL','MAGLEV':'FREIGHT','maglev':'freight terminal',
+ 'Båndstøping':'Flexible glass ribbon','Maglev-frakt':'Automated freight',
+ 'Båndstøpeanlegg':'Ribbon line','Endeløs valsing':'Thinning rolls','Endeløs valselinje':'Thinning rolls','Maglev':'Freight terminal','Maglev-terminal':'Automated freight terminal',
+ 'fase§Båndstøping':'Glass ribbon','fase§Endeløs valsing':'Thinning rolls','fase§Maglev':'Freight terminal',
+ 'kart§Båndstøping':'Ribbon line',
+ 'Stålkveil':'Glass ribbon',
+ 'Båndfart':'Drawing speed','Induksjonsfordeler':'Softening oven','Ekstra haspel':'Extra winder','Tynnere bånd':'Thinner ribbon','Kapselfart':'Smarter routes','Rørvakuum':'Loading robots',
  'Venter på plater fra karhallen':'Waiting for glass plates','Flaskehals: båndstøperen':'Bottleneck: drawing speed','Flaskehals: induksjonsfordeleren':'Bottleneck: softening oven','Flaskehals: haspler':'Bottleneck: winders',
- '{0} t/min stålkveil · {1} m/min':'{0} t/min glass ribbon · {1} m/min','Flaskehals: solkraft':'Bottleneck: sunlight','Flaskehals: regolittgravere':'Bottleneck: moondust diggers','Flaskehals: lastelandere':'Bottleneck: cargo landers',
- '{0} t/min romstål · {1} reaktorer':'{0} t/min lunar glass · {1} solar furnaces','Flaskehals: skjærelasere':'Bottleneck: fibre lines','Flaskehals: magnetseparatorer':'Bottleneck: glass purifiers','Flaskehals: induksjonssmelter':'Bottleneck: preform furnaces','Flaskehals: returslepere':'Bottleneck: cargo shuttles',
- '{0} t/min nikkelstål':'{0} t/min orbital fibre','Klar – venter på månebasen':'Ready – waiting for the lunar glassworks','Maglev-pris: lastebil ×{0}':'Freight price: truck ×{0}',
- 'haspler':'winders','reaktorer':'furnaces','{0} valseverk':'{0} pairs of edge rollers','{0} valseverk – endeløs valsing kommer':'{0} pairs of edge rollers – the thinning rolls are next',
+ '{0} t/min stålkveil · {1} m/min':'{0} t/min glass ribbon · {1} m/min',
+ 'Maglev-pris: lastebil ×{0}':'Freight price: truck ×{0}',
+ 'haspler':'winders','{0} valseverk':'{0} pairs of edge rollers','{0} valseverk – endeløs valsing kommer':'{0} pairs of edge rollers – the thinning rolls are next',
  'bil · tog · kai · maglev':'truck · train · port · freight','Plater {0}/{1} t':'Plates {0}/{1} t',
- /* the ending */
- 'Verket er komplett':'The glassworks is complete','220 år med stål – fra Bessemer til asteroidene':'From clay pots in 1885 to glass fibre in orbit',
- 'Alle ovnene du bygde står fortsatt – fra Bessemer-konverteren i 1880 til induksjonsovnen i 2050. Nå kommer jernet fra Månen og asteroidene.':'You began with clay pots in a brick cone. Now your glass is made on Earth, on the Moon and in orbit.',
- 'Start et nytt verk og få <b>+{0} ekspertise</b>: all inntekt blir ×{1}.':'Start a new works and get <b>+{0} expertise</b>: all income becomes ×{1}.','Tjen {0} totalt for å starte et nytt verk.':'Earn {0} in total to start a new works.',
  /* numbers that spoke of CO₂ per tonne of the engine's metal */
- 'CO₂ per tonn stål':'Glass made','CO₂ per tonn':'Glass made','{0} t CO₂/t stål':'{0} t','CO₂: {0} t per tonn stål':'{0}','{0} t/t stål':'{0} t/t','CO₂ {0} t/t · grønn pris ×{1}':'Green price ×{1}'});
+ 'CO₂ per tonn':'Glass made','{0} t CO₂/t stål':'{0} t','{0} t/t stål':'{0} t/t','CO₂ {0} t/t · grønn pris ×{1}':'Green price ×{1}'});
 /* the Works Plan has room for short names only */
-MN.strip.n='kart§Båndstøping';MN.moon.n='kart§Månebase';MN.ast.n='kart§Asteroideraffineri';
+MN.strip.n='kart§Båndstøping';
 /* build cards */
 {const d=(id,s)=>{const b=BUILDS.find(o=>o.id===id);if(b)EN[b.d]=s};
  d('strip','Glass plates are softened, drawn down until they are as thin as paper, and wound on a roll like cloth.');
  d('eroll','The ribbon is warmed a second time and drawn thinner still, held only by its edges. Thinner ribbon fetches a better price.');
- d('mag','Driverless electric trucks load in a covered hall and take over the exports. Everything sold gets the best price.');
- d('lpad','A launch pad for reusable shuttles. The lunar glassworks is built and supplied from here.');
- d('moon','On the Moon, mirrors gather sunlight on heaps of moondust until it melts. It becomes glass and glass for solar cells.');
- d('ast','A works in orbit draws long glass fibre in weightlessness and winds it on spools. The Moon sends the raw glass.');
- d('smir','Big mirrors send sunlight straight to the preform furnaces in orbit: they melt 50% more. The glassworks is complete.')}
+ d('mag','Driverless electric trucks load in a covered hall and take over the exports. Everything sold gets the best price.')}
 /* era cards */
 {const T={11:['Flexible glass ribbon','Glass that bends already existed in 2020, only 30 micrometres thick. Here a whole line makes it: plates are softened, drawn down to a paper-thin ribbon and wound on a roll.',
    'A soft film goes between the layers so glass never touches glass. The ribbon line takes plates before the furnace does, so keep the supply of plates growing.','The new line stands in a new area below the works. Tap to close.'],
   12:['Automated freight','Driverless electric trucks back into a covered loading hall. Robots lift bottles, sheets, rolls and spools on board, and the trucks leave over the bridge.',
-   'All exports now go through the terminal and pay better than the ship. Smarter routes and loading robots add more.','The sales truck now takes the goods to the terminal. Tap to close.'],
-  13:['Lunar glassworks','Moondust can be melted with nothing but sunlight. A field of mirrors follows the sun and gathers the light on the solar furnaces, where the dust turns into glowing glass.',
-   'Some becomes building glass, some becomes glass for solar cells. This is our picture of the future: so far only small tests have been made.','The glassworks is run from the lunar control room. Tap to close.'],
-  14:['Orbital fibre works','Without weight a glass fibre can be drawn long and even, with nothing pulling on it but the spool. About 12 kilometres were drawn on a space station in 2024 as a test.',
-   'Cargo ships bring raw glass up from the Moon and take full spools home. Build the solar mirrors to complete the glassworks.','The works is run from the orbit control room. Tap to close.']};
+   'All exports now go through the terminal and pay better than the ship. Smarter routes and loading robots add more.','The sales truck now takes the goods to the terminal. Tap to close.']};
  for(const e in T)if(ECARD[e])ECARD[e].forEach((k,i)=>{if(T[e][i])EN[k]=T[e][i]})}
 /* tap-to-explain */
 {const e=(o,k,v)=>{if(o&&o[k])o[k][1]=v},U=IX.up,Z=IX.zone;
  e(IX.era,11,'Flexible glass ribbon (around 2060): the works melts as before, but a new line below it draws glass plates down to a paper-thin ribbon and winds it on rolls.');
  e(IX.era,12,'Automated freight (around 2070): driverless electric trucks carry all exports from a covered loading hall, at a better price than the ship.');
- e(IX.era,13,'Lunar glassworks (around 2085): on the Moon, mirrors focus sunlight on moondust until it melts. The glass is flown down by cargo landers.');
- e(IX.era,14,'Orbital fibre works (around 2100): glass fibre is drawn in weightlessness and wound on spools, with raw glass from the Moon and power from the sun.');
  e(U,'bspd','The pulling rollers run faster, so more ribbon is drawn per minute.');
  e(U,'tund','The softening oven warms the glass plates until they can be drawn. More electric heat softens more plates.');
  e(U,'coiler','One more winder: while a full roll is taken off, the next roll is already winding.');
  e(U,'gauge','The ribbon is drawn thinner still. Thinner glass bends more easily and fetches a better price.');
  e(U,'magp','The trucks plan their own routes together: the goods arrive sooner and the buyers pay more.');
  e(U,'vac','Robots load every truck gently and quickly, so less glass breaks and more trucks leave each hour.');
- e(U,'lcad','The spaceport launches and receives shuttles more often, so more glass comes home from the Moon and from orbit.');
- e(U,'mpow','More mirrors follow the sun and send more light to the solar furnaces, so they melt more moondust.');
- e(U,'mexc','More and bigger diggers bring moondust to the furnaces.');
- e(U,'mcell','One more solar furnace: moondust melts in the bright spot where the mirrors meet.');
- e(U,'mland','Bigger cargo landers fly more lunar glass to the spaceport.');
- e(U,'alas','More and faster fibre lines draw more glass fibre side by side.');
- e(U,'amag','The purifiers clean the raw glass from the Moon. The cleaner the glass, the farther light can travel in the fibre.');
- e(U,'aind','The preform furnaces make the thick glass rods that the fibre is drawn from. More heat makes more rods.');
- e(U,'atug','Cargo shuttles bring the full spools home. More shuttles bring more fibre.');
  e(Z,'strip','The ribbon line: glass plates are softened, drawn down paper-thin, annealed, trimmed and wound on rolls with a soft film between the layers.');
- e(Z,'port','The spaceport: reusable shuttles launch with supplies and land with glass from the Moon and fibre from orbit.');
- e(Z,'moon','Lunar control: the glassworks on the Moon is run and upgraded from here. The hologram shows which solar furnaces are lit.');
- e(Z,'ast','Orbit control: the orbital fibre works is run and upgraded from here. The hologram shows the fibre lines and the spools.');
  e(Z,'mag','The freight terminal: robots load bottles, sheets, rolls and spools on driverless electric trucks.');
- IX.ne.mirrors=['Speilfeltet','Speilene følger sola.','The mirror field','Every mirror turns with the sun and sends its light to the tower, which sends it down to the furnaces.'];
- IX.ne.mirsat=['Solspeil','Speil i bane.','Solar mirrors','Light mirrors in orbit send sunlight straight to the preform furnaces.'];
  const N=(k,t,d)=>{const o=IX.ne[k];if(o){o[2]=t;o[3]=d}};
  N('magazine','Plate rack','A robot lifts glass plates from the hall above and feeds them into the softening oven.');
  N('tundish','Softening oven','Electric heat makes the glass soft enough to stretch, but not runny.');
@@ -85,17 +53,8 @@ MN.strip.n='kart§Båndstøping';MN.moon.n='kart§Månebase';MN.ast.n='kart§Ast
  N('cooling','Annealing and trimming','The ribbon cools slowly so no stress is left in it. A laser trims the edges and a camera looks for flaws.');
  N('coilers','Winders','The ribbon is wound on rolls. A soft white film goes between the layers so glass never touches glass.');
  N('rail','Roll carts','Driverless electric carts take the rolls along the edge of the works to the harbour.');
- N('tube','Roll carts','Driverless electric carts take the rolls and the cargo from space to the freight terminal.');
- N('terminal','Automated freight terminal','Everything the works sells is loaded here on driverless electric trucks. They leave over the bridge.');
- N('pad','Launch pad','Reusable shuttles launch with supplies and land again with glass from the Moon and fibre from orbit.');
- N('holom','Hologram: the Moon','The lunar glassworks shown live. Each bright spot is a solar furnace.');
- N('holoa','Hologram: the fibre works','The orbital fibre works shown live: the fibre lines and the turning spools.');
- N('earth','Earth','Earth rising over the lunar horizon. Supplies come from here, and the glass goes there.');
- N('moon','The Moon','The lunar glassworks will stand here. Build it from the lunar control room.');
- N('moonbase','The lunar glassworks','Diggers bring moondust, and focused sunlight melts it to glowing glass. It cools into panes for buildings and glass for solar cells.');
- N('asteroid','Fibre spools','The spools turn slowly and pull the fibre. A full spool is packed and flown home.');
- N('refinery','The orbital fibre works','A thick glass rod is warmed at one end and drawn out to a long, thin fibre. In weightlessness the soft glass does not sag.');
- N('space','Space','Shuttles and landers travel between the spaceport, the Moon and the orbital fibre works.')}
+ N('tube','Roll carts','Driverless electric carts take the rolls to the freight terminal.');
+ N('terminal','Automated freight terminal','Everything the works sells is loaded here on driverless electric trucks. They leave over the bridge.')}
 
 /* ===== drawing kit (style and light: 5p_look, 5p_kit) =====
    Still bodies are baked once (laS, laHC); per frame only what moves, glows or fills. Tall things go through lkTall, so people pass behind. */
@@ -234,218 +193,23 @@ neDrawMag=function(){if(!B_('mag'))return;const h=NEG.hall,e=NEG.etube;ffBridge(
   /* two more trucks on charge */for(const i of[0,2]){const x=h.x0+110+i*110;ffTruck(x-4,e+62,0,0);lkPut(laS('ffch',-14,-44,44,14,q=>{q.fillStyle=FF_SH;rr(28,-3,16,8,3,q);q.fill();laBox(q,27,-6,12,8,30,{r:4});q.fillStyle='#17303c';rr(29.4,-30,7,9,2,q);q.fill();eaHose(q,33,-14,16,4,-6,-10,2.4,FF_AC)}),x+22,e+80);g.fillStyle='#3ddc97';circ(x+55,e+54,2.4);g.fill()}
   lkPut(laS('ffroof',h.x0+50,2066,h.x1+4,h.y1+4,ffHallRoofP),0,0)})};
 
-/* ===== the spaceport: a tiled glass-ceramic pad, a slim cargo rocket with a window on its load, the service tower ===== */
-function ffRocketP(q){/* foot at 0,0, about 150 tall; its shadow lies on the pad and is drawn there */
- for(const s of[-1,1]){q.strokeStyle='#5d6b78';q.lineWidth=5;q.beginPath();q.moveTo(s*15,-22);q.lineTo(s*29,-3);q.stroke();q.strokeStyle='#e9eef2';q.lineWidth=2;q.beginPath();q.moveTo(s*14,-22);q.lineTo(s*28,-4);q.stroke();q.fillStyle='#4c5661';rr(s*29-8,-4,16,4,2,q);q.fill()}
- for(const a of[-9,0,9]){q.fillStyle=mzLG(q,a-5,a+5,MZD);q.beginPath();q.moveTo(a-3,-18);q.lineTo(a+3,-18);q.lineTo(a+5,-8);q.lineTo(a-5,-8);q.fill()}
- const body=()=>{q.beginPath();q.moveTo(-18,-16);q.lineTo(-18,-104);q.bezierCurveTo(-18,-128,-8,-144,0,-152);q.bezierCurveTo(8,-144,18,-128,18,-104);q.lineTo(18,-16);q.quadraticCurveTo(0,-10,-18,-16);q.closePath()},k=q.createLinearGradient(-18,0,18,0);k.addColorStop(0,'#dfe5ea');k.addColorStop(.24,'#ffffff');k.addColorStop(.55,'#dde4ea');k.addColorStop(1,'#8592a0');q.fillStyle=k;body();q.fill();q.save();body();q.clip();
- /* dark heat tiles on the side that meets the air */q.fillStyle='#2f3944';q.fillRect(9,-160,12,150);q.fillStyle='rgba(255,255,255,.1)';for(let y=-150;y<-12;y+=7)q.fillRect(9,y,12,1);q.fillStyle='rgba(255,255,255,.18)';q.fillRect(9,-160,1.2,150);q.fillStyle=FF_AC;q.fillRect(-20,-38,40,6);q.fillRect(-20,-112,29,3);q.fillStyle='rgba(60,76,94,.22)';for(const y of[-56,-108])q.fillRect(-20,y,29,1);q.restore();
- /* the cargo bay: racks of glass behind a tall window */laGl(q,-12,-100,18,38,6,['#fff4d2','#ffdf9a','#d9a860'],1);for(let i=0;i<3;i++)for(let j=0;j<2;j++){q.fillStyle=j?'rgba(120,206,194,.95)':'rgba(200,244,236,.95)';q.fillRect(-9+j*7,-91+i*12,5.4,7);q.fillStyle='rgba(120,70,20,.5)';q.fillRect(-11,-83.4+i*12,16,1.4)}mzEye(q,-3,-124,4.6,'#8fdcff');
- /* flaps */for(const[y,h,w]of[[-46,30,15],[-122,18,10]])for(const s of[-1,1]){q.fillStyle=s<0?mzLG(q,-18-w,-18,MZW):'#38434e';const x=s*(y<-100?15:18);q.beginPath();q.moveTo(x,y);q.lineTo(x+s*w,y+h*.45);q.lineTo(x+s*w,y+h*.9);q.lineTo(x,y+h);q.fill()}}
-function ffPadP(q){const p=NEG.pad,R=p.r,H=9;q.fillStyle='rgba(38,52,70,.3)';circ(p.x+6,p.y+9,R+2,q);q.fill();q.fillStyle=mzLG(q,p.x-R,p.x+R,['#eef2f5','#c3ccd5','#6f7d8a']);q.beginPath();q.ellipse(p.x,p.y,R,R-2,0,0,TAU);q.fill();q.fillStyle=FF_AC;q.beginPath();q.ellipse(p.x,p.y-2.6,R-.4,R-2.6,0,.08,PI-.08);q.ellipse(p.x,p.y-5.4,R-.4,R-2.6,0,PI-.08,.08,true);q.fill();
- const n=q.createLinearGradient(p.x-R,p.y-R,p.x+R,p.y+R);n.addColorStop(0,'#ffffff');n.addColorStop(1,'#c9d3db');q.fillStyle=n;q.beginPath();q.ellipse(p.x,p.y-H,R,R-4,0,0,TAU);q.fill();q.fillStyle='#8d9aa6';q.beginPath();q.ellipse(p.x,p.y-H,R-20,R-24,0,0,TAU);q.fill();
- q.save();q.beginPath();q.ellipse(p.x,p.y-H+1.6,R-21,R-25,0,0,TAU);q.clip();const m=q.createLinearGradient(p.x-R,p.y-R,p.x+R*.7,p.y+R);m.addColorStop(0,'#dfeaee');m.addColorStop(.5,'#bccdd4');m.addColorStop(1,'#a3b6bf');q.fillStyle=m;q.fillRect(p.x-R,p.y-R,2*R,2*R);
- /* six-sided tiles, each a little different */const s=15;for(let j=-11;j<12;j++)for(let i=-7;i<8;i++){const x=p.x+i*s*1.74+(j&1)*s*.87,y=p.y-H+j*s*1.12;q.beginPath();for(let k=0;k<6;k++){const b=k*PI/3+PI/6;q.lineTo(x+Math.cos(b)*s*.95,y+Math.sin(b)*s*.71)}q.closePath();const u=hsh(i*7.3+j*3.1);q.fillStyle=u>.5?`rgba(255,255,255,${(u-.5)*.36})`:`rgba(30,60,76,${(.5-u)*.24})`;q.fill();q.strokeStyle='rgba(56,82,98,.28)';q.lineWidth=1;q.stroke()}
- q.fillStyle='rgba(255,255,255,.12)';q.beginPath();q.moveTo(p.x-90,p.y-R);q.lineTo(p.x-34,p.y-R);q.lineTo(p.x-100,p.y+R);q.lineTo(p.x-156,p.y+R);q.fill();q.restore();
- q.strokeStyle='rgba(255,255,255,.95)';q.lineWidth=5;q.beginPath();q.ellipse(p.x,p.y+20,56,34,0,0,TAU);q.stroke();for(const[r,a]of[[52,.16],[44,.2]])ffEl(q,p.x+3,p.y+22,r,r*.56,`rgba(40,48,56,${a})`);q.fillStyle='#39434d';q.beginPath();q.ellipse(p.x,p.y+22,38,18,0,0,TAU);q.fill();q.fillStyle='#1d252c';q.beginPath();q.ellipse(p.x,p.y+23.4,33,14.6,0,0,TAU);q.fill();q.strokeStyle='#5d6b78';q.lineWidth=2.4;q.beginPath();for(let i=-2;i<3;i++){const w=14*Math.sqrt(1-(i/2.6)**2);q.moveTo(p.x+i*12,p.y+23-w);q.lineTo(p.x+i*12,p.y+23+w)}q.stroke();
- for(let i=0;i<20;i++){const a=(i+.5)/20*TAU;mzBall(q,p.x+Math.cos(a)*(R-10),p.y-H+Math.sin(a)*(R-14),3,MZW)}}
-function ffCrates(){const p=NEG.pad;for(const[dx,dy,k]of[[-120,-34,1],[-124,16,2],[-108,62,B_('ast')?3:0]])lkTall(p.y+dy+3,[p.x+dx-4,p.y+dy-26,p.x+dx+60,p.y+dy],()=>lkPut(laS('ffcr'+k,-6,-26,66,12,q=>{q.fillStyle=FF_SH;rr(0,-1,62,8,3,q);q.fill();q.fillStyle=mzLG(q,0,56,['#e9c48c','#c99a5c','#8a6234']);rr(-3,-4,60,5,1.4,q);q.fill();ffGoods(q,1,-4,6,k)}),p.x+dx,p.y+dy))}
-function ffTowerP(q){const t=NEG.tower,x=t.x,w=t.w,yb=t.y+t.h,top=yb-190;q.fillStyle=FF_SH;rr(x-4,yb-9,w+18,16,7,q);q.fill();laBox(q,x-6,yb-30,w+12,28,14,{r:7,ac:FF_AC});
- /* a glass lift shaft between white corner posts */const k=q.createLinearGradient(x,0,x+w,0);k.addColorStop(0,'rgba(230,250,255,.75)');k.addColorStop(.4,'rgba(140,206,226,.5)');k.addColorStop(1,'rgba(70,136,164,.65)');q.fillStyle=k;q.fillRect(x+3,top,w-6,158);q.strokeStyle='rgba(84,104,122,.55)';q.lineWidth=1.6;q.beginPath();for(let a=0;a<6;a++){const Y=top+4+a*26;q.moveTo(x+3,Y);q.lineTo(x+w-3,Y+26);q.moveTo(x+w-3,Y);q.lineTo(x+3,Y+26)}q.stroke();for(let a=0;a<6;a++){q.fillStyle='#f4f7f9';rr(x-1,top+a*26,w+2,3.6,1.6,q);q.fill()}for(const a of[x,x+w-6]){q.fillStyle=mzLG(q,a,a+6,MZW);q.fillRect(a,top-4,6,164)}
- laBox(q,x-5,top-4,w+10,16,11,{r:5,ac:FF_AC});mzMast(q,x+w-7,top-12,20,8);q.fillStyle='#8d99a6';q.fillRect(x+4,top-34,2,22);mzBall(q,x+5,top-35,3.4,['#fff','#ff8a6a','#b0381c'])}
-neDrawPort=function(){const p=NEG.pad,t=NEG.tower;if(B_('lpad'))laPort();if(!B_('lpad')||!inView(p.x-40,p.y-60,390))return;const ev=laPort();let k=0,u=1;if(ev){u=clamp(ev.t/4,0,1);k=ev.k==='up'?u:1-u}else if(!LAPT.on)k=1;const fy=p.y+24;
- if(mrOpen())lkPut(laS('ffmars',MRPORT.x-84,MRPORT.y-84,p.x-100,MRPORT.y+84,q=>{const x=MRPORT.x,y=MRPORT.y;/* a round of warm tiles and a walk from the pad: here the ship to Mars takes people on board */
-  q.fillStyle='rgba(38,52,70,.16)';rr(x+30,y-26,p.x-140-x,52,8,q);q.fill();q.fillStyle='#f3e4da';rr(x+30,y-24,p.x-140-x,48,8,q);q.fill();q.fillStyle='#e39a72';for(let a=x+72;a<p.x-116;a+=20){q.beginPath();q.moveTo(a+8,y-9);q.lineTo(a-1,y);q.lineTo(a+8,y+9);q.lineTo(a+13,y+9);q.lineTo(a+4,y);q.lineTo(a+13,y-9);q.fill()}
-  q.fillStyle='rgba(38,52,70,.2)';circ(x+3,y+5,70,q);q.fill();q.fillStyle='#fffaf6';circ(x,y,70,q);q.fill();for(let i=0;i<24;i++){const a=i/24*TAU;q.fillStyle=i%2?'#eeb491':'#dd8a5e';q.beginPath();q.arc(x,y,66,a+.02,a+TAU/24-.02);q.arc(x,y,54,a+TAU/24-.02,a+.02,true);q.fill()}q.fillStyle='#f3e4da';circ(x,y,51,q);q.fill();for(let i=0;i<8;i++){const a=i/8*TAU+.39;mzBall(q,x+Math.cos(a)*60,y+Math.sin(a)*60,3.2,['#fff','#ffb27a','#c0562a'])}}),0,0);
- lkPut(laS('ffpad',p.x-p.r-8,p.y-p.r-10,p.x+p.r+16,p.y+p.r+18,ffPadP),0,0);ffCrates();
- /* the lights run round the pad only while something flies */
- for(let i=0;i<20;i++){if(!ev||!RM&&(floor(T*5)+i)%5)continue;const a=(i+.5)/20*TAU,X=p.x+Math.cos(a)*(p.r-10),Y=p.y-9+Math.sin(a)*(p.r-14);glowC(X,Y,11,'#ffd9a0',.7);g.fillStyle='#fff3d0';circ(X,Y,2.4);g.fill()}
- if(ev&&k<.5&&!RM){const b=1-k*2;laLit(p.x,fy,140,66,'#ffc070',.9*b);mzSmoke(p.x-50,fy+6,6,34,20,.5,.6*b,1);mzSmoke(p.x+50,fy+6,6,34,20,.5,.6*b,5)}
- lkTall(t.y+t.h,[t.x-8,t.y-100,t.x+t.w+8,t.y+t.h],()=>lkPut(laS('fftow',t.x-14,t.y-126,t.x+t.w+20,t.y+t.h+12,ffTowerP),0,0));
- /* the glass gangway: it meets the hatch while the rocket stands there and draws back before the start */
- {const z=ev?ev.k==='up'?1-clamp(ev.t/.45,0,1):clamp((u-.92)/.08,0,1):LAPT.on,ay=fy-90,ax=lerp(t.x-26,p.x+18,ease(z)),w=t.x+2-ax;lkTall(fy+4,[p.x,ay-10,t.x+4,ay+14],()=>{g.fillStyle='#8d99a6';rr(ax,ay+7,w,6,2);g.fill();g.fillStyle='rgba(176,226,240,.7)';g.fillRect(ax,ay-6,w,14);g.fillStyle='rgba(255,255,255,.95)';for(let i=0;i<=4;i++)g.fillRect(ax+i*(w-2)/4,ay-7,2,15);g.fillRect(ax,ay-8,w,2.6);g.fillRect(ax,ay+5.4,w,2.6);g.fillStyle=FF_AC;g.fillRect(ax,ay+9,w,1.6)})}
- if(k<.95){const al=1-clamp((k-.55)/.4,0,1),up=k*k*560,Y=fy-2-up;{const w=al*max(0,1-up/330);if(w>.02){g.fillStyle=`rgba(24,36,50,${.4*w})`;g.beginPath();g.ellipse(p.x+14+up*.5,fy+1+up*.19,44+up*.05,11+up*.02,.08,0,TAU);g.fill()}}
-  lkTall(fy+5,[p.x-36,Y-152,p.x+36,Y],()=>{const ga=g.globalAlpha;g.globalAlpha=ga*al;if(ev){const f=1+(RM?0:.12*Math.sin(T*40)),h=(ev.k==='up'?72:48)*f*min(1,.35+k*3);for(const[w,m,c]of[[15,1,'rgba(255,150,60,.85)'],[10,.74,'#ffd98a'],[5.4,.5,'#f2fbff']]){g.fillStyle=c;g.beginPath();g.moveTo(p.x-w,Y-9);g.quadraticCurveTo(p.x-w*.9,Y-9+h*m*.5,p.x,Y-9+h*m);g.quadraticCurveTo(p.x+w*.9,Y-9+h*m*.5,p.x+w,Y-9);g.fill()}}
-   lkPut(laS('ffroc',-42,-156,42,4,ffRocketP),p.x,Y);g.globalAlpha=ga})}};
-
-/* ===== the control tables: the Moon and the fibre works as live light ===== */
-neDrawHolo=function(){for(const[id,h]of[['moon',NEG.holoM],['ast',NEG.holoA]]){if(!B_(id)||!inView(h.x,h.y-20,h.r+130))continue;const moon=id==='moon',hc=moon?'#8fe9ff':'#8ffcec',Y=h.y-58,live=NE[id].r>.01&&!RM,a=live?T*.5:.6;
- lkTall(h.y+h.r-10,[h.x-h.r,h.y-120,h.x+h.r,h.y+h.r-14],()=>{
-  lkPut(laS('ffht'+id,h.x-h.r-10,h.y-56,h.x+h.r+18,h.y+h.r+12,q=>{const R=h.r,y=h.y;ffEl(q,h.x+5,y+44,R+2,42,'rgba(38,52,70,.36)');mzCyl(q,h.x,y+40,R-12,10,MZD,.44);
-    /* a ring of cast glass on a white foot, lit from inside */mzCyl(q,h.x,y+30,R-4,16,MZW,.45);mzBand(q,h.x,y+21,R-3.6,3,FF_AC,.45);const k=q.createLinearGradient(h.x-R,0,h.x+R,0);k.addColorStop(0,'rgba(150,226,224,.95)');k.addColorStop(.22,'rgba(240,255,254,.98)');k.addColorStop(.6,'rgba(126,206,206,.95)');k.addColorStop(1,'rgba(44,112,118,.98)');q.fillStyle=k;q.beginPath();q.ellipse(h.x,y+13,R,R*.45,0,0,PI);q.lineTo(h.x-R,y-2);q.ellipse(h.x,y-2,R,R*.45,0,PI,0,true);q.fill();ffEl(q,h.x,y-2,R,R*.45,'#e6fbfa');ffEl(q,h.x,y-1.4,R-11,R*.45-5.4,'#6fb6b8');const d=q.createRadialGradient(h.x,y,4,h.x,y,R-12);d.addColorStop(0,'#3f9fb4');d.addColorStop(.5,'#1b4456');d.addColorStop(1,'#0f2430');q.fillStyle=d;q.beginPath();q.ellipse(h.x,y,R-12.4,R*.45-6.4,0,0,TAU);q.fill();
-    q.strokeStyle=rgba(hc,.5);q.lineWidth=1.1;for(const r of[64,44,24]){q.beginPath();q.ellipse(h.x,y,r,r*.45,0,0,TAU);q.stroke()}q.strokeStyle='#fff';q.lineWidth=2;q.beginPath();q.ellipse(h.x,y-2,R-1,R*.45-1,0,PI*.8,PI*1.5);q.stroke()}),0,0);
-  lkPut(laS('ffhc'+id,h.x-92,h.y-132,h.x+92,h.y+24,q=>{const k=q.createLinearGradient(0,h.y+4,0,Y-40);k.addColorStop(0,rgba(hc,.55));k.addColorStop(1,rgba(hc,0));q.fillStyle=k;q.beginPath();q.moveTo(h.x-50,h.y);q.quadraticCurveTo(h.x,h.y+26,h.x+50,h.y);q.lineTo(h.x+86,Y-30);q.lineTo(h.x-86,Y-30);q.fill();q.drawImage(glowSpr(hc),h.x-86,Y-66,172,132)}),0,0);
-  if(moon){const R=46;lkPut(laS('ffhm',-R-4,-R-4,R+4,R+4,q=>{const k=q.createRadialGradient(-R*.4,-R*.45,2,0,0,R);k.addColorStop(0,'rgba(250,255,255,.95)');k.addColorStop(.5,'rgba(150,220,236,.75)');k.addColorStop(1,'rgba(40,110,150,.8)');q.fillStyle=k;circ(0,0,R,q);q.fill();q.save();circ(0,0,R,q);q.clip();for(const[x,y,r]of[[-.35,-.35,.22],[.2,-.5,.14],[.4,0,.26],[-.5,.2,.18],[0,.45,.2],[.66,-.3,.1],[-.1,-.05,.1]]){ffEl(q,x*R,y*R,r*R,r*R*.86,'rgba(20,84,116,.35)');q.strokeStyle='rgba(255,255,255,.65)';q.lineWidth=1.1;q.beginPath();q.arc(x*R,y*R,r*R,.3,PI*.9);q.stroke()}q.restore();q.strokeStyle='rgba(230,255,255,.9)';q.lineWidth=1.4;circ(0,0,R,q);q.stroke()}),h.x,Y);
-   g.strokeStyle='rgba(225,255,255,.4)';g.lineWidth=1;g.beginPath();for(let i=0;i<4;i++){const w=Math.abs(R*Math.cos(a+i*PI/4));g.moveTo(h.x+w,Y);g.ellipse(h.x,Y,w,R,0,0,TAU)}g.stroke();
-   for(let i=0;i<2+lv('mcell');i++){const b=a+i*.45;if(Math.cos(b)<.05)continue;const x=h.x+Math.sin(b)*R*.84,y=Y+17+Math.cos(b)*3;g.fillStyle='rgba(255,236,160,.34)';g.beginPath();g.moveTo(x-8,y-26);g.lineTo(x+8,y-26);g.lineTo(x,y);g.fill();laLit(x,y,9,9,'#ffb547',.9);g.fillStyle='#fff3c8';circ(x,y,2.3);g.fill()}}
-  else{lkPut(laS('ffho'+(B_('smir')?1:0),-88,-62,88,50,q=>{q.strokeStyle='rgba(190,255,248,.95)';q.lineWidth=1.3;const k=q.createLinearGradient(-60,0,60,0);k.addColorStop(0,'rgba(170,250,240,.75)');k.addColorStop(1,'rgba(60,170,170,.45)');q.fillStyle=k;rr(-74,-20,28,48,8,q);q.fill();q.stroke();for(let i=0;i<3;i++){q.fillStyle='#ffd98a';circ(-60,-8+i*13,3.6,q);q.fill()}q.fillStyle='rgba(170,250,240,.5)';q.fillRect(-74,-29,146,5);q.strokeRect(-74,-29,146,5);for(let i=0;i<4;i++){q.fillStyle='rgba(90,190,230,.55)';q.fillRect(-38+i*28,-54,22,20);q.strokeRect(-38+i*28,-54,22,20)}q.beginPath();q.moveTo(48,-24);q.lineTo(48,34);q.moveTo(74,-24);q.lineTo(74,34);q.stroke();if(B_('smir')){q.fillStyle='rgba(255,240,180,.35)';q.beginPath();q.moveTo(-86,-48);q.lineTo(-58,-52);q.lineTo(-50,-20);q.lineTo(-70,-20);q.fill();ffEl(q,-72,-50,15,6,'rgba(255,246,214,.9)')}}),h.x,Y);
-   const n=2+floor(lv('alas')/5);for(let i=0;i<n;i++){const y=Y-14+i*42/max(1,n-1);g.strokeStyle='rgba(235,255,252,.9)';g.lineWidth=1.3;g.beginPath();g.moveTo(h.x-46,y);g.lineTo(h.x+50,y);g.stroke();g.fillStyle='rgba(150,226,255,.9)';rr(h.x+51,y-3.4,20,6.8,2);g.fill();if(live){const u=(T*.4+i*.3)%1;g.fillStyle='#fff';circ(h.x-46+u*96,y,2);g.fill()}}}
-  if(live){const kk=(T*.35)%1,ga=g.globalAlpha;g.globalAlpha=ga*(1-kk);g.strokeStyle=rgba(hc,.8);g.lineWidth=1.6;g.beginPath();g.ellipse(h.x,lerp(h.y-2,Y+6,kk),48+kk*24,(48+kk*24)*.36,0,0,TAU);g.stroke();g.globalAlpha=ga}});
- /* two desks with a tall pane of glass to read from */
- for(const s of[-1,1]){const cx=s<0?h.x-h.r-74:h.x+h.r+30;lkTall(h.y+35,[cx,h.y-50,cx+44,h.y+34],()=>{lkPut(laS('ffhk',-6,-58,56,46,q=>{q.fillStyle=FF_SH;rr(3,27,48,13,6,q);q.fill();laBox(q,0,2,44,32,16,{r:8,ac:FF_AC});q.fillStyle='#6c7985';rr(8,-7,28,6,3,q);q.fill();const k=q.createLinearGradient(2,-50,42,-6);k.addColorStop(0,'rgba(60,120,140,.92)');k.addColorStop(1,'rgba(18,52,68,.95)');q.fillStyle=k;rr(3,-50,38,44,4,q);q.fill();q.strokeStyle='rgba(226,252,252,.95)';q.lineWidth=1.5;q.stroke();q.fillStyle='rgba(255,255,255,.22)';q.beginPath();q.moveTo(10,-50);q.lineTo(20,-50);q.lineTo(8,-6);q.lineTo(3,-6);q.lineTo(3,-24);q.fill();q.fillStyle='#4c5a66';rr(7,-3+8,30,7,3,q);q.fill()}),cx,h.y);
-   g.strokeStyle='#8ffcec';g.lineWidth=1.4;g.beginPath();for(let k=0;k<7;k++)g.lineTo(cx+8+k*4.6,h.y-26+Math.sin((live?T*1.5:0)+k*1.2+s)*8);g.stroke()})}}};
-
-/* ===== eras 13 and 14: the Moon and the orbital works =====
-   The sun stands low on the left: hard white light, long dark shadows to the right, no haze. */
-const FF_M={tower:{x:-560,y0:3128,y1:2856},sun:{x:-1330,y:2560}},FF_O={mod:{x0:2170,x1:2330,y0:2914,y1:3130},sx:3170,truss:2896,line:i=>2942+i*32};
-/* the light passes: thin beams (cheap triangles, no blur) */
-function ffBeam(g,x0,y0,w0,x1,y1,w1,c){const a=Math.atan2(y1-y0,x1-x0)+PI/2,cx=Math.cos(a),cy=Math.sin(a);g.fillStyle=c;g.beginPath();g.moveTo(x0-cx*w0,y0-cy*w0);g.lineTo(x0+cx*w0,y0+cy*w0);g.lineTo(x1+cx*w1,y1+cy*w1);g.lineTo(x1-cx*w1,y1-cy*w1);g.closePath();g.fill()}
-const ffMirPos=i=>{const c=i%7,r=floor(i/7);return[-1530+c*112+r*36,2950+r*74]};
-/* a still body at x, y; b = [left, up, right, down]; k = how hot (a cold and a hot picture) */
-const ffAt=(key,x,y,b,fn)=>{if(x+b[2]>VX0&&x-b[0]<VX1&&y+b[3]>VY0&&y-b[1]<VY1)lkPut(laS('ff'+key,-b[0],-b[1],b[2],b[3],fn),x,y)};
-const ffHC=(key,x,y,b,k,fn)=>{if(x+b[2]>VX0&&x-b[0]<VX1&&y+b[3]>VY0&&y-b[1]<VY1)laHC('ff'+key,-b[0],-b[1],b[2],b[3],k,fn,x,y)};
-/* long hard shadow on the moondust, from a foot 2w wide */
-function ffMSh(q,x,y,w,h,L){const k=q.createLinearGradient(x,0,x+w+L,0);k.addColorStop(0,'rgba(18,20,28,.62)');k.addColorStop(1,'rgba(18,20,28,.1)');q.fillStyle=k;q.beginPath();q.moveTo(x-w,y);q.quadraticCurveTo(x,y+h*1.6,x+w,y+h);q.lineTo(x+w+L,y+h*.9+L*.12);q.quadraticCurveTo(x+w+L+h,y+L*.08,x+w+L*.92,y-h*.5+L*.05);q.lineTo(x+w*.5,y-h);q.closePath();q.fill()}
-/* a mirror on its post, turned to the tower; 0,0 = the foot */
-function ffMirQ(q){ffMSh(q,0,0,5,2.4,44);q.fillStyle='rgba(18,20,28,.3)';q.beginPath();q.moveTo(30,4);q.lineTo(88,14);q.lineTo(70,22);q.lineTo(16,9);q.fill();mzCyl(q,0,1,6,4,MZG,.4);q.fillStyle=mzLG(q,-2.6,2.6,MZW);q.fillRect(-2.6,-26,5.2,26);
- const P_=(o,d)=>{q.beginPath();q.moveTo(-31+o,-48+d);q.quadraticCurveTo(-4+o,-47+d,23+o,-57+d);q.quadraticCurveTo(31+o,-38+d,32+o,-19+d);q.quadraticCurveTo(6+o,-14+d,-21+o,-9+d);q.quadraticCurveTo(-30+o,-28+d,-31+o,-48+d);q.closePath()};P_(2.6,3);q.fillStyle='#5b6875';q.fill();P_(0,0);const k=q.createLinearGradient(-20,-54,10,-8);k.addColorStop(0,'#fffdf0');k.addColorStop(.28,'#ffe9b0');k.addColorStop(.5,'#8fb4d4');k.addColorStop(.56,'#24384e');k.addColorStop(1,'#9aa3ae');q.fillStyle=k;q.fill();
- q.save();q.clip();q.strokeStyle='rgba(40,60,80,.45)';q.lineWidth=1;q.beginPath();q.moveTo(-5,-52);q.lineTo(5,-10);q.moveTo(-32,-28);q.lineTo(34,-38);q.stroke();q.fillStyle='rgba(255,255,255,.6)';q.beginPath();q.moveTo(-22,-52);q.lineTo(-12,-52);q.lineTo(-14,-8);q.lineTo(-22,-8);q.fill();q.restore();P_(0,0);q.strokeStyle='#f6f9fb';q.lineWidth=1.8;q.stroke()}
-function ffTowerQ(q){const H=272;ffMSh(q,0,2,34,9,190);ffEl(q,0,4,44,13,'#7b828c');ffEl(q,0,1,42,12,'#c6cbd2');for(const s of[-1,1])mzCyl(q,s*28,3,7,8,MZG,.4);
- q.strokeStyle='#8492a0';q.lineWidth=2;q.beginPath();for(let k=0;k<8;k++){const u=k/8,v=(k+1)/8,w=lerp(27,7,u),w2=lerp(27,7,v),y=lerp(0,-H+22,u),y2=lerp(0,-H+22,v);q.moveTo(-w,y);q.lineTo(w2,y2);q.moveTo(w,y);q.lineTo(-w2,y2);q.moveTo(-w2,y2);q.lineTo(w2,y2)}q.stroke();
- for(const s of[-1,1]){q.fillStyle=s<0?'#ffffff':'#aeb9c4';q.beginPath();q.moveTo(s*31,0);q.lineTo(s*25,0);q.lineTo(s*5,-H+20);q.lineTo(s*9,-H+20);q.fill()}
- /* the head: a round mirror that throws the light down again */mzCyl(q,0,-H+26,13,12,MZW,.4);mzBand(q,0,-H+22,13.4,3,FF_AC,.4);ffEl(q,3,-H+3,39,14,'#5b6875');ffEl(q,0,-H,39,14,'#f6f9fb');const k=q.createLinearGradient(-36,0,36,0);k.addColorStop(0,'#fffdf0');k.addColorStop(.4,'#ffe7a4');k.addColorStop(.7,'#fff8dc');k.addColorStop(1,'#a9bccd');q.fillStyle=k;q.beginPath();q.ellipse(0,-H-.6,35,11.6,0,0,TAU);q.fill();for(const x of[-22,0,22]){q.fillStyle='rgba(255,255,255,.6)';q.fillRect(x-1,-H-10,1.4,19)}}
-/* a solar furnace: a bowl of melted moonstone in a white ring, the glass runs out over a lip onto cooling rollers */
-function ffFurnQ(q,h){ffMSh(q,0,30,44,10,74);for(const s of[-34,34]){q.fillStyle=mzLG(q,s-4,s+4,MZG);q.fillRect(s-4,2,8,32)}const k=q.createLinearGradient(-44,0,44,0);k.addColorStop(0,'#8a8780');k.addColorStop(.25,'#d9d5cb');k.addColorStop(.55,'#a29d92');k.addColorStop(1,'#4b4944');q.fillStyle=k;q.beginPath();q.moveTo(-44,2);q.quadraticCurveTo(-40,38,-14,40);q.lineTo(14,40);q.quadraticCurveTo(40,38,44,2);q.fill();if(h){const w=q.createLinearGradient(0,8,0,40);w.addColorStop(0,'rgba(255,150,50,.42)');w.addColorStop(1,'rgba(255,150,50,0)');q.fillStyle=w;q.fillRect(-40,8,80,26)}
- q.fillStyle=mzLG(q,-48,48,MZW);q.beginPath();q.ellipse(0,4,48,17,0,0,PI);q.lineTo(-48,-3);q.ellipse(0,-3,48,17,0,PI,0,true);q.fill();ffEl(q,0,-3,48,17,'#f6f8fa');ffEl(q,0,-2.4,40,13,'#3b322b');if(h){const m=q.createRadialGradient(-4,-3,2,0,-2,38);m.addColorStop(0,'#fffef2');m.addColorStop(.35,'#ffe08a');m.addColorStop(.75,'#ff9f33');m.addColorStop(1,'#cf5a14');ffEl(q,0,-1.6,37.6,11.4,m)}else for(let i=0;i<22;i++){const a=hsh(i)*TAU,r=Math.sqrt(hsh(i*3.3));lkBallT(q,Math.cos(a)*r*30,-1.6+Math.sin(a)*r*8,0,3+hsh(i*7)*2,'#a09b90')}
- /* lip and rollers */q.fillStyle='#4c5661';rr(-20,17,40,48,4,q);q.fill();for(let i=0;i<5;i++){q.fillStyle='#c3ccd5';rr(-19,22+i*9,38,4.4,2,q);q.fill();q.fillStyle='rgba(255,255,255,.7)';q.fillRect(-18,22.6+i*9,36,1)}for(const s of[-21,17]){q.fillStyle=mzLG(q,s,s+4,MZW);rr(s,14,4,54,2,q);q.fill()}}
-function ffDomeQ(q,r,big){ffMSh(q,0,6,r,8,r*1.2);mzCyl(q,0,8,r+6,11,MZW,.34);mzBand(q,0,5,r+6.4,3,FF_AC,.34);ffEl(q,0,-3,r,r*.34,'#4c8a4c');ffEl(q,-3,-5,r*.84,r*.26,'#8cc673');if(big){for(let i=0;i<3;i++)mzBox(q,-32+i*32,2,22,20+(i%2)*10,8,MZW,4),mzWin(q,-39+i*32,-13-(i%2)*6,5,6),mzWin(q,-30+i*32,-13-(i%2)*6,5,6)}for(let i=0;i<(big?12:7);i++)mzTree(q,(hsh(i*3.1+r)-.5)*r*1.5,-8+(i%3)*5,11+hsh(i)*8,i);mzGlass(q,0,-3,r,r*.98,{n:5,rim:4});
- if(big){mzBox(q,0,22,26,22,8,MZW,7);q.fillStyle='#24303a';rr(-7,3,14,15,5,q);q.fill();q.fillStyle='#ffe7a8';rr(-5,5,10,12,4,q);q.fill()}}
-/* solar panels made here: glass with dark cells, tilted to the sun */
-function ffPanelQ(q){ffMSh(q,6,2,30,5,46);for(const s of[-18,24]){q.fillStyle='#8b96a2';q.fillRect(s,-14,3.4,16)}q.fillStyle='#5b6875';q.beginPath();q.moveTo(-30,-40);q.lineTo(42,-40);q.lineTo(32,3);q.lineTo(-42,3);q.fill();const k=q.createLinearGradient(-36,-40,30,0);k.addColorStop(0,'#a8dcff');k.addColorStop(.3,'#3f7fd6');k.addColorStop(1,'#13296a');q.fillStyle=k;q.beginPath();q.moveTo(-31,-42);q.lineTo(41,-42);q.lineTo(31,-1);q.lineTo(-41,-1);q.closePath();q.fill();q.strokeStyle='#f1f6fa';q.lineWidth=1.8;q.stroke();q.strokeStyle='rgba(210,232,255,.5)';q.lineWidth=1;q.beginPath();for(let i=1;i<4;i++){q.moveTo(-31+i*18,-42);q.lineTo(-41+i*18,-1)}q.moveTo(-36,-21.5);q.lineTo(36,-21.5);q.stroke();q.fillStyle='rgba(255,255,255,.3)';q.beginPath();q.moveTo(-26,-42);q.lineTo(-10,-42);q.lineTo(-24,-1);q.lineTo(-38,-1);q.fill()}
-/* clear panes for buildings, leaning in a rack */
-function ffPanesQ(q){ffMSh(q,0,1,28,6,40);q.fillStyle='#4c5661';rr(-31,-4,64,8,3,q);q.fill();q.fillStyle='#c3ccd5';rr(-31,-5,64,4,2,q);q.fill();for(let i=0;i<7;i++){const x=-28+i*8,k=q.createLinearGradient(x,-52,x+20,-4);k.addColorStop(0,'rgba(236,255,252,.9)');k.addColorStop(.5,'rgba(140,220,208,.5)');k.addColorStop(1,'rgba(60,150,140,.75)');q.fillStyle=k;q.beginPath();q.moveTo(x,-5);q.lineTo(x+10,-52);q.lineTo(x+16,-52);q.lineTo(x+6,-5);q.fill();q.strokeStyle='rgba(255,255,255,.95)';q.lineWidth=1;q.beginPath();q.moveTo(x,-5);q.lineTo(x+10,-52);q.lineTo(x+16,-52);q.stroke()}}
-/* a wheeled digger, facing right; its shadow is drawn apart, the sun does not turn with it */
-function ffDigQ(q,full){for(const a of[-16,-1,15])ffWheel(q,a,8,6);mzBox(q,-5,6,40,9,8,MZW,4);q.fillStyle=FF_AC;q.fillRect(-25,2,40,2.2);q.fillStyle='#4c5661';q.beginPath();q.moveTo(-27,-14);q.lineTo(8,-14);q.lineTo(4,-1);q.lineTo(-22,-1);q.fill();if(full){const k=q.createLinearGradient(-20,-24,6,-12);k.addColorStop(0,'#d5d8dc');k.addColorStop(1,'#7d828a');q.fillStyle=k;q.beginPath();q.moveTo(-26,-13);q.quadraticCurveTo(-10,-31,7,-13);q.fill()}q.fillStyle='rgba(255,255,255,.7)';q.fillRect(-27,-14.6,35,1.4);mzBox(q,16,2,13,15,6,MZA,4);q.fillStyle='#1c2a34';rr(16,-12,7,8,2,q);q.fill();q.fillStyle='#8fe9ff';q.fillRect(17,-10.6,5,2);laArmP(q,[[20,1],[30,-6],[36,4]],3.6,3);for(let i=0;i<6;i++){const a=i/6*TAU;q.fillStyle='#8b96a2';circ(37+Math.cos(a)*6,6+Math.sin(a)*6,2.2,q);q.fill()}ffEl(q,37,6,5.6,5.6,'#4c5661');ffEl(q,36.4,5.4,2.4,2.4,'#dfe6ec')}
-/* the cargo lander: four legs, gold foil, a round tank and a rack with panes of glass */
-function ffLandQ(q){for(const s of[-1,1]){q.strokeStyle='#7f8b97';q.lineWidth=4;q.beginPath();q.moveTo(s*13,8);q.lineTo(s*25,29);q.moveTo(s*6,10);q.lineTo(s*11,26);q.stroke();q.strokeStyle='#eef2f5';q.lineWidth=1.8;q.beginPath();q.moveTo(s*12.4,7);q.lineTo(s*24.4,28);q.stroke();q.fillStyle='#c3ccd5';rr(s*25-6,28,12,3.4,1.7,q);q.fill()}q.fillStyle=mzLG(q,-8,8,MZD);q.beginPath();q.moveTo(-4,12);q.lineTo(4,12);q.lineTo(8,21);q.lineTo(-8,21);q.fill();mzBox(q,0,13,44,10,9,['#ffe9a8','#e0a53c','#7d5216'],3);q.strokeStyle='rgba(120,76,16,.4)';q.lineWidth=1;q.beginPath();for(let a=-18;a<22;a+=7){q.moveTo(a,3);q.lineTo(a-3,12)}q.stroke();
- for(let i=0;i<4;i++){q.fillStyle=i%2?'rgba(150,224,212,.8)':'rgba(214,250,244,.9)';q.beginPath();q.moveTo(-20+i*4,-2);q.lineTo(-17+i*4,-20);q.lineTo(-13.6+i*4,-20);q.lineTo(-16.6+i*4,-2);q.fill()}mzBall(q,9,-11,11.5,MZW);q.fillStyle=FF_AC;q.fillRect(-1.6,-12,21,2.4);mzEye(q,6,-15,3.2,'#8fdcff');mzMast(q,9,-22,9,4)}
-neLander=function(x,y,s,burn){if(!inView(x,y,70*s))return;g.save();g.translate(x,y);g.scale(s,s);if(burn){const l=RM?14:12+7*Math.abs(Math.sin(T*31));g.fillStyle='rgba(150,205,255,.55)';g.beginPath();g.moveTo(-7,20);g.quadraticCurveTo(0,36+l*1.7,7,20);g.fill();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.moveTo(-3.6,20);g.quadraticCurveTo(0,28+l,3.6,20);g.fill()}ffAt2('lan',[36,46,36,36],ffLandQ);g.restore();if(burn)glowC(x,y+24*s,34*s,'#bfe0ff',.6)};
-/* the same in a turned or scaled frame (the caller has looked whether it is in view) */
-const ffAt2=(key,b,fn)=>lkPut(laS('ff'+key,-b[0],-b[1],b[2],b[3],fn),0,0);
-function ffMoon(){const M=NEG.moon,o=NE.moon,run=o.r>.01,hk=run?o.heat:min(o.heat,.3),k=clamp((hk-.35)*4,0,1),nR=2+lv('mcell'),nM=min(21,7+floor(lv('mpow')*.7)),nE=1+floor(lv('mexc')/5),tw=FF_M.tower,live=run&&!RM;
- /* the sun, low over the horizon */
- {const s=FF_M.sun;if(inView(s.x,s.y,260)){g.save();g.beginPath();g.rect(s.x-240,WHMAX,480,500);g.clip();glowC(s.x,s.y,230,'#ffe2a0',.75);glowC(s.x,s.y,110,'#fff6d8',.9);g.restore();g.fillStyle='#fffdf0';circ(s.x,s.y,34);g.fill()}}
- /* domes, mast and landing pad stand farthest back */
- {const h=M.hab;for(const[dx,r]of[[-154,46],[154,40]])ffAt('dom'+r,h.x+dx,h.y+6,[r+10,r+14,r*2.8,r],q=>ffDomeQ(q,r,0));ffAt('hab',h.x,h.y+4,[104,100,230,50],q=>ffDomeQ(q,90,1));if(inView(h.x,h.y+40,100))laLit(h.x,h.y+36,34,12,'#ffd98a',.5);
-  ffAt('mast',h.x+240,h.y+4,[28,130,120,20],q=>{ffMSh(q,0,1,5,3,90);mzCyl(q,0,2,9,7,MZW,.4);q.strokeStyle='#8b96a2';q.lineWidth=1.8;q.beginPath();for(let y=-6;y>-100;y-=13){q.moveTo(-4,y);q.lineTo(4,y-13);q.moveTo(4,y);q.lineTo(-4,y-13)}q.stroke();q.strokeStyle='#eef2f5';q.lineWidth=2.2;q.beginPath();q.moveTo(-4.4,-4);q.lineTo(-3,-108);q.moveTo(4.4,-4);q.lineTo(3,-108);q.stroke();mzDish(q,0,-82,20,-.5)});
-  const cx=h.x+240,cy=h.y-110;if(inView(cx,cy,30)){const b=!live||Math.sin(T*2)>0;g.fillStyle=b?'#ff6b5a':'#5a2a26';circ(cx,cy,4);g.fill();if(b)glowC(cx,cy,18,'#ff6b5a',.7)}}
- {const p=M.lpad;ffAt('mpad',p.x,p.y,[130,40,150,56],q=>{ffMSh(q,0,12,114,24,24);mzCyl(q,0,8,114,9,MZG,.26);ffEl(q,0,-1,111,28,'#5f6b77');ffEl(q,0,-1.6,102,25,'#8795a2');for(let i=0;i<46;i++){const a=hsh(i)*TAU,r=Math.sqrt(hsh(i*3.7));ffEl(q,Math.cos(a)*r*96,-1.6+Math.sin(a)*r*22,9,2.4,i%2?'rgba(255,255,255,.08)':'rgba(20,30,44,.1)')}q.strokeStyle='#fff';q.lineWidth=3.4;q.beginPath();q.ellipse(0,-1.6,78,19,0,0,TAU);q.stroke();ffEl(q,0,-1.6,40,9.6,'rgba(24,30,40,.4)');for(let i=0;i<14;i++){const a=i/14*TAU+.1;mzBall(q,Math.cos(a)*107,-2+Math.sin(a)*26.5,3,['#e8fffb','#3fe0d0','#127a72'])}});
-  /* the lander waits; when a flight has left the next one comes down */const f=NE.flights.filter(f=>f.src==='moon').pop(),l=f?clamp((f.t-1.8)/2.2,0,1):1;if(l>0&&inView(p.x,p.y-60,260)){const H=200*(1-ease(l)),ga=g.globalAlpha;g.globalAlpha=ga*max(0,1-H/110);ffAt('mlsh',p.x+H*.9,p.y+H*.1,[34,14,100,24],q=>ffMSh(q,0,0,24,5,52));g.globalAlpha=ga*min(1,l*4);neLander(p.x,p.y-32-H,1.1,l<1);g.globalAlpha=ga}}
- /* the mirror field, its light, and the tower */
- for(let i=0;i<nM;i++){const[x,y]=ffMirPos(i);ffAt('mir',x,y+22,[38,64,96,28],ffMirQ)}
- {const al=run?.12:.04;for(let i=0;i<nM;i++){const[x,y]=ffMirPos(i);ffBeam(g,x+4,y-10,15,tw.x,tw.y1,4,`rgba(255,240,180,${al})`)}}
- if(live)for(let i=0;i<nM;i++){const s=Math.sin(T*.7+i*2.4);if(s<.93)continue;const[x,y]=ffMirPos(i);glowC(x-14,y-14,34,'#fff6d0',(s-.93)*12)}
- ffAt('tower',tw.x,tw.y0,[48,292,232,40],ffTowerQ);
- /* the solar furnaces, each in a bright spot */
- for(let i=0;i<6;i++){const x=M.reac.x0+i*M.reac.dx,y=M.reac.y;if(i>=nR){ffAt('fno',x,y+6,[50,20,50,24],q=>{ffEl(q,0,0,44,15,'rgba(50,54,64,.2)');q.setLineDash([6,6]);q.strokeStyle='rgba(255,255,255,.65)';q.lineWidth=1.8;q.stroke()});continue}
-  if(k)laLit(x+4,y+38,86,28,'#ffa640',.5*k);ffHC('furn',x,y,[54,26,140,74],k,ffFurnQ);if(k>.3&&inView(x,y,80)){/* the glass runs out and cools on the rollers */const u=live?(T*.22+i*.3)%1:.6;for(let j=0;j<5;j++){const w=(j+u)/5;g.fillStyle=['#ffcf6b','#ffb347','#ffd9a0','#d4eee2','#b4ebe1'][j];g.globalAlpha=.92;const Y=y+17+w*46;g.fillRect(x-15,Y,30,min(8,y+65-Y));g.fillStyle='rgba(255,255,255,.7)';g.fillRect(x-15,Y,30,1.2);g.globalAlpha=1}if(live)SK.parts(3,.5,i*4.3,T,(f,a,b)=>{g.fillStyle=`rgba(255,240,190,${.8*(1-f)*k})`;circ(x+(a-.5)*50,y-4-f*22,1.1+b);g.fill()})}}
- for(let i=0;i<nR;i++){const x=M.reac.x0+i*M.reac.dx;ffBeam(g,tw.x,tw.y1+4,6,x,M.reac.y-3,24,`rgba(255,238,170,${run?.26:.07})`);if(run)ffBeam(g,tw.x,tw.y1+4,2,x,M.reac.y-3,8,'rgba(255,250,220,.3)')}
- /* what the works makes: racks of clear panes, and solar panels of moon glass */
- for(let r=0;r<3;r++)ffAt('panes',664+r*74,3112,[36,58,96,18],ffPanesQ);
- for(let i=0;i<8;i++)ffAt('panel',344+(i%4)*96+(i>3?26:0),3242+floor(i/4)*64,[46,48,100,18],ffPanelQ);
- /* the open pit, and diggers between it and the furnaces: they drive only while they dig */
- {const p=M.pit;ffAt('pit',p.x,p.y,[250,80,250,84],q=>{ffCrater(q,0,0,176,54);for(let i=0;i<3;i++){const s=.82-i*.2,w=176*s,h=54*s,y=6+i*7;ffEl(q,0,y-2,w,h,'#c6cad0');const c=q.createLinearGradient(-w,0,w,0);c.addColorStop(0,'#3b3f49');c.addColorStop(.45,'#6a6f79');c.addColorStop(1,'#a6abb4');ffEl(q,0,y+2,w*.985,h*.96,c)}for(let i=0;i<14;i++)ffRock(q,(hsh(i*3)-.5)*170,20+(hsh(i*7)-.5)*24,3+hsh(i)*5,i);q.fillStyle='rgba(158,163,172,.95)';q.beginPath();q.moveTo(20,20);q.lineTo(126,-40);q.lineTo(158,-28);q.lineTo(54,34);q.fill()})}
- if(o.dig>.01&&!RM)o.u=(o.u||0)+min(.1,max(0,T-(o.uT==null?T:o.uT)))*.05;o.uT=T;
- for(let i=0;i<nE;i++){const u=RM?.3:((o.u||0)+i/nE)%1,go=u<.5,e=ease(go?u*2:2-u*2),t=clamp(min(u,Math.abs(u-.5),1-u)/.012,.12,1),x=lerp(M.pit.x+60,M.reac.x0-50,e),y=lerp(M.pit.y-14,M.reac.y+46,e)-Math.sin(e*PI)*8+(go?6:-7)*t;if(!inView(x,y,90))continue;ffAt('dsh',x,y,[26,10,62,30],q=>ffMSh(q,0,13,20,5,34));g.save();g.translate(x,y);g.scale(go?t:-t,1);ffAt2('dig'+(go?1:0),[32,36,50,18],q=>ffDigQ(q,go));g.restore();
-  if(o.dig>.01&&!RM&&t>.9)SK.parts(4,1.2,i*7,T,(f,a,b)=>{g.fillStyle=`rgba(214,218,224,${.35*(1-f)})`;circ(x+(go?-1:1)*(18+f*26),y+10-f*(1-f)*22*b,2+f*4);g.fill()})}
- /* people in spacesuits by the furnaces and the panes */
- for(const[x,y,i]of[[-300,3176,0],[205,3156,1],[606,3132,2]]){if(!inView(x,y,60))continue;const s=live?Math.sin(T*1.4+i*2):0;ffAt('ash',x+s*6,y+1,[8,4,34,10],q=>ffMSh(q,0,0,7,2.6,24));ffAstro(x+s*6,y,1,s)}}
-function ffAstro(x,y,s,a,rot){if(!inView(x,y,50))return;g.save();g.translate(x,y);if(rot)g.rotate(rot);g.scale(s,s);ffAt2('astro',[16,42,16,6],q=>{q.fillStyle=mzLG(q,-11,-3,MZG);rr(-11,-25,8,17,3,q);q.fill();for(const w of[-6,1.2]){q.fillStyle=mzLG(q,w,w+6,MZW);rr(w,-10,6,12,2.6,q);q.fill();q.fillStyle='#6c7985';rr(w-.4,-.4,7,3,1.4,q);q.fill()}q.fillStyle=mzLG(q,-7,8,MZW);rr(-7,-25,15,18,6,q);q.fill();q.fillStyle='#f0903a';q.fillRect(-6.6,-13.4,14.2,2.4);q.fillStyle='#2a5a78';rr(0,-20,6,4,1,q);q.fill();mzBall(q,1,-31,8,MZW);const k=q.createLinearGradient(-2,-36,9,-26);k.addColorStop(0,'#ffd98a');k.addColorStop(.4,'#5a86a4');k.addColorStop(1,'#16293a');q.fillStyle=k;rr(-1.4,-35.4,10,8.6,4,q);q.fill();q.fillStyle='rgba(255,255,255,.85)';rr(.4,-34.2,4,1.8,.9,q);q.fill()});g.save();g.translate(5,-20);g.rotate(-.5+a*.4);g.fillStyle='#8d99a6';rr(0,-2.4,12.6,6,3);g.fill();g.fillStyle='#fff';rr(0,-3,12,5,2.5);g.fill();g.restore();g.restore()}
-
-/* the orbital fibre works: furnace module on the left, fibres to the right, spools at the end, solar wings on the truss above */
-function ffWingQ(q){for(const s of[-1,1]){const X=s<0?-92:10;q.fillStyle='#59646f';rr(X-2,-150,86,116,4,q);q.fill();q.fillStyle='#f4f7f9';rr(X-3,-152,86,116,4,q);q.fill();for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=X+c*27,y=-149+r*37.4,k=q.createLinearGradient(x,y,x+25,y+35);k.addColorStop(0,'#a4dbff');k.addColorStop(.32,'#3873cc');k.addColorStop(1,'#122a6c');q.fillStyle=k;q.fillRect(x,y,25.4,35.6);q.strokeStyle='rgba(206,230,255,.4)';q.lineWidth=.8;q.beginPath();q.moveTo(x,y+12);q.lineTo(x+25,y+12);q.moveTo(x,y+24);q.lineTo(x+25,y+24);q.moveTo(x+12.6,y);q.lineTo(x+12.6,y+35);q.stroke();q.fillStyle='rgba(255,255,255,.2)';q.beginPath();q.moveTo(x,y);q.lineTo(x+13,y);q.lineTo(x+4,y+35);q.lineTo(x,y+35);q.fill()}}q.fillStyle=mzLG(q,-4,4,MZW);q.fillRect(-4,-156,8,150);mzCyl(q,0,-2,11,10,MZG,.4)}
-/* a three-sided truss: 100 of it, repeated */
-function ffTrussQ(q){q.fillStyle='#3d4853';q.fillRect(0,-10,100,24);q.strokeStyle='#8d99a6';q.lineWidth=2;q.beginPath();for(let x=0;x<100;x+=25){q.moveTo(x,-10);q.lineTo(x+12.5,-1);q.lineTo(x+25,-10)}q.stroke();q.strokeStyle='#dfe6ec';q.lineWidth=2.4;q.beginPath();for(let x=0;x<100;x+=25){q.moveTo(x,13);q.lineTo(x+12.5,1);q.lineTo(x+25,13)}q.stroke();for(const[y,h]of[[-13,4.4],[-2,4],[11,5]]){const k=q.createLinearGradient(0,y,0,y+h);k.addColorStop(0,'#ffffff');k.addColorStop(1,'#8895a2');q.fillStyle=k;q.fillRect(0,y,100,h)}}
-/* the furnace module: a tall white drum with three round windows onto the hot glass rods */
-function ffModQ(q,h){const O=FF_O.mod,w=(O.x1-O.x0)/2,H=O.y1-O.y0;for(const s of[-1,1]){q.fillStyle='#8d99a6';q.fillRect(s*46-5,-H-18,10,26)}
- /* raw glass from the Moon waits in a rack on its side */q.fillStyle='#56636f';rr(-w-50,-H+58,56,104,7,q);q.fill();q.fillStyle='#e4e9ee';rr(-w-52,-H+56,56,104,7,q);q.fill();q.fillStyle='#24323d';rr(-w-47,-H+61,48,94,4,q);q.fill();for(let i=0;i<8;i++){const y=-H+64+i*11.3,k=q.createLinearGradient(0,y,0,y+8);k.addColorStop(0,'#f2fffd');k.addColorStop(.5,'#8fd9cd');k.addColorStop(1,'#2f8a80');q.fillStyle=k;rr(-w-45,y,44,8,4,q);q.fill()}
- mzCyl(q,0,-12,w,H-22,MZW,.17);mzBand(q,0,-14,w+.6,9,'#5b6875',.17);mzBand(q,0,-H+44,w+.6,5,FF_AC,.17);mzBand(q,0,-36,w+.6,5,FF_AC,.17);q.strokeStyle='rgba(60,76,94,.2)';q.lineWidth=1.2;for(const y of[-160,-104]){q.beginPath();q.ellipse(0,y,w,w*.17,0,.05,PI-.05);q.stroke()}ffEl(q,0,-H+10,w-14,10,'#aeb9c4');ffEl(q,0,-H+7,w-14,10,'#f4f7f9');mzCyl(q,-26,-H+8,11,9,MZG,.4);
- for(let i=0;i<3;i++){const y=-H+66+i*52,x=-24;ffEl(q,x+1,y+2,24,24,'#5b6875');ffEl(q,x,y,23.4,23.4,'#f4f7f9');ffEl(q,x,y,19,19,'#2b3843');const k=q.createRadialGradient(x-4,y-3,1,x,y,17.5);if(h){k.addColorStop(0,'#fffdea');k.addColorStop(.45,'#ffc861');k.addColorStop(1,'#e2701c')}else{k.addColorStop(0,'#5d707e');k.addColorStop(1,'#26323c')}ffEl(q,x,y,17,17,k);q.fillStyle=h?'#fffef4':'rgba(170,228,218,.6)';rr(x-13,y-3.4,26,6.8,3.4,q);q.fill();q.fillStyle='rgba(255,255,255,.5)';q.beginPath();q.ellipse(x-7,y-10,6,2.4,-.6,0,TAU);q.fill();for(let j=0;j<8;j++){const a=j/8*TAU;q.fillStyle='#8d99a6';circ(x+Math.cos(a)*21.2,y+Math.sin(a)*21.2,1.2,q);q.fill()}}
- /* the drawing nozzles on the right */for(let i=0;i<6;i++){const y=FF_O.line(i)-O.y1;q.fillStyle=mzLG(q,w-8,w+18,MZG);rr(w-8,y-10,24,20,4,q);q.fill();q.fillStyle='rgba(255,255,255,.75)';q.fillRect(w-6,y-8.6,19,2);q.fillStyle='#38434e';rr(w+13,y-7,6,14,2,q);q.fill()}}
-/* a spool with its round side to us; f = how full */
-function ffSpoolQ(q,f){const r=5+f*7;ffEl(q,2,-5,14,14,'#59646f');ffEl(q,1,-3,13.4,13.4,'#aeb9c4');const k=q.createRadialGradient(-4,-5,1,0,0,r+3);k.addColorStop(0,'#ffffff');k.addColorStop(.4,'#a9e2fb');k.addColorStop(1,'#2c84ba');ffEl(q,0,-1,r+1.6,r+1.6,k);q.strokeStyle='rgba(255,255,255,.7)';q.lineWidth=.8;for(let a=4;a<r;a+=2.4){circ(0,-1,a,q);q.stroke()}q.strokeStyle='rgba(240,248,252,.95)';q.lineWidth=2;circ(0,-1,13.4,q);q.stroke();ffEl(q,0,-1,3,3,'#4c5661')}
-/* one fibre: the soft cone at the nozzle, then a long line of light */
-function ffFibQ(q,h){const x1=FF_O.sx-8-FF_O.mod.x1;q.fillStyle=h?'#ffb347':'#7a8894';q.beginPath();q.moveTo(19,-6);q.quadraticCurveTo(34,-2,60,-1.2);q.lineTo(60,1.2);q.quadraticCurveTo(34,2,19,6);q.fill();if(h){q.fillStyle='#fff3c8';q.beginPath();q.moveTo(19,-3);q.quadraticCurveTo(32,-1,52,-.5);q.quadraticCurveTo(32,1,19,2);q.fill()}for(const[w,a]of[[13,.1],[7,.16]]){q.fillStyle=`rgba(130,224,255,${a})`;q.fillRect(52,-w/2,x1-52,w)}const k=q.createLinearGradient(50,0,320,0);k.addColorStop(0,h?'#ffd98a':'#d8fbff');k.addColorStop(1,'#d8fbff');q.fillStyle=k;q.fillRect(52,-1.4,x1-40,2.8);q.fillStyle='rgba(255,255,255,.95)';q.fillRect(90,-.9,x1-84,1)}
-/* a measuring gate the fibres pass through: back half behind them, front half before them */
-function ffGateQ(q,front){const y0=FF_O.line(0)-22,h=FF_O.line(5)-y0+24;q.save();q.translate(0,y0);if(!front){q.fillStyle='#59646f';rr(-2,-4,15,h,7,q);q.fill();q.fillStyle='#8d99a6';q.fillRect(-2,FF_O.truss+12-y0,5,y0-FF_O.truss-12)}else{q.fillStyle=mzLG(q,-9,3,MZW);rr(-9,0,11,h,5,q);q.fill();q.fillStyle='#38434e';rr(-6,8,5,h-16,2.4,q);q.fill();q.fillStyle='#3fe0d0';for(let i=0;i<6;i++)circ(-3.5,FF_O.line(i)-y0,2.4,q),q.fill()}q.restore()}
-/* the solar mirrors: a cluster of six-sided mirrors; before they are built only their outline in light */
-function ffSmirQ(q,on){q.rotate(-.42);q.scale(1,.5);const R=44,L=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1],[2,-1],[-2,1],[1,1],[-1,-1],[2,0],[-2,0]].map(([a,b])=>[(a+b/2)*R*1.76,b*R*1.53,a,b]),hex=(x,y,r)=>{q.beginPath();for(let k=0;k<6;k++){const w=k*PI/3+PI/6;q.lineTo(x+Math.cos(w)*r,y+Math.sin(w)*r)}q.closePath()};if(!on){q.strokeStyle='rgba(159,252,240,.3)';q.lineWidth=2;for(const[x,y]of L){hex(x,y,R*.94);q.stroke()}return}
- for(const[x,y]of L){hex(x+4,y+16,R*.98);q.fillStyle='#4c5a68';q.fill()}for(const[x,y,a,b]of L){hex(x,y+3,R*.98);q.fillStyle='#aeb9c4';q.fill();hex(x,y,R*.95);const k=q.createLinearGradient(x-R,y-R,x+R,y+R),u=((a+b*2)%3+3)%3;k.addColorStop(0,'#ffffff');k.addColorStop(.35,['#ffe9b4','#fff6d8','#ffdf9a'][u]);k.addColorStop(.62,['#9fc0dc','#cfe2f2','#86a9c8'][u]);k.addColorStop(1,'#33506e');q.fillStyle=k;q.fill();q.strokeStyle='rgba(255,255,255,.95)';q.lineWidth=2.4;q.stroke()}}
-function ffOrbit(){const O=FF_O,m=O.mod,A=NEG.ast,o=NE.ast,run=o.r>.01,on=o.r>.05,hk=run?o.heat:min(o.heat,.3),k=clamp((hk-.35)*4,0,1),n=min(6,2+floor(lv('alas')/5)),live=run&&!RM,tt=live?T:0,ty=O.truss,mx=(m.x0+m.x1)/2,xr=3330;
- {const M=A.mir,b=B_('smir');ffAt('smir'+(b?1:0),M.x,M.y,[210,130,210,140],q=>ffSmirQ(q,b));if(b){if(live)glowC(M.x-40+Math.sin(tt*.4)*60,M.y+Math.sin(tt*.4)*-20,70,'#fff4cc',.4);ffBeam(g,M.x+10,M.y+20,80,m.x0+80,m.y0+4,26,'rgba(255,240,180,.2)');ffBeam(g,M.x+10,M.y+20,34,m.x0+80,m.y0+4,12,'rgba(255,248,214,.16)')}}
- for(let i=0;i<4;i++)ffAt('wing',2450+i*200,ty-6,[100,160,104,10],ffWingQ);
- for(let x=2180;x<xr;x+=100)ffAt('truss',x,ty,[0,16,100,20],q=>{q.save();q.beginPath();q.rect(0,-16,100,36);q.clip();ffTrussQ(q);q.restore()});
- /* the crew's home hangs under the truss */ffAt('crew',2677,ty+25,[92,30,92,30],q=>{q.scale(1,.8);q.fillStyle='#8d99a6';for(const s of[-44,40])q.fillRect(s,-22,5,10);const c=q.createLinearGradient(0,-17,0,19);c.addColorStop(0,'#ffffff');c.addColorStop(.45,'#e4e9ee');c.addColorStop(1,'#77848f');q.fillStyle=c;rr(-80,-17,160,36,17,q);q.fill();q.fillStyle=FF_AC;q.fillRect(-58,-17,4,36);q.fillRect(54,-17,4,36);q.strokeStyle='rgba(60,76,94,.22)';q.lineWidth=1;for(const x of[-20,18]){q.beginPath();q.moveTo(x,-17);q.lineTo(x,19);q.stroke()}for(let i=0;i<5;i++)mzEye(q,-40+i*20,0,5,'#ffe2a0');ffEl(q,-80,1,3,9,'#aeb9c4')});
- ffHC('mod',mx,m.y1,[140,240,102,24],k,ffModQ);
- /* the winding frame and the dock at the right end */
- ffAt('frame',O.sx,ty,[52,12,120,250],q=>{const h=O.line(5)+34-ty;for(const x of[-40,88]){q.fillStyle='#59646f';rr(x+3,8,9,h,3,q);q.fill();q.fillStyle=mzLG(q,x,x+9,MZW);rr(x,6,9,h,3,q);q.fill()}const c=q.createLinearGradient(0,h-6,0,h+8);c.addColorStop(0,'#fff');c.addColorStop(1,'#8895a2');q.fillStyle=c;rr(-46,h-6,150,13,5,q);q.fill();q.fillStyle=FF_AC;q.fillRect(-40,h+2,138,2);
-   for(let i=0;i<6;i++){const y=O.line(i)-ty;q.fillStyle='#6c7985';q.fillRect(-32,y+8,120,3);q.fillStyle='#a9b5c0';q.fillRect(-32,y+7,120,1.4)}});
- ffAt('dock',xr,ty,[16,40,70,40],q=>{laBox(q,-8,-22,44,36,14,{r:7});q.fillStyle='#ffb547';rr(34,-24,7,42,3,q);q.fill();q.fillStyle='#38434e';rr(40,-16,8,26,3,q);q.fill();mzEye(q,12,6,4,'#ffe2a0')});
- for(const x of[2540,2780,3010])ffAt('gt0',x,0,[12,-ty,16,O.line(5)+60],q=>ffGateQ(q,0));
- /* the fibres */
- for(let i=0;i<6;i++){const y=O.line(i),x0=m.x1,x1=O.sx-8;if(i>=n){ffAt('fbno',(x0+x1)/2,y,[(x1-x0)/2,4,(x1-x0)/2,4],q=>{q.setLineDash([3,11]);q.strokeStyle='rgba(159,252,240,.34)';q.lineWidth=1.3;q.beginPath();q.moveTo(-(x1-x0)/2+34,0);q.lineTo((x1-x0)/2,0);q.stroke()});continue}
-  ffHC('fib',x0,y,[0,10,x1-x0+26,10],k,ffFibQ);if(live&&on)for(let j=0;j<4;j++){const x=x0+60+((j*215+i*70+tt*260)%(x1-x0-60));if(x<VX0-20||x>VX1+40)continue;g.fillStyle='rgba(255,255,255,.55)';g.fillRect(max(x0+60,x-36),y-1.8,36,3.6);g.fillStyle='#fff';circ(x,y,3);g.fill()}
-  const f=Math.round(((i*.31+(live&&on?tt*.03:.4))%1)*5)/5,b=live&&on?tt*7+i:i;ffAt('sp'+f,O.sx+12,y+9,[18,22,18,16],q=>ffSpoolQ(q,f));if(inView(O.sx+12,y,40)){g.strokeStyle='#eef4f8';g.lineWidth=1.6;g.beginPath();for(const a of[0,2.1,4.2]){g.moveTo(O.sx+12+Math.cos(b+a)*3,y+8+Math.sin(b+a)*3);g.lineTo(O.sx+12+Math.cos(b+a)*13,y+8+Math.sin(b+a)*13)}g.stroke()}for(const d of[46,72])ffAt('sp1',O.sx+d,y+9,[18,22,18,16],q=>ffSpoolQ(q,1))}
- for(const x of[2540,2780,3010])ffAt('gt1',x,0,[12,-ty,16,O.line(5)+60],q=>ffGateQ(q,1));
- /* two people on tethers */for(const[x,y,i]of[[2890,3186,0],[2440,3196,1]]){const dy=Math.sin(tt*.5+i*2)*9,dx=Math.sin(tt*.31+i)*12;if(!inView(x,y-120,190))continue;g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.2;g.beginPath();g.moveTo(x-30,ty+14);g.quadraticCurveTo(x-60,y-60,x+dx,y+dy-14);g.stroke();ffAstro(x+dx,y+dy,1.15,Math.sin(tt+i),i?-.35:.3)}}
-/* a cargo ship: white hull, the full spools seen through its side */
-function ffShuttle(x,y,s,a){g.save();g.translate(x,y);g.rotate(a||0);g.scale(s,s);g.fillStyle='rgba(150,220,255,.7)';g.beginPath();g.moveTo(-32,-6);g.lineTo(-54-(RM?0:hsh(floor(T*20))*10),0);g.lineTo(-32,6);g.fill();ffAt2('ship',[42,24,50,24],q=>{for(const s of[-1,1]){q.fillStyle=s<0?'#dfe6ec':'#6f7d8a';q.beginPath();q.moveTo(-28,s*8);q.lineTo(-38,s*21);q.lineTo(-22,s*21);q.lineTo(-6,s*8);q.fill()}mzCyl(q,-31,4,5,8,MZD,.5);const k=q.createLinearGradient(0,-13,0,13);k.addColorStop(0,'#ffffff');k.addColorStop(.5,'#e4e9ee');k.addColorStop(1,'#7d8a97');q.fillStyle=k;q.beginPath();q.moveTo(-26,-13);q.lineTo(20,-13);q.quadraticCurveTo(45,-8,45,1);q.quadraticCurveTo(42,12,20,13);q.lineTo(-26,13);q.quadraticCurveTo(-33,0,-26,-13);q.fill();laGl(q,-22,-7.4,35,15,4,['#24404e','#1b3440','#152a34'],1);ffGoods(q,-21,7,4,3);q.fillStyle='rgba(255,255,255,.25)';q.fillRect(-20,-7,30,3);q.fillStyle=FF_AC;q.fillRect(16,-13,3,26);q.fillStyle='#17303c';rr(25,-7,12,7,3,q);q.fill();q.fillStyle='#8fe9ff';rr(27,-6,7,2,1,q);q.fill()});g.restore()}
-const ffArc=(f,u)=>{const M=NEG.moon,A=NEG.ast,mo=f==='moon',sx=mo?M.lpad.x:A.st.x+60+1090,sy=mo?M.lpad.y-110:FF_O.truss-20,cx=mo?1300:2300,cy=mo?2700:2480,ex=NEG.pad.x,ey=WHMAX+10,v=1-u;return[v*v*sx+2*v*u*cx+u*u*ex,v*v*sy+2*v*u*cy+u*u*ey]};
-/* raw glass goes from the Moon up to the orbital works */
-const ffLift=u=>{const M=NEG.moon,v=1-u,sx=M.lpad.x+60,sy=M.lpad.y-90,ex=FF_O.mod.x0-70,ey=FF_O.mod.y0+120;return[v*v*sx+2*v*u*1560+u*u*ex,v*v*sy+2*v*u*2760+u*u*ey]};
-neDrawSpace=function(){if(!B_('moon'))return;
- g.save();g.setLineDash([3,14]);g.lineCap='round';g.lineDashOffset=RM||!NE.flights.length?0:-T*30;g.strokeStyle='rgba(180,240,250,.45)';g.lineWidth=3.4;const path=f=>{g.beginPath();for(let k=0;k<=20;k++){const p=f(k/20);g.lineTo(p[0],p[1])}g.stroke()};path(u=>ffArc('moon',u));if(B_('ast')){path(u=>ffArc('ast',u));path(ffLift)}g.restore();
- if(inView(-250,3000,1500))ffMoon();
- if(B_('ast')){if(inView(2650,2900,1000))ffOrbit();
-  /* the ship with raw glass from the Moon */if(!RM&&NE.ast.r>.01){const u=(T*.07)%1,e=ease(u),p=ffLift(e);if(inView(p[0],p[1],60)){g.globalAlpha=clamp(min(u,1-u)*12,0,1);neLander(p[0],p[1],.75,true);g.globalAlpha=1}}}
- for(const f of NE.flights){const u=ease(clamp(f.t/f.d,0,1)),p=ffArc(f.src,u);if(!inView(p[0],p[1],60))continue;if(f.src==='moon')neLander(p[0],p[1],.8,true);else{const q=ffArc(f.src,min(1,u+.02));ffShuttle(p[0],p[1],1,Math.atan2(q[1]-p[1],q[0]-p[0]))}}};
-
 /* glows */
 neGlow=function(){if(!NE_ON||!bandOn())return;const L=NEG.L;
- if(B_('strip')&&NE.strip.heat>.3&&inView(L.mel.x+100,L.y,600)){const k=NE.strip.heat;glowC(L.mel.x+18,L.y+18,95,'#ffb347',.26*k);glowC(L.cas0+90,L.y-FF_RB,130,'#ffb36b',.16*k);if(B_('eroll'))glowC(L.st0+200,L.y-FF_RB,110,'#ffb36b',.12*k)}
- if(B_('lpad')){const ev=laPort();if(ev){const u=clamp(ev.t/4,0,1),k=ev.k==='up'?u:1-u,p=NEG.pad;if(k<.95){glowC(p.x,p.y+30-k*k*560,90+60*k,'#ffd49a',.6*(1-k));if(!RM)glowC(p.x,p.y+24,(60+200*u)*(ev.k==='up'?1:.5),'#e6f6ff',.25*(1-u))}}}
- for(const h of[[NEG.holoM,'moon'],[NEG.holoA,'ast']])if(B_(h[1]))glowC(h[0].x,h[0].y-50,80,'#3fe0d0',.13);
- if(!spaceOn())return;const M=NEG.moon,O=FF_O;
- if(B_('moon')&&NE.moon.r>.01){const k=NE.moon.heat;glowC(FF_M.tower.x,FF_M.tower.y1-2,96,'#fff0b8',.3*k);for(let i=0;i<2+lv('mcell');i++)glowC(M.reac.x0+i*M.reac.dx,M.reac.y,80,'#ffb347',.4*k)}
- if(B_('ast')&&NE.ast.r>.01){glowC(O.mod.x0+56,O.mod.y0+118,120,'#ffb347',.26*NE.ast.heat);glowC(O.mod.x1+30,O.line(2),90,'#ffc978',.25*NE.ast.heat);if(B_('smir'))glowC(NEG.ast.mir.x,NEG.ast.mir.y,190,'#fff0c0',.18)}
- glowC(M.earth.x,M.earth.y,M.earth.r*1.6,'#6fc0ff',.12)};
+ if(B_('strip')&&NE.strip.heat>.3&&inView(L.mel.x+100,L.y,600)){const k=NE.strip.heat;glowC(L.mel.x+18,L.y+18,95,'#ffb347',.26*k);glowC(L.cas0+90,L.y-FF_RB,130,'#ffb36b',.16*k);if(B_('eroll'))glowC(L.st0+200,L.y-FF_RB,110,'#ffb36b',.12*k)}};
 
-/* cast shadows (5o_depth): the ribbon line, its control room, the terminal, the spaceport and the control tables */
+/* cast shadows (5o_depth): the ribbon line, its control room, the terminal */
 DPG.push(A=>{if(!FUT()||!NE_ON)return;const L=NEG.L,b=L.y+54;
  if(B_('strip')){A(dpBox(L.mag0-16,L.y-50,L.coil0+L.cdx*3+48-L.mag0+16,104,14));A(dpBox(L.mag0,L.y-34,80,78,96));A(dpBox(L.mel.x-50,L.y-34,L.tun1-L.mel.x+50,86,92));A(dpBox(L.cool0,L.y-30,L.cool1-60-L.cool0,80,58));for(const x of B_('eroll')?[L.st0+122,L.st0+202,L.st0+282,L.cool1-32,L.cool1+6]:[L.cool1-32,L.cool1+6])A(dpBox(x-11,L.y-34,22,86,50));for(let i=0;i<=lv('coiler');i++)A(dpBox(L.coil0+i*L.cdx-18,L.y-30,36,80,48));const c=NEG.ctl;A(dpBox(c.x0,c.y0,c.x1-c.x0,c.y1-c.y0,72))}
- if(B_('lpad')){const p=NEG.pad,t=NEG.tower;A(dpCyl(p.x,p.y,p.r,12));A(dpBox(t.x-4,t.y+90,t.w+8,30,250))}
- for(const[id,h]of[['moon',NEG.holoM],['ast',NEG.holoA]])if(B_(id)){A([dpRing(h.x,h.y+30,h.r,40,0),dpRing(h.x,h.y+30,h.r,40,46)]);for(const x of[h.x-h.r-74,h.x+h.r+30])A(dpBox(x,h.y+4,44,30,64))}
  if(B_('mag')){const h=NEG.hall;A(dpBox(h.x0,h.y0,h.x1-h.x0,h.y1-h.y0,10));A(dpBox(h.x0+66,h.y0+6,h.x1-h.x0-84,2130-h.y0-6,96))}});
 
-/* tap-to-explain: the new places in space */
-{const X0=neHit;neHit=function(wx,wy){if(NE_ON&&bandOn()&&spaceOn()&&wy>WHMAX){const o=(id,x,y)=>({type:'ne',key:'ne:'+id,id,x,y}),O=FF_O,A=NEG.ast;
-  if(B_('ast')){if(hyp(wx-A.mir.x,(wy-A.mir.y)*1.4)<150&&B_('smir'))return o('mirsat',A.mir.x,A.mir.y);if(inR(wx,wy,O.sx-50,O.line(0)-30,170,O.line(5)-O.line(0)+70))return o('asteroid',O.sx+30,O.line(2));if(inR(wx,wy,2110,2740,1270,410))return o('refinery',wx,wy)}
-  if(B_('moon')&&inR(wx,wy,-1580,2900,840,240))return o('mirrors',wx,wy);
-  const r=X0(wx,wy);return r&&(r.id==='asteroid'||r.id==='refinery')?o('space',wx,wy):r}return X0(wx,wy)}}
 /* sound: the engine lets the rolling stands thump; glass rollers are silent */
 {const X0=ambNE;ambNE=function(put,c){AMB.ev.st=T;return X0(put,c)}}
 
 const ffLd={v:0,t:-9};/* when the terminal's truck last got a load: the arms rest otherwise */
-/* ===== the ending ===== */
-/* one line about each era, shown under its name */
-const FF_ENDL=['Glass melted in clay pots','One big tank that never cools','The bottle machine takes over','Glowing drops, mould after mould','Electric current through the glass','Window glass floats on molten tin','Old bottles become new bottles','Pure oxygen, a cleaner flame','Melted with electricity alone','Fire bubbling inside the glass','Glass that grows without a fire','Glass you can roll up','Electric trucks, no drivers','Sunlight turns moondust into glass','Fibre drawn in weightlessness'];
-{const X0=endTick;endTick=function(dt){const ei=END.ei,r=X0(dt);if(END.on&&END.ei!==ei&&END.ei>=0)try{$('enEc').textContent=FF_ENDL[END.ei]||'';if(END.ei===2)$('enEn').textContent='Machine tank furnace'}catch(e){}return r}}
-/* the last stops of the flight: the ribbon line, the terminal, the Moon and the orbital works */
-{const X0=endKeys;endKeys=function(){const k=X0().filter(s=>!(s.t>12*END_ERA&&s.t<END_DUR||s.t>6*END_ERA&&s.t<10*END_ERA)),stop=(a,b,x,y,w)=>[{t:a*END_ERA,x,y,w},{t:b*END_ERA,x:x+40,y,w:w*.94}];
- /* 1977 the recycling plant, 1991 the furnace hall, 2024 the all-electric melters, 2035 the submerged melter */
- k.push(...stop(6.3,6.7,-1150,330,1300),...stop(7.35,7.7,800,620,1500),...stop(8.35,8.7,-1180,1295,1300),...stop(9.3,9.7,-1180,1745,1300),...stop(12.25,12.65,3130,2140,1500),...stop(13.3,13.75,-440,2960,1800),...stop(14.3,14.8,2700,2880,1700));return k.sort((a,b)=>a.t-b.t)}}
-/* the era card does not lie over the film */
-{const X0=startEnding;startEnding=function(){hideEraCard();return X0()}}
-/* no name plates in the film */
-{const X0=neDrawOver;neDrawOver=function(){if(!END.on)X0()}}
-try{$('enSkip').style.color='#14322f'}catch(e){}/* (the light theme's button had pale letters on a pale ground) */
-{const X0=endShowCard;endShowCard=function(){const was=END.card;X0();if(was)return;try{const el=$('enRows'),b=S.st.prod&&S.st.prod.ingot||0;
- el.innerHTML=el.innerHTML.replace(new RegExp('<span>'+t_('CO₂ per tonn stål')+'</span><b>[^<]*→[^<]*</b>'),b?'<span>Loads of bottles made</span><b>'+fmt(b)+'</b>':'')}catch(e){}}}
-
 /* ===== the figures in the menu, from era 1 on: what a glassworks counts ===== */
 function ffStats(){const st=S.st,m=floor((st.play||0)/60),pd=st.prod||{},K=(k,v)=>k+': <b>'+v+'</b>',on=k=>prodOn(k)&&pd[k]>0,o=[];
  o.push(K('Playing time',m>=60?t_('{0} t {1} min',floor(m/60),m%60):m+' min'),K(era()>10?'Stage':'Furnace',year()+' · '+t_(E_().n)),K('Melts',fmt(S.heats||0))+(st.steelT>0?' · '+K('Glass made',tons(st.steelT)):''));if(st.scrap>0)o.push(K('Cullet melted',fmt(st.scrap)+' t'));
- const it=PRK.filter(k=>k!=='pig'&&on(k)).map(k=>K(t_(PR[k].n),fmt(pd[k])));for(const k of['scoil','lsteel','feni'])if(pd[k]>0)it.push(K(t_(PR[k].n),fmt(pd[k])));if(it.length)o.push(it.join(' · '));
+ const it=PRK.filter(k=>k!=='pig'&&on(k)).map(k=>K(t_(PR[k].n),fmt(pd[k])));for(const k of['scoil'])if(pd[k]>0)it.push(K(t_(PR[k].n),fmt(pd[k])));if(it.length)o.push(it.join(' · '));
  if(lv('pass')&&AUTO())o.push(K('Green price','×'+dsep(greenK().toFixed(2))));if(st.ord)o.push(K('Orders delivered',st.ord));
  o.push(K('Sold',fmt(st.sold||0))+' · '+K('Income',kr(S.rate*60,'/min')),K('Earned in total',kr(S.life)),K('Campaigns finished',S.pres.n)+' · '+K('Expertise',S.pres.pts)+' (×'+L1(1+.5*S.pres.pts)+')'+ctStats());return o.join('<br>')}
 {const X0=syncMenu;syncMenu=function(...a){const r=X0(...a);if(!G0()&&!NO_())try{$('stats').innerHTML=ffStats()}catch(e){}return r}}

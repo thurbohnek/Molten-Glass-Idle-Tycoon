@@ -1,6 +1,5 @@
 /* ======================= 5p_kit – drawing tools from Molten's look files that the glass game shares (23.12) =======================
-   Only tools, no machines: white modules, glass fronts, lamps, bubbles, hoses, hazard stripes, soft glow on the floor, rivets, and the
-   timing of the rocket at the spaceport (laPort). The glass machines themselves are drawn in the 5z files. Style and base kit: 5p_look.js. */
+   Only tools, no machines: white modules, glass fronts, lamps, bubbles, hoses, hazard stripes, soft glow on the floor, rivets. The glass machines themselves are drawn in the 5z files. Style and base kit: 5p_look.js. */
 const eaOn=()=>0;/* Molten's arc-furnace shop: never in the glassworks */const EALIFT=36;
 const LAE='#49545f',LAO='#f5813a',LAT='#20b2a6',LAC='#4fd8ff',
  LAH=['#fff6cf','#ffc04a','#f2660f'],LAV=['#ffffff','#d9b4ff','#7a4bd6'],LAL=['#d6fff6','#63dccf','#178f8c'],LAG=['#8fa3b3','#5c6e7d','#3b4955'];
@@ -43,13 +42,6 @@ function laArmP(q,p,w,H,top,side){const L=o=>{q.beginPath();p.forEach((a,i)=>i?q
 function laOff(cx,cy){up(cx,()=>{const t=t_('LAGT NED');g.font=`800 11.5px ${FONT}`;const w=g.measureText(t).width+34;g.fillStyle='rgba(60,76,94,.25)';rr(cx-w/2+1,cy-9,w,22,11);g.fill();g.fillStyle='#fbfcfd';rr(cx-w/2,cy-11,w,22,11);g.fill();g.strokeStyle='#ffb547';g.lineWidth=1.6;g.stroke();laLamp(g,cx-w/2+13,cy,3.2,'#ffb547',1);txt(t,cx+7,cy+.5,11.5,'#4d5b69',800);LOBS.push({x:cx-w/2,y:cy-11,w,h:22})})}
 /* take over a function in the future eras only; another file's drawing (or the old one) stays for the rest */
 function laTake(n,old,f){const p=LK[n];LK[n]=(...a)=>FUT()&&FUTOK?f(...a):p?p(...a):lkOld(n,old,...a)}
-
-const LAPT={T:-9,v:null,on:1,e:null,run:0,dn:0,s:0,end:-9};
-function laPort(){const L=LAPT,P0=NE.port,e=P0.ev;if(T===L.T)return L.v;if(!(T-L.T>=0&&T-L.T<1)){L.on=1;L.run=L.s=0;L.e=e}L.T=T;let v=null;
- if(L.s){const u=(T-L.s)/2.4;if(u>=1){L.s=0;L.on=1;L.e=e}else v={k:'down',t:u*4}}
- else if(e){if(e!==L.e){L.e=e;L.run=(e.k==='up')===!!L.on?1:0;if(L.run){L.on=0;L.dn=e.k==='down'?1:0}}if(L.run)v=e}
- else{if(L.run){L.run=0;L.end=T;if(L.dn)L.on=1}if(!L.on&&(P0.t<3||T-L.end>(B_('moon')?5:1.5))){L.s=T;v={k:'down',t:0}}}
- return L.v=v}
 /* yellow-black stripes with a little light on them */
 function eaHaz(q,x,y,w,h){q.save();lkRR(q,x,y,w,h,min(2,h/2));q.clip();q.fillStyle='#f3bf2c';q.fillRect(x,y,w,h);q.fillStyle='#2a2622';for(let s=-h;s<w+h;s+=11){q.beginPath();q.moveTo(x+s,y+h);q.lineTo(x+s+5.5,y+h);q.lineTo(x+s+5.5+h,y);q.lineTo(x+s+h,y);q.fill()}q.fillStyle='rgba(255,255,255,.25)';q.fillRect(x,y,w,max(.8,h*.22));q.restore()}
 /* a cable or hose hanging in the air */
