@@ -79,7 +79,7 @@ function oaTick(dt){
   if(oaTap(wx,wy))return true;
   if(!P.stack.length&&!G.crane&&hyp(wx-z.x,wy-z.y)<z.r){if(near(P,z.x,z.y,z.r)){OB.went=1;obOpen(true,true);return true}goTo(wx,wy);OB.want=1;return true}
   return D0(wx,wy)}}
-function obOpen(on,auto){if(OB.open===!!on)return;OB.open=!!on;OB.auto=!!on&&!!auto;if(on){hideInfo();if(ctMenuOn())openMenu(false);if(!auto&&G.mapOn)openMap(false)}sfx('tick',on?300:200);ctUI(1);obUI(1)}
+function obOpen(on,auto){if(OB.open===!!on)return;OB.open=!!on;OB.auto=!!on&&!!auto;if(on){hideInfo();if(G.modal){OB.open=false;return}if(ctMenuOn())openMenu(false);if(!auto&&G.mapOn)openMap(false)}sfx('tick',on?300:200);ctUI(1);obUI(1)}
 
 /* ===== order book: the button and the panel ===== */
 const OICO={bottle:'<path d="M10 3h4v5l2 4v8a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-8l2-4z"/><path d="M8 14h8"/>',jar:'<path d="M9 3h6v3H9zM8 6h8l1 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9z"/><path d="M7 12h10v5H7z"/>',
@@ -89,10 +89,7 @@ const OICO={bottle:'<path d="M10 3h4v5l2 4v8a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-8l2-
 const obIco=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+(OICO[k]||OICO.house)+'</svg>';
 const obStars=(n,m)=>'<i class="os" aria-label="'+n+(n===1?' star':' stars')+'">'+'★'.repeat(n)+(m>n?'<u>'+'★'.repeat(m-n)+'</u>':'')+'</i>';
 function obBuild(){if(OB.ui!==null)return OB.ui;OB.ui=false;try{const st=document.createElement('style');
- st.textContent='#obBtn,#obk,#ctCard{--ui:#1f3236;--uidim:#53686a;--good:#2f8a5f;--danger:#b8402c;--coin:#9a5f0c;--line:rgba(31,50,54,.16);--serif:Georgia,"Iowan Old Style","Palatino Linotype","Noto Serif",serif;color:var(--ui)}'+
-  '#obBtn{position:absolute;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 50px);height:40px;min-width:44px;box-sizing:border-box;padding:0 10px 0 8px;border-radius:14px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(170deg,rgba(255,255,252,.97),rgba(233,238,226,.93));box-shadow:0 4px 14px rgba(8,14,14,.38),inset 0 1px 0 #fff;font:inherit;font-size:12.5px;font-weight:800;display:none;align-items:center;gap:6px;cursor:pointer;z-index:3;font-variant-numeric:tabular-nums;overflow:hidden}'+
-  '#obBtn.on{display:flex}#obBtn svg{width:22px;height:22px;color:#1b6a63;flex:none}#obBtn em{font-style:normal;background:#1f7a72;color:#fff;border-radius:9px;min-width:18px;height:18px;line-height:18px;font-size:11px;text-align:center;padding:0 4px;box-sizing:border-box}'+
-  '#obBtn small{display:block;font-size:10.5px;color:var(--uidim);font-weight:700;line-height:1.15;text-align:left}#obBtn span{line-height:1.15;text-align:left;white-space:nowrap}#obBtn .pb{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(31,50,54,.14)}#obBtn .pb b{display:block;height:100%;background:linear-gradient(90deg,#d9701c,#f3b54a)}#obBtn.late small{color:var(--danger)}'+
+ st.textContent='#obk,#ctCard{--ui:#1f3236;--uidim:#53686a;--good:#2f8a5f;--danger:#b8402c;--coin:#9a5f0c;--line:rgba(31,50,54,.16);--serif:Georgia,"Iowan Old Style","Palatino Linotype","Noto Serif",serif;color:var(--ui)}'+
   '#obk{position:absolute;left:50%;transform:translateX(-50%);width:min(400px,calc(100% - 24px));box-sizing:border-box;background:linear-gradient(#fbf8ee,#ece4d0);border:1px solid #fff;border-top:5px solid #1f7a72;border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.5);z-index:5;display:none;overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 11px;font-size:12.5px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}'+
   '#obk.on{display:block}#obk .oh{display:flex;align-items:center;gap:8px}#obk h2{flex:1;margin:0;white-space:nowrap;font-family:var(--serif);font-size:18px;font-weight:700}#obk .ox{width:44px;height:40px;margin:-4px -6px -4px 0;border:0;background:none;color:var(--uidim);font:inherit;font-size:22px;cursor:pointer}'+
   '#obk .or0{color:var(--uidim);font-size:11.5px;margin:1px 0 8px}#obk .or0 b{color:var(--ui)}'+
@@ -100,10 +97,8 @@ function obBuild(){if(OB.ui!==null)return OB.ui;OB.ui=false;try{const st=documen
   '#obk .oc>svg{width:30px;height:30px;color:#1b6a63}#obk .ob1{min-width:0}#obk .ob1 b{display:block;font-size:13.5px;font-weight:800}#obk .ob1 span{display:block}#obk .ob1 .op{color:var(--coin);font-weight:800}#obk .ob1 small{color:var(--uidim);font-size:11px}'+
   '#obk .os{font-style:normal;color:#c98612;letter-spacing:1px;white-space:nowrap}#obk .os u{text-decoration:none;color:rgba(31,50,54,.2)}#obk .mbtn{min-height:40px;min-width:64px}#obk .mbtn[disabled]{opacity:.45}'+
   '#obk .oc.run{border-color:#e3a33c;background:#fdf3dc}#obk .oc.urg{border-color:#d9701c}#obk .opb{grid-column:1/-1;height:7px;border-radius:4px;background:rgba(31,50,54,.14);overflow:hidden;margin-top:4px}#obk .opb i{display:block;height:100%;background:linear-gradient(90deg,#d9701c,#f3b54a)}#obk .on{color:var(--uidim);font-size:11px;margin:8px 0 0}'+
-  '#stage.obon #toast{bottom:calc(env(safe-area-inset-bottom,0px) + max(118px,var(--obt,118px)))}'+
-  '#stage.intro #obBtn,#stage.intro #obk{opacity:0!important;pointer-events:none!important}'+
-  '@media (max-height:520px) and (min-width:600px){#obk{width:min(780px,calc(100% - 24px));padding:6px 12px 8px;font-size:12px}#obk h2{font-size:16px}#obk .or0{position:absolute;left:118px;top:10px;margin:0}#obk .ol.busy .mbtn{display:none}#obk .ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}#obk .ol .oc{grid-template-columns:26px minmax(0,1fr);align-content:space-between;padding:6px 8px;margin-top:6px}#obk .ol .oc>svg{width:24px;height:24px}#obk .ol .oc .mbtn{grid-column:1/-1;min-height:36px;margin-top:3px}#obk .on{display:none}}';
- document.head.appendChild(st);const b=document.createElement('button'),p=document.createElement('div');b.id='obBtn';b.type='button';b.setAttribute('aria-label','Order book');p.id='obk';p.setAttribute('role','dialog');p.setAttribute('aria-label','Order book');stage.appendChild(b);stage.appendChild(p);
+  '@media (max-height:520px) and (min-width:600px){#obk{font-size:12px}#obk .ol.busy .mbtn{display:none}#obk .ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}#obk .ol .oc{grid-template-columns:26px minmax(0,1fr);align-content:space-between;padding:6px 8px;margin-top:6px}#obk .ol .oc>svg{width:24px;height:24px}#obk .ol .oc .mbtn{grid-column:1/-1;min-height:36px;margin-top:3px}#obk .on{display:none}}';
+ document.head.appendChild(st);const b=$('obBtn'),p=document.createElement('div');p.id='obk';p.setAttribute('role','dialog');p.setAttribute('aria-label','Order book');stage.appendChild(p);
  b.addEventListener('click',()=>{initAudio();if(G.mode==='play')obOpen(!OB.open)});
  p.addEventListener('pointerdown',e=>{CT.inp=1;e.stopPropagation()});
  p.addEventListener('click',e=>{const a=e.target&&e.target.closest?e.target.closest('button'):null;if(!a||a.disabled)return;const k=a.dataset.a;initAudio();if(k==='x')obOpen(false);else if(k==='take'){if(obTake(+a.dataset.n))obOpen(false)}else if(k==='urg'){if(ctAccept())obOpen(false)}else if(k==='drop')obDrop()});
@@ -117,16 +112,12 @@ function obHtml(){const c=S.ct,o=CT.offer;let h='<div class="oh"><h2>Order book<
  h+='</div>';if(S.ord&&ordOn()&&!S.ord.done)h+='<p class="on">A building site has its own order running as well. It counts by itself.</p>';
  return h+'<p class="on">'+(c?'One order at a time. Everything sold of these goods counts, also what the hands deliver.':'Take one order at a time. Goods without an order are sold as always, at the ordinary price. '+CT_CFG.stars+' stars give +1 reputation. A late order costs nothing.')+'</p>'}
 function obUI(now){OB.uiT=.25;const u=obBuild();if(!u)return;const play=G.mode==='play',c=S.ct;
- try{const seen=S.earned>0||!!c;/* from the first sale on */u.b.classList.toggle('on',play&&seen);stage.classList.toggle('obon',play&&seen);if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
-  /* the button: how many orders are open, or how the running one goes */
-  const f=c?clamp(c.got/c.n,0,1):0,bh=c?obIco('book')+'<span>'+fmt(c.got)+' / '+fmt(c.n)+' t<small>'+ctMmss(c.left)+' left</small></span><i class="pb"><b style="width:'+Math.round(f*100)+'%"></b></i>':obIco('book')+'<span>Orders</span><em>'+obOpenN()+'</em>';
-  if(u.bh!==bh){u.bh=bh;u.b.innerHTML=bh;u.b.classList.toggle('late',!!c&&c.left<30)}
-  /* above the building-site card when that one is shown (automated eras) */
-  const oc=$('ord'),lift=oc.classList.contains('on')&&oc.offsetHeight>1?oc.offsetHeight+6:0;if(u.lift!==lift){u.lift=lift;u.b.style.marginBottom=lift+'px';stage.style.setProperty('--obt',100+lift+'px')/* the toast stays above the button */}
-  u.p.classList.toggle('on',OB.open&&play);if(!OB.open){u.h='';return}
-  /* between the goal bar and the bottom row (status line, 2× button), whatever the screen */
-  const s=stage.getBoundingClientRect(),g=$('goal').getBoundingClientRect(),q=$('stat').getBoundingClientRect(),x=$('bxBtn').getBoundingClientRect();
-  const top=Math.round((g.height>0?g.bottom-s.top:100)+8),bot=Math.round(min(q.height>0?q.top:1e9,x.height>0?x.top:1e9,s.bottom-50)-s.top-8);u.p.style.top=top+'px';u.p.style.maxHeight=max(120,bot-top)+'px';
+ try{const seen=S.earned>0||!!c;if(play&&seen&&!S.obTip){S.obTip=1;if(S.heats<6)toast('Buyers leave orders in the order book. Fill one for extra pay')}
+  /* the button in the dock: how many orders are open (from the first sale on), or how the running one goes: a ring that fills and the time left */
+  const f=c?clamp(c.got/c.n,0,1):0,n=c||!seen?0:obOpenN()+(CT.offer?1:0),bh=c?'r'+Math.round(f*100)+ctMmss(c.left):'n'+n;
+  if(u.bh!==bh){u.bh=bh;$('obB').hidden=!n;$('obB').textContent=n;$('obL').textContent=c?ctMmss(c.left):'Orders';$('obKn').classList.toggle('run',!!c);if(c)$('obKn').style.setProperty('--p',Math.round(f*100)+'%');u.b.classList.toggle('late',!!c&&c.left<30);
+   u.b.setAttribute('aria-label',c?'Order book. '+fmt(c.got)+' of '+fmt(c.n)+' t sold':n?'Order book, '+n+(n===1?' order':' orders'):'Order book')}
+  const op=OB.open&&play;if(u.op!==op){u.op=op;u.p.classList.toggle('on',op);u.b.setAttribute('aria-expanded',op?'true':'false');hudSheet()}if(!OB.open){u.h='';return}
   const h=obHtml();if(u.h!==h){u.h=h;const y=u.p.scrollTop;u.p.innerHTML=h;u.p.scrollTop=y}
   if(c){const a=u.p.querySelector('[data-t=run]'),b=u.p.querySelector('[data-t=bar]');if(a)a.textContent=fmt(c.got)+' of '+fmt(c.n)+' t sold · '+ctMmss(c.left)+' left · +'+kr(c.cash);if(b)b.style.width=Math.round(f*100)+'%'}}catch(e){}}
 /* tell what the despatch ring does */

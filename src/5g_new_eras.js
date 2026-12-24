@@ -91,7 +91,7 @@ function neUpd(dt){if(!NE_ON||!(dt>0))return;const N=S.ne;
  if(!B_('mag'))NE.pods.length=0;else{updVeh(VEH.mag,dt,2600);if(VEH.mag.drive>0&&VEH.mag.drive<=dt*1.5)nePod(0)}
  /* the pictures move on */
  for(let i=SL.coils.length-1;i>=0;i--){const c=SL.coils[i];c.t+=dt;const p=nePath(c);if(p.done){SL.coils.splice(i,1);if(B_('mag'))nePod(1)}}
- for(let i=NE.pods.length-1;i>=0;i--){const p=NE.pods[i];p.x+=p.v*dt;if(p.x>WW+200)NE.pods.splice(i,1)}}
+ for(let i=NE.pods.length-1;i>=0;i--){const p=NE.pods[i];p.x+=p.v*dt;if(p.x>WW+1500)NE.pods.splice(i,1)}}
 /* called from updEW right after the plates grow: the strip line's plate robot takes its share first */
 function neFeed(dt){if(!NE_ON||!B_('strip'))return;const N=S.ne,f=min(S.p5.cath,40*dt,max(0,MAGCAP-N.mag));if(f>0){S.p5.cath-=f;N.mag+=f;rec('f:ew>strip',f)}}
 /* a coil's way: coiler → chute → (rail car / feeder tube) along Earth's edge → the sea (era 11) or the terminal (era 12+) */

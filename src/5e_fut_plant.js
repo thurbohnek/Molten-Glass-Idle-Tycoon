@@ -119,24 +119,24 @@ function futFloorTop(f){if(LOOK&&LK.futFloorTop&&!LKX.futFloorTop)return LK.futF
 /* ================= the old ironworks, sealed: white capsules over the closed furnace and its supply plants ================= */
 /* the capsules sit exactly on the solids the old plant left (so nothing is walked through and nothing blocks unseen) */
 function futRJ(){if(LOOK&&LK.futRJ&&!LKX.futRJ)return LK.futRJ();const el=rjEra();
- fBlit(fSpr('rjF',-414,318,312,356,q=>{
+ fBlit(fSpr('rjF',70,1426,312,356,q=>{
   /* the furnace capsule: a long white hall with a domed roof over the hearth */
-  FK.mod(q,-404,360,208,300,26,{seam:24});FK.glass(q,-394,374,10,272,3);
+  FK.mod(q,80,1468,208,300,26,{seam:24});FK.glass(q,90,1482,10,272,3);
   const x=POS.rjF.x,y=POS.rjF.y,gr=q.createRadialGradient(x-24,y-30,8,x,y,78);gr.addColorStop(0,'#ffffff');gr.addColorStop(.7,'#e4eaef');gr.addColorStop(1,'#c9d3dc');
   q.fillStyle='rgba(40,55,70,.18)';SK.circ(q,x+3,y+6,80);q.fill();q.fillStyle=gr;SK.circ(q,x,y,78);q.fill();q.strokeStyle='rgba(120,138,156,.7)';q.lineWidth=1.2;SK.circ(q,x,y,78);q.stroke();
   for(let i=0;i<12;i++){const a=i/12*TAU;q.strokeStyle='rgba(120,138,156,.25)';q.beginPath();q.moveTo(x+Math.cos(a)*26,y+Math.sin(a)*26);q.lineTo(x+Math.cos(a)*76,y+Math.sin(a)*76);q.stroke()}
   q.save();q.beginPath();q.arc(x,y,52,0,TAU);q.arc(x,y,40,0,TAU,true);q.clip();FK.glass(q,x-52,y-52,104,104,52);q.restore();
   FK.mod(q,x-20,y-20,40,40,20,{seam:0,noSh:1});q.fillStyle=FPAL.d2;for(let i=-2;i<=2;i++)q.fillRect(x-12,y+i*5-1,24,2);
   /* the roof unit over the old stack: vents */
-  for(let i=0;i<3;i++){const vx=-370+i*44,vy=402;FK.mod(q,vx-16,vy-16,32,32,6,{seam:0,sha:.1});q.fillStyle='#d5dde4';SK.circ(q,vx,vy,11);q.fill();q.strokeStyle='rgba(90,110,130,.5)';q.lineWidth=1;for(let k=0;k<4;k++){const a=k*PI/2+.4;q.beginPath();q.moveTo(vx,vy);q.lineTo(vx+Math.cos(a)*10,vy+Math.sin(a)*10);q.stroke()}}
+  for(let i=0;i<3;i++){const vx=114+i*44,vy=1510;FK.mod(q,vx-16,vy-16,32,32,6,{seam:0,sha:.1});q.fillStyle='#d5dde4';SK.circ(q,vx,vy,11);q.fill();q.strokeStyle='rgba(90,110,130,.5)';q.lineWidth=1;for(let k=0;k<4;k++){const a=k*PI/2+.4;q.beginPath();q.moveTo(vx,vy);q.lineTo(vx+Math.cos(a)*10,vy+Math.sin(a)*10);q.stroke()}}
   /* the old dust catcher: a white silo */
-  FK.mod(q,-178,326,56,130,22,{seam:18});FK.dome(q,-150,360,12,null);FK.dome(q,-150,420,12,null)}));
- fBlit(fSpr('rjS'+el+lv('cowper')+'_'+lv('koks'),-724,100,480,150,q=>{
+  FK.mod(q,306,1434,56,130,22,{seam:18});FK.dome(q,334,1468,12,null);FK.dome(q,334,1528,12,null)}));
+ fBlit(fSpr('rjS'+el+lv('cowper')+'_'+lv('koks'),-240,1208,480,150,q=>{
   const m=(x,y,w,h)=>{FK.mod(q,x,y,w,h,8,{seam:16});FK.glass(q,x+6,y+6,w-12,5,2)};
-  if(el)m(-480,190,216,46);else if(lv('cowper')){const n=min(4,1+floor(lv('cowper')/5));m(-496,118,48+70*(n-1),146)}else m(-300,200,64,40);
-  if(lv('koks')){const n=min(3,1+floor(lv('koks')/6));m(-714,140,44+52*(n-1),96)}}));
+  if(el)m(4,1298,216,46);else if(lv('cowper')){const n=min(4,1+floor(lv('cowper')/5));m(-12,1226,48+70*(n-1),146)}else m(184,1308,64,40);
+  if(lv('koks')){const n=min(3,1+floor(lv('koks')/6));m(-230,1248,44+52*(n-1),96)}}));
  /* standby: amber rings breathing slowly, a faint light strip along the hall */
- const k=fpul(0,1.2);FK.ring(g,POS.rjF.x,POS.rjF.y,84,FPAL.a,.35+.35*k,null,2);FK.strip(g,-200,372,-200,648,FPAL.a,.25+.3*k,1.4);return true}
+ const k=fpul(0,1.2);FK.ring(g,POS.rjF.x,POS.rjF.y,84,FPAL.a,.35+.35*k,null,2);FK.strip(g,284,1480,284,1756,FPAL.a,.25+.3*k,1.4);return true}
 
 /* ================= melt shop ================= */
 /* the induction holding / induction furnace in an enclosed white module, the bath seen through the open crucible */

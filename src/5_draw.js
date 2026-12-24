@@ -428,7 +428,7 @@ function drawCowpers(){if(LOOK&&LK.drawCowpers&&!LKX.drawCowpers)return LK.drawC
  SK.pipe(g,[[-150,330],[-150,176],[-480,176]],5,'#55595f',T);
  if(n)SK.pipe(g,[[-490,226],[-214,226],[-214,470],[-262,486]],9,'#7a5a4a',T,{flow:on?'#ffb070':null,speed:30});
  for(let i=0;i<4;i++){const x=-470+i*70;if(i<n)SK2.cowper(g,x,240,T,i===act,on)}}
-function drawRJ(){if(LOOK&&LK.drawRJ&&!LKX.drawRJ)return LK.drawRJ();if(rjGone()||!inView(-368,570,560))return;if(FUT()&&futRJ())return;const cl=rjClosed(),run=rjRun(),el=rjEra();
+function drawRJ(){if(LOOK&&LK.drawRJ&&!LKX.drawRJ)return LK.drawRJ();if(rjGone()||!inView(116,1678,560))return;if(FUT()&&futRJ())return;const cl=rjClosed(),run=rjRun(),el=rjEra();
  drawOreTrain();drawCoke();drawCowpers();
  /* dust catcher + downcomer */
  SK2.cyl(g,-150,426,24,0,110,'#55595f','#9aa2ac',28);SK2.cap(g,-150,426-112*OK,22,'#6a7078');
@@ -625,7 +625,7 @@ function drawGauge(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))ret
    if two still intersect, push the later one up above it. Greedy in a fixed order, so it never jitters. ---- */
 const LBL=[],LOFF={},LOBS=[];
 function drawLabels(){if(VSH){/* labels lie side by side on the screen: their boxes are moved to upright coordinates */for(const L of LBL)L.y+=VSL*(L.x+L.w/2-cam.x);for(const o of LOBS)if(!o.up)o.y+=VSL*(o.x+o.w/2-cam.x);ctx.save();ctx.transform(1,-VSL,0,1,0,VSL*cam.x);VSH=0;try{drawLabels()}finally{VSH=1;ctx.restore()}return}const vx0=cam.x-cssW/2/zoom,vx1=cam.x+cssW/2/zoom,m=6/zoom,G2=3,done=LOBS.slice();
- const vy0=cam.y-cssH/2/zoom,vy1=cam.y+cssH/2/zoom;if(HUDM.top>0)done.push({x:vx0-400,y:vy0-4000,w:vx1-vx0+800,h:4000+HUDM.top/zoom,hud:1});if(HUDM.bot>0)done.push({x:vx0-400,y:vy1-HUDM.bot/zoom,w:vx1-vx0+800,h:4000,hud:1});{const cr=ctLabelRect();if(cr)done.push(cr)}/* contract card beside the goal bar */
+ const vy0=cam.y-cssH/2/zoom,vy1=cam.y+cssH/2/zoom;if(HUDM.top>0)done.push({x:vx0-400,y:vy0-4000,w:vx1-vx0+800,h:4000+HUDM.top/zoom,hud:1});if(HUDM.bot>0)done.push({x:vx0-400,y:vy1-HUDM.bot/zoom,w:vx1-vx0+800,h:4000,hud:1});/* the rail, the thermometer and the hump of the dock (screen px, 5w_hud.js) */if(HUDM.r>0)done.push({x:vx1-HUDM.r/zoom,y:vy0-400,w:4000,h:vy1-vy0+800,hud:1});for(const b of HUDM.box)done.push({x:vx0+b[0]/zoom,y:vy0+b[1]/zoom,w:b[2]/zoom,h:b[3]/zoom,hud:1});{const cr=ctLabelRect();if(cr)done.push(cr)}/* contract card beside the goal bar */
  for(const L of LBL)L.e=L.ax!=null&&(L.ax<vx0||L.ax>vx1)?1:0;
  LBL.sort((a,b)=>a.e-b.e||b.pr-a.pr||a.y-b.y||a.x-b.x);
  let rg=false;/* moving tonnage labels (pr 0: ladles, torpedo cars) also keep off the floor rings */
@@ -635,7 +635,7 @@ function drawLabels(){if(VSH){/* labels lie side by side on the screen: their bo
  for(const L of LBL){let x=L.x;rg=L.pr===0;
   /* row-pad labels never move (the static layout keeps them apart); one that would sit under the HUD is simply not drawn */
   if(L.fix){const o=hitAt(x,L.y,L.w,L.h);if(!o){done.push({x,y:L.y,w:L.w,h:L.h});L.f(x,L.y)}else if(!o.hud&&!o.chip)(G.lblMiss||(G.lblMiss={}))[L.k]=1/* a pad plate hidden by something fixed in the scene (not the HUD, not a status chip that slides with the view): tests/padlabel.js fails on it */;continue}
-  if(L.ax!=null){const lo=vx0+m,hi=vx1-m-L.w;if(hi>=lo&&L.ax>vx0-36&&L.ax<vx1+36)x=clamp(x,lo,hi)}
+  if(L.ax!=null){const lo=vx0+m,hi=vx1-HUDM.r/zoom-m-L.w;if(hi>=lo&&L.ax>vx0-36&&L.ax<vx1+36)x=clamp(x,lo,hi)}
   if(L.e&&hitAt(x,L.y,L.w,L.h))continue;
   {const o=hitAt(x,L.y,L.w,L.h);if(o&&o.hud){delete LOFF[L.k];continue}}/* under the HUD: not drawn (never shoved into the scene) */
   let up=L.y,okU=false;for(let i=0;i<6;i++){const o=hitAt(x,up,L.w,L.h);if(!o){okU=true;break}up=o.y-L.h-G2}
@@ -927,14 +927,14 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();flPump(G.fling||J.drag?2:4);if(zoom!=
  if(G.chFx>0&&!RM){ctx.globalAlpha=clamp(G.chFx,0,1)*.4;ctx.strokeStyle=C.hazard;ctx.lineWidth=12;ctx.strokeRect(6,6,cssW-12,cssH-12);ctx.globalAlpha=1}
  futReveal();/* era 7 → 8: the future look's light sweep, once per save (5e) */
  if(false){ctx.fillStyle='rgba(255,255,255,.08)';circ(J.ox,J.oy,JR);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=2;ctx.stroke();const dx=J.x-J.ox,dy=J.y-J.oy,m=hyp(dx,dy),k=m>JR?JR/m:1;ctx.fillStyle=G.crane?'rgba(224,176,32,.9)':'rgba(245,197,24,.85)';circ(J.ox+dx*k,J.oy+dy*k,22);ctx.fill()}
- else if(!S.moved&&!G.modal&&!(tOn>0)){const a=.6+.4*Math.sin(T*4);ctx.globalAlpha=a;txt(t_('Trykk for å gå · sveip for å se deg rundt'),cssW/2,cssH-132/* above the Orders button */,15,C.ui,800,'center',4);ctx.globalAlpha=1}}
+ else if(!S.moved&&!G.modal&&!(tOn>0)){const a=.6+.4*Math.sin(T*4);ctx.globalAlpha=a;txt(t_('Trykk for å gå · sveip for å se deg rundt'),(cssW-HUDM.r)/2,cssH-HUDM.ib-14/* above the dock */,15,C.ui,800,'center',4);ctx.globalAlpha=1}}
 /* goal arrow: above pads and their labels, or at the screen edge pointing the way */
 /* where am I: when the player is off screen (after a swipe, or while steering a crane), a small bubble with his
    picture sits at the screen edge and points to him; tap it to bring the camera back */
-function drawPin(){G.pin=null;if(G.mode!=='play')return;const[sx,sy]=ws(P.x,P.y-18),R=22,m=R+8,top=max(124,HUDM.top+10)+R*.4,bot=cssH-max(56,HUDM.bot+6)-R*.4;
- if(sx>-6&&sx<cssW+6&&sy>top-30&&sy<bot+40)return;
- const cx0=cssW/2,cy0=(top+bot)/2,dx=sx-cx0,dy=sy-cy0;let t=1e9;
- if(dx>0)t=min(t,(cssW-m-cx0)/dx);else if(dx<0)t=min(t,(m-cx0)/dx);if(dy>0)t=min(t,(bot-cy0)/dy);else if(dy<0)t=min(t,(top-cy0)/dy);
+function drawPin(){G.pin=null;if(G.mode!=='play')return;const[sx,sy]=ws(P.x,P.y-18),R=22,m=R+8,W1=cssW-HUDM.r,top=max(HUDM.it||124,HUDM.top)+10+R*.4,bot=cssH-max(56,HUDM.ib+6)-R*.4;
+ if(sx>-6&&sx<W1+6&&sy>top-30&&sy<bot+40)return;
+ const cx0=W1/2,cy0=(top+bot)/2,dx=sx-cx0,dy=sy-cy0;let t=1e9;
+ if(dx>0)t=min(t,(W1-m-cx0)/dx);else if(dx<0)t=min(t,(m-cx0)/dx);if(dy>0)t=min(t,(bot-cy0)/dy);else if(dy<0)t=min(t,(top-cy0)/dy);
  const bx=cx0+dx*t,by=cy0+dy*t,a=Math.atan2(dy,dx),pu=RM?0:Math.sin(T*4)*1.5;G.pin={x:bx,y:by,r:R+6};
  ctx.save();ctx.translate(bx,by);
  /* pointer toward the player */
@@ -954,10 +954,10 @@ function drawPin(){G.pin=null;if(G.mode!=='play')return;const[sx,sy]=ws(P.x,P.y-
  if(pf){ctx.fillStyle='#1d2a36';rr(-R*.34,-2.2,R*.68,4.6,2);ctx.fill();ctx.fillStyle=FPAL.c;ctx.fillRect(-R*.24,-1.4,R*.2,1.2)}
  else{ctx.fillStyle='#2a2a2a';circ(-3.6,0.5,1.4);ctx.fill();circ(3.6,0.5,1.4);ctx.fill()}
  ctx.restore();ctx.restore()}
-const PADT={};function arrow(tx,ty){const[sx,sy]=ws(tx,ty),m=34,top=max(124,HUDM.top+10),bot=cssH-max(56,HUDM.bot+6);/* (19.12, Ørjan) see-through, so nothing under it is hidden */ctx.fillStyle=rgba(C.hazard,.6);ctx.strokeStyle='rgba(17,17,17,.55)';ctx.lineWidth=2.5;ctx.lineJoin='round';
+const PADT={};function arrow(tx,ty){const[sx,sy]=ws(tx,ty),m=34,W1=cssW-HUDM.r,top=max(HUDM.it||124,HUDM.top)+10,bot=cssH-max(56,HUDM.ib+6);/* (19.12, Ørjan) see-through, so nothing under it is hidden */ctx.fillStyle=rgba(C.hazard,.6);ctx.strokeStyle='rgba(17,17,17,.55)';ctx.lineWidth=2.5;ctx.lineJoin='round';
  const isPad=PADS.some(d=>vis(d)&&d.x===tx&&d.y===ty);
- if(sx>m&&sx<cssW-m&&sy>top&&sy<bot){/* (18.12, Ørjan) on a pad the tip sits on the pad's top edge (it hung 86 units up, over the pad above in a row) */const b=RM?0:Math.abs(Math.sin(T*5))*7,y=isPad?sy-24*zoom-18-b:sy-52*zoom-20-b;ctx.beginPath();ctx.moveTo(sx,y+16);ctx.lineTo(sx-14,y);ctx.lineTo(sx-6,y);ctx.lineTo(sx-6,y-14);ctx.lineTo(sx+6,y-14);ctx.lineTo(sx+6,y);ctx.lineTo(sx+14,y);ctx.closePath();ctx.stroke();ctx.fill()}
- else{const cx=clamp(sx,m,cssW-m),cy=clamp(sy,top,bot),a=Math.atan2(sy-cssH/2,sx-cssW/2),p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
+ if(sx>m&&sx<W1-m&&sy>top&&sy<bot){/* (18.12, Ørjan) on a pad the tip sits on the pad's top edge (it hung 86 units up, over the pad above in a row) */const b=RM?0:Math.abs(Math.sin(T*5))*7,y=isPad?sy-24*zoom-18-b:sy-52*zoom-20-b;ctx.beginPath();ctx.moveTo(sx,y+16);ctx.lineTo(sx-14,y);ctx.lineTo(sx-6,y);ctx.lineTo(sx-6,y-14);ctx.lineTo(sx+6,y-14);ctx.lineTo(sx+6,y);ctx.lineTo(sx+14,y);ctx.closePath();ctx.stroke();ctx.fill()}
+ else{const cx=clamp(sx,m,W1-m),cy=clamp(sy,top,bot),a=Math.atan2(sy-cssH/2,sx-W1/2),p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
 /* ======================= Consteel line (era 5), top-down with a light oblique for the tall gas-cleaning plant =======================
    open charging section (oscillating pan conveyor, loaded by the magnet crane) → dynamic seal → preheating tunnel with
    post-combustion air injectors; the off-gas runs back through the tunnel and leaves at its charging end up the duct to the
@@ -1406,7 +1406,7 @@ function emSparks(){if(RM)return;const d=dirt(),k=.45+.55*d,e=era();
  /* teeming into the ingot moulds */
  if(PIT.state==='pour')shower(POS.pit.x,POS.pit.y-4,40*k,100,C.moltenhi,-PI/2,PI*1.4,.7,4);
  /* blast-furnace taphole and runner */
- if(typeof RJ!=='undefined'&&RJ.tapping&&!rjGone()){const tc=castTorp();/* (19.12) at the car's mouth, not under it */if(tc&&!RJ.overflow)shower(tc.x,POS.torpA-16*OK-9,42*k,105,C.molten,-PI/2,PI*1.4,.7,5);else if(RJ.overflow>0)shower(444,1752,30*k,90,C.molten,-PI/2,PI*1.4,.6,4)}
+ if(typeof RJ!=='undefined'&&RJ.tapping&&!rjGone()){const tc=castTorp();/* (19.12) at the car's mouth, not under it */const tp=tlPt(0,1);if(tc&&!RJ.overflow)shower(tp[0],tp[1]-16*OK-9,42*k,105,C.molten,-PI/2,PI*1.4,.7,5);else if(RJ.overflow>0)shower(444,1752,30*k,90,C.molten,-PI/2,PI*1.4,.6,4)}
  /* strand cut-off: a torch throws a jet of sparks and slag down the strand; the shear a short burst */
  if(B_('strang'))for(const c of CAST.cut){const y=SY(c.lane),x=CUTX()+6;if(lv('torch')){if(c.t<.6)shower(x,y,30*k+10,85,C.moltenhi,PI/2,1.3,.2,6+c.lane)}else if(c.t<.18)shower(x,y,22*k+6,55,C.molten,0,PI*2,.3,6+c.lane)}
  /* ladle furnace arcs */

@@ -44,7 +44,7 @@ function padRects(W){W.layoutPads();const R=[];for(const d of W.PADS){if(!W.vis(
 function worldRects(W){const R=padRects(W),S=W.S;
  const lab=(id,own,x,y,w,h)=>R.push({id,own,lab:1,x,y,w,h});
  for(const s of W.SW)if(s.on())R.push({id:'sw:'+s.id,x:s.x-38,y:s.y-24,w:76,h:44,pad:1});
- for(const z of W.ZONES){if(z.on?!z.on():!(!z.b||W.B_(z.b)))continue;const p=W.zonePlate(z),pw=W.plateW(p);lab('plate:'+z.id,'plate:'+z.id,p.x,p.y,pw,p.h);
+ for(const z of W.ZONES){if(z.id==='bench'||z.id==='yard2p'||(z.on?!z.on():!(!z.b||W.B_(z.b))))continue;/* (the two plots hang their sign on the wall over their own furniture) */const p=W.zonePlate(z),pw=W.plateW(p);lab('plate:'+z.id,'plate:'+z.id,p.x,p.y,pw,p.h);
   /* status chip: every status text the game can show, at its widest after the chip clamping (zone edge / gauge) */
   let best=null;for(const t of STATUS_TEXTS){const c=W.chipLayout(z,t);if(!best||c.w>best.w)best=c}
   if(best&&!/^(salg1|salg2|utlast)$/.test(z.id)){lab('chip:'+z.id,'plate:'+z.id,best.x,best.y,best.w,20);if(best.x+best.w>z.x1-6)R.push({id:'chipEdge:'+z.id,lab:1,x:best.x,y:best.y,w:best.w,h:20,edge:1})}}

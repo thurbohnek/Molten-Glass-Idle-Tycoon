@@ -91,46 +91,38 @@ function ctTick(dt){
  else if(!c&&ctActive()){S.ctNext-=dt;if(S.ctNext<=0&&ctCalm()){if(CT.seen<CT_CFG.warm||!ctOffer())S.ctNext=CT_CFG.retry}}
  if(CT.card==='done'){CT.doneT-=dt;if(CT.doneT<=0){CT.card=null;ctUI(1)}}
  CT.uiT-=dt;if(CT.uiT<=0)ctUI()}
-/* ---------- UI: offer card / reward card (one slot under the goal bar); the running order's progress is on the Orders button (5za) ---------- */
+/* ---------- UI: offer card / reward card (one slip over the dock); the running order's progress is on the Orders button (5za) ---------- */
 const ctMmss=s=>{s=max(0,Math.ceil(s));return floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function ctBuild(){if(CT.ui!==null)return CT.ui;CT.ui=false;try{const st=document.createElement('style');
- st.textContent='#ctCard{position:absolute;left:50%;top:0;transform:translate(-50%,-8px);width:min(340px,calc(100% - 24px));box-sizing:border-box;color:var(--ui);background:linear-gradient(#fbf8ee,#ece4d0);border:1px solid #fff;border-top:4px solid #e3a33c;border-radius:14px;padding:9px 12px 10px;z-index:4;font-size:13px;font-weight:700;line-height:1.3;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;font-variant-numeric:tabular-nums}'+
-  '#ctCard.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#ctCard.done{border-top-color:var(--good);text-align:center}'+
-  '#ctCard .ch{display:flex;justify-content:space-between;gap:8px;color:#a4500f;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}#ctCard.done .ch{justify-content:center;color:var(--good)}'+
-  '#ctCard b{display:block;color:var(--ui);font-size:14.5px;font-weight:800;margin:3px 0 2px}#ctCard .cr{color:var(--coin);font-size:12px;font-weight:800}#ctCard .cr i{font-style:normal;color:#a4500f;white-space:nowrap}'+
-  '#ctCard .cb{display:flex;gap:8px;margin-top:8px}#ctCard .cb button{flex:1;min-height:40px}#ctCard .ct{height:3px;border-radius:2px;background:rgba(31,50,54,.14);margin-top:7px;overflow:hidden}#ctCard .ct i{display:block;height:100%;background:#e3a33c}'+
-  '#ctCard.done b{font-size:20px;color:var(--coin);margin:4px 0}#ctCard.done small{display:block;color:#a4500f;font-size:12px;font-weight:800}'+
-  '#stage.intro #ctCard{opacity:0!important;pointer-events:none!important}'+
-  '@media (max-height:520px){#ctCard{padding:6px 10px 7px;font-size:12px}#ctCard b{font-size:13px;margin:2px 0 1px}#ctCard .cb{margin-top:5px}#ctCard .cb button{min-height:34px}#ctCard.done b{font-size:17px;margin:2px 0}}'+
-  /* wide and low (phones in landscape): one row – text left, buttons right – so the card stays low */
-  '@media (max-height:520px) and (min-width:600px){#ctCard:not(.side){width:min(580px,calc(100% - 24px))}#ctCard.offer:not(.side){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}#ctCard.offer:not(.side) .ct{grid-column:1/-1;margin-top:5px}#ctCard.offer:not(.side) .cb{margin-top:0}#ctCard.offer:not(.side) .cb button{min-width:92px;min-height:40px}#ctCard.offer:not(.side) .ch{justify-content:flex-start}}'+
-  /* side slot (landscape: beside the goal bar, under the money chip) */
-  '#ctCard.side{left:12px;transform:translateX(-8px)}#ctCard.side.on{transform:none}#ctCard.side .cb button{min-width:0}';
+ /* (24.12) a telegram slip over the dock, where the thumb is; one row when the screen lies down */
+ st.textContent='#ctCard{position:absolute;left:var(--mid);bottom:calc(var(--dk) + var(--hump) + 12px);transform:translate(-50%,10px);width:min(350px,calc(100% - var(--rl) - 20px));box-sizing:border-box;color:#2c2a22;background:repeating-linear-gradient(90deg,rgba(47,95,148,.5) 0 12px,transparent 12px 18px,rgba(184,64,44,.5) 18px 30px,transparent 30px 36px) top/100% 5px no-repeat,linear-gradient(176deg,#fdf7e6,#efe3c4);border:0;border-radius:4px;padding:13px 14px 12px;z-index:4;font-size:13px;font-weight:700;line-height:1.3;box-shadow:0 0 0 1.5px #fffaf0,0 9px 24px rgba(8,14,14,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-variant-numeric:tabular-nums}'+
+  '#ctCard.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#ctCard.done{text-align:center}'+
+  '#ctCard .ch{display:flex;justify-content:space-between;gap:8px;color:#a4500f;font:italic 400 14px/1.2 Georgia,serif}#ctCard .ch span:last-child{font:800 12px/1.3 Rubik,sans-serif}#ctCard.done .ch{justify-content:center}#ctCard.done .ch span{color:#2f8a5f;font:italic 400 15px/1.2 Georgia,serif}'+
+  '#ctCard b{display:block;color:#1f3236;font-size:15px;font-weight:800;margin:3px 0 2px}#ctCard .cr{color:#8a5510;font-size:12.5px;font-weight:800}#ctCard .cr i{font-style:normal;color:#a4500f;white-space:nowrap}'+
+  '#ctCard .cb{display:flex;gap:9px;margin-top:9px}#ctCard .cb button{flex:1;min-height:44px;border-radius:22px}#ctCard .ct{height:4px;border-radius:2px;background:rgba(31,50,54,.14);margin-top:9px;overflow:hidden}#ctCard .ct i{display:block;height:100%;background:#d9701c}'+
+  '#ctCard.done b{font:700 27px/1.15 Georgia,serif;color:#9a5210;margin:3px 0}#ctCard.done small{display:block;color:#53686a;font-size:12px;font-weight:700}'+
+  '#stage.intro #ctCard{opacity:0!important;pointer-events:none!important}#stage.sheet #ctCard{visibility:hidden}'+
+  '@media (max-height:520px) and (min-width:560px){#ctCard{width:min(580px,calc(100% - var(--rl) - 28px));padding:11px 13px 9px}#ctCard.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}#ctCard .ct{grid-column:1/-1;margin-top:6px}#ctCard .cb{margin-top:0}#ctCard .cb button{min-width:94px}}';
  document.head.appendChild(st);
  const card=document.createElement('div');card.id='ctCard';card.setAttribute('role','status');card.setAttribute('aria-live','polite');
  stage.appendChild(card);
  card.addEventListener('pointerdown',e=>e.stopPropagation());
  card.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('button'):null;initAudio();
   if(b&&b.dataset.a==='yes')ctAccept();else if(b&&b.dataset.a==='no')ctDecline();else if(CT.card==='done'){CT.card=null;ctUI(1)}e.stopPropagation()});
- CT.ui={card,top:-1};}catch(e){CT.ui=false}return CT.ui}
-/* the slot: right under the goal bar (its live position; the goal bar changes height) */
-/* where the card goes: under the goal bar (centered), or – on a low, wide screen where the goal bar leaves room
-   beside it – in the column left of the goal bar, under the money chip, so the band over the world does not grow */
-function ctSlot(){try{const s=stage.getBoundingClientRect(),g=$('goal').getBoundingClientRect(),m=$('money').getBoundingClientRect();if(g.height>0){const sw=Math.floor(g.left-s.left-12-10);
-  if(s.height<600&&sw>=CT_CFG.sideMin)return{side:1,top:Math.round(max(m.bottom-s.top+8,g.top-s.top)),w:min(CT_CFG.sideMax,sw)};return{side:0,top:Math.round(g.bottom-s.top+8)}}}catch(e){}return{side:0,top:150}}
-/* bottom of the contract UI in stage pixels (0 = nothing shown): the HUD band (HUDM.top) grows to it, so the world's labels, the
-   info bubble, the goal arrow and the player bubble keep clear of it */
-/* the camera keeps the player in the middle of the free area: shifted down by half the height the contract UI adds under the
-   goal bar (world units; read by update()'s camera follow) */
-function ctCamDy(){return CT.extra>0?CT.extra/2/zoom:0}
+ CT.ui={card};}catch(e){CT.ui=false}return CT.ui}
+/* how much of the stage's bottom the card takes, in stage pixels (0 = nothing shown): hudBands() adds it to the dock, so the world's
+   labels, the info bubble, the goal arrow and the player bubble keep clear of it */
+const ctCardOn=()=>{const u=CT.ui;return u&&G.mode==='play'&&CT.card&&!ctBookOn()?u.card:null};
+function ctHudH(){const e=ctCardOn();if(!e)return 0;try{return e.offsetHeight||0}catch(x){return 0}}
+/* the camera keeps the player in the middle of the free area: shifted by half the height of the card (world units; read by
+   update()'s camera follow) */
+function ctCamDy(){return CT.extra>0?-CT.extra/2/zoom:0}
 /* the card as a world rectangle for the label pass (labels move off it, like off the HUD bands) */
-function ctLabelRect(){const u=CT.ui;if(!u||!u.side||G.mode!=='play')return null;const e=CT.card&&!ctBookOn()?u.card:null;if(!e)return null;
+function ctLabelRect(){const e=ctCardOn();if(!e)return null;
  try{const c=cv.getBoundingClientRect(),r=e.getBoundingClientRect();if(!(r.height>0))return null;return{x:cam.x+(r.left-c.left-cssW/2)/zoom-4/zoom,y:cam.y+(r.top-c.top-cssH/2)/zoom-4/zoom,w:(r.width+8)/zoom,h:(r.height+8)/zoom,hud:1}}catch(e2){return null}}
-function ctHudBottom(){const u=CT.ui;if(!u||G.mode!=='play'||u.side)return 0;const e=CT.card&&!ctBookOn()?u.card:null;if(!e)return 0;try{const s=stage.getBoundingClientRect(),r=e.getBoundingClientRect();return r.height>0?r.bottom-s.top:0}catch(e2){return 0}}
 const ctFrom=o=>typeof obBuyerName==='function'&&obBuyerName(o.b)?obBuyerName(o.b)+': ':'';
 const ctDesc=o=>o.kind==='sea'?t_('Skip {0} t sjøveien innen {1} min',fmt(o.n),Math.round(o.dur/60)):o.kind==='rush'?t_('Hastejobb: {0} t {1} på {2} min',fmt(o.n),t_(PR[o.k].n).toLowerCase(),Math.round(o.dur/60)):t_('Lever {0} t {1} innen {2} min',fmt(o.n),t_(PR[o.k].n).toLowerCase(),Math.round(o.dur/60));
 function ctUI(now){CT.uiT=.25;const u=ctBuild();if(!u)return;const play=G.mode==='play';
- const sl=ctSlot(),key=sl.side+':'+sl.top+':'+(sl.w||0);if(key!==u.slot){u.slot=key;for(const e of[u.card]){e.style.top=sl.top+'px';e.classList.toggle('side',!!sl.side);e.style.width=sl.side?sl.w+'px':''}u.side=!!sl.side}
  /* the card */
  let h='',cls='';if(play&&!ctBookOn()&&CT.card==='offer'&&CT.offer){const o=CT.offer;
    cls='offer';h='<div class="cm"><div class="ch"><span>'+t_('Kontrakttilbud')+'</span><span>'+ctMmss(o.ttl)+'</span></div><b>'+ctFrom(o)+ctDesc(o)+'</b><div class="cr">'+t_('Belønning {0}',kr(o.cash))+' <i>+1\u00A0'+t_('omdømme')+'</i></div></div>'+
@@ -140,11 +132,11 @@ function ctUI(now){CT.uiT=.25;const u=ctBuild();if(!u)return;const play=G.mode==
  if(u.h!==h){const keepBtns=u.h&&h&&CT.card==='offer'&&u.kind==='offer';u.kind=CT.card;
   if(keepBtns){/* only the countdown changes: keep the buttons (a press in progress is not lost) */try{u.card.querySelector('.ch span:last-child').textContent=ctMmss(CT.offer.ttl);u.card.querySelector('.ct i').style.width=Math.round(clamp(CT.offer.ttl/CT_CFG.ttl,0,1)*100)+'%'}catch(e){u.card.innerHTML=h}}
   else if(h)u.card.innerHTML=h;u.h=h;u.card.classList.toggle('on',!!h);u.card.classList.toggle('done',cls==='done');u.card.classList.toggle('offer',cls==='offer')}
- try{const s=stage.getBoundingClientRect(),g=$('goal').getBoundingClientRect(),b=ctHudBottom();CT.extra=b>0&&g.height>0?max(0,b-(g.bottom-s.top)):0}catch(e){CT.extra=0}
+ CT.extra=ctHudH();
  if(now)HUDM.t=-9/* measure the HUD band again next frame */}
 /* menu statistics line */
 function ctStats(){const n=S.st.ctDone||0;if(!S.rep&&!n)return'';return'<br>'+t_('Omdømme')+': <b>'+S.rep+'</b> (+'+repPct()+' % '+t_('salgspris')+') · '+t_('Kontrakter')+': <b>'+n+'</b>'}
-const CTAPI={CT,CT_CFG,ctTick,ctSold,ctRate,ctProducts,ctMake,ctOffer,ctAccept,ctDecline,ctLoad,ctUI,ctHudBottom,ctLabelRect,ctSlot,ctStats,repK,repEff,repPct,ctActive,ctCalm,input:()=>{CT.inp=1}};
+const CTAPI={CT,CT_CFG,ctTick,ctSold,ctRate,ctProducts,ctMake,ctOffer,ctAccept,ctDecline,ctLoad,ctUI,ctHudH,ctLabelRect,ctStats,repK,repEff,repPct,ctActive,ctCalm,input:()=>{CT.inp=1}};
 Object.assign(EN,{
  'Kontrakttilbud':'Urgent order','Belønning {0}':'Extra pay {0}','omdømme':'reputation','Avslå':'No, thanks','Godta':'Take it',
  'Lever {0} t {1} innen {2} min':'{0} t of {1} within {2} min','Hastejobb: {0} t {1} på {2} min':'Very urgent: {0} t of {1} in {2} min',

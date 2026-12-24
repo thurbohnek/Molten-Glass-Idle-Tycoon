@@ -79,5 +79,5 @@ function mvSet(v){MV=v;S.mapView=v;G.mvFit=1;G.mvPick=0;renderMap();save()}
  $('mapAlt').addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(g){const z=ZN[MZ[g.dataset.go]||g.dataset.go];openMap(false);if(z)mvGoZone(z);return}
   const b=e.target.closest&&e.target.closest('[data-id]');if(b)mvSelect(b.dataset.id)})}
 /* walk to a hall: its middle if a path goes there, else the nearest reachable spot along its edges */
-function mvGoZone(z){const ring={bench:[690,1330],yard2p:[690,1640]}[z.id];if(ring&&goTo(ring[0],ring[1]))return true;const cx=(z.x0+z.x1)/2,cy=(z.y0+z.y1)/2,pts=[[cx,cy],[cx,z.y0+40],[cx,z.y1-40],[z.x0+40,cy],[z.x1-40,cy],[z.x0+40,z.y0+40],[z.x1-40,z.y1-40],[z.x0+40,z.y1-40],[z.x1-40,z.y0+40]];
+function mvGoZone(z){/* the workshop: into its ring (5t); the project yard: 5u */if(z.id==='bench'&&goTo(BNR.x,BNR.y))return true;const cx=(z.x0+z.x1)/2,cy=(z.y0+z.y1)/2,pts=[[cx,cy],[cx,z.y0+40],[cx,z.y1-40],[z.x0+40,cy],[z.x1-40,cy],[z.x0+40,z.y0+40],[z.x1-40,z.y1-40],[z.x0+40,z.y1-40],[z.x1-40,z.y0+40]];
  for(const q of pts)if(goTo(q[0],q[1]))return true;return false}

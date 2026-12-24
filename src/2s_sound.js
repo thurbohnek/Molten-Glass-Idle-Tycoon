@@ -123,7 +123,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
   if(B_('tog')){const v=VEH.tog,lx=WW-345+v.off,y=POS.railY;/* the locomotive; three wagons behind it */veh(v,lx-200,y,1.3,.25);
    if(c===0&&v.drive>0&&T-AMB.puff>.34){AMB.puff=T;const[a,p]=ambAt(lx,y,1.2);if(a>.03)ambHit('thump',p,.07*a,.09,950,.8,'bandpass')}
    else if(c===0&&v.drive<=0)put('hiss',lx,y,.25,2200,1)}
-  if(B_('kai'))veh(VEH.kai,QX+370+VEH.kai.off,QY+180,1.4,.2);/* hull QX+60…+680, QY+120…+240 */
+  if(B_('kai'))veh(VEH.kai,QX+370+VEH.kai.off,QY+SHIPY+60,1.4,.2);/* hull QX+60…+680 */
   if(FEED.t>=0){const q=FEEDP[FEED.to];if(q){const t=FEED.t,tOut=feedEnd()-FEED_OUT,mv=t<FEED_IN||t>tOut,dx=t<FEED_IN?(1-ease(t/FEED_IN))*360:t>tOut?ease((t-tOut)/FEED_OUT)*360:0;veh({drive:mv?1:0},q.x+dx,q.y,.9,.3)}}}
  /* --- Phase 6 (5g_new_eras, 2060→2070): clean synth layers --- */
  if(NE_ON&&B_('strip'))ambNE(put,c);
