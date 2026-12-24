@@ -1409,7 +1409,7 @@ function emSparks(){if(RM)return;const d=dirt(),k=.45+.55*d,e=era();
  /* teeming into the ingot moulds */
  if(PIT.state==='pour')shower(POS.pit.x,POS.pit.y-4,40*k,100,C.moltenhi,-PI/2,PI*1.4,.7,4);
  /* blast-furnace taphole and runner */
- if(typeof RJ!=='undefined'&&RJ.tapping&&!rjGone()){const tc=castTorp();/* (19.12) at the car's mouth, not under it */if(tc&&!RJ.overflow)shower(tc.x,POS.torpA-16*OK-9,42*k,105,C.molten,-PI/2,PI*1.4,.7,5);else if(RJ.overflow>0)shower(-40,644,30*k,90,C.molten,-PI/2,PI*1.4,.6,4)}
+ if(typeof RJ!=='undefined'&&RJ.tapping&&!rjGone()){const tc=castTorp();/* (19.12) at the car's mouth, not under it */const tp=tlPt(0,1);if(tc&&!RJ.overflow)shower(tp[0],tp[1]-16*OK-9,42*k,105,C.molten,-PI/2,PI*1.4,.7,5);else if(RJ.overflow>0)shower(444,1752,30*k,90,C.molten,-PI/2,PI*1.4,.6,4)}
  /* strand cut-off: a torch throws a jet of sparks and slag down the strand; the shear a short burst */
  if(B_('strang'))for(const c of CAST.cut){const y=SY(c.lane),x=CUTX()+6;if(lv('torch')){if(c.t<.6)shower(x,y,30*k+10,85,C.moltenhi,PI/2,1.3,.2,6+c.lane)}else if(c.t<.18)shower(x,y,22*k+6,55,C.molten,0,PI*2,.3,6+c.lane)}
  /* ladle furnace arcs */

@@ -143,9 +143,9 @@ function dbSites(){const L=[],e=era(),fut=FUT(),Ec=E_();
   if(lv('kull'))site('coal','coal',()=>lv('kull')>0,ring(700,100,34,52,4,18,.8).concat(ring(748,154,18,34,3,14,.8)),{r:.0024,act:()=>clamp(rate('s:kull')/max(1e-6,supCap('kull')*60),0,1)>.02?1:0});
   /* the ironworks: ore and coke at the skip, iron and slag spatter along the cast-house runners */
   if(!rjGone()){site('skip','ore',()=>!rjClosed()&&!rjGone(),ring(POS.skip.x,POS.skip.y-10,30,64,5,20,.8),{r:.003,act:()=>RJ.rate>.01?1:0});
-   site('rjtap','spatter',()=>!rjClosed()&&!rjGone(),line([[-220,590],[-200,604],[-150,640],[-112,668]],36,[14,-14],18,9),{rjtap:1})}
+   site('rjtap','spatter',()=>!rjClosed()&&!rjGone(),line([[264,1698],[284,1712],[334,1748],[372,1776]],36,[14,-14],18,9),{rjtap:1})}
   /* hydrogen DRI: pellets off the train tipping, round the pile, under the belt to the shaft */
-  if(B_('h2')&&mbSt('dri')!=='gone'){const P_=P4G;site('pelyard','pellet',()=>B_('h2'),line([[-1600,P_.rail+24],[-1260,P_.rail+24]],60,[0],30,9).concat(ring(P_.pile.x,P_.pile.y,150,180,6,26,.64)),{r:.002,act:()=>DRI.pelIn>.01?1:0});
+  if(B_('h2')&&mbSt('dri')!=='gone'){const P_=P4G;site('pelyard','pellet',()=>B_('h2'),line([[-832,P_.rail+24],[-492,P_.rail+24]],60,[0],30,9).concat(ring(P_.pile.x,P_.pile.y,150,180,6,26,.64)),{r:.002,act:()=>DRI.pelIn>.01?1:0});
    site('pelbelt','pellet',()=>B_('h2'),line(P_.belt,50,[13,-13],22,8),{r:.002,act:()=>DRI.rate>.01?1:0})}
   if(B_('esf')&&mbSt('esf')!=='gone'){site('esftap','spatter',()=>B_('esf'),ring(ESFG.tapX,ESFG.cy,26,70,6,18,.8),{r:.003,act:()=>era()===7&&ESF.rate>.01?1:0});
    site('esfslag','slag',()=>B_('esf'),ring(ESFG.slag.x,ESFG.slag.y,26,70,6,20,.8),{r:.002,act:()=>era()===7&&ESF.rate>.01?1:0})}}
