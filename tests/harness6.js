@@ -1,7 +1,10 @@
 // Headless test for Molten Mill v6. Usage: node harness5.js [simMinutes] [bot|cheat|idle] [file]
+// env: PROJ=1 the bot also builds the giga projects (half of the sales, keystones of quality .8) and makes a piece at the bench every
+//      150 s (45 s of standing still each); ORD=1 it takes orders from the order book; NEWS=1 lists when everything new came; FAST=1 no layout pass and 15 steps a second (for tuning prices);
+//      SAVES=prefix writes the save after builds 5, 10, 15 …, LOAD=file goes on from one
 // env: LAYOUT=1 (layout/label report only), PACE=1 (phase timing table), RT=1 (save round trip), V4SAVE=1
 const fs=require('fs'),path=require('path');
-const MIN=+process.argv[2]||40, MODE=process.argv[3]||'bot', FILE=process.argv[4]||'../index.html', DT=1/30;
+const MIN=+process.argv[2]||40, MODE=process.argv[3]||'bot', FILE=process.argv[4]||'../index.html', DT=process.env.FAST?1/(+process.env.FAST>1?+process.env.FAST:15):1/30;
 const html=fs.readFileSync(path.join(__dirname,FILE),'utf8');
 const code=html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>'));
 const TWF=+process.env.TWF||1.1;
@@ -78,7 +81,7 @@ function layoutCheck(W,tag){const R=worldRects(W),out=[];
  for(const s of W.SRC)if(s.open()&&!reach(s.x,s.y))out.push(tag+' unreachable source: '+s.id);
  for(const d of W.PADS)if(W.vis(d)&&d.kind!=='build'&&W.blockedPt(d.x,d.y,4))out.push(tag+' pad in solid: '+d.id);
  return out}
-{const seen=new Set();const W0=boot(),BL=W0.BUILDS;delete global.__smeltOn;
+if(!process.env.FAST){const seen=new Set();const W0=boot(),BL=W0.BUILDS;delete global.__smeltOn;
  /* the passes: every build up to the electric smelting furnace (ph 1…OLDB+2), then the later states as named steps:
     e7 = the LD converter restarted, then the Phase 5 builds; e9 = the H₂ plant restarted for the plasma reactor */
  /* the Phase 4/5 passes come after the older ones; the random stream is restored after them, so a SEED run starts exactly as it
@@ -100,6 +103,7 @@ for(const k of[...store.keys()])if((k.startsWith('smelteverket')||k.startsWith('
 if(process.env.LAYOUT){console.log(labelIssues.length+' label issues\n '+labelIssues.join('\n '));console.log(layoutIssues.length+' layout issues\n '+layoutIssues.join('\n '));process.exit(0)}
 if(process.env.V4SAVE)store.set('smelteverket.v4',JSON.stringify({v:4,money:1234,earned:2.5e6,life:3e6,heats:90}));
 if(process.env.V5SAVE)store.set('smelteverket.v5',JSON.stringify({v:5,money:99999,earned:4e8,life:6e8,heats:900,b:{lf:1,eaf1:1}}));
+if(process.env.LOAD)store.set('glass.save6',fs.readFileSync(process.env.LOAD,'utf8'));
 const W=boot();const P=W.P;
 if(process.env.V4SAVE||process.env.V5SAVE)console.log('old-save bonus money',W.S.money,'bonusGiven',W.S.bonusGiven,'ph',W.S.ph,'b',JSON.stringify(W.S.b));
 
@@ -129,7 +133,18 @@ function choose(){const S=W.S,n=P.stack.length;
  if(W.AUTO&&W.AUTO()){const d=W.CRDESK.furnace;if(W.G.ctl!=='furnace'&&Math.hypot(P.x-d.x,P.y-d.y-30)<40){J.on=false;W.setCtl('furnace')}return W.G.ctl==='furnace'?{x:P.x,y:P.y,tol:999,k:'desk'}:{x:d.x,y:d.y+30,tol:10,k:'desk'}}
  return null}
 let task=null,taskT=0,simT=0,presDone=0;
-function botStep(){simT+=DT;
+/* projects and bench: the clock of the bench (four well-paid pieces in ten minutes) must follow the simulated time */
+const PROJ=!!process.env.PROJ,ORD=!!process.env.ORD,PJ={next:240,busy:0,n:0,keys:0,ord:0,q:+process.env.Q||.8};
+if(PROJ){const D0=Date.now();global.__realNow=Date.now;Date.now=()=>D0+simT*1000}
+/* a finished piece without the drawing: the same pay, sales bonus and shelf as bnFinish() */
+function piece(job){const B=W.ct.bn,S=W.S,b=B.bnS(),q=PJ.q,w=!job&&b.w,sh=B.bnShape(job?job.shape:w||'bottle'),pay=B.bnPay(q,sh,!!w);S.money+=pay;S.earned+=pay;S.life+=pay;S.lvE+=pay/W.DEF();b.e.push(Date.now());b.n++;
+ b.m.v=Math.min(.5,(b.m.t>0?b.m.v:0)*.75+.05+.2*q*q);b.m.t=Math.min(600,b.m.t*.5+120+120*q);const c=b.c[sh.id]||(b.c[sh.id]={});c.clear=Math.max(c.clear||0,q);if(w){b.w0=b.w;b.w=null}PJ.n++;if(job)job.done(q)}
+function projStep(){const S=W.S,g=W.ct.gp;if(PROJ&&S.gps){if(!S.gps.a){const p=g.GPL.filter(o=>g.gpIsOpen(o.id)&&!(S.gp[o.id]&&S.gp[o.id].s>=5))[0];if(p){g.gpPick(p.id);g.gpShare(.5)}}
+  if(PJ.busy>0){PJ.busy-=DT;if(PJ.busy<=0){piece(PJ.job);PJ.job=null}}
+  else if(simT>=PJ.next&&W.S.heats>=3){PJ.next=simT+150;PJ.busy=45;const id=S.gps.a,o=W.ct.rpJob&&S.rpk;PJ.job=id&&g.gpFull(id)?{shape:g.gpJob(id).shape,done:q=>{g.gpRaise(id,q);PJ.keys++}}:o?W.ct.rpJob():null}}
+ if(ORD&&S.ob&&!S.ct){const L=S.ob.o.map((q,i)=>[q.k?q.cash:0,i]).sort((a,b)=>b[0]-a[0]);if(L[0]&&L[0][0]>0){W.ct.obTake(L[0][1]);PJ.ord++}}
+ return PJ.busy>0}
+function botStep(){simT+=DT;if((PROJ||ORD)&&projStep()){J.on=false;return}
  /* a card over the game (route choice, tips, era cards…): close it like a player tapping it away (the route-choice
     card after 5 heats stopped the bot for good) – but not the New mill card the bot asked for (fix ported from Molten 7.16.5) */
  if(W.G.modal&&!(task&&task.k==='pres')){W.closeModal();return}
@@ -139,19 +154,22 @@ function botStep(){simT+=DT;
  if(task.k==='pres'&&Math.hypot(task.x-P.x,task.y-P.y)<task.tol&&W.G.modal){W.doPrestige();W.closeModal();presDone++;task=null;return}
  goTo(task.x,task.y,task.tol)}
 // ---------- run ----------
-const DG={};let t=0,sim=MIN*60,log=[],nextLog=60,exc=0;const phT={0:0},eraT={};let lastPh=0;const firstBuy={};let firstUp=null;
+function news(){const S=W.S,a=(k)=>{if(!seenNew.has(k)){seenNew.add(k);NEW.push([t/60,k])}};a('ph'+S.ph);for(const k in S.lv)if(S.lv[k]>0)a('u:'+k);if(S.gp)for(const k in S.gp)for(let i=1;i<=S.gp[k].s;i++)a('site:'+k+i)}
+const DG={};let t=process.env.LOAD?W.S.st.simT||0:0,sim=MIN*60,saveN=0,log=[],nextLog=60,exc=0;const NEW=[],seenNew=new Set();const phT={0:0},eraT={};let lastPh=0;const firstBuy={};let firstUp=null;
 const CHEAT=MODE.startsWith('cheat');
 if(CHEAT){const S=W.S;S.money=1e7;S.heats=40;S.st.slagT=999;W.build('vv');for(const st in W.HIRE)W.hire(st,W.HIRE[st].costs.length);
  for(const [id,n] of Object.entries({koks:8,cowper:8,malmkran:4,torp:4,torpn:1,rjsize:6,skip:4,malmtog:6,operator:1,hcap:4,hspeed:4,furnace:6,power:6,charge:6,kran:6,yard:6,yard2:1,kokup:6,kran2:5,ladle:2,strands:7,caster:6,gjvup:6,vvup:6,kalk:8,o2:8,kanal:1,hette:1,lfq:5,lft:5,osekran:3,magkran:2,torch:1,turret:1,slagcap:2,elekkran:1}))W.setLv(id,n);W.bakeFloor()}
-const t0=Date.now();let craneManT=0;
+const t0=process.hrtime.bigint?Number(process.hrtime.bigint()/1000000n):Date.now();let craneManT=0,frN=0,newsT=0;
 while(t<sim){try{if(MODE!=='idle')botStep();
   /* exercise manual crane override in cheat mode */
   if(CHEAT){const m=t/60;if(Math.abs(m-2)<DT/60&&!global.__crT){global.__crT=1;W.P.x=300;W.P.y=600;const ch=W.craneHere();if(process.env.DBG)console.log("crane?",ch&&ch.id,W.G.crane,W.S.lv.kran);if(ch)W.toggleCrane()}if(W.G.crane){craneManT+=DT;const c=W.CRm[W.G.crane];const j=c.job;const tg=j?(c.state==='toPick'?j.from:j.to):null;if(tg){const dx=tg.x-c.x,dy=tg.y-c.y,d=Math.hypot(dx,dy)||1;J.on=true;J.virt=true;J.ox=200;J.oy=400;J.x=200+dx/d*40;J.y=400+dy/d*40}}if(m>=3&&W.G.crane&&global.__crT===1){global.__crT=2;W.toggleCrane()}}
-  W.update(DT);if(((t*30)|0)%45===0)W.draw();}catch(e){exc++;if(exc<4)console.log('EXC',e.stack)}
+  W.update(DT);if(process.env.FAST?++frN%300===0:((t*30)|0)%45===0)W.draw();}catch(e){exc++;if(exc<4)console.log('EXC',e.stack)}
  checkHelpers();t+=DT;const S=W.S;
  if(process.env.STUCK){global.__ps=global.__ps||{x:0,y:0,t:0};const ps=global.__ps;if(Math.hypot(P.x-ps.x,P.y-ps.y)>8){ps.x=P.x;ps.y=P.y;ps.t=t}else if(t-ps.t>15&&task&&Math.hypot(task.x-P.x,task.y-P.y)>40&&!global.__pr){global.__pr=1;console.log('STUCK at',(t/60).toFixed(1),'min P',P.x.toFixed(0),P.y.toFixed(0),'v',P.vx.toFixed(1),P.vy.toFixed(1),'modal',!!W.G.modal,'crane',W.G.crane,'map',W.G.mapOn,'wpt',JSON.stringify(W.navStep(P,task.x,task.y)),'task',JSON.stringify(task),'J',JSON.stringify(J),'blocked',W.blockedPt(P.x,P.y,0),'solids',JSON.stringify(W.SOLIDS().filter(o=>Math.abs((o.x+(o.w||0)/2)-P.x)<200&&Math.abs((o.y+(o.h||0)/2)-P.y)<200)))}}
  if(process.env.TRACE&&t>=+process.env.TRACE*60&&Math.abs((t%20))<DT){console.log('T',(t/60).toFixed(1),W.F.state,W.LADLES.map(l=>l.state+'/'+l.next+':'+l.steel.toFixed(1)).join(' '),'cast',S.cast,'run',W.CAST.run.length,'bed',W.CAST.bed.length,'gap',W.CAST.gap.toFixed(1),'crane',W.CRm.ose.state,'hm',S.hm.toFixed(0),JSON.stringify(W.TORPS.map(t=>[t.st,Math.round(t.x),+t.load.toFixed(1),+t.wait.toFixed(1)])),'rj',W.RJ.rate.toFixed(2),S.rj.hearth.toFixed(1),S.rj.ore.toFixed(0),'tg',S.tg.rj,'F',W.F.bath.toFixed(1),W.F.solid.toFixed(1),S.chg.toFixed(1),W.F.scIn.toFixed(1),'need',W.hmNeed().toFixed(1),'smin',W.scrapMin().toFixed(1),'smax',W.scrapMax().toFixed(1),W.fcap())}
  if(process.env.DIAGAT&&t>=+process.env.DIAGAT*60){const F=W.F;const ks=['F:'+F.state+(F.state==='melt'?(F.solid>0?'+melt':'+empty')+(F.lim?'(lim '+F.lim+')':''):'')+(F.state==='ready'&&!W.tapLadle()?'+noLadle':''),'crane:'+W.CRm.ose.state,'pit:'+W.PIT.state,'task:'+(task?task.k:'none')];for(const k of ks)DG[k]=(DG[k]||0)+DT}if(!isFinite(S.money)||!isFinite(S.earned)||!isFinite(W.F.bath)||!isFinite(W.F.solid)||!isFinite(S.chg))nanHits++;
+ if(process.env.SAVES&&W.S.ph>=saveN+5){saveN=W.S.ph-W.S.ph%5;W.S.st.simT=t;W.save();fs.writeFileSync(process.env.SAVES+saveN+'.json',store.get('glass.save6'))}
+ if(t>=newsT){newsT=t+1;news()}
  if(firstUp==null&&Object.keys(S.lv).some(k=>S.lv[k]>0))firstUp=t;
  if(global.__presT==null&&W.presGain()>=1&&W.vis(W.PAD.prestige))global.__presT=t;
  if(S.ph!==lastPh){const key=(S.pres.n?'r'+(S.pres.n+1)+':':'')+S.ph;if(phT[key]==null)phT[key]=t;lastPh=S.ph}
@@ -166,6 +184,11 @@ while(t<sim){try{if(MODE!=='idle')botStep();
  if(t>=nextLog){nextLog+=CHEAT?120:(MIN>100?900:180);const owned=Object.values(S.lv).reduce((a,b)=>a+b,0);
   log.push(`${(t/60).toFixed(0).padStart(4)}m ph=${S.ph} era=${W.era()} money=${S.money.toExponential(2)} earned=${S.earned.toExponential(2)} heats=${S.heats} lvl=${S.lvl+1} helpers=${W.helpers.length} up=${owned} idle=${(W.G.idleT).toFixed(0)}s rate/min=${(S.rate*60).toExponential(2)} melt=${W.rate('melt').toFixed(1)}t/min lim=${W.F.lim||'-'} bn=${W.bottlenecks().map(b=>b[0]+":"+b[1]).join("|")} hm=${W.S.hm.toFixed(0)} rj=${(W.RJ.rate*60).toFixed(1)} rec=${(W.recommend()||{d:{}}).d.id}`+(process.env.PAID?' paid='+JSON.stringify(Object.entries(S.paid).filter(e=>e[1]>1).map(e=>e[0]+':'+Math.round(e[1])))+' task='+(task&&task.k)+' bt='+((W.buyTarget()||{d:{}}).d.id)+' goal='+W.goal().sub:''))}}
 const S=W.S;
+if(global.__realNow)Date.now=global.__realNow;
+{const m=NEW.filter(e=>e[0]<=120).map(e=>e[0]).concat([Math.min(120,MIN)]),L=[];let p=0;for(const v of m){L.push([v-p,p]);p=v}L.sort((a,b)=>b[0]-a[0]);
+ console.log('BUILDT',W.BUILDS.map((b,i)=>b.id+':'+(phT[i+1]!=null?(phT[i+1]/60).toFixed(1):'-')).join(' '));console.log('longest waits for something new in the first 2 h (min @ from):',L.slice(0,4).map(e=>e[0].toFixed(1)+'@'+e[1].toFixed(0)).join(' '));
+ if(process.env.NEWS)console.log(NEW.map(e=>e[0].toFixed(1)+' '+e[1]).join('\n'));
+ if(PROJ||ORD)console.log('projects: stages',Object.values(S.gp||{}).reduce((a,p)=>a+p.s,0),'whole',Object.values(S.gp||{}).filter(p=>p.s>=5).length,'bonus x'+W.ct.gp.gpBonus().toFixed(2),'pieces',PJ.n,'keystones',PJ.keys,'shelf x'+W.ct.bn.bnShelfK().toFixed(3),'orders taken',PJ.ord,'done',S.st.ctDone||0,'reputation',S.rep)}
 if(process.env.DUMP){const F=W.F;console.log('TORPS',JSON.stringify(W.TORPS),'RJ',JSON.stringify({r:W.RJ.rate,h:S.rj.hearth,ore:S.rj.ore,tg:S.tg.rj,ov:W.RJ.overflow,need:W.hmNeed(),hmCap:W.hmCap(),cap:W.fcap(),scrapMin:W.scrapMin()}));console.log('RATE',W.furnRate(),W.Rpow(),JSON.stringify(W.F.sup),W.F.rate,W.F.state,JSON.stringify(W.F.ch),W.F.hmCh,W.supCap('o2'),JSON.stringify(S.lv.o2));console.log('DUMP F scIn',F.scIn,'hmIn',F.hmIn,'S.hm',S.hm,'scrapMax',W.scrapMax(),F.state,F.bath.toFixed(1),F.solid.toFixed(1),'chg',S.chg,'chgCap',W.chgCap(),'ch',JSON.stringify(F.ch),'stop',F.stop,'pot',S.pot,'elek',S.elek,'lim',F.lim);console.log('ladles',JSON.stringify(W.LADLES.map(l=>({s:l.state,n:l.next,st:+l.steel.toFixed(1),x:Math.round(l.x),y:Math.round(l.y),slot:l.slot,atTap:l.atTap}))));const c=W.CRm.ose;console.log('crane',c.state,Math.round(c.x),Math.round(c.y),'man',c.man,'job',c.job&&JSON.stringify({f:c.job.from,t:c.job.to}),'G.crane',W.G.crane);console.log('goal',JSON.stringify(W.goal()),'task',JSON.stringify(task),'P',Math.round(P.x),Math.round(P.y),'stack',P.stack.map(i=>i.k).join(','));console.log('pit',W.PIT.state,'cast',JSON.stringify({gap:W.CAST.gap}),'tapLadle',!!W.tapLadle(),'cast mode',S.cast,'kok',JSON.stringify(S.kok))}
 console.log(log.join('\n'));if(process.env.DIAGAT)console.log('DIAG',Object.entries(DG).sort((a,b)=>b[1]-a[1]).map(e=>e[0]+'='+e[1].toFixed(0)).join(' '),'\nfcap',W.fcap(),'Rpow',W.Rpow().toFixed(2),'chgCap',W.chgCap(),'yard',W.yardT(W.SRCm.y0).toFixed(0));
 console.log('Nytt verk ready at (min):',global.__presT!=null?(global.__presT/60).toFixed(1):'-');console.log('phase times (min):',Object.entries(phT).map(([c,v])=>c+':'+(v/60).toFixed(1)).join(' '),' firstUpgrade(s):',firstUp&&firstUp.toFixed(0));console.log('era times (min, first run):',Object.entries(eraT).map(([c,v])=>['Bessemer','SM','LD','EAF','UHP','Consteel','H2-DRI','ESF+LD','MOE','Plasma','EW'][c]+':'+(v/60).toFixed(1)).join(' '));
@@ -176,7 +199,7 @@ let presOk="skipped";if(CHEAT){try{S.earned=S.lvE=4.1e10;const g=W.presGain();W.
  for(let i=0;i<30*120;i++){botStep();W.update(DT);if(i%30===0)W.draw()}presOk=ok1&&isFinite(W.S.money)?'ok(+'+g+')':'BAD'}catch(e){presOk='EXC '+e.message}}
 console.log('prestige test:',presOk);
 console.log('levels',JSON.stringify(W.S.lv));
-console.log('--- RESULT',MODE,MIN+'min',`(${((Date.now()-t0)/1000).toFixed(1)}s real)`);
+console.log('--- RESULT',MODE,MIN+'min',`(${((Number(process.hrtime.bigint()/1000000n)-t0)/1000).toFixed(1)}s real)`);
 const res={exceptions:exc,consoleErrors:errors,nanHits,money:Math.round(S.money),earned:Math.round(S.earned),sold:S.st.sold,heats:S.heats,ph:S.ph,era:W.era(),
  helpers:W.helpers.length,trips,tripEndLoaded:tripBad,tripEndAway:tgtBad,loadedToSrc,vSrcLoaded:W.G.vSrcLoaded,
  idlePct:+(100*W.G.idleT/sim).toFixed(2),botIdleSec:+botIdle.toFixed(1),layoutIssues:layoutIssues.length,labelIssues:labelIssues.length};

@@ -22,8 +22,8 @@ var CT_CFG={
  win:180,warm:90,bin:10,/* sales window (s), the least of it that must be seen before an offer, bucket size (s) */
  minTpm:.5,minShare:.08,/* a product needs at least minTpm t/min and minShare of the tonnes sold to be offered */
  kinds:{std:{w:.6,min:[5,6,8],mult:[1.3,1.9]},rush:{w:.25,min:[3],mult:[1.25,1.5]},sea:{w:.15,min:[6,8],mult:[1.3,1.8]}},
- K:[240,360],        /* reward = S.rate × K seconds of income */
- rep:.02,repSoft:20,repTail:10,/* +2 % sale price per reputation point; past repSoft points each point gives less */
+ K:[200,320],        /* reward = S.rate × K seconds of income */
+ rep:.01,repSoft:25,repTail:12,/* +1 % sale price per reputation point; past repSoft points each point gives less */
  stars:4,            /* stars from book orders per reputation point */
  done:6              /* the reward card closes by itself after done s */
 };

@@ -194,20 +194,20 @@ const LAY0={y0:{x:150,y:500},drop:{x:440,y:600},post:{x:448,y:840},row:[[296,414
 /* ---------- products (everything is sellable). Price per tonne follows the research ladder:
    masseljern ~0,75 → skrap 1,0 → emne ~1,4 → armering ~1,8 → valstråd ~1,85 → nett ~2,0 → klipp og bøy ~2,2 (× 7,5 kr) ---------- */
 const PR={
- pig:{n:'Masseljern',p:5.6,z:'rj',pile:{x:374,y:2054},col:'#9a8f86'},
- ingot:{n:'Støpeblokk',p:10.5,z:'blokk',pile:{x:1712,y:300},col:'#e8b04a'},
- billet:{n:'Emne',p:10.5,z:'strang',pile:{x:1705,y:1052},col:'#ff5d5d'},
- rebar:{n:'Armeringsstål',p:13.5,z:'vv',pile:{x:2090,y:1682},col:'#b9c1cb'},
- tcore:{n:'Bråkjølt armering',p:14.25,z:'tc',pile:{x:2386,y:1666},col:'#6fb7ff'},
- coil:{n:'Valstråd',p:13.9,z:'stel',pile:{x:2370,y:1992},col:'#c39bff'},
- mesh:{n:'Armeringsnett',p:15,z:'nett',pile:{x:2756,y:1590},col:'#9bd35f'},
- bent:{n:'Bøyd armering',p:16.5,z:'kob',pile:{x:2756,y:2310},col:'#4dd0c8'},
+ pig:{n:'Masseljern',p:3.4,z:'rj',pile:{x:374,y:2054},col:'#9a8f86'},
+ ingot:{n:'Støpeblokk',p:8.6,z:'blokk',pile:{x:1712,y:300},col:'#e8b04a'},
+ billet:{n:'Emne',p:11.8,z:'strang',pile:{x:1705,y:1052},col:'#ff5d5d'},
+ rebar:{n:'Armeringsstål',p:15.7,z:'vv',pile:{x:2090,y:1682},col:'#b9c1cb'},
+ tcore:{n:'Bråkjølt armering',p:18.4,z:'tc',pile:{x:2386,y:1666},col:'#6fb7ff'},
+ coil:{n:'Valstråd',p:20.5,z:'stel',pile:{x:2370,y:1992},col:'#c39bff'},
+ mesh:{n:'Armeringsnett',p:24,z:'nett',pile:{x:2756,y:1590},col:'#9bd35f'},
+ bent:{n:'Bøyd armering',p:22.6,z:'kob',pile:{x:2756,y:2310},col:'#4dd0c8'},
  /* Phase 3: rebar straight off the endless line (no reheating), and welded rebar cages from the robot cells */
- ebar:{n:'Endeløs armering',p:14.6,z:'endl',pile:{x:2130,y:2258},col:'#ffb36b'},
- cage:{n:'Armeringskurv',p:19,z:'rob',pile:{x:2746,y:2720},col:'#f0a0ff'},
+ ebar:{n:'Endeløs armering',p:29,z:'endl',pile:{x:2130,y:2258},col:'#ffb36b'},
+ cage:{n:'Armeringskurv',p:41,z:'rob',pile:{x:2746,y:2720},col:'#f0a0ff'},
  /* Phase 6 line products (never carried, not in PRK): sold straight from their line at the best export price (5g_new_eras.js) */
- scoil:{n:'Stålkveil',p:34,z:'strip',col:'#8fe3ff'},
- slag:{n:'Slagg (pukk)',p:.6}};
+ scoil:{n:'Stålkveil',p:66,z:'strip',col:'#8fe3ff'},
+ slag:{n:'Slagg (pukk)',p:.85}};
 const PRK=['pig','ingot','billet','rebar','tcore','coil','mesh','bent','ebar','cage'];
 const KNAME={scrap:'skrap',ore:'malm',pig:'masseljern',slag:'slagg',elek:'elektroder',kokk:'kokiller',kokv:'varme kokiller',kanal:'kanalstein',hette:'varmholdsmasse',ingot:'støpeblokker',billet:'emner',rebar:'armeringsstål',tcore:'Bråkjølt armering',coil:'valstråd',mesh:'armeringsnett',bent:'bøyd armering',ebar:'endeløs armering',cage:'armeringskurver'};
 
@@ -241,49 +241,45 @@ const year=()=>max(E_().yr,rjEra()&&!rjClosed()?RJE[1].yr:0);
 const RJSUPC={koks:.2,cowper:.2};
 
 /* ---------- phases: one build at a time, always the next one in this list ---------- */
-/* costs in design dollars (shown × DEFT, see ECONOMY SCALE at BASEP). v7.13 pacing: tuned so the harness bot (no ads, offline or
-   contracts) waits ~30–60 min per build from the caster on – era 10 after ~16 h, the last build after ~22 h */
+/* cost: design dollars (shown × DEFT, see ECONOMY SCALE at BASEP). mk: what the build adds to all prices (mktK). rep: the reputation a
+   new furnace asks for; with it the backers lend money and the build costs RP.off less (5s_reputation.js). Without it: the full price,
+   so nobody is ever stopped */
 const BUILDS=[
- {id:'sm',sn:'SM-ovn',n:'Siemens-Martin-ovn',z:'ovn',cost:450,x:990,y:1040,era:1,d:'Råjern og skrap i kasser – større charger, men trenger kalk.'},
- {id:'lf',sn:'Øseovn',n:'Øseovn',z:'lf',cost:1000,x:1180,y:600,d:'Legeringer og temperatur i øsa gir bedre kvalitet og høyere pris.'},
- {id:'ld',sn:'LD-konverter',n:'LD-konverter',z:'ovn',cost:3000,x:990,y:1040,era:2,d:'Rent oksygen gjennom en lanse ovenfra. Mye råjern, litt skrap.'},
- {id:'strang',sn:'Strang',n:'Stranggjuting',z:'strang',cost:3500,x:1545,y:840,d:'Samme pris, men 97 % utbytte i stedet for ca. 85 %.'},
- {id:'vv',sn:'Valseverk',n:'Valseverk',z:'gjv',cost:3e4,x:1455,y:1416,d:'Gjennomvarmingsovn og valselinje: emner blir armeringsstål.'},
- {id:'elrj',sn:'El-råjernsovn',n:'Elektrisk råjernsovn',z:'rj',cost:1.15e5,x:-156,y:1548,rjEra:1,d:'Tre Søderberg-elektroder og lukket topp. Koksen er bare reduksjonsmiddel – energien er strøm.'},
- {id:'tog',sn:'Jernbane',n:'Jernbane',z:'utlast',cost:8e5,x:3000,y:1700,d:'Toget betaler mer per tonn enn lastebilen.'},
- {id:'eaf1',sn:'Omlegging',n:'Omlegging: lysbueovn',z:'ovn',cost:3e6,x:990,y:1040,era:3,d:'Råjernsverket legges ned. Stålet lages av skrap i lysbueovn.'},
- {id:'uhp',sn:'UHP-ovn',n:'UHP-lysbueovn',z:'ovn',cost:8.5e6,x:990,y:1040,era:4,d:'Vannkjølte paneler, stor trafo, O₂-lanser og kullinjeksjon.'},
- {id:'tc',sn:'Bråkjøling',n:'Bråkjøling',z:'tc',cost:3e7,x:2328,y:1416,d:'Bråkjøling gir B500-armering uten dyre legeringer.'},
- {id:'stel',sn:'Valstråd',n:'Valstråd',z:'stel',cost:1.5e8,x:2000,y:1898,d:'Ferdigblokk, leggehode og kjølebane. Med egen lastebil.'},
- {id:'nett',sn:'Nettverk',n:'Nettverk',z:'nett',cost:3.3e8,x:2630,y:1460,d:'Valstråd sveises til armeringsnett.'},
- {id:'consteel',sn:'Båndchargering',n:'Båndchargert ovn',z:'ovn',cost:7e8,x:990,y:1040,era:5,d:'Kontinuerlig chargering med forvarmingstunnel og flat bad.'},
- {id:'kob',sn:'Klipp og bøy',n:'Klipp og bøy',z:'kob',cost:1.9e9,x:2630,y:2210,d:'Ferdig bøyd armering per byggeprosjekt.'},
- {id:'kai',sn:'Kai',n:'Kai',z:'utlast',cost:3.3e9,x:3000,y:2024,d:'Skip gir best pris for eksport.'},
- /* Phase 4 */
- {id:'h2',sn:'Hydrogen-DRI',n:'Hydrogen-DRI-anlegg',z:'dri',cost:7.5e9,x:-332,y:470,era:6,d:'Elektrolyse lager hydrogen som reduserer jernmalmpellets til DRI. Varm DRI mates inn i båndovnen.'},
- {id:'esf',sn:'El. smelteovn',n:'bygg§Elektrisk smelteovn',z:'esf',cost:9.5e9,x:-332,y:960,d:'Smelter DRI til grønt råjern. Start LD-konverteren igjen for å raffinere det.'},
- /* Phase 5: each new plant is built on its plot first (and can be upgraded), then the melt shop (or the H₂ plant) is switched over */
- {id:'moe',sn:'Cellehall',n:'Smelteelektrolyse',z:'moe',cost:8e9,x:164,y:2984,after:()=>ldRun(),d:'En lang hall med elektrolyseceller: likestrøm splitter jernmalm til flytende stål og oksygen.'},
- {id:'hold',sn:'Holdeovn',n:'Holdeovn',z:'ovn',cost:8.5e9,x:990,y:1040,era:8,d:'En induksjonsovn i stålverket tar imot stålet fra cellehallen og tapper det i støpeøsene. LD-konverteren legges ned.'},
- {id:'pls',sn:'Plasmareaktor',n:'Hydrogenplasma-reaktor',z:'pls',cost:1.4e10,x:948,y:3004,d:'Malmstøv blåses inn i en lysbue av hydrogenplasma: flytende stål og vanndamp. Start elektrolysørene igjen for hydrogenet.'},
- {id:'ew',sn:'Karhall',n:'Kald elektrolyse',z:'ew',cost:8e9,x:1732,y:3004,after:()=>era()>=9,d:'Jern felles ut som plater i lunkne kar. Roboter høster platene; de smeltes i en induksjonsovn.'},
- {id:'ind',sn:'Induksjonsovn',n:'Induksjonsovn',z:'ovn',cost:1.65e10,x:990,y:1040,era:10,d:'Holdeovnen bygges om til en kraftig induksjonsovn som smelter jernplatene fra karhallen.'},
- /* Phase 6 (2060 → 2070, 5g_new_eras.js): strip casting (era 11), the freight terminal (12), the last build */
- {id:'strip',sn:'Båndstøping',n:'Båndstøpeanlegg',z:'strip',cost:3e10,x:668,y:3494,d:'Jernplater smeltes i en induksjonsfordeler og støpes mellom to kjølte stålbånd til et tynt bånd – rett til kveil på minutter.'},
- {id:'eroll',sn:'Endeløs valsing',n:'Endeløs valselinje',z:'strip',cost:4e10,x:668,y:3494,d:'Valseverk i linja valser båndet endeløst ned til ferdig tykkelse. Tynnere kveiler gir bedre pris.'},
- {id:'mag',sn:'Maglev',n:'Maglev-terminal',z:'mag',cost:6e10,x:2518,y:3090,d:'Magnetsvevende godskapsler i et lavtrykksrør tar over eksporten. Alt som selges får maglev-pris.'}];
+ /* the order is the works' own too: the batch tower comes before the sheet line, the railway before the plate works, fibre and glazing
+    before the float furnace. after: waits for the era it needs. Tuned with the bot of tests/harness6.js, with and without the projects */
+ {id:'sm',sn:'SM-ovn',n:'Siemens-Martin-ovn',z:'ovn',cost:520,mk:1.05,x:990,y:1040,era:1,d:'Råjern og skrap i kasser – større charger, men trenger kalk.'},
+ {id:'lf',sn:'Øseovn',n:'Øseovn',z:'lf',cost:1250,mk:1.06,x:1180,y:600,d:'Legeringer og temperatur i øsa gir bedre kvalitet og høyere pris.'},
+ {id:'ld',sn:'LD-konverter',n:'LD-konverter',z:'ovn',cost:3200,mk:1.18,rep:3,x:990,y:1040,era:2,d:'Rent oksygen gjennom en lanse ovenfra. Mye råjern, litt skrap.'},
+ {id:'elrj',sn:'El-råjernsovn',n:'Elektrisk råjernsovn',z:'rj',cost:9000,mk:1.1,x:-156,y:1548,rjEra:1,d:'Tre Søderberg-elektroder og lukket topp. Koksen er bare reduksjonsmiddel – energien er strøm.'},
+ {id:'strang',sn:'Strang',n:'Stranggjuting',z:'strang',cost:2.4e4,mk:1.14,x:1545,y:840,d:'Samme pris, men 97 % utbytte i stedet for ca. 85 %.'},
+ {id:'tog',sn:'Jernbane',n:'Jernbane',z:'utlast',cost:1.6e5,mk:1.08,x:3000,y:1700,d:'Toget betaler mer per tonn enn lastebilen.'},
+ {id:'vv',sn:'Valseverk',n:'Valseverk',z:'gjv',cost:5.5e5,mk:1.16,x:1455,y:1416,d:'Gjennomvarmingsovn og valselinje: emner blir armeringsstål.'},
+ {id:'eaf1',sn:'Omlegging',n:'Omlegging: lysbueovn',z:'ovn',cost:2.2e6,mk:1.22,rep:9,x:990,y:1040,era:3,d:'Råjernsverket legges ned. Stålet lages av skrap i lysbueovn.'},
+ {id:'uhp',sn:'UHP-ovn',n:'UHP-lysbueovn',z:'ovn',cost:7e6,mk:1.14,rep:15,x:990,y:1040,era:4,d:'Vannkjølte paneler, stor trafo, O₂-lanser og kullinjeksjon.'},
+ {id:'stel',sn:'Valstråd',n:'Valstråd',z:'stel',cost:3.4e7,mk:1.12,x:2000,y:1898,d:'Ferdigblokk, leggehode og kjølebane. Med egen lastebil.'},
+ {id:'tc',sn:'Bråkjøling',n:'Bråkjøling',z:'tc',cost:1.2e8,mk:1.12,x:2328,y:1416,d:'Bråkjøling gir B500-armering uten dyre legeringer.'},
+ {id:'nett',sn:'Nettverk',n:'Nettverk',z:'nett',cost:2.9e8,mk:1.12,x:2630,y:1460,d:'Valstråd sveises til armeringsnett.'},
+ {id:'kob',sn:'Klipp og bøy',n:'Klipp og bøy',z:'kob',cost:8e8,mk:1.12,x:2630,y:2210,d:'Ferdig bøyd armering per byggeprosjekt.'},
+ {id:'consteel',sn:'Båndchargering',n:'Båndchargert ovn',z:'ovn',cost:1.7e9,mk:1.2,rep:21,x:990,y:1040,era:5,d:'Kontinuerlig chargering med forvarmingstunnel og flat bad.'},
+ {id:'kai',sn:'Kai',n:'Kai',z:'utlast',cost:3.8e9,mk:1.1,x:3000,y:2024,d:'Skip gir best pris for eksport.'},
+ {id:'h2',sn:'Hydrogen-DRI',n:'Hydrogen-DRI-anlegg',z:'dri',cost:1.1e10,mk:1.08,rep:28,x:-332,y:470,era:6,d:'Elektrolyse lager hydrogen som reduserer jernmalmpellets til DRI. Varm DRI mates inn i båndovnen.'},
+ {id:'esf',sn:'El. smelteovn',n:'bygg§Elektrisk smelteovn',z:'esf',cost:1.6e10,mk:1.05,rep:35,x:-332,y:960,d:'Smelter DRI til grønt råjern. Start LD-konverteren igjen for å raffinere det.'},
+ {id:'moe',sn:'Cellehall',n:'Smelteelektrolyse',z:'moe',cost:1.7e10,mk:1.03,x:164,y:2984,after:()=>ldRun(),d:'En lang hall med elektrolyseceller: likestrøm splitter jernmalm til flytende stål og oksygen.'},
+ {id:'hold',sn:'Holdeovn',n:'Holdeovn',z:'ovn',cost:2.1e10,mk:1.06,rep:42,x:990,y:1040,era:8,d:'En induksjonsovn i stålverket tar imot stålet fra cellehallen og tapper det i støpeøsene. LD-konverteren legges ned.'},
+ {id:'pls',sn:'Plasmareaktor',n:'Hydrogenplasma-reaktor',z:'pls',cost:3.4e10,mk:1.06,rep:49,x:948,y:3004,d:'Malmstøv blåses inn i en lysbue av hydrogenplasma: flytende stål og vanndamp. Start elektrolysørene igjen for hydrogenet.'},
+ {id:'ew',sn:'Karhall',n:'Kald elektrolyse',z:'ew',cost:2.6e10,mk:1.03,x:1732,y:3004,after:()=>era()>=9,d:'Jern felles ut som plater i lunkne kar. Roboter høster platene; de smeltes i en induksjonsovn.'},
+ {id:'ind',sn:'Induksjonsovn',n:'Induksjonsovn',z:'ovn',cost:5.2e10,mk:1.06,rep:56,x:990,y:1040,era:10,d:'Holdeovnen bygges om til en kraftig induksjonsovn som smelter jernplatene fra karhallen.'},
+ {id:'strip',sn:'Båndstøping',n:'Båndstøpeanlegg',z:'strip',cost:9e10,mk:1.05,rep:64,x:668,y:3494,d:'Jernplater smeltes i en induksjonsfordeler og støpes mellom to kjølte stålbånd til et tynt bånd – rett til kveil på minutter.'},
+ {id:'eroll',sn:'Endeløs valsing',n:'Endeløs valselinje',z:'strip',cost:1.4e11,mk:1.03,x:668,y:3494,d:'Valseverk i linja valser båndet endeløst ned til ferdig tykkelse. Tynnere kveiler gir bedre pris.'},
+ {id:'mag',sn:'Maglev',n:'Maglev-terminal',z:'mag',cost:2.3e11,mk:1.05,rep:72,x:2518,y:3090,d:'Magnetsvevende godskapsler i et lavtrykksrør tar over eksporten. Alt som selges får maglev-pris.'}];
 const BLD=Object.fromEntries(BUILDS.map(b=>[b.id,b]));
 /* the price level of each phase (DEF, see "ECONOMY SCALE" at BASEP): the tables above and below hold design dollars, the player
    sees and pays them × DEFT[phase]. b.cost becomes a getter: what this build costs when it is the next one (rounded) */
-/* (Molten 7.16.5) the end of the game is dearer, the start is untouched: from the 1977 recycling plant each build costs more
-   (×1.5 → ×5.5 in design dollars, so the time to save up grows by the same factor) */
-const LATEK={h2:1.5,esf:1.7,moe:2,hold:2.2,pls:2.5,ew:2.8,ind:3,strip:3.3,eroll:3.6,mag:4};
-BUILDS.forEach(b=>{if(LATEK[b.id])b.cost*=LATEK[b.id]});
-const DEF_C0=1e4,DEF_E=.3;
+const DEF_C0=2.5e4,DEF_E=.34;
 const DEFT=(()=>{let m=0;return BUILDS.map(b=>(m=max(m,b.cost),m<=DEF_C0?1:Math.pow(DEF_C0/m,DEF_E))).concat([0]).map((v,i,a)=>v||a[i-1])})();
 const nice=(v,sig)=>{if(!(v>0))return 0;if(v<1e3)return max(1,Math.round(v/5)*5||Math.round(v));const p=Math.pow(10,floor(Math.log10(v))-(sig||3)+1);return Math.round(v/p)*p};
-BUILDS.forEach((b,i)=>{b.c0=b.cost;Object.defineProperty(b,'cost',{get(){return DEFT[i]===1?b.c0:nice(b.c0*DEFT[i],2)},enumerable:true})});
-const PRES_NEED=8e9;/* design dollars (S.lvE): the first point comes about when the quay is built */
+BUILDS.forEach((b,i)=>{b.c0=b.cost;Object.defineProperty(b,'cost',{get(){const k=typeof rpK==='function'?rpK(b):1;return DEFT[i]===1&&k===1?b.c0:nice(b.c0*DEFT[i]*k,2)},enumerable:true})});
+const PRES_NEED=1.1e10,PRES_E=.42,PRES_K=.4;/* design dollars (S.lvE): the first point comes about when the quay is built */
 /* Nytt verk is offered from the quay on (the end of the game before Phase 4); the Phase 4 eras extend the run beyond it */
 const PRES_PH=BUILDS.findIndex(b=>b.id==='kai')+1,P4_PH=BUILDS.findIndex(b=>b.id==='h2'),P5_PH=BUILDS.findIndex(b=>b.id==='pls'),P5R_PH=BUILDS.findIndex(b=>b.id==='moe');
 /* Phase 6: the Earth band under the works opens once strip casting is the next build */
@@ -292,142 +288,142 @@ const P6_PH=BUILDS.findIndex(b=>b.id==='strip'),bandOn=()=>S.ph>=P6_PH;
 /* ---------- upgrades: every upgrade has its own pad in its station's upgrade row; the player picks the order.
    req = only real progress gates (furnace era, building, the plant it needs); intro:1 = shown during the first two heats too ---------- */
 const UP=[
- {id:'carry',st:'skrap',n:'Større bæring',max:16,base:20,m:1.55,intro:1,req:()=>!AUTO()},
- {id:'speed',st:'skrap',n:'Raskere gange',max:12,base:45,m:1.6},
- {id:'yard',st:'skrap',n:'Skraptilførsel',max:20,base:70,m:1.55,req:()=>scrapUse()},
- {id:'kran',st:'skrap',n:'Skrapkran',max:23,base:180,m:1.52,req:()=>scrapUse()},
- {id:'charge',st:'skrap',n:()=>['Større skrapkasse','Flere chargeringskasser','Større skrapkasse','Større skrapkurv','Større skrapkurv','Raskere chargeringsbånd','Raskere chargeringsbånd','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse'][era()],max:20,base:110,m:1.5,req:()=>scrapUse()},
- {id:'yard2',st:'skrap',n:'Skraphaug 2',max:1,costs:[900],req:()=>scrapUse()},
- {id:'magnet',st:'skrap',n:'Større magnet',max:10,base:2e6,m:1.6,req:()=>CS()},
- {id:'forvarm',st:'skrap',n:'Kurvforvarming',max:1,costs:[1e5],req:()=>era()===3||era()===4},
- {id:'sort',st:'skrap',n:'Skrapsortering',max:3,costs:[1.2e5,1.5e6,2e7],req:()=>AUTO()},
- {id:'furnace',st:'ovn',n:()=>ET()==='conv'?'Større konverter':'Større ovn',max:20,base:120,m:1.5},
- {id:'power',st:'ovn',n:()=>['Sterkere blåsemaskin','Sterkere brennere','Kraftigere O₂-lanse','Mer effekt','Mer effekt','Mer effekt','Mer effekt','Kraftigere O₂-lanse','Mer effekt','Mer effekt','Mer effekt','Mer effekt','Mer effekt','Mer effekt','Mer effekt'][era()],max:20,base:160,m:1.5,req:()=>era()<8},
- {id:'refine',st:'ovn',n:()=>ET()==='sm'?'Raskere raffinering':'Raskere tapping',max:8,base:300,m:1.9},
- {id:'operator',st:'ovn',n:'Tapper',max:1,costs:[1500],person:1},
- {id:'ladle',st:'ovn',n:'Ekstra øse',max:4,costs:[450,2.5e4,1.5e6,1.5e7]},
- {id:'slagcap',st:'ovn',n:'Større slaggpotte',max:10,base:1500,m:1.7,req:()=>slagOn()},
- {id:'slaggbil',st:'ovn',n:'Slaggbil',max:1,costs:[6e4],req:()=>slagOn()},
+ {id:'carry',st:'skrap',n:'Større bæring',max:14,base:30,m:1.5,intro:1,req:()=>!AUTO()},
+ {id:'speed',st:'skrap',n:'Raskere gange',max:10,base:60,m:1.7},
+ {id:'yard',st:'skrap',n:'Skraptilførsel',max:22,base:55,m:1.52,req:()=>scrapUse()},
+ {id:'kran',st:'skrap',n:'Skrapkran',max:22,base:240,m:1.5,req:()=>scrapUse()},
+ {id:'charge',st:'skrap',n:()=>['Større skrapkasse','Flere chargeringskasser','Større skrapkasse','Større skrapkurv','Større skrapkurv','Raskere chargeringsbånd','Raskere chargeringsbånd','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse','Større skrapkasse'][era()],max:18,base:140,m:1.55,req:()=>scrapUse()},
+ {id:'yard2',st:'skrap',n:'Skraphaug 2',max:1,costs:[1400],req:()=>scrapUse()},
+ {id:'magnet',st:'skrap',n:'Større magnet',max:8,base:3e6,m:1.7,req:()=>CS()},
+ {id:'forvarm',st:'skrap',n:'Kurvforvarming',max:1,costs:[1.6e5],req:()=>era()===3||era()===4},
+ {id:'sort',st:'skrap',n:'Skrapsortering',max:3,costs:[9e4,1.1e6,3.2e7],req:()=>AUTO()},
+ {id:'furnace',st:'ovn',n:()=>ET()==='conv'?'Større konverter':'Større ovn',max:20,base:105,m:1.52},
+ {id:'power',st:'ovn',n:()=>['Sterkere blåsemaskin','Sterkere brennere','Kraftigere O₂-lanse','Mer effekt','Mer effekt','Mer effekt','Mer effekt','Kraftigere O₂-lanse','Mer effekt','Mer effekt','Mer effekt','Mer effekt','Mer effekt','Mer effekt','Mer effekt'][era()],max:19,base:190,m:1.52,req:()=>era()<8},
+ {id:'refine',st:'ovn',n:()=>ET()==='sm'?'Raskere raffinering':'Raskere tapping',max:7,base:350,m:2},
+ {id:'operator',st:'ovn',n:'Tapper',max:1,costs:[900],person:1},
+ {id:'ladle',st:'ovn',n:'Ekstra øse',max:4,costs:[600,1.8e4,1.1e6,2.2e7]},
+ {id:'slagcap',st:'ovn',n:'Større slaggpotte',max:9,base:1200,m:1.8,req:()=>slagOn()},
+ {id:'slaggbil',st:'ovn',n:'Slaggbil',max:1,costs:[4.2e4],req:()=>slagOn()},
  /* v7.6: automated tapping for the conveyor-fed furnace and the restarted converter – shorter tapping and tilting */
- {id:'tapauto',st:'ovn',n:'Tappeautomatikk',max:8,base:2e8,m:1.7,req:()=>CS()||era()>=7},
- {id:'kalk',st:'sup',n:'Kalk og dolo',max:23,base:60,m:1.5,sup:1,req:()=>E_().req.indexOf('kalk')>=0||lv('kalk')>0},
- {id:'o2',st:'sup',n:'Oksygenanlegg',max:21,base:500,m:1.5,sup:1,req:()=>E_().req.indexOf('o2')>=0||lv('o2')>0},
- {id:'lans',st:'sup',n:()=>lv('lans')?'Veggmonterte injektorer':'Dørlansemanipulator',max:2,costs:[2e4,6e5],req:()=>isEAF()&&lv('o2')>0&&(lv('lans')<1||era()>=4)},
- {id:'elekkran',st:'sup',n:'Elektrodekran',max:1,costs:[9e4],req:()=>isEAF()},
- {id:'kull',st:'sup',n:'Kullinjeksjon',max:21,base:300000,m:1.45,sup:1,req:()=>era()>=4},
- {id:'rjsize',st:'rj',n:()=>rjEra()?'Mer effekt (MVA)':'Større masovn',max:20,base:150,m:1.5},
- {id:'malmtog',st:'rj',n:'Malmtilførsel',max:20,base:70,m:1.55},
- {id:'malmkran',st:'rj',n:'Malmkran',max:20,base:200,m:1.52},
- {id:'skip',st:'rj',n:()=>rjEra()?'Større chargeringsbånd':'Større skip',max:20,base:100,m:1.5},
- {id:'torp',st:'rj',n:'Større torpedovogn',max:20,base:260,m:1.5},
- {id:'torpn',st:'rj',n:'Ekstra torpedovogn',max:2,costs:[2500,6e4]},
- {id:'koks',st:'rjsup',n:'Koksverk',max:21,base:35,m:1.5,sup:1,intro:1},
- {id:'cowper',st:'rjsup',n:'Cowpere',max:21,base:50,m:1.5,sup:1,intro:1,req:()=>!rjEra()},
- {id:'sinter',st:'rjsup',n:()=>lv('sinter')?'Pelletverk':'Sinterverk',max:2,costs:[2500,9e4]},
- {id:'lfq',st:'lf',n:'Bedre metallurgi',max:16,base:700,m:1.6},
- {id:'lft',st:'lf',n:'Raskere behandling',max:12,base:600,m:1.65},
- {id:'osekran',st:'lf',n:'Ny øsekran',max:10,base:900,m:1.75},
- {id:'kokup',st:'blokk',n:'Flere kokiller',max:6,base:150,m:1.75},
- {id:'kokbig',st:'blokk',n:'Større kokiller',max:16,base:450,m:1.6},
- {id:'solid',st:'blokk',n:'Raskere størkning',max:14,base:300,m:1.6},
- {id:'kran2',st:'blokk',n:'Raskere kokillekran',max:18,base:400,m:1.6},
- {id:'kanal',st:'blokk',n:'Kanalsteinlager',max:1,costs:[350]},
- {id:'hette',st:'blokk',n:'Varmholdsmasse',max:1,costs:[1500]},
- {id:'strands',st:'strang',n:'Flere strenger',max:7,costs:[2.5e4,8e4,2.5e5,7e5,2e6,5e6,1.2e7]},
- {id:'caster',st:'strang',n:'Støpefart',max:13,base:1.5e4,m:1.5},
- {id:'torch',st:'strang',n:'Skjærebrenner',max:1,costs:[2e5]},
- {id:'turret',st:'strang',n:'Øsetårn (sekvens)',max:1,costs:[1e5]},
- {id:'truck',st:'salg1',n:'Salgsavtale',max:30,base:200,m:1.5},
- {id:'hspeed',st:'salg1',n:()=>AUTO()?'Vognfart':'Hjelperfart',max:14,base:400,m:1.65,req:()=>helpersHired()||AUTO()},
- {id:'hcap',st:'salg1',n:()=>AUTO()?'Vognkapasitet':'Hjelperkapasitet',max:14,base:500,m:1.65,req:()=>helpersHired()||AUTO()},
+ {id:'tapauto',st:'ovn',n:'Tappeautomatikk',max:7,base:2.6e8,m:1.75,req:()=>CS()||era()>=7},
+ {id:'kalk',st:'sup',n:'Kalk og dolo',max:24,base:48,m:1.48,sup:1,req:()=>E_().req.indexOf('kalk')>=0||lv('kalk')>0},
+ {id:'o2',st:'sup',n:'Oksygenanlegg',max:22,base:420,m:1.48,sup:1,req:()=>E_().req.indexOf('o2')>=0||lv('o2')>0},
+ {id:'lans',st:'sup',n:()=>lv('lans')?'Veggmonterte injektorer':'Dørlansemanipulator',max:2,costs:[2.8e4,4.5e5],req:()=>isEAF()&&lv('o2')>0&&(lv('lans')<1||era()>=4)},
+ {id:'elekkran',st:'sup',n:'Elektrodekran',max:1,costs:[1.3e5],req:()=>isEAF()},
+ {id:'kull',st:'sup',n:'Kullinjeksjon',max:22,base:2.4e5,m:1.43,sup:1,req:()=>era()>=4},
+ {id:'rjsize',st:'rj',n:()=>rjEra()?'Mer effekt (MVA)':'Større masovn',max:18,base:180,m:1.53},
+ {id:'malmtog',st:'rj',n:'Malmtilførsel',max:18,base:85,m:1.5},
+ {id:'malmkran',st:'rj',n:'Malmkran',max:18,base:160,m:1.55},
+ {id:'skip',st:'rj',n:()=>rjEra()?'Større chargeringsbånd':'Større skip',max:16,base:130,m:1.54},
+ {id:'torp',st:'rj',n:'Større torpedovogn',max:18,base:220,m:1.52},
+ {id:'torpn',st:'rj',n:'Ekstra torpedovogn',max:2,costs:[3200,4.5e4]},
+ {id:'koks',st:'rjsup',n:'Koksverk',max:20,base:45,m:1.48,sup:1,intro:1},
+ {id:'cowper',st:'rjsup',n:'Cowpere',max:20,base:40,m:1.52,sup:1,intro:1,req:()=>!rjEra()},
+ {id:'sinter',st:'rjsup',n:()=>lv('sinter')?'Pelletverk':'Sinterverk',max:2,costs:[1800,1.2e5]},
+ {id:'lfq',st:'lf',n:'Bedre metallurgi',max:18,base:620,m:1.55},
+ {id:'lft',st:'lf',n:'Raskere behandling',max:11,base:750,m:1.7},
+ {id:'osekran',st:'lf',n:'Ny øsekran',max:9,base:1100,m:1.8},
+ {id:'kokup',st:'blokk',n:'Flere kokiller',max:6,base:180,m:1.7},
+ {id:'kokbig',st:'blokk',n:'Større kokiller',max:14,base:520,m:1.62},
+ {id:'solid',st:'blokk',n:'Raskere størkning',max:12,base:340,m:1.65},
+ {id:'kran2',st:'blokk',n:'Raskere kokillekran',max:15,base:460,m:1.62},
+ {id:'kanal',st:'blokk',n:'Kanalsteinlager',max:1,costs:[250]},
+ {id:'hette',st:'blokk',n:'Varmholdsmasse',max:1,costs:[2200]},
+ {id:'strands',st:'strang',n:'Flere strenger',max:7,costs:[1.8e4,6.5e4,2.1e5,8.5e5,2.6e6,7.5e6,1.9e7]},
+ {id:'caster',st:'strang',n:'Støpefart',max:14,base:1.3e4,m:1.48},
+ {id:'torch',st:'strang',n:'Skjærebrenner',max:1,costs:[1.4e5]},
+ {id:'turret',st:'strang',n:'Øsetårn (sekvens)',max:1,costs:[1.7e5]},
+ {id:'truck',st:'salg1',n:'Salgsavtale',max:26,base:260,m:1.6},
+ {id:'hspeed',st:'salg1',n:()=>AUTO()?'Vognfart':'Hjelperfart',max:12,base:480,m:1.7,req:()=>helpersHired()||AUTO()},
+ {id:'hcap',st:'salg1',n:()=>AUTO()?'Vognkapasitet':'Hjelperkapasitet',max:12,base:420,m:1.72,req:()=>helpersHired()||AUTO()},
  /* money while away: how long counts (2 -> 12 h) and how big a share of the income (30 -> 60 %) */
- {id:'night',st:'salg1',n:'Nattskift',max:4,costs:[5e4,1e6,2e7,4e8],req:()=>helpersHired()||AUTO()},
- {id:'renh',st:'salg1',n:'Renholdsavtale',max:3,costs:[3e5,8e6,2e8],req:()=>(S.clean|0)>0&&(helpersHired()||AUTO())},
- {id:'shiftl',st:'salg1',n:'Skiftleder',max:3,costs:[2e5,5e6,1e8],req:()=>helpersHired()||AUTO()},
- {id:'gjvup',st:'gjv',n:'Ovnskapasitet',max:25,base:3e4,m:1.42},
- {id:'bjelke',st:'gjv',n:'Bjelkeovn',max:1,costs:[1.5e6]},
- {id:'magkran',st:'gjv',n:'Magnetkran',max:12,base:1e5,m:1.6},
- {id:'varm',st:'gjv',n:'Varminnsetting',max:1,costs:[1e6]},
- {id:'vvup',st:'vv',n:'Valsefart',max:24,base:3.5e4,m:1.42},
- {id:'splitt',st:'vv',n:'Splittvalsing',max:1,costs:[3e6]},
- {id:'rullkob',st:'vv',n:'Rullebane til klipp og bøy',max:1,costs:[1.2e8],req:()=>B_('kob')},
- {id:'tcup',st:'tc',n:'Bråkjølingskapasitet',max:24,base:2.5e6,m:1.42},
- {id:'stelup',st:'stel',n:'Finverksfart',max:24,base:5e6,m:1.42},
- {id:'stelmor',st:'stel',n:'Kjølevifter',max:1,costs:[2e7]},
- {id:'ktrans',st:'stel',n:'Kveiletransport',max:1,costs:[5e7],req:()=>B_('nett')},
- {id:'nettup',st:'nett',n:'Sveisefart',max:24,base:1.2e7,m:1.42},
- {id:'kobup',st:'kob',n:'Bøyefart',max:24,base:6e7,m:1.42},
- {id:'togp',st:'utlast',n:'Togavtale',max:20,base:6e5,m:1.55,req:()=>B_('tog')},
- {id:'kaip',st:'utlast',n:'Kaiavtale',max:20,base:1.5e8,m:1.55,req:()=>B_('kai')},
+ {id:'night',st:'salg1',n:'Nattskift',max:4,costs:[3.5e4,8e5,2.8e7,6e8],req:()=>helpersHired()||AUTO()},
+ {id:'renh',st:'salg1',n:'Renholdsavtale',max:3,costs:[2.2e5,6e6,2.6e8],req:()=>(S.clean|0)>0&&(helpersHired()||AUTO())},
+ {id:'shiftl',st:'salg1',n:'Skiftleder',max:3,costs:[1.5e5,6.5e6,1.6e8],req:()=>helpersHired()||AUTO()},
+ {id:'gjvup',st:'gjv',n:'Ovnskapasitet',max:24,base:3.6e4,m:1.44},
+ {id:'bjelke',st:'gjv',n:'Bjelkeovn',max:1,costs:[2.1e6]},
+ {id:'magkran',st:'gjv',n:'Magnetkran',max:11,base:8e4,m:1.66},
+ {id:'varm',st:'gjv',n:'Varminnsetting',max:1,costs:[1.3e6]},
+ {id:'vvup',st:'vv',n:'Valsefart',max:26,base:3e4,m:1.4},
+ {id:'splitt',st:'vv',n:'Splittvalsing',max:1,costs:[4.2e6]},
+ {id:'rullkob',st:'vv',n:'Rullebane til klipp og bøy',max:1,costs:[9e7],req:()=>B_('kob')},
+ {id:'tcup',st:'tc',n:'Bråkjølingskapasitet',max:23,base:2.9e6,m:1.43},
+ {id:'stelup',st:'stel',n:'Finverksfart',max:25,base:4.2e6,m:1.41},
+ {id:'stelmor',st:'stel',n:'Kjølevifter',max:1,costs:[1.5e7]},
+ {id:'ktrans',st:'stel',n:'Kveiletransport',max:1,costs:[6.5e7],req:()=>B_('nett')},
+ {id:'nettup',st:'nett',n:'Sveisefart',max:22,base:1.5e7,m:1.45},
+ {id:'kobup',st:'kob',n:'Bøyefart',max:26,base:4.8e7,m:1.4},
+ {id:'togp',st:'utlast',n:'Togavtale',max:18,base:7.5e5,m:1.6,req:()=>B_('tog')},
+ {id:'kaip',st:'utlast',n:'Kaiavtale',max:16,base:1.9e8,m:1.62,req:()=>B_('kai')},
  /* Phase 3: casting tech (tundish heating + slag detection, stirring, high-speed strand, inspection), the endless line,
     robot cells, by-products and the digital twin */
- {id:'tdheat',st:'qa',n:'Fordelervarme',max:3,costs:[1.5e5,2e6,2.5e7]},
- {id:'slagdet',st:'qa',n:'Slaggvakt',max:1,costs:[2.5e5]},
- {id:'ems',st:'qa',n:'EM-omrøring',max:2,costs:[4e5,8e6]},
- {id:'hss',st:'qa',n:'Hurtigstreng',max:3,costs:[1e6,1.2e7,1.5e8]},
- {id:'insp',st:'qa',n:'Inspeksjonsbue',max:1,costs:[6e5]},
- {id:'pass',st:'endl',n:'Produktpass',max:1,costs:[3e5]},
- {id:'endless',st:'endl',n:'Endeløs linje',max:1,costs:[4e7],req:()=>era()>=4},
- {id:'elspd',st:'endl',n:'Linjefart',max:10/* the line is fed by one strand: past ~10 more speed gives nothing (review A3) */,base:3e6,m:1.42,req:()=>lv('endless')>0},
- {id:'loop',st:'endl',n:'Sløyfebuffer',max:4,costs:[4e6,2e7,8e7,3e8],req:()=>lv('endless')>0},
- {id:'robot',st:'rob',n:'Robotcelle',max:1,costs:[1.5e8]},
- {id:'robspd',st:'rob',n:'Robotfart',max:9/* the cells are fed by the endless line (one strand, ~3-3.5 t/s): past 9 they only wait for steel (review A3) */,base:4e7,m:1.42,req:()=>lv('robot')>0},
- {id:'slagmill',st:'byp',n:'Slagg til sement',max:10,base:3e5,m:1.7},
- {id:'dheat',st:'byp',n:'Fjernvarme',max:10,base:5e5,m:1.75,req:()=>era()>=4},
- {id:'co2',st:'byp',n:'CO₂-fangst',max:3,costs:[8e6,8e7,6e8],req:()=>era()>=4},
- {id:'twin',st:'cr',n:'Digital tvilling',max:3,costs:[2e7,2e8,1.5e9],req:()=>era()>=4&&lv('h_ovn')>=1},
+ {id:'tdheat',st:'qa',n:'Fordelervarme',max:3,costs:[1.1e5,2.6e6,3.4e7]},
+ {id:'slagdet',st:'qa',n:'Slaggvakt',max:1,costs:[3.2e5]},
+ {id:'ems',st:'qa',n:'EM-omrøring',max:2,costs:[5.5e5,6e6]},
+ {id:'hss',st:'qa',n:'Hurtigstreng',max:3,costs:[1.4e6,1.6e7,1.1e8]},
+ {id:'insp',st:'qa',n:'Inspeksjonsbue',max:1,costs:[4.5e5]},
+ {id:'pass',st:'endl',n:'Produktpass',max:1,costs:[3.8e5]},
+ {id:'endless',st:'endl',n:'Endeløs linje',max:1,costs:[5.5e7],req:()=>era()>=4},
+ {id:'elspd',st:'endl',n:'Linjefart',max:9/* the line is fed by one strand: past ~10 more speed gives nothing (review A3) */,base:3.6e6,m:1.46,req:()=>lv('endless')>0},
+ {id:'loop',st:'endl',n:'Sløyfebuffer',max:4,costs:[5e6,1.7e7,9.5e7,4.2e8],req:()=>lv('endless')>0},
+ {id:'robot',st:'rob',n:'Robotcelle',max:1,costs:[2.3e8]},
+ {id:'robspd',st:'rob',n:'Robotfart',max:8/* the cells are fed by the endless line (one strand, ~3-3.5 t/s): past 9 they only wait for steel (review A3) */,base:5.2e7,m:1.46,req:()=>lv('robot')>0},
+ {id:'slagmill',st:'byp',n:'Slagg til sement',max:9,base:3.6e5,m:1.75},
+ {id:'dheat',st:'byp',n:'Fjernvarme',max:9,base:4.2e5,m:1.85,req:()=>era()>=4},
+ {id:'co2',st:'byp',n:'CO₂-fangst',max:3,costs:[1.1e7,7e7,8e8],req:()=>era()>=4},
+ {id:'twin',st:'cr',n:'Digital tvilling',max:3,costs:[2.6e7,1.7e8,2e9],req:()=>era()>=4&&lv('h_ovn')>=1},
  /* Phase 4: the hydrogen DRI plant (electrolysis → H₂ storage → shaft furnace ← pellets → DRI conveyor) and the ESF */
- {id:'elyz',st:'dri',n:'Elektrolysører',max:22,base:3e7,m:1.3},
- {id:'h2st',st:'dri',n:()=>lv('h2st')>=3?'Større fjellhall':'H₂-lager',max:6,costs:[1.5e8,6e8,2e9,6e9,1.5e10,4e10]},
- {id:'shaft',st:'dri',n:'Større sjaktovn',max:20,base:4e7,m:1.3,req:()=>era()<8},
- {id:'pellet',st:'dri',n:'Pellettilførsel',max:20,base:2e7,m:1.3,req:()=>era()<8},
- {id:'dribelt',st:'dri',n:'DRI-bånd',max:12,base:1e8,m:1.5,req:()=>(era()===6||lv('dribelt')>0)&&era()<8},
- {id:'esfmw',st:'esf',n:'Mer effekt (MW)',max:20,base:1.5e8,m:1.3},
- {id:'etorp',st:'esf',n:'Større torpedovogner',max:8,base:4e8,m:1.5},
- {id:'etorpn',st:'esf',n:'Ekstra torpedovogn',max:3,costs:[1e9,4e9,1.5e10]},
+ {id:'elyz',st:'dri',n:'Elektrolysører',max:20,base:3.6e7,m:1.33},
+ {id:'h2st',st:'dri',n:()=>lv('h2st')>=3?'Større fjellhall':'H₂-lager',max:6,costs:[1.8e8,5e8,2.4e9,7.5e9,1.8e10,3.4e10]},
+ {id:'shaft',st:'dri',n:'Større sjaktovn',max:21,base:3.4e7,m:1.29,req:()=>era()<8},
+ {id:'pellet',st:'dri',n:'Pellettilførsel',max:18,base:2.6e7,m:1.33,req:()=>era()<8},
+ {id:'dribelt',st:'dri',n:'DRI-bånd',max:11,base:1.2e8,m:1.54,req:()=>(era()===6||lv('dribelt')>0)&&era()<8},
+ {id:'esfmw',st:'esf',n:'Mer effekt (MW)',max:19,base:1.8e8,m:1.31},
+ {id:'etorp',st:'esf',n:'Større torpedovogner',max:7,base:5e8,m:1.55},
+ {id:'etorpn',st:'esf',n:'Ekstra torpedovogn',max:3,costs:[1.3e9,3.4e9,1.8e10]},
  /* Phase 5: the cell hall (MOE), the transfer line and the induction furnace (melt shop row), the plasma reactor, the tank house */
- {id:'cells',st:'moe',n:'Flere celler',max:4,costs:[8e8,1.5e9,2.5e9,4e9]},
- {id:'rect',st:'moe',n:'Likeretter',max:20,base:1.5e8,m:1.22},
- {id:'anode',st:'moe',n:'Anoderobot',max:6,costs:[3e8,7e8,1.5e9,3e9,5e9,8e9]},
- {id:'o2c',st:'moe',n:'O₂-kompressor',max:10,base:2e8,m:1.5},
- {id:'ltc',st:'ovn',n:()=>era()>=10?'Større platevogner':'Større overføringsøse',max:8,base:3e8,m:1.45,req:()=>era()>=8},
- {id:'ltcn',st:'ovn',n:()=>era()>=10?'Ekstra platevogn':'Ekstra overføringsvogn',max:4,costs:[1e9,2.5e9,6e9,1.5e10],req:()=>era()>=8},
- {id:'indmw',st:'ovn',n:'Induksjonseffekt',max:10,base:1.2e9,m:1.3,req:()=>B_('ind')/* only once the induction furnace exists (review A8) */},
- {id:'pmw',st:'pls',n:'Plasmaeffekt (MW)',max:20,base:5e8,m:1.2},
- {id:'ptorch',st:'pls',n:'Flere plasmabrennere',max:3,costs:[2.5e9,6e9,1.5e10]},
- {id:'fines',st:'pls',n:'Malmstøvtilførsel',max:20,base:2.5e8,m:1.2},
- {id:'cond',st:'pls',n:'Dampkondensator',max:10,base:6e8,m:1.35},
- {id:'tanks',st:'ew',n:'Flere elektrolysekar',max:4,costs:[2.5e9,4.5e9,7e9,1.1e10]},
- {id:'ewcur',st:'ew',n:'Strømtetthet',max:20,base:8e8,m:1.2},
- {id:'harv',st:'ew',n:'Høsterobot',max:12,base:8e8,m:1.28},
+ {id:'cells',st:'moe',n:'Flere celler',max:4,costs:[6.5e8,1.3e9,2.9e9,5.2e9]},
+ {id:'rect',st:'moe',n:'Likeretter',max:18,base:1.9e8,m:1.24},
+ {id:'anode',st:'moe',n:'Anoderobot',max:6,costs:[2.4e8,6e8,1.3e9,2.6e9,5.6e9,1.1e10]},
+ {id:'o2c',st:'moe',n:'O₂-kompressor',max:8,base:2.7e8,m:1.55},
+ {id:'ltc',st:'ovn',n:()=>era()>=10?'Større platevogner':'Større overføringsøse',max:7,base:3.8e8,m:1.5,req:()=>era()>=8},
+ {id:'ltcn',st:'ovn',n:()=>era()>=10?'Ekstra platevogn':'Ekstra overføringsvogn',max:4,costs:[8e8,2.2e9,7e9,1.9e10],req:()=>era()>=8},
+ {id:'indmw',st:'ovn',n:'Induksjonseffekt',max:9,base:1.5e9,m:1.33,req:()=>B_('ind')/* only once the induction furnace exists (review A8) */},
+ {id:'pmw',st:'pls',n:'Plasmaeffekt (MW)',max:18,base:6.2e8,m:1.22},
+ {id:'ptorch',st:'pls',n:'Flere plasmabrennere',max:3,costs:[2e9,7e9,1.7e10]},
+ {id:'fines',st:'pls',n:'Malmstøvtilførsel',max:21,base:2.1e8,m:1.21},
+ {id:'cond',st:'pls',n:'Dampkondensator',max:9,base:7.5e8,m:1.37},
+ {id:'tanks',st:'ew',n:'Flere elektrolysekar',max:4,costs:[2.1e9,3.8e9,8e9,1.4e10]},
+ {id:'ewcur',st:'ew',n:'Strømtetthet',max:19,base:9.5e8,m:1.21},
+ {id:'harv',st:'ew',n:'Høsterobot',max:11,base:1e9,m:1.3},
  /* Phase 6 (5g_new_eras.js): the strip line and the maglev terminal (their pads stand
     on the control plots on Earth) */
- {id:'bspd',st:'strip',n:'Båndfart',max:20,base:2e9,m:1.25},
- {id:'tund',st:'strip',n:'Induksjonsfordeler',max:20,base:2.5e9,m:1.25},
- {id:'coiler',st:'strip',n:'Ekstra haspel',max:3,costs:[6e9,1.5e10,4e10]},
- {id:'gauge',st:'strip',n:'Tynnere bånd',max:10,base:2e10,m:1.35,req:()=>B_('eroll')},
- {id:'magp',st:'mag',n:'Kapselfart',max:12,base:2e10,m:1.4},
- {id:'vac',st:'mag',n:'Rørvakuum',max:8,base:3e10,m:1.5}];
+ {id:'bspd',st:'strip',n:'Båndfart',max:18,base:2.5e9,m:1.27},
+ {id:'tund',st:'strip',n:'Induksjonsfordeler',max:18,base:2.1e9,m:1.28},
+ {id:'coiler',st:'strip',n:'Ekstra haspel',max:3,costs:[5e9,1.9e10,4.8e10]},
+ {id:'gauge',st:'strip',n:'Tynnere bånd',max:9,base:2.4e10,m:1.4,req:()=>B_('eroll')},
+ {id:'magp',st:'mag',n:'Kapselfart',max:10,base:2.6e10,m:1.45},
+ {id:'vac',st:'mag',n:'Rørvakuum',max:7,base:3.6e10,m:1.55}];
 const UPm=Object.fromEntries(UP.map(u=>[u.id,u]));
 UP.forEach(u=>{if(u.costs)u.max=u.costs.length});
 /* the 4th and 5th ladle come with the automated melt shop (the ladle car and both casting lines need them) */
 Object.defineProperty(UPm.ladle,'max',{get:()=>{try{return AUTO()?4:2}catch(e){return 4/* while a save loads */}}});
 const HIRE={
- rj:{id:'h_rj',n:'Malmhjelper',costs:[70,900,9000],col:'#ff9a6a'},
- skrap:{id:'h_skrap',n:'Skraphjelper',op:'Kranfører',costs:[90,900,9000],col:'#ffd23f',req:()=>scrapUse()},
- ovn:{id:'h_ovn',n:'Ovnshjelper',op:'Kontrollromsoperatør',costs:[2500,15000,1.2e5],col:'#f1ede2',req:()=>slagOn()||era()>=8},
- blokk:{id:'h_blokk',n:'Blokkhjelper',op:'Blokkoperatør',costs:[250,2500,25000],col:'#ff8c5a'},
- strang:{id:'h_strang',n:'Emnehjelper',op:'Strengoperatør',costs:[3e4,2.5e5,2e6],col:'#a0d8ff'},
- vv:{id:'h_vv',n:'Valseverkshjelper',op:'Valseoperatør',costs:[1.5e5,1.2e6,1e7],col:'#d0d6de'},
- tc:{id:'h_tc',n:'Bråkjølingshjelper',op:'Bråkjølingsoperatør',costs:[3e6,2e7,1.2e8],col:'#7fe0d8'},
- stel:{id:'h_stel',n:'Valstrådhjelper',op:'Valstrådoperatør',costs:[8e6,5e7,3e8],col:'#c48bff'},
- nett:{id:'h_nett',n:'Netthjelper',op:'Sveiseoperatør',costs:[1.5e7,1e8,6e8],col:'#9bd35f'},
- kob:{id:'h_kob',n:'Bøyehjelper',op:'Bøyeoperatør',costs:[6e7,4e8,3e9],col:'#ef8ad6'},
- dri:{id:'h_dri',n:'DRI-operatør',op:'DRI-operatør',costs:[3e8,2e9,1.2e10],col:'#7ad7c2',b:'h2'},
+ rj:{id:'h_rj',n:'Malmhjelper',costs:[55,1200,1.4e4],col:'#ff9a6a'},
+ skrap:{id:'h_skrap',n:'Skraphjelper',op:'Kranfører',costs:[110,1400,1.1e4],col:'#ffd23f',req:()=>scrapUse()},
+ ovn:{id:'h_ovn',n:'Ovnshjelper',op:'Kontrollromsoperatør',costs:[1800,2.2e4,1.6e5],col:'#f1ede2',req:()=>slagOn()||era()>=8},
+ blokk:{id:'h_blokk',n:'Blokkhjelper',op:'Blokkoperatør',costs:[200,3100,3.4e4],col:'#ff8c5a'},
+ strang:{id:'h_strang',n:'Emnehjelper',op:'Strengoperatør',costs:[2.2e4,2.9e5,2.6e6],col:'#a0d8ff'},
+ vv:{id:'h_vv',n:'Valseverkshjelper',op:'Valseoperatør',costs:[1.1e5,1.5e6,1.4e7],col:'#d0d6de'},
+ tc:{id:'h_tc',n:'Bråkjølingshjelper',op:'Bråkjølingsoperatør',costs:[2.4e6,2.6e7,1.6e8],col:'#7fe0d8'},
+ stel:{id:'h_stel',n:'Valstrådhjelper',op:'Valstrådoperatør',costs:[6.5e6,6.2e7,3.6e8],col:'#c48bff'},
+ nett:{id:'h_nett',n:'Netthjelper',op:'Sveiseoperatør',costs:[1.9e7,1.3e8,5e8],col:'#9bd35f'},
+ kob:{id:'h_kob',n:'Bøyehjelper',op:'Bøyeoperatør',costs:[4.5e7,5.2e8,2.3e9],col:'#ef8ad6'},
+ dri:{id:'h_dri',n:'DRI-operatør',op:'DRI-operatør',costs:[3.8e8,1.6e9,1.5e10],col:'#7ad7c2',b:'h2'},
  /* Phase 5: operators at the desks of the new plants (b: the build the plant comes with) */
- moe:{id:'h_moe',n:'Celleoperatør',op:'Celleoperatør',costs:[3e8,2e9,1e10],col:'#f2b84b',b:'moe'},
- pls:{id:'h_pls',n:'Plasmaoperatør',op:'Plasmaoperatør',costs:[6e8,4e9,2e10],col:'#d08cff',b:'pls'},
- ew:{id:'h_ew',n:'Karoperatør',op:'Karoperatør',costs:[1.2e9,8e9,4e10],col:'#5cc8e8',b:'ew'}};
+ moe:{id:'h_moe',n:'Celleoperatør',op:'Celleoperatør',costs:[2.5e8,2.4e9,1.3e10],col:'#f2b84b',b:'moe'},
+ pls:{id:'h_pls',n:'Plasmaoperatør',op:'Plasmaoperatør',costs:[7.5e8,3.2e9,2.5e10],col:'#d08cff',b:'pls'},
+ ew:{id:'h_ew',n:'Karoperatør',op:'Karoperatør',costs:[1e9,9.5e9,3.3e10],col:'#5cc8e8',b:'ew'}};
 /* upgrade rows: slots [x,y] filled in UP order by the upgrades a station shows (maxed ones keep their slot as MAKS);
    lw = label width (row pitch − 4). One hire pad per station, beside its row. */
 const R_=(x0,y,n,dx)=>Array.from({length:n},(_,i)=>[x0+i*dx,y]);
@@ -489,20 +485,20 @@ const SWm=Object.fromEntries(SW.map(s=>[s.id,s]));
    It moves to the nearest free reserve plot (the ironworks stays on its own plot). Demolish: pay, get a little scrap back,
    the plot and its solids are freed. Restart: only when a later era declares it needs the plant (ERA[].needs). ---------- */
 const MBU={
- bess:{n:'Bessemer-konverter',yr:1885,from:'sm',kind:'conv',R:58,dem:150,up:2,scrap:40},
- sm:{n:'Siemens-Martin-ovn',yr:1895,from:'ld',kind:'sm',dem:1500,up:20,scrap:80},
- ld:{n:'LD-konverter',yr:1905,from:'eaf1',kind:'conv',R:72,ld:1,torp:1,dem:2e4,up:300,scrap:140,re:1,rc:3e9,rb:1.2e10},
- rj:{n:'Råjernsverk',yr:1885,from:'eaf1',kind:'rj',dem:3e4,up:400,scrap:200},
- eaf:{n:'Lysbueovn',yr:1927,from:'uhp',kind:'eaf',e:3,dem:1.5e5,up:3000,scrap:220},
- uhp:{n:'UHP-lysbueovn',yr:1955,from:'consteel',kind:'eaf',e:4,dem:1.5e6,up:3e4,scrap:260},
+ bess:{n:'Bessemer-konverter',yr:1885,from:'sm',kind:'conv',R:58,dem:220,up:3,scrap:40},
+ sm:{n:'Siemens-Martin-ovn',yr:1895,from:'ld',kind:'sm',dem:1900,up:26,scrap:80},
+ ld:{n:'LD-konverter',yr:1905,from:'eaf1',kind:'conv',R:72,ld:1,torp:1,dem:2.6e4,up:380,scrap:140,re:1,rc:2.4e9,rb:9e9},
+ rj:{n:'Råjernsverk',yr:1885,from:'eaf1',kind:'rj',dem:3.8e4,up:480,scrap:200},
+ eaf:{n:'Lysbueovn',yr:1927,from:'uhp',kind:'eaf',e:3,dem:2e5,up:3600,scrap:220},
+ uhp:{n:'UHP-lysbueovn',yr:1955,from:'consteel',kind:'eaf',e:4,dem:1.9e6,up:3.7e4,scrap:260},
  /* Phase 4: the conveyor-fed arc furnace is laid down when the LD converter is restarted for the electric smelting era */
- cs:{n:'Båndchargert ovn',yr:1962,from:'esf',when:()=>era()>=7,kind:'eaf',e:5,dem:1.5e7,up:3e5,scrap:300},
+ cs:{n:'Båndchargert ovn',yr:1962,from:'esf',when:()=>era()>=7,kind:'eaf',e:5,dem:1.9e7,up:3.6e5,scrap:300},
  /* Phase 5: the plants on their own plots are laid down where they stand (own: their zone). The H₂ plant is restarted for the
     plasma reactor (its electrolysers; the shaft furnace stays cold) and laid down again with the tank house. */
- esf:{n:'Elektrisk smelteovn',yr:1991,from:'hold',own:'esf',dem:5e9,up:2e5,scrap:400},
- dri:{n:'Hydrogen-DRI-anlegg',yr:1977,from:'hold',own:'dri',dem:4e9,up:2e5,scrap:350,re:1,rc:2.5e9,rb:7e9},
- moe:{n:'Smelteelektrolyse',yr:2024,from:'pls',when:()=>era()>=9,own:'moe',dem:8e9,up:4e5,scrap:450},
- pls:{n:'Hydrogenplasma-reaktor',yr:2035,from:'ind',own:'pls',dem:2e10,up:8e5,scrap:500}};
+ esf:{n:'Elektrisk smelteovn',yr:1991,from:'hold',own:'esf',dem:4.2e9,up:2.5e5,scrap:400},
+ dri:{n:'Hydrogen-DRI-anlegg',yr:1977,from:'hold',own:'dri',dem:3.3e9,up:2.5e5,scrap:350,re:1,rc:3.1e9,rb:8.5e9},
+ moe:{n:'Smelteelektrolyse',yr:2024,from:'pls',when:()=>era()>=9,own:'moe',dem:7e9,up:5e5,scrap:450},
+ pls:{n:'Hydrogenplasma-reaktor',yr:2035,from:'ind',own:'pls',dem:1.7e10,up:9e5,scrap:500}};
 /* Demolish / Restart pads of the plants laid down on their own plots */
 const OWNP={esf:{dem:{x:-710,y:1056}},dri:{rst:{x:-710,y:548},dem:{x:-554,y:548}},moe:{dem:{x:-94,y:3172}},pls:{dem:{x:690,y:3174}}};
 const MBK=Object.keys(MBU);
@@ -529,7 +525,7 @@ const okSave=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&o.v===6;
 function loadMain(){let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(s==null)return null;const o=rawLoad(KEY);if(okSave(o)){backupSave(s);return o}const b=rawLoad(KEY_BAK);if(okSave(b)){SAVE_BAD=true;return b}return o}
 function backupSave(s){try{localStorage.setItem(KEY_BAK,s);_bakT=Date.now()}catch(e){}}
 function rawLoad(k){try{const s=localStorage.getItem(k);return s?JSON.parse(s):null}catch(e){return null}}
-function freshS(){return{v:6,money:0,earned:0,life:0,heats:0,ph:0,lv:{},paid:{},b:{},tg:{strang:1,vv:1,tc:1,stel:1,rj:1,endl:1},cast:'auto',mix:'begge',
+function freshS(){return{v:6,eo:1,money:0,earned:0,life:0,heats:0,ph:0,lv:{},paid:{},b:{},tg:{strang:1,vv:1,tc:1,stel:1,rj:1,endl:1},cast:'auto',mix:'begge',
  mute:false,vib:true,dest:'best',moved:false,t:0,rate:0,lvl:0,lvE:0,dv:1/* economy scale (DEF) */,pres:{pts:0,n:0},
  st:{sold:0,scrap:0,heats:0,play:0,best:0,prod:{},soldK:{},castB:0,castS:0,slagStops:0,slagT:0,eraT:{},hm:0,ore:0,def:0,ground:0,byp:0,ord:0,ordN:0},
  piles:{},nodes:{},store:{},cash:{},kok:{slots:6,hot:0,ready:6,cool:[]},pot:0,elek:12,chg:0,yard:{y0:24,y1:0,ore:40},F:{bath:0,solid:0},
@@ -541,6 +537,10 @@ function freshS(){return{v:6,money:0,earned:0,life:0,heats:0,ph:0,lv:{},paid:{},
  /* Phase 6 (5g): plates in the strip line's magazine, steel towards the next coil (t) */
  ne:{mag:0,cacc:0}}}
 let S=freshS();
+/* (24.12) the builds came in another order before S.eo: every build up to the furthest prefix of that old order is kept, and what now
+   comes before them is given too, so an old save never loses a hall */
+const BLD0='sm lf ld strang vv elrj tog eaf1 uhp tc stel nett consteel kob kai h2 esf moe hold pls ew ind strip eroll mag'.split(' ');
+function bldFill(b){let n=0;while(n<BLD0.length&&b[BLD0[n]])n++;const old=BLD0.slice(0,n);let hi=-1;BUILDS.forEach((o,i)=>{if(old.indexOf(o.id)>=0)hi=i});for(let i=0;i<=hi;i++)b[BUILDS[i].id]=1}
 const num=v=>isFinite(v)&&v>=0?+v:0;
 (()=>{const s=loadMain()||rawLoad(KEY_OLD);
  if(s&&typeof s==='object'&&s.v===6){const f=freshS();S=Object.assign(f,s);for(const k of['lv','paid','b','tg','pres','st','piles','nodes','store','cash','kok','yard','F','rj','dri','p5','ne'])S[k]=Object.assign(freshS()[k],s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])?s[k]:{});
@@ -549,6 +549,7 @@ const num=v=>isFinite(v)&&v>=0?+v:0;
   for(const k in S.paid){const v=S.paid[k];if(!isFinite(v)||v<0)delete S.paid[k]}
   /* phases are sequential: trust only the prefix of builds that actually exists */
   /* an old save from the time of the voyage: those fields go */delete S.mars;delete S.endSeen;for(const k in S.paid)if(k.startsWith('b:')&&!BLD[k.slice(2)])delete S.paid[k];
+  if(s.eo!==1&&BUILDS.some((b,i)=>S.b[b.id]&&BUILDS.slice(0,i).some(a=>!S.b[a.id])))bldFill(S.b);S.eo=1;
   let ph=0;while(ph<BUILDS.length&&S.b[BUILDS[ph].id])ph++;for(const k in S.b)if(!BLD[k]||BUILDS.indexOf(BLD[k])>=ph)delete S.b[k];S.ph=ph;
   S.dv=s.dv===1?1:0/* 0: saved before the economy scale, converted by defMigrate() */}
  else{/* a v5 (or older) save: new integrated works, so a modest log-scaled starting bonus instead of converting */
@@ -741,11 +742,10 @@ const plateFeed=()=>90;
 const p5Nom=()=>era()===8?moeRate():era()===9?min(plsCap(),finesRate()*FE_ORE):era()>=10?ewRate():0;
 const magLoad=()=>2+lv('magkran');
 const storeMax=()=>24,storeIv=()=>1.2;
-const gm=()=>(1+.5*S.pres.pts)*(1+.03*S.lvl)*incomeMul()*(typeof gpBonus==="function"?gpBonus():1);/* gpBonus: finished giga projects (5u_projects.js) *//* incomeMul: rewarded 2× boost / bought 2× (6b_money.js) */
+const gm=()=>(1+PRES_K*S.pres.pts)*(1+.025*S.lvl)*incomeMul()*(typeof gpBonus==="function"?gpBonus():1);/* gpBonus: finished giga projects (5u_projects.js) *//* incomeMul: rewarded 2× boost / bought 2× (6b_money.js) */
 /* Salgsavtale is the shared base price for every buyer; train and ship pay a premium on top */
-/* +15 % per contract level; the market itself grows with the works (each new plant lifts the base price), so the expected
-   path pays as before while each extra contract level is worth less than the old +25 % */
-const MKT=[0,0,0,4,6,9,10,12,14,16,19,21,23,26,28,30],mktK=()=>Math.pow(1.25/1.15,MKT[min(S.ph|0,MKT.length-1)]);
+/* TRKP: what a level of the sales contract adds. The market grows with the works: every build lifts all prices by its mk */
+const TRKP=1.18,MKTP=BUILDS.reduce((a,b)=>(a.push(a[a.length-1]*b.mk),a),[1]),mktK=()=>MKTP[clamp(S.ph|0,0,MKTP.length-1)];
 /* ---------- ECONOMY SCALE (v7.13, the deflator). The game was balanced in "design dollars": every table (BUILDS, UP, HIRE, MBU,
    LVL_T) and every price grows geometrically, so the end sums became absurd for a steel works ($1 T builds, $800 B earned).
    Instead of re-balancing every table, money has a price level per phase: DEF() = DEFT[S.ph] (computed next to BUILDS from
@@ -765,23 +765,23 @@ const MKT=[0,0,0,4,6,9,10,12,14,16,19,21,23,26,28,30],mktK=()=>Math.pow(1.25/1.1
    Tuning: the cost curve and pacing → the design numbers in the tables; how flat the shown numbers are → DEF_C0 / DEF_E. ---------- */
 const DEF=()=>DEFT[clamp(S.ph|0,0,DEFT.length-1)];
 const dfl=v=>{const d=DEF();return d===1?v:nice(v*d)};
-const BASEP=()=>Math.pow(1.15,lv('truck'))*mktK()*tidyK()*repK()*DEF();/* repK: reputation from contracts (4c_contracts.js) */
+const BASEP=()=>Math.pow(TRKP,lv('truck'))*mktK()*tidyK()*repK()*DEF();/* repK: reputation from contracts (4c_contracts.js) */
 /* a save from before the economy scale: money and the money statistics were design dollars */
 (function defMigrate(){if(S.dv)return;S.dv=1;const d=DEF();S.lvE=num(S.earned);if(d===1)return;const m=v=>isFinite(v)?v*d:0;
  for(const k of['money','earned','life','rate'])S[k]=m(S[k]);for(const k in S.paid)S.paid[k]=m(S.paid[k]);for(const k in S.cash)S.cash[k]=m(S.cash[k]);
  if(S.ord&&isFinite(S.ord.bonus))S.ord.bonus=Math.round(S.ord.bonus*d);if(S.st)for(const k of['best','upkeep','byp'])if(isFinite(S.st[k]))S.st[k]*=d})();
-const SELLM={dock:()=>BASEP(),tog:()=>BASEP()*1.3*Math.pow(1.08,lv('togp')),kai:()=>BASEP()*1.3*Math.pow(1.08,lv('togp'))*1.1*Math.pow(1.04,lv('kaip')),
+const SELLM={dock:()=>BASEP(),tog:()=>BASEP()*1.24*Math.pow(1.09,lv('togp')),kai:()=>SELLM.tog()*1.16*Math.pow(1.05,lv('kaip')),
  /* Phase 6: maglev freight builds on the ship price (pod speed and tube vacuum: faster, more pods per hour) */
- mag:()=>SELLM.kai()*1.2*Math.pow(1.05,lv('magp'))*Math.pow(1.04,lv('vac'))}/* the ship builds on the train contract, so it always pays more */;
+ mag:()=>SELLM.kai()*1.25*Math.pow(1.055,lv('magp'))*Math.pow(1.045,lv('vac'))}/* the ship builds on the train contract, so it always pays more */;
 /* price at a sale point relative to the truck (dock = 1): what the pads, the menu and the info card show. SELLM itself also holds the sales contract and the
    market price, which grow to thousands late in the game and mean nothing to the player as a multiplier */
 const RELP=k=>SELLM[k]()/SELLM.dock(),xRel=k=>'×'+dsep(RELP(k).toFixed(2)),
  sellTag=k=>k==='dock'?t_('SALG'):t_(k==='kai'?'KAI':k==='mag'?'MAGLEV':'TOG')+' '+xRel(k)/* label on a sale pad */;
-const presGain=()=>floor(Math.sqrt(S.lvE/PRES_NEED));
+const presGain=()=>floor(Math.pow(S.lvE/PRES_NEED,PRES_E));
 /* New Mill target as a real total to show beside S.earned: what is still missing (design dollars) at today's price level */
 const presNeed=()=>S.earned+max(0,PRES_NEED-S.lvE)*DEF();
 /* level thresholds in design dollars (compared with S.lvE, see ECONOMY SCALE) */
-const LVL_T=n=>Math.round(400*Math.pow(3.2,n));
+const LVL_T=n=>Math.round(520*Math.pow(2.7,n));
 /* spesialstål: after the caster is built, ingots are the small special-steel route and sell at a premium */
 const prem=it=>it.k==='ingot'&&B_('strang')?1.1:1;
 const val=it=>it.t*PR[it.k].p*(it.q||1)*prem(it)*p3K();
@@ -822,7 +822,7 @@ function upSub(u){{const ns=neSub(u);if(ns)return ns}/* Phase 6 upgrades: 5g_new
  case'solid':return fa(25);case'kran2':return fa(28);case'kanal':return t_('Raskere oppsett');case'hette':return t_('Mindre kapp');
  case'strands':return ar(nStr(),nStr()+1);case'caster':return fa(11);case'torch':return t_('+{0} % utbytte',L1(1.5));
  case'turret':return t_('Sekvensstøping');case'magkran':return l?ar(magLoad(),magLoad()+1,pc()):t_('Flytter selv');case'varm':return t_('Rullebane');
- case'truck':return t_('+{0} % alle kjøpere',15);case'renh':return t_('Vask hvert {0}. min',[6,3,1.5][min(2,l)]);case'hspeed':return fa(8);case'hcap':return ar(hcap(),hcap()+2,pc());
+ case'truck':return t_('+{0} % alle kjøpere',Math.round((TRKP-1)*100));case'renh':return t_('Vask hvert {0}. min',[6,3,1.5][min(2,l)]);case'hspeed':return fa(8);case'hcap':return ar(hcap(),hcap()+2,pc());
  case'bjelke':return ka(60);case'splitt':return t_('+{0} % valsefart',30);case'stelmor':return fa(25);
  case'rullkob':case'ktrans':return t_('Automatisk');
  case'rjsize':return rjEra()?t_('+{0} % effekt',17):t_('+{0} % råjern',17);case'malmtog':return t_('+{0} % malm',22);case'malmkran':return l?ar(tf(malmLoad()),tf(4*(1+.38*l)),'t'):t_('Henter selv');
@@ -836,7 +836,7 @@ function upSub(u){{const ns=neSub(u);if(ns)return ns}/* Phase 6 upgrades: 5g_new
  /* Phase 4 */
  case'elyz':return ar(Math.round(elyMW()),Math.round(elyMW(nx)),'MW');case'h2st':return l===2?t_('Fjellhall: ×{0} lager',3):ar(tf(h2Cap()),tf(h2Cap(nx)),t_('t H₂'));
  case'shaft':return ar(tf(shaftCap()*60),tf(shaftCap(nx)*60),t_('t/min'));case'pellet':return t_('+{0} % pellets',18);case'dribelt':return ar(tf(driBelt()*60),tf(driBelt(nx)*60),t_('t/min'));
- case'esfmw':return ar(Math.round(esfMW()),Math.round(esfMW(nx)),'MW');case'etorp':return ar(Math.round(60*(1+.2*l)),Math.round(60*(1+.2*nx)),'t');case'etorpn':return ar(2+l,3+l,t_('vogner'));case'sinter':return t_('{0} → {1} % jern',Math.round(feY()*100),Math.round([.5,.58,.64][min(2,l+1)]*100));case'togp':return t_('+{0} % pris',8);case'kaip':return t_('+{0} % pris',4);
+ case'esfmw':return ar(Math.round(esfMW()),Math.round(esfMW(nx)),'MW');case'etorp':return ar(Math.round(60*(1+.2*l)),Math.round(60*(1+.2*nx)),'t');case'etorpn':return ar(2+l,3+l,t_('vogner'));case'sinter':return t_('{0} → {1} % jern',Math.round(feY()*100),Math.round([.5,.58,.64][min(2,l+1)]*100));case'togp':return t_('+{0} % pris',9);case'kaip':return t_('+{0} % pris',5);
  /* Phase 5 */
  case'cells':return ar(nCell(),nCell()+1,t_('celler'));case'rect':return ar(cellKA(),Math.round(250*cellK(nx)),'kA');case'anode':return ar(Math.round(anodeAv()*100),Math.round(anodeAv(nx)*100),t_('% i drift'));
  case'o2c':return t_('O₂-pris ×{0}',L1(1+.2*nx));case'ltc':return ar(torpCap(),torpCap(nx),'t');case'ltcn':return ar(nTorp(),nTorp()+1,t_('vogner'));case'indmw':return ar(Math.round(E_().type==='ind'?MW():ERA[10].P*(1+.15*l)),Math.round(ERA[10].P*(1+.15*nx)),'MW');
