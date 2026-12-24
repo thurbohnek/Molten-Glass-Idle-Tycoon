@@ -133,7 +133,7 @@ function mcTank(){const e=era(),G=mcGeo(),C4=mcG(),{x0,x1,y0,y1,n,w0,w1}=G,L=x1-
  if(G.fa>.02)for(let i=0;i<n;i++){const x=mcPort(G,i);if(G.side<0){glowIn(x,y0-52,13,'#ffa040',.5*G.fa)}else if(i!==(n>>1)){g.fillStyle=rgba('#ffc260',.95*G.fa);mcArch(g,x,y1+45,3.2,7.4);g.fill();glowIn(x,y1+42,13,'#ff9a3c',.6*G.fa)}}
  mcElec(G,lvE);mcCharger(G,e);
  /* what stands so high that people walk behind it: the chimney, and the north regenerator once more */
- lkTall(503,[866,418,894,506],()=>lkPut(lkCache('mcST'+e,44,118,22,106,q=>{q.translate(-880,-506);mcStack(q,e)}),880,506));
+ lkUp(880,503,[866,418,894,506],()=>lkPut(lkCache('mcST'+e,44,118,22,106,q=>{q.translate(-880,-506);mcStack(q,e)}),880,506));
  lkTall(492,[x0,460,x1,492],()=>{const c=lkCache('mcFB'+e,box[2]-box[0],box[3]-box[1],-box[0],-box[1],q=>mcBack(q,G,e));g.drawImage(c.e,0,0,c.e.width,(492-box[1])*2,box[0],box[1],c.w,492-box[1])})}
 /* a soft spot of light */
 function glowIn(x,y,r,col,a){const c=glowSpr(col),ga=g.globalAlpha;g.globalAlpha=ga*min(1,a);try{g.drawImage(c,x-r,y-r,r*2,r*2)}catch(e){}g.globalAlpha=ga}

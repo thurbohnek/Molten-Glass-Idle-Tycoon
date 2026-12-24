@@ -428,7 +428,7 @@ function drawCowpers(){if(LOOK&&LK.drawCowpers&&!LKX.drawCowpers)return LK.drawC
  SK.pipe(g,[[-150,330],[-150,176],[-480,176]],5,'#55595f',T);
  if(n)SK.pipe(g,[[-490,226],[-214,226],[-214,470],[-262,486]],9,'#7a5a4a',T,{flow:on?'#ffb070':null,speed:30});
  for(let i=0;i<4;i++){const x=-470+i*70;if(i<n)SK2.cowper(g,x,240,T,i===act,on)}}
-function drawRJ(){if(LOOK&&LK.drawRJ&&!LKX.drawRJ)return LK.drawRJ();if(rjGone()||!inView(-368,570,560))return;if(FUT()&&futRJ())return;const cl=rjClosed(),run=rjRun(),el=rjEra();
+function drawRJ(){if(LOOK&&LK.drawRJ&&!LKX.drawRJ)return LK.drawRJ();if(rjGone()||!inView(116,1678,560))return;if(FUT()&&futRJ())return;const cl=rjClosed(),run=rjRun(),el=rjEra();
  drawOreTrain();drawCoke();drawCowpers();
  /* dust catcher + downcomer */
  SK2.cyl(g,-150,426,24,0,110,'#55595f','#9aa2ac',28);SK2.cap(g,-150,426-112*OK,22,'#6a7078');
@@ -1381,7 +1381,7 @@ function drawEmissions(){if(LOOK&&LK.drawEmissions&&!LKX.drawEmissions)return LK
  /* the steelworks: brown Bessemer smoke, black open-hearth smoke, red-brown LD fume, grey arc-furnace dust; none from 2040 */
  if(e<=7){const a=furnAct()*d*(e===0?1.3:1),col=e===0?SMK.brown:e===1?SMK.black:e===2?SMK.rust:e<=6?SMK.grey:SMK.light;plume(F.x,F.y-90,col,a,e<=2?520:340,e<=2?16:9,e<=2?6:7)}
  /* the ironworks: blast furnace top gas and coke ovens, while it runs */
- if(typeof rjRun==='function'&&rjRun()>0){const r=rjRun()*max(d,.3);plume(RJX,RJY-250,SMK.black,r,420,10,6.5);if(lv('koks'))plume(-640,120,SMK.black,r*1.1,380,9,5.5,40)}
+ if(typeof rjRun==='function'&&rjRun()>0){const r=rjRun()*max(d,.3);plume(RJX,RJY-250,SMK.black,r,420,10,6.5);if(lv('koks'))plume(-156,1228,SMK.black,r*1.1,380,9,5.5,40)}
  /* the reheating furnace's stack: soot early, faint later */
  if(B_('vv')&&NODE.gjv.cur)plume(1412,1308,d>.5?SMK.black:SMK.grey,.8*d+.03,300,7,7);
  /* ingot pit: fumes while a ladle pours */
@@ -1405,7 +1405,7 @@ function emSparks(){if(RM)return;const d=dirt(),k=.45+.55*d,e=era();
  /* teeming into the ingot moulds */
  if(PIT.state==='pour')shower(POS.pit.x,POS.pit.y-4,40*k,100,C.moltenhi,-PI/2,PI*1.4,.7,4);
  /* blast-furnace taphole and runner */
- if(typeof RJ!=='undefined'&&RJ.tapping&&!rjGone()){const tc=castTorp();/* (19.12) at the car's mouth, not under it */if(tc&&!RJ.overflow)shower(tc.x,POS.torpA-16*OK-9,42*k,105,C.molten,-PI/2,PI*1.4,.7,5);else if(RJ.overflow>0)shower(-40,644,30*k,90,C.molten,-PI/2,PI*1.4,.6,4)}
+ if(typeof RJ!=='undefined'&&RJ.tapping&&!rjGone()){const tc=castTorp();/* (19.12) at the car's mouth, not under it */const tp=tlPt(0,1);if(tc&&!RJ.overflow)shower(tp[0],tp[1]-16*OK-9,42*k,105,C.molten,-PI/2,PI*1.4,.7,5);else if(RJ.overflow>0)shower(444,1752,30*k,90,C.molten,-PI/2,PI*1.4,.6,4)}
  /* strand cut-off: a torch throws a jet of sparks and slag down the strand; the shear a short burst */
  if(B_('strang'))for(const c of CAST.cut){const y=SY(c.lane),x=CUTX()+6;if(lv('torch')){if(c.t<.6)shower(x,y,30*k+10,85,C.moltenhi,PI/2,1.3,.2,6+c.lane)}else if(c.t<.18)shower(x,y,22*k+6,55,C.molten,0,PI*2,.3,6+c.lane)}
  /* ladle furnace arcs */

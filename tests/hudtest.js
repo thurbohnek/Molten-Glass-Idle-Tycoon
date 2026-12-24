@@ -14,6 +14,6 @@ const {chromium}=require('playwright');const path=require('path');let bad=0;cons
  await p.keyboard.press('Escape');m=await M();ok(!m.on&&m.f==='menuBtn',z+'Escape closes, focus on Menu '+m.f);
  await p.click('#obBtn');await p.waitForTimeout(200);await p.keyboard.press('Escape');ok(await p.evaluate(()=>!document.getElementById('obk').classList.contains('on')&&document.activeElement.id==='obBtn'),z+'order book opens and closes');
  await p.click('#mapBtn');await p.waitForTimeout(200);ok(await p.evaluate(()=>document.getElementById('mapov').classList.contains('on')),z+'Works opens the plan');await p.click('#mapClose');
- for(const i of['bn','gp']){const s=await p.evaluate(i=>[document.getElementById(i+'Btn').getAttribute('aria-disabled'),new Function('return typeof '+i+'Open')()],i);await p.evaluate(i=>document.getElementById(i+'Btn').click(),i);await p.waitForTimeout(300);ok(s[0]==='true'||s[0]==='false',z+i+' '+s);await p.keyboard.press('Escape')}
+ for(const[i,a]of[['bn','ct.bn.bnOn()'],['gp','ct.gp.gpOn()']]){const on=()=>p.evaluate(a=>new Function('W','return W.'+a)(window.__smelt),a);await p.click('#'+i+'Btn');await p.waitForTimeout(500);const o1=await on(),top=await p.evaluate(()=>!document.elementFromPoint(innerWidth/2,innerHeight-30).closest('#dock'));await p.keyboard.press('Escape');await p.waitForTimeout(300);ok(o1&&top&&!await on(),z+i+' opens from the dock, covers it, Escape closes '+[o1,top])}
  ok(!er.length,z+'no page errors '+er.slice(0,3))}
 console.log(bad?'FAIL '+bad:'PASS');await b.close();process.exit(bad?1:0)})();

@@ -141,7 +141,8 @@ function drawTruckH(cx,cy,v){if(LOOK&&LK.drawTruckH&&!LKX.drawTruckH)return LK.d
  if(s===0)vPuffs(TRK_H.c1-13,-4,'#d9d6cf',4,2.6,46,5,15,.55,-8);else if(s===2&&v.drive>0&&v.drive<1.4)vPuffs(TRK_H.c0-3.5,TRK_H.cw-10,'#8e8a84',3,1.2,24,3,9,.35,-12);
  g.restore()}
 /* the feeder truck at the shipping yard: in from the east edge, parks beside the train (or above the quay), lifts the bundles over, drives out */
-const FEEDP={tog:{x:3390,y:1664,tx:3128,ty:1560},kai:{x:3390,y:2046,tx:3200,ty:2270}};
+/* x, y = the lorry; tx, ty = where the load lands; gx = the gantry that lifts it (5p_move) */
+const FEEDP={tog:{x:3230,y:1664,tx:3150,ty:1560,gx:3150},kai:{x:3390,y:2046,tx:3310,ty:2196,gx:3310}},SHIPY=36;/* the ship lies this far from the quay */
 function drawFeeder(){if(LOOK&&LK.drawFeeder&&!LKX.drawFeeder)return LK.drawFeeder();if(FUT()&&futFeeder())return;if(FEED.t<0)return;const p=FEEDP[FEED.to];if(!p||!inView(p.x,p.y,500))return;const t=FEED.t,tOut=feedEnd()-FEED_OUT,s=vSty();
  const dx=t<FEED_IN?(1-ease(t/FEED_IN))*360:t>tOut?ease((t-tOut)/FEED_OUT)*360:0,left=FEED.cap-FEED.n;
  g.save();g.beginPath();g.rect(QX,0,WW-QX,WH);g.clip();const out=t>tOut;g.translate(p.x+dx+(out?60:0),p.y);if(!out)g.scale(-1,1);/* cab first: west in, turned round and east out */

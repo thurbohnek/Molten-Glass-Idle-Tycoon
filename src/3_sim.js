@@ -44,6 +44,8 @@ function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
  if(AUTO()&&B_('strang'))for(let i=0;i<5;i++){const id=['tdheat','slagdet','ems','hss','insp'][i];if(lv(id))SOLIDS.push({x:QAX[i]-30,y:QAY-34,w:60,h:62})}
  if(AUTO()){const B=BYPG;if(lv('slagmill'))SOLIDS.push({x:B.slag.x0,y:B.y0,w:B.slag.x1-B.slag.x0,h:B.y1-B.y0});if(lv('dheat'))SOLIDS.push({x:B.heat.x0,y:B.y0,w:B.heat.x1-B.heat.x0,h:B.y1-B.y0});if(lv('co2'))SOLIDS.push({x:B.co2.x0,y:B.y0-6,w:B.co2.x1-B.co2.x0,h:B.y1-B.y0+6})}
  if(lv('robot'))SOLIDS.push(ROBG.bend,ROBG.weld);
+ if(B_('kai'))SOLIDS.push({x:3389,y:1720,w:122,h:42});/* freight waiting on the yard (5p_move) */
+ if(lv('endless'))SOLIDS.push({x:ELF.x-36,y:ELF.y-28,w:72,h:56});/* the display line's own furnace */
  if(AUTO()&&lv('sort'))SOLIDS.push({x:SORTG.x0-4,y:SORTG.y-18,w:SORTG.x1-SORTG.x0+8,h:36});
  if(AUTO()&&lv('twin'))SOLIDS.push({x:TWINP.x,y:TWINP.y,r:28});
  /* Phase 4: electrolyser hall, H₂ tanks, shaft furnace + stack, DRI bin, pellet hopper; the electric smelting furnace */
@@ -1236,8 +1238,8 @@ const MOE={rate:0,heat:0},PLS={rate:0,heat:0,L:{mw:0,fines:0,h2:0},steam:0},EW={
 const TL={yF:1400,A:[[0,0],[1,0]],B:[[0,0],[1,0]],LA:1,LB:1};
 const plen=p=>{let L=0;for(let i=1;i<p.length;i++)L+=hyp(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L};
 function tlSet(){const e=era(),G=P5G,q=e>=10?G.ew:e===9?G.pls:G.moe,A=G.A,B=G.B;
- if(e<7){const t=POS.tapRJ;TL.yF=t.y;/* the batch wagons: from the batch house up the lane between the halls to the furnace */TL.A=[[t.x,t.y],[A,t.y],[A,692],[660,692]];TL.B=[[t.x,t.y+30],[B,t.y+30],[B,722],[600,722]]}
- else if(e===7){TL.yF=692;TL.A=[[ESFG.tapX,692],[660,692]];TL.B=[[ESFG.tapX,722],[600,722]]}
+ if(e<7){const t=POS.tapRJ;TL.yF=t.y;/* the batch wagons: from the batch house up the lane between the halls to the furnace */TL.A=[[t.x,t.y],[A,t.y],[A,692],[600,692]];TL.B=[[t.x,t.y+30],[B,t.y+30],[B,722],[588,722]]}
+ else if(e===7){TL.yF=692;TL.A=[[ESFG.tapX,692],[600,692]];TL.B=[[ESFG.tapX,722],[588,722]]}
  else{TL.yF=q.fill;TL.A=[[q.tx,q.fill],[q.tx,G.Y-8],[A,G.Y-8],[A,692],[680,692]];TL.B=[[q.tx+28,q.fill],[q.tx+28,G.Y+20],[B,G.Y+20],[B,722],[620,722]]}TL.LA=plen(TL.A);TL.LB=plen(TL.B)}
 function tlPt(u,onA){const p=onA?TL.A:TL.B;let d=onA?u:u*TL.LB/TL.LA;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],l=hyp(b[0]-a[0],b[1]-a[1]);if(d<=l||i===p.length-1){const k=l?clamp(d/l,0,1):0;return[lerp(a[0],b[0],k),lerp(a[1],b[1],k),Math.atan2(b[1]-a[1],b[0]-a[0])]}d-=l}return[p[0][0],p[0][1],0]}
 /* what the melt shop can take now (the car leaves part-loaded only when it is short and nothing else is on the way) */

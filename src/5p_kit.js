@@ -39,7 +39,7 @@ function laFan(x,y,r,sp){const a=RM?.4:T*sp;g.fillStyle='#dfe6ec';for(let i=0;i<
 /* a flat bar or arm lying in the air: its side below, its top above */
 function laArmP(q,p,w,H,top,side){const L=o=>{q.beginPath();p.forEach((a,i)=>i?q.lineTo(a[0],a[1]+o):q.moveTo(a[0],a[1]+o));q.stroke()};q.lineCap='round';q.lineJoin='round';q.strokeStyle=side||'#8d99a6';q.lineWidth=w;for(let i=H;i>0;i-=2)L(i);q.strokeStyle=top||'#f2f5f8';L(0);q.strokeStyle='rgba(255,255,255,.85)';q.lineWidth=max(1,w*.2);L(-w*.24);q.lineCap='butt';q.lineJoin='miter'}
 /* a laid-down plant says so on a plate (its machines stay standing with their lights out) */
-function laOff(cx,cy){const t=t_('LAGT NED');g.font=`800 11.5px ${FONT}`;const w=g.measureText(t).width+34;g.fillStyle='rgba(60,76,94,.25)';rr(cx-w/2+1,cy-9,w,22,11);g.fill();g.fillStyle='#fbfcfd';rr(cx-w/2,cy-11,w,22,11);g.fill();g.strokeStyle='#ffb547';g.lineWidth=1.6;g.stroke();laLamp(g,cx-w/2+13,cy,3.2,'#ffb547',1);txt(t,cx+7,cy+.5,11.5,'#4d5b69',800);LOBS.push({x:cx-w/2,y:cy-11,w,h:22})}
+function laOff(cx,cy){up(cx,()=>{const t=t_('LAGT NED');g.font=`800 11.5px ${FONT}`;const w=g.measureText(t).width+34;g.fillStyle='rgba(60,76,94,.25)';rr(cx-w/2+1,cy-9,w,22,11);g.fill();g.fillStyle='#fbfcfd';rr(cx-w/2,cy-11,w,22,11);g.fill();g.strokeStyle='#ffb547';g.lineWidth=1.6;g.stroke();laLamp(g,cx-w/2+13,cy,3.2,'#ffb547',1);txt(t,cx+7,cy+.5,11.5,'#4d5b69',800);LOBS.push({x:cx-w/2,y:cy-11,w,h:22})})}
 /* take over a function in the future eras only; another file's drawing (or the old one) stays for the rest */
 function laTake(n,old,f){const p=LK[n];LK[n]=(...a)=>FUT()&&FUTOK?f(...a):p?p(...a):lkOld(n,old,...a)}
 /* yellow-black stripes with a little light on them */
