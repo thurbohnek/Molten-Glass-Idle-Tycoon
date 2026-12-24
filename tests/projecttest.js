@@ -43,6 +43,6 @@ const sell=(W,k,t)=>{const m=W.S.money;W.sell(W.P,{k,t,q:1},W.TGm.bil1);return W
 {const[W,g]=ready();g.gpPick('palm');W.S.ob.r={ingot:.05};g.gpShare(.5);g.gpAway(300);const t=W.S.gp.palm.t;ok(Math.abs(t-.05*300*.3*.5)<1e-6,'five minutes away sent '+t.toFixed(2)+' t');g.gpAway(1e9);ok(W.S.gp.palm.t<=g.gpNeed('palm')+1e-9,'never more than the stage takes')}
 
 /* 6: the bench, and a long run */
-{const[W,g]=ready();g.gpSet('palm',0,1);let job=null;global.bnOpen=j=>{job=j};ok(g.gpKey('palm')&&job&&job.shape==='rondel'&&typeof job.done==='function','the bench gets the job: '+(job&&job.title));job.done(.9);ok(W.S.gp.palm.s===1,'a delivered keystone raises the stage');job.done(.9);ok(W.S.gp.palm.s===1,'only once');delete global.bnOpen;
+{const[W,g]=ready();g.gpSet('palm',0,1);const o=g.gpKey('palm'),job=W.ct.bn.BN.job;ok(o&&job&&job.shape==='rondel'&&typeof job.done==='function','the bench gets the job: '+(job&&job.title));job.done(.9);ok(W.S.gp.palm.s===1,'a delivered keystone raises the stage');job.done(.9);ok(W.S.gp.palm.s===1,'only once');delete global.bnOpen;
  for(const k in W.HIRE)if(W.stOn(k))W.hire(k,W.HIRE[k].costs.length);for(const id of['kran','malmkran','operator','osekran','ladle'])W.setLv(id,1);g.gpPick('palm');g.gpShare(.5);const a=W.S.gp.palm.w;run(W,600);ok(W.S.gp.palm.w>a&&isFinite(W.S.money)&&W.S.gp.palm.t<=W.S.gp.palm.n,'the hands deliver by themselves: '+(W.S.gp.palm.w-a).toFixed(1)+' t in ten minutes');ok(H.errorsRef()===0,'no errors')}
 console.log(bad?'FAIL '+bad:'PASS');process.exitCode=bad?1:0;
