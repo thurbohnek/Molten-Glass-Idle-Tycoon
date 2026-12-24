@@ -344,7 +344,7 @@ function drawGjv(){if(LOOK&&LK.drawGjv&&!LKX.drawGjv)return LK.drawGjv();if(FUT(
  for(let i=0;i<q;i++){const x=x1-14-i*16-(walk?0:pp*6);if(x<x0+4)break;g.fillStyle=SK.heat(clamp((x-x0)/(x1-x0)*.9+.05,0,1));g.fillRect(x,y0+10,8,h-20)}
  if(!walk&&q){const rx=x0-40+pp*8;SK.box(g,rx,y0+h/2-8,30,16,'#4a5058','#111',2)}
  const sp=RM?.6:max(0,Math.sin(T*3));if(busy)SK.parts(8,2.5,y0,T,(f,a)=>{g.fillStyle=`rgba(160,210,255,${.7*(1-f)*sp})`;SK.circ(g,x1+8+f*14,y0+h/2+(a-.5)*30*f,1.5);g.fill()})}
-const STANDS=[[2330,'H'],[2366,'V'],[2402,'H'],[2448,'V'],[2484,'H'],[2540,'H'],[2576,'V'],[2612,'H']];
+const STANDS=[[1630,'H'],[1666,'V'],[1702,'H'],[1748,'V'],[1784,'H'],[1840,'H'],[1876,'V'],[1912,'H']];
 function drawVV(){if(LOOK&&LK.drawVV&&!LKX.drawVV)return LK.drawVV();if(FUT()&&futVV())return;if(!B_('vv')||!inView(2600,600,320))return;const y=600,n=NODE.vv,busy=!!n.cur,loop=RM?12:12+6*Math.sin(T*2.2);
  g.fillStyle='#2a2d33';g.fillRect(2310,y-10,320,20);
  if(busy){g.lineCap='round';const xs=[2296].concat(STANDS.map(a=>a[0])).concat([2640]);for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1],w=max(1.6,7-i*.7);g.beginPath();g.moveTo(a,y);if(a===2484){g.lineTo(2498,y);g.bezierCurveTo(2508,y,2510,y+loop,2512,y+loop);g.bezierCurveTo(2522,y+loop,2526,y,2540,y)}else g.lineTo(b,y);g.strokeStyle=SK.heat(.84-i*.01);g.lineWidth=w;g.stroke()}g.lineCap='butt'}
@@ -910,7 +910,7 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
  if(inView(POS.pit.x,POS.pit.y,200)){const st=PIT.state;if(st==='pour'){const L=PIT.L;if(L){const w=PIT.fill<.08?PIT.fill/.08:PIT.fill>.94?(1-PIT.fill)/.06:1;stream(L.x,L.y+12,POS.pit.x,POS.pit.y-4,w)}glowC(POS.pit.x,POS.pit.y,160,C.molten,.35)}else if(st==='solid'||st==='strip'){glowC(POS.pit.x,POS.pit.y,140,C.molten,.2)}}
  if(B_('strang')&&inView(1500,830,260)){const k=CAST.tlev;if(k>.02)glowC(1450,830,150,C.molten,.14*k);if(CAST.pour)glowC(PBX,TUR.y,46,C.molten,.32);if(CAST.flow)glowC(1520,830,110,C.molten,.08)}
  if(LADLES.some(l=>l.state==='lf')&&inView(POS.lf.x,POS.lf.y,120)){const x=POS.lf.x,y=POS.lf.y-(LOOK?12:0);glowC(x,y,70,C.arc,.14);if(!RM){ctx.strokeStyle=rgba(C.arc,.9);ctx.lineWidth=2;for(let i=0;i<3;i++){const a=-PI/2+i*TAU/3;if(Math.random()<.6)bolt(x+Math.cos(a)*8,y+Math.sin(a)*8,rnd(6,14))}}}
- glowP4();glowP5();neGlow();emSparks();if(NODE.gjv.cur)glowC(POS.gjv.x,POS.gjv.y,130,C.molten,.16);if(NODE.vv.cur)glowC(2470,600,110,C.molten,.14);
+ glowP4();glowP5();neGlow();emSparks();if(NODE.gjv.cur)glowC(POS.gjv.x,POS.gjv.y,130,C.molten,.16);if(NODE.vv.cur)glowC(POS.vv.x,POS.vv.y,110,C.molten,.14);
  for(const p of parts){if(!inView(p.x,p.y,10))continue;const a=clamp(p.l/p.m,0,1);if(p.sq){ctx.globalCompositeOperation='source-over';ctx.fillStyle=p.c;ctx.globalAlpha=a;ctx.fillRect(p.x-3,p.y-3,6,6);ctx.globalAlpha=1;ctx.globalCompositeOperation='lighter'}else{ctx.strokeStyle=rgba(p.c.startsWith('#')?p.c:C.moltenhi,a);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*.04,p.y-p.vy*.04);ctx.stroke()}}
  ctx.globalCompositeOperation='source-over';
  neDrawOver();/* Phase 6: name plates of the plots on Earth and the plants in space */
@@ -1388,11 +1388,11 @@ function drawEmissions(){if(LOOK&&LK.drawEmissions&&!LKX.drawEmissions)return LK
  /* the ironworks: blast furnace top gas and coke ovens, while it runs */
  if(typeof rjRun==='function'&&rjRun()>0){const r=rjRun()*max(d,.3);plume(RJX,RJY-250,SMK.black,r,420,10,6.5);if(lv('koks'))plume(-156,1228,SMK.black,r*1.1,380,9,5.5,40)}
  /* the reheating furnace's stack: soot early, faint later */
- if(B_('vv')&&NODE.gjv.cur)plume(2155,440,d>.5?SMK.black:SMK.grey,.8*d+.03,300,7,7);
+ if(B_('vv')&&NODE.gjv.cur)plume(1412,1308,d>.5?SMK.black:SMK.grey,.8*d+.03,300,7,7);
  /* ingot pit: fumes while a ladle pours */
  if(PIT.state==='pour')plume(POS.pit.x,POS.pit.y-30,SMK.brown,.7*d,220,6,4);
  /* rolling mill: steam from the roll cooling, in every era */
- if(B_('vv')&&NODE.vv.cur)plume(2470,560,SMK.white,.35,160,6,3.5,20)}
+ if(B_('vv')&&NODE.vv.cur)plume(POS.vv.x,POS.vv.y-40,SMK.white,.35,160,6,3.5,20)}
 /* sparks wherever liquid or red-hot steel is handled: the converter blow, the tap stream into the ladle, teeming into the ingot
    moulds, the blast-furnace taphole, the strand cut-off (torch or shear), the ladle furnace and the rolls. Old eras throw more,
    but liquid steel always sparks a little. Drawn from the clock in the additive pass, no particle objects. */
@@ -1416,4 +1416,4 @@ function emSparks(){if(RM)return;const d=dirt(),k=.45+.55*d,e=era();
  /* ladle furnace arcs */
  if(LADLES.some(l=>l.state==='lf'))shower(POS.lf.x,POS.lf.y-10,18*k,70,C.arc,-PI/2,PI*1.6,.4,9);
  /* the rolls */
- if(B_('vv')&&NODE.vv.cur)shower(2470,600,16*d+3,60,C.molten,-PI/2,2.2,.6,10)}
+ if(B_('vv')&&NODE.vv.cur)shower(POS.vv.x,POS.vv.y,16*d+3,60,C.molten,-PI/2,2.2,.6,10)}

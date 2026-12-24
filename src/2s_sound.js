@@ -109,7 +109,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
     if(T-(AMB.ev.beat||-9)>=d){AMB.ev.beat=T;ambHit('thump',p,(c===2?.035:.06)*a,.05,c===2?210:130,1,'lowpass');ambHit('hstep',p,.012*a,.07,2600,.8,null,d*.45)}}}
   if(a>.03&&T-(AMB.ev.clink||-9)>(work?1.1:4)+2.4*hsh(floor(T*1.7))){AMB.ev.clink=T;ambClink(p,.02*a*(c===2?.6:1),1)}}
  /* --- cooling fans (wire-rod bed, Consteel off-gas fan) and the floor sweeper --- */
- if(B_('stel')&&stelRun())put('hiss',POS.stel.x+200,POS.stel.y,lv('stelmor')?.7:.45,900,.9);
+ if(B_('stel')&&stelRun())put('hiss',POS.stel.x+160,POS.stel.y-30,lv('stelmor')?.7:.45,900,.9);
  if(CS())put('hiss',128,212,.35+.4*(CSB.gasK||0),700,.8);
  if(SWEEP.on&&SWEEP.z){put('hiss',SWEEP.x,SWEEP.y,.6,2600,.7);put('rumble',SWEEP.x,SWEEP.y,.3,200,.7)}
  /* --- eras 0–2: men with barrows (a quiet wheel on planks); later loaders and lifters with a soft motor --- */
