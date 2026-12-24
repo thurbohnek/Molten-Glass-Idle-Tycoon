@@ -409,7 +409,7 @@ function hitInfo(wx,wy){if(G.mars)return MR_.tr?null:mrHit(wx,wy);/* (5n) */
  if(!rjClosed()||PILE.pig.length){if(inR(wx,wy,-56,630,32,280))return{type:'misc',key:'misc:pigm',id:'pigm',x:-40,y:760}}
  if(!rjClosed()&&Math.abs(wy-POS.oreTrainY)<26&&wx>WXL0+10&&wx<-150)return{type:'misc',key:'misc:train',id:'train',x:wx,y:POS.oreTrainY};
  if(inR(wx,wy,POS.truck1.x-48,POS.truck1.y-110,96,260))return{type:'ring',key:'ring:bil1',o:TGm.bil1,x:POS.truck1.x,y:POS.truck1.y};
- if(B_('tog')&&Math.abs(wy-POS.railY)<30&&wx>ZN.utlast.x0)return{type:'ring',key:'ring:tog',o:TGm.tog,x:wx,y:POS.railY};
+ if(B_('tog')&&Math.abs(wy-POS.railY)<30&&wx>ZN.utlast.x0&&wx<WW)return{type:'ring',key:'ring:tog',o:TGm.tog,x:wx,y:POS.railY};
  if(B_('kai')&&wx>QX&&wy>QY)return{type:'ring',key:'ring:kai',o:TGm.kai,x:wx,y:wy};
  for(const z of ZONES){if(zoneShown(z)&&inZone(z,wx,wy))return{type:'zone',key:'zone:'+z.id,z,x:wx,y:wy}}
  return null}

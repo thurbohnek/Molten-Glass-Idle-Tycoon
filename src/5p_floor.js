@@ -194,7 +194,7 @@ function lfThings(f,t){const r=seeded(7),cl=rjClosed(),gn=rjGone(),e=era(),K=WGC
  lfQuay(f,t);lfFence(f,t)}
 /* the quay: a wall of cut stone going down into the water, timber fenders, bollards */
 function lfWater(f,x,y,w,h){const wg=f.createLinearGradient(0,QY,0,WHM);wg.addColorStop(0,C.water2);wg.addColorStop(1,C.water);f.fillStyle=wg;f.fillRect(x,y,w,h)}
-function lfQuay(f,t){const r=seeded(21),st=['#a08f72','#a29a8a','#c9cdc4','#eef2ef'][t],hb=min(WH,WHM)-QY;lfWater(f,QX,QY,WW-QX,WH-QY);
+function lfQuay(f,t){const r=seeded(21),st=['#a08f72','#a29a8a','#c9cdc4','#eef2ef'][t],hb=min(WH,WHM)-QY;lfWater(f,QX,QY,WW-QX,WH-QY);if(typeof lfQuayWall==='function')return lfQuayWall(f,t);
  for(let i=0;i<46;i++){const x=QX+20+r()*(WW-QX-60),y=QY+34+r()*max(20,WH-QY-50),s=10+r()*16;f.strokeStyle=`rgba(214,240,240,${.08+r()*.12})`;f.lineWidth=1.8;f.beginPath();f.moveTo(x,y);f.quadraticCurveTo(x+s/2,y-4,x+s,y);f.stroke()}
  /* the stone face, wet at the foot */{const g2=f.createLinearGradient(0,QY,0,QY+20);g2.addColorStop(0,lkL(st,-.2));g2.addColorStop(.6,lkL(st,-.42));g2.addColorStop(1,'#26413f');f.fillStyle=g2;f.fillRect(QX,QY,WW-QX,20);f.fillStyle='rgba(10,16,14,.35)';for(let j=0;j<2;j++){f.fillRect(QX,QY+7+j*7,WW-QX,1);for(let x=QX+(j?18:0);x<WW;x+=36)f.fillRect(x,QY+j*7,1,7)}f.fillStyle='rgba(6,20,26,.35)';f.fillRect(QX,QY+20,WW-QX,6)}
  f.fillStyle=lkL(st,-.35);f.fillRect(QX,QY+20,5,WH-QY);

@@ -1494,6 +1494,7 @@ const CRN={
  mag:{x0:1330,x1:1770,y0:590,y1:1716,park:{x:1560,y:1070}},malm:CRNX.malm};
 /* Phase 3 geometry: the endless line (along y), casting-tech cabinets, by-product plants, robot cells, scrap sorting line */
 const ELG={y:2148,bend:1090,loop0:1106,loop1:1170,heat0:1184,heat1:1258,st0:1300,stN:8,stD:36,q0:1600,q1:1730,gauge:1752,shear:1778,bund0:2000,bund1:2064,end:2070};
+const ELF={x:1138,y:2264};/* the small furnace that feeds the display line */
 const QAX=[1136,1214,1292,1370,1448],QAY=2458;
 const BYPG={slag:{x0:1630,x1:1880},heat:{x0:1916,x1:2130},co2:{x0:2166,x1:2412},y0:2404,y1:2512};
 const ROBG={bend:{x:2496,y:2420,w:150,h:96},weld:{x:2640,y:2496,w:160,h:150}};
@@ -3382,7 +3383,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
   if(B_('tog')){const v=VEH.tog,lx=3255+v.off,y=POS.railY;/* locomotive 3200…3310, three wagons back to 2804 */veh(v,lx-200,y,1.3,.25);
    if(c===0&&v.drive>0&&T-AMB.puff>.34){AMB.puff=T;const[a,p]=ambAt(lx,y,1.2);if(a>.03)ambHit('thump',p,.07*a,.09,950,.8,'bandpass')}
    else if(c===0&&v.drive<=0)put('hiss',lx,y,.25,2200,1)}
-  if(B_('kai'))veh(VEH.kai,QX+370+VEH.kai.off,QY+180,1.4,.2);/* hull QX+60…+680, QY+120…+240 */
+  if(B_('kai'))veh(VEH.kai,QX+370+VEH.kai.off,QY+SHIPY+60,1.4,.2);/* hull QX+60…+680 */
   if(FEED.t>=0){const q=FEEDP[FEED.to];if(q){const t=FEED.t,tOut=feedEnd()-FEED_OUT,mv=t<FEED_IN||t>tOut,dx=t<FEED_IN?(1-ease(t/FEED_IN))*360:t>tOut?ease((t-tOut)/FEED_OUT)*360:0;veh({drive:mv?1:0},q.x+dx,q.y,.9,.3)}}}
  /* --- Phase 6 (5g_new_eras, 2060→2100): clean synth layers --- */
  if(NE_ON&&B_('strip'))ambNE(put,c);
@@ -3461,6 +3462,8 @@ function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
  if(AUTO()&&B_('strang'))for(let i=0;i<5;i++){const id=['tdheat','slagdet','ems','hss','insp'][i];if(lv(id))SOLIDS.push({x:QAX[i]-30,y:QAY-34,w:60,h:62})}
  if(AUTO()){const B=BYPG;if(lv('slagmill'))SOLIDS.push({x:B.slag.x0,y:B.y0,w:B.slag.x1-B.slag.x0,h:B.y1-B.y0});if(lv('dheat'))SOLIDS.push({x:B.heat.x0,y:B.y0,w:B.heat.x1-B.heat.x0,h:B.y1-B.y0});if(lv('co2'))SOLIDS.push({x:B.co2.x0,y:B.y0-6,w:B.co2.x1-B.co2.x0,h:B.y1-B.y0+6})}
  if(lv('robot'))SOLIDS.push(ROBG.bend,ROBG.weld);
+ if(B_('kai'))SOLIDS.push({x:3389,y:1720,w:122,h:42});/* freight waiting on the yard (5p_move) */
+ if(lv('endless'))SOLIDS.push({x:ELF.x-36,y:ELF.y-28,w:72,h:56});/* the display line's own furnace */
  if(AUTO()&&lv('sort'))SOLIDS.push({x:SORTG.x0-4,y:SORTG.y-18,w:SORTG.x1-SORTG.x0+8,h:36});
  if(AUTO()&&lv('twin'))SOLIDS.push({x:TWINP.x,y:TWINP.y,r:28});
  /* Phase 4: electrolyser hall, H₂ tanks, shaft furnace + stack, DRI bin, pellet hopper; the electric smelting furnace */
@@ -8313,7 +8316,8 @@ function drawTruckH(cx,cy,v){if(LOOK&&LK.drawTruckH&&!LKX.drawTruckH)return LK.d
  if(s===0)vPuffs(TRK_H.c1-13,-4,'#d9d6cf',4,2.6,46,5,15,.55,-8);else if(s===2&&v.drive>0&&v.drive<1.4)vPuffs(TRK_H.c0-3.5,TRK_H.cw-10,'#8e8a84',3,1.2,24,3,9,.35,-12);
  g.restore()}
 /* the feeder truck at the shipping yard: in from the east edge, parks beside the train (or above the quay), lifts the bundles over, drives out */
-const FEEDP={tog:{x:3390,y:1664,tx:3128,ty:1560},kai:{x:3390,y:2046,tx:3200,ty:2270}};
+/* x, y = the lorry; tx, ty = where the load lands; gx = the gantry that lifts it (5p_move) */
+const FEEDP={tog:{x:3230,y:1664,tx:3150,ty:1560,gx:3150},kai:{x:3390,y:2046,tx:3310,ty:2196,gx:3310}},SHIPY=36;/* the ship lies this far from the quay */
 function drawFeeder(){if(LOOK&&LK.drawFeeder&&!LKX.drawFeeder)return LK.drawFeeder();if(FUT()&&futFeeder())return;if(FEED.t<0)return;const p=FEEDP[FEED.to];if(!p||!inView(p.x,p.y,500))return;const t=FEED.t,tOut=feedEnd()-FEED_OUT,s=vSty();
  const dx=t<FEED_IN?(1-ease(t/FEED_IN))*360:t>tOut?ease((t-tOut)/FEED_OUT)*360:0,left=FEED.cap-FEED.n;
  g.save();g.beginPath();g.rect(QX,0,WW-QX,WH);g.clip();const out=t>tOut;g.translate(p.x+dx+(out?60:0),p.y);if(!out)g.scale(-1,1);/* cab first: west in, turned round and east out */
@@ -13473,7 +13477,7 @@ function lfThings(f,t){const r=seeded(7),cl=rjClosed(),gn=rjGone(),e=era(),K=WGC
  lfQuay(f,t);lfFence(f,t)}
 /* the quay: a wall of cut stone going down into the water, timber fenders, bollards */
 function lfWater(f,x,y,w,h){const wg=f.createLinearGradient(0,QY,0,WHM);wg.addColorStop(0,C.water2);wg.addColorStop(1,C.water);f.fillStyle=wg;f.fillRect(x,y,w,h)}
-function lfQuay(f,t){const r=seeded(21),st=['#a08f72','#a29a8a','#c9cdc4','#eef2ef'][t],hb=min(WH,WHM)-QY;lfWater(f,QX,QY,WW-QX,WH-QY);
+function lfQuay(f,t){const r=seeded(21),st=['#a08f72','#a29a8a','#c9cdc4','#eef2ef'][t],hb=min(WH,WHM)-QY;lfWater(f,QX,QY,WW-QX,WH-QY);if(typeof lfQuayWall==='function')return lfQuayWall(f,t);
  for(let i=0;i<46;i++){const x=QX+20+r()*(WW-QX-60),y=QY+34+r()*max(20,WH-QY-50),s=10+r()*16;f.strokeStyle=`rgba(214,240,240,${.08+r()*.12})`;f.lineWidth=1.8;f.beginPath();f.moveTo(x,y);f.quadraticCurveTo(x+s/2,y-4,x+s,y);f.stroke()}
  /* the stone face, wet at the foot */{const g2=f.createLinearGradient(0,QY,0,QY+20);g2.addColorStop(0,lkL(st,-.2));g2.addColorStop(.6,lkL(st,-.42));g2.addColorStop(1,'#26413f');f.fillStyle=g2;f.fillRect(QX,QY,WW-QX,20);f.fillStyle='rgba(10,16,14,.35)';for(let j=0;j<2;j++){f.fillRect(QX,QY+7+j*7,WW-QX,1);for(let x=QX+(j?18:0);x<WW;x+=36)f.fillRect(x,QY+j*7,1,7)}f.fillStyle='rgba(6,20,26,.35)';f.fillRect(QX,QY+20,WW-QX,6)}
  f.fillStyle=lkL(st,-.35);f.fillRect(QX,QY+20,5,WH-QY);
@@ -13810,7 +13814,9 @@ function mvHorseV(x,y,ph){const s=ph==null?0:Math.sin(ph);for(const u of[-1,1]){
   q.fillStyle=c;q.beginPath();q.moveTo(-5.6,-53);q.quadraticCurveTo(0,-57.6,5.6,-53);q.quadraticCurveTo(5.2,-44,3.8,-36);q.quadraticCurveTo(0,-32,-3.8,-36);q.quadraticCurveTo(-5.2,-44,-5.6,-53);q.fill();ppP(q,'#f3e6d0',-1.4,-52,1.4,-52,1,-38,-1,-38);ppE(q,0,-36.4,3.6,2.8,'#e9d5bb');for(const u of[-1,1]){mvC(q,u*4,-48.4,1.15,'#1f1410');mvC(q,u*1.5,-36,.7,'#4a2a20')}ppShade(q,-12,12,-58,-12,1);
   q.strokeStyle='#3a2418';q.lineWidth=3.6;q.beginPath();q.arc(0,-31,11.4,-PI*.1,PI*1.1);q.stroke();q.strokeStyle='#d9ac58';q.lineWidth=1.1;q.beginPath();q.arc(0,-30,11.4,0,PI);q.stroke();q.strokeStyle='#3a2418';q.lineWidth=1.3;q.beginPath();q.moveTo(-4.8,-44);q.lineTo(4.8,-44);q.stroke();mvC(q,0,-17.6,2,'#d9ac58')}),x,y)}
 /* a man sitting on or in a vehicle, cut off at the hip; f = the way he faces */
-const MVMAN={};function mvMan(id,x,y,f,col,sc){const m=MVMAN[id]||(MVMAN[id]={gi:id.length*3+1,r:id,look:{skin:SKINS[id.length%5],k:id.length*2+1}}),W=ppWear(m,col||'#c9a35a'),b=ppBody(W,f);g.save();g.translate(x,y);if(sc)g.scale(sc,sc);g.drawImage(b.e,0,0,b.w*3,20*3,-b.ax,12-b.ay,b.w,20);const d=f==='l'?-1:1;if(f==='l'||f==='r')ppArm(g,W,d*.5,-11,d*8,-5,-d*1.4);else for(const u of[-1,1])ppArm(g,W,u*7.6,-11,u*3.6,-3,u*2.4);lkPut(ppHead(W,f,0,0),0,-22.4);g.restore()}
+/* what stands on two legs stays upright on the slant; mvFl = −1 inside a picture that is turned round */
+let mvFl=1;const mvUp=(x,fn)=>{if(!VSH)return fn();const o=VSH;ctx.save();ctx.transform(1,-VSL*mvFl,0,1,0,VSL*mvFl*x);VSH=0;try{fn()}finally{VSH=o;ctx.restore()}};
+const MVMAN={};function mvMan(id,x,y,f,col,sc){if(VSH)return mvUp(x,()=>mvMan(id,x,y,f,col,sc));const m=MVMAN[id]||(MVMAN[id]={gi:id.length*3+1,r:id,look:{skin:SKINS[id.length%5],k:id.length*2+1}}),W=ppWear(m,col||'#c9a35a'),b=ppBody(W,f);g.save();g.translate(x,y);if(sc)g.scale(sc,sc);g.drawImage(b.e,0,0,b.w*3,20*3,-b.ax,12-b.ay,b.w,20);const d=f==='l'?-1:1;if(f==='l'||f==='r')ppArm(g,W,d*.5,-11,d*8,-5,-d*1.4);else for(const u of[-1,1])ppArm(g,W,u*7.6,-11,u*3.6,-3,u*2.4);lkPut(ppHead(W,f,0,0),0,-22.4);g.restore()}
 
 /* =================================== WAGON AND LORRIES =================================== */
 const MVDK=14;/* how far the deck lies above its old flat place */
@@ -13869,10 +13875,55 @@ LK.drawTruckV=(cx,cy,v)=>{const s=mvSt(),o=v.off,st=truckState(v);if(o<400)dpB(c
   if(st.mv&&!RM){g.fillStyle='rgba(190,196,204,.35)';const k=((o*.8)%6+6)%6;for(const y of s===4?[-82,20]:[-90,-64,38])for(const u of[-1,1])for(let i=-1;i<2;i++)g.fillRect(u*(TRK_V.bw+1.4)-1.4,y+i*6+k-3,2.8,1)}
   g.restore()})};
 LK.drawFeeder=()=>{if(FEED.t<0)return;const p=FEEDP[FEED.to];if(!p||!inView(p.x,p.y,500))return;const t=FEED.t,tOut=feedEnd()-FEED_OUT,s=mvSt(),out=t>tOut,
- dx=t<FEED_IN?(1-ease(t/FEED_IN))*360:out?ease((t-tOut)/FEED_OUT)*360:0,left=FEED.cap-FEED.n,mv=t<FEED_IN||out,X=p.x+dx+(out?60:0);dpB(X-148,p.y-30,290,66,34);
- lkTall(p.y+36,[X-150,p.y-64,X+150,p.y+38],()=>{g.save();g.beginPath();g.rect(QX,0,WW-QX,WH);g.clip();g.translate(X,p.y);if(!out)g.scale(-1,1);lkPut(mvTrkH('f'),0,0);
-  mvLiveH(s,out?dx:-dx,{mv,tail:mv,brake:t<FEED_IN&&t>FEED_IN*.75,ind:out&&t-tOut<1,head:s>0},left);g.restore()});
- /* the load in the air */if(t>=FEED_IN&&FEED.n<FEED.cap){const f=clamp(((t-FEED_IN)%FEED_STEP)/FEED_STEP,0,1),e=ease(f),x=lerp(p.x-40,p.tx,e),y=lerp(p.y-10,p.ty,e)-Math.sin(PI*e)*70;lkTall(1e4,null,()=>mvPutGoods(FEED.n,x-26,y+8,50,15))}};
+ dx=t<FEED_IN?(1-ease(t/FEED_IN))*360:out?ease((t-tOut)/FEED_OUT)*360:0,left=FEED.cap-FEED.n,mv=t<FEED_IN||out,X=p.x+dx+(out?60:0);if(X<WW-60)dpB(X-148,p.y-30,290,66,34);
+ lkTall(p.y+36,[X-150,p.y-64,X+150,p.y+38],()=>{g.save();g.beginPath();g.rect(QX,0,WW+260-QX,WH);g.clip();g.globalAlpha*=1-clamp((X+90-WW)/200,0,1);/* it drives out through the gate in the fence */g.translate(X,p.y);if(!out){g.scale(-1,1);mvFl=-1}lkPut(mvTrkH('f'),0,0);
+  mvLiveH(s,out?dx:-dx,{mv,tail:mv,brake:t<FEED_IN&&t>FEED_IN*.75,ind:out&&t-tOut<1,head:s>0},left);mvFl=1;g.restore()});
+};/* (the load in the air hangs in the gantry: mvGantry) */
+
+/* =================================== GANTRIES ===================================
+   Two portals on rails: one over the railway, one over the quay with an arm out over the ship. The lorry stops between the legs, the
+   trolley takes the load across: 0–2 timber and rope, 3–4 green lattice, 5–8 white box girders, 9+ slim and white.
+   y0 land legs, y1 water legs, ye end of the arm, H = height of the girders on the screen, w = half the width. */
+const MVGY={tog:{x:FEEDP.tog.gx,y0:1524,y1:1712,ye:1720,H:104,w:46},kai:{x:FEEDP.kai.gx,y0:2000,y1:2098,ye:2272,H:138,w:46}},MVGK=3;/* loads in one lift */
+const mvGC=()=>[['#94704a','#c99a4e','#5c4128','#6f5a48'],['#5c8472','#f1e5c2','#365044','#c98f3e'],['#f1f4ee','#2a9a8a','#8fa29c','#2a9a8a'],['#f1f4ee','#2a9a8a','#8fa29c','#2a9a8a'],['#ffffff','#38b8ac','#b4cccc','#38b8ac']][mvSt()];
+/* one pair of legs, foot line y = 0 */
+function mvLegsQ(q,G,s){const K=mvGC(),w=G.w,H=G.H,t=s===0?6:s===4?6:8,yt=-H+4;q.fillStyle='rgba(20,30,30,.28)';for(const u of[-1,1]){q.beginPath();q.ellipse(u*w+3,2,14,4.6,0,0,TAU);q.fill()}
+ for(const u of[-1,1]){/* bogie */for(const v of[-6,6])mvWheel(q,u*w+v,0,3.8,s===0?9:1,'#c9d2cd');lkBox(q,u*w-12,-4,24,8,6,K[2],{z:4,r:2.4});
+  lkBox(q,u*w-t/2,-3,t,6,(H-8)/OK-10,K[0],{z:9,r:s===0?.8:1.8});if(s===0){q.fillStyle='rgba(50,28,12,.4)';for(let y=-20;y>yt;y-=17)q.fillRect(u*w-t/2,y,t,1.6)}}
+ /* braces and cross beams */const br=(x0,y0,x1,y1,d)=>{q.lineCap='round';q.strokeStyle=lkL(K[0],-.35);q.lineWidth=d+1.2;q.beginPath();q.moveTo(x0,y0+.8);q.lineTo(x1,y1+.8);q.stroke();q.strokeStyle=lkL(K[0],-.02);q.lineWidth=d;q.beginPath();q.moveTo(x0,y0);q.lineTo(x1,y1);q.stroke();q.lineCap='butt'};
+ if(s<2){const m=yt+(s?22:26);br(-w,m+26,-w+30,m-4,2.6);br(w,m+26,w-30,m-4,2.6);if(s===1)for(let i=0;i<6;i++){const a=-w+i*w/3,b=a+w/3;br(a,m+(i&1?-10:0),b,m+(i&1?0:-10),1.4)}lkBox(q,-w-4,-3,2*w+8,5,s?3:7,K[0],{z:-(m-1)/OK,r:1});if(s)lkBox(q,-w-4,-3,2*w+8,5,3,K[0],{z:-(m-12)/OK,r:1})}
+ else{lkBox(q,-w-5,-3,2*w+10,6,s===4?7:11,K[0],{z:(H-24)/OK,r:3});q.fillStyle=K[1];q.fillRect(-w-4,-H+15,2*w+8,2.4)}
+ if(s>=2&&s<4){q.fillStyle='#f3bf2c';for(const u of[-1,1])for(let i=0;i<3;i++)q.fillRect(u*w-t/2,-14-i*7,t,3.4)}}
+/* the two girders with their cross ties, lying along y; y = 0 is the land end */
+function mvGirdQ(q,G,s){const K=mvGC(),L=G.ye-G.y0+16,w=G.w*.52,t=s===4?7:9;for(const y of[0,L*.33,L*.66,L-8])lkBox(q,-w,y,2*w,5,3,lkL(K[0],-.14),{r:1});
+ for(const u of[-1,1]){const x=u*w-t/2,k=q.createLinearGradient(x,0,x+t,0);k.addColorStop(0,lkL(K[0],.5));k.addColorStop(.35,lkL(K[0],.14));k.addColorStop(1,lkL(K[0],-.3));q.fillStyle='rgba(20,34,34,.2)';q.fillRect(x+3,4,t,L);q.fillStyle=k;lkRR(q,x,-4,t,L,1.6);q.fill();q.fillStyle='rgba(20,34,34,.24)';q.fillRect(x+t/2-1,0,2,L-8);q.fillStyle=lkL(K[0],-.34);lkRR(q,x,L-5,t,s===0?7:10,1.4);q.fill();if(s===1){q.strokeStyle=lkL(K[0],-.36);q.lineWidth=1.1;q.beginPath();for(let y=2;y<L-14;y+=14){q.moveTo(x+1,y);q.lineTo(x+t-1,y+7);q.lineTo(x+1,y+14)}q.stroke()}
+  if(s>=2){q.fillStyle=K[1];q.fillRect(x,L-1,t,2.4)}}}
+const mvGA={},mvGT={};/* how solid each gantry is drawn (it fades while the player is under it), where its trolley hangs */
+function mvGantry(id){const G=MVGY[id],s=mvSt();if(!B_(id)||!inView(G.x,(G.y0+G.ye)/2-60,300))return;const p=FEEDP[id],w=G.w,on=FEED.to===id&&FEED.t>=FEED_IN&&FEED.n<FEED.cap,u=Math.abs(P.x-G.x)<w+10&&P.y>G.y0-G.H&&P.y-40<G.y1?.42:1,a=mvGA[id]=mvGA[id]==null||RM?u:mvGA[id]+clamp(u-mvGA[id],-.05,.05),al=f=>()=>{g.save();g.globalAlpha*=a;f();g.restore()};
+ /* f = one lift: up, across, down, and back with the empty hook. Reduced motion: it hangs still over the lorry */
+ const yb=p.y+2,yl=p.ty,up=G.H-34;let y=(G.y0+G.y1)/2,z=up*.9,load=0;
+ if(on&&!RM){const c=(FEED.t-FEED_IN)/(FEED_STEP*MVGK),f=c-floor(c);load=f<.62;if(f<.62){y=lerp(yb,yl,ease(clamp((f-.1)/.4,0,1)));z=up*min(1,clamp(f/.16,0,1),clamp((.62-f)/.16,0,1))}else{y=lerp(yl,yb,ease(clamp((f-.64)/.34,0,1)));z=up*min(1,clamp((f-.62)/.1,0,1),clamp((1-f)/.1,0,1))}mvGT[id]=[y,z]}
+ else if(on)y=yb;else{const m=mvGT[id]||(mvGT[id]=[y,z]);m[0]+=clamp(y-m[0],-2,2);m[1]+=clamp(z-m[1],-2,2);y=m[0];z=m[1]}
+ const legs=mvS('gl'+id+s,-w-20,-G.H-2,w+20,10,q=>mvLegsQ(q,G,s));for(const v of[G.y0,G.y1])lkTall(v+1,null,al(()=>lkPut(legs,G.x,v)));
+ lkTall(9e4+G.x*.001,null,al(()=>{const K=mvGC(),yt=y-G.H,yg=y+4-z;
+  if(load)mvPutGoods(floor(FEED.n/MVGK),G.x-26,yg+7,52,16,g,1);
+  g.strokeStyle='#36454a';g.lineWidth=1.3;g.beginPath();for(const o of[-16,16]){g.moveTo(G.x+o*.7,yt+2);g.lineTo(G.x+o,yg-(load?20:12))}g.stroke();
+  lkPut(mvS('gsp'+s,-30,-8,30,8,q=>{lkBox(q,-24,-4,48,8,4,s===0?'#6f4f2e':'#e8b23e',{r:1.6});for(const v of[-22,18])mvR(q,v,0,4,5,1,'#4a5458')}),G.x,yg-(load?17:10));
+  lkPut(mvS('gg'+id+s,-w-6,-12,w+6,G.ye-G.y0+34,q=>mvGirdQ(q,G,s)),G.x,G.y0-G.H-4);
+  /* trolley with its winch, and from era 5 a glass cab */lkPut(mvS('gtr'+s,-36,-26,40,26,q=>{lkBox(q,-29,-8,58,16,5,K[2],{r:2.4});mvTube(q,-14,-6,28,6,K[3],2.6);q.fillStyle='rgba(20,34,34,.35)';for(let i=0;i<6;i++)q.fillRect(-10+i*3.6,-11,1,10);if(s>=2&&s<4){lkBox(q,18,2,18,12,14,'#ffffff',{r:3});lkWin(q,20.5,2,13,8,1)}}),G.x,yt);
+  if(id==='kai'&&s>0){/* the mast over the water legs and the stays that carry the arm */const ym=G.y1-G.H,h=s===4?34:46;g.strokeStyle='rgba(60,78,80,.75)';g.lineWidth=1.4;g.beginPath();for(const u of[-1,1]){const x=G.x+u*w*.52;g.moveTo(x,ym-h);g.lineTo(x,G.ye-G.H-2);g.moveTo(x,ym-h);g.lineTo(x,G.y0-G.H);g.moveTo(x,ym-h);g.lineTo(x,(G.y1+G.ye)/2-G.H+18)}g.stroke();lkPut(mvS('gm'+s,-w,-56,w,8,q=>{for(const u of[-1,1])lkBox(q,u*w*.52-2.6,-2,5.2,4,h/OK,K[0],{r:1.4});lkBox(q,-w*.52-4,-2,w*1.04+8,4,4,K[1],{z:h/OK-5,r:1.4})}),G.x,ym);vLamp(G.x-w*.52,ym-h-2,1.8,'#ff6a4a',s>1,1)}
+  if(on)vLamp(G.x+26,yt-6,1.8,'#ffc04a',true,1.2)}))}
+/* freight waiting on the yard, the signal by the line and a lamp at the quay */
+const MVSTK={x:3390,y:1720};
+function mvYard(){if(!zoneShown(ZN.utlast))return;const s=mvSt();
+ if(B_('kai')&&inView(MVSTK.x+60,MVSTK.y,120))lkTall(MVSTK.y+44,[MVSTK.x,MVSTK.y-34,MVSTK.x+122,MVSTK.y+44],()=>{const X=MVSTK.x,Y=MVSTK.y,k=(i,x,y,z)=>lkPut(mvGoods(s>=2?'cont':'crate',s>=2?58:38,20,i&3,s),X+x,Y+y-z*OK);
+  if(s>=2){k(0,0,20,0);k(1,62,20,0);k(2,0,20,22);k(3,0,42,0);k(1,0,42,22);k(0,62,42,0)}else{k(0,0,20,0);k(1,42,20,0);k(2,84,20,0);k(1,20,20,11);k(3,2,42,0);k(0,44,42,0);k(2,22,42,11)}});
+ if(B_('tog')&&s<4){const x=3536,y=1524;if(inView(x,y-40,60))lkTall(y+2,null,()=>mvUp(x,()=>{const go=VEH.tog.drive>0;lkPut(mvS('sig'+s,-14,-76,24,8,q=>{q.fillStyle='rgba(20,30,30,.28)';q.beginPath();q.ellipse(3,2,9,3,0,0,TAU);q.fill();lkCone(q,0,0,3.4,2.2,108,s===0?'#d9cdb2':'#e6ebe4',{});if(s>=2){lkBox(q,-7,2,14,5,40,'#33403f',{z:70,r:3})}else lkBallT(q,0,0,112,3,'#d9ac58')}),x,y);
+  if(s>=2){vLamp(x,y-59,3.4,'#ff5a44',!go,1.2);vLamp(x,y-49,3.4,'#4fe08a',go,1.2)}else{g.save();g.translate(x,y-60);g.rotate(go?-.75:0);mvR(g,0,-3.4,24,6.8,1,'#c4472e');mvR(g,17,-3.4,3,6.8,0,'#fbf3e2');g.restore();vLamp(x-3,y-60,2.2,go?'#4fe08a':'#ff5a44',true,1)}}))}
+ if(B_('kai')){for(const x of[QX+34,WW-44]){const y=QY-26;if(!inView(x,y-50,70))continue;lkTall(y+2,null,()=>mvUp(x,()=>{lkPut(mvS('ql'+s,-16,-86,16,8,q=>{q.fillStyle='rgba(20,30,30,.3)';q.beginPath();q.ellipse(3,2,9,3,0,0,TAU);q.fill();const c=s===0?'#3f4a44':s===1?'#3f8060':'#eef2ee';lkCone(q,0,0,5,2.2,112,c,{bands:[[3,5,lkL(c,-.2)]]});if(s<2){lkBox(q,-6,-5,12,10,14,'#fff1c0',{z:112,r:2});mvR(q,-8,-82,16,4,1.6,c)}else lkBox(q,-13,-3,26,6,4,s===4?'#38b8ac':'#2a9a8a',{z:112,r:2})}),x,y);vLamp(x,y-(s<2?75:69),2.4,s<2?'#ffe0a0':'#f4fbff',true,1.6)}));if(wgTier()<2)laLit(x,y+6,70,30,'#ffd890',.35)}}}
+/* the railway goes on east over the meadow, outside the fence */
+function mvLineOut(){if(!zoneShown(ZN.utlast)||VX1<WW-20)return;const y=POS.railY,W=350,t=wgTier();if(!inView(WW+700,y,740))return;const c=mvS('rout'+t,0,-30,W,34,q=>{q.save();q.beginPath();q.rect(0,-30,W,64);q.clip();lfTrack(q,-3,W+3,0,{g:12,w:23,st:18});q.restore()});for(let i=0;i<4;i++)if(WW+i*W<VX1&&WW+(i+1)*W>VX0)lkPut(c,WW+i*W-.5,y)}
+{const F0=LK.drawFeeder;LK.drawFeeder=()=>{F0();mvYard();mvGantry('tog');mvGantry('kai')}}
 
 /* =================================== TRAINS =================================== */
 const MVWK=11,MVLC=[['#3a5a80','#d9b25e'],['#3f8060','#f1e5c2'],['#f4f5ef','#2a9a8a'],['#ffffff','#3aa9c4']];
@@ -13899,11 +13950,11 @@ function mvWagon(q,s,A,w,o){const W=120,c=['#8a5a3a','#a5533c','#2a9a8a','#e9efe
 function mvMag(q,lead){const E=lead?138:120;q.fillStyle='rgba(44,74,84,.3)';lkRR(q,3,14,E-6,12,6);q.fill();q.fillStyle='rgba(56,184,172,.45)';lkRR(q,8,15.6,E-20,4,2);q.fill();
  if(lead){q.fillStyle=mvVG(q,-24,20,'rgba(226,252,250,.98)','#8fd6d6','#3f979c');q.beginPath();q.moveTo(112,-34);q.quadraticCurveTo(134,-30,139,0);q.quadraticCurveTo(140,14,126,14);q.lineTo(112,14);q.closePath();q.fill();q.fillStyle='rgba(255,255,255,.7)';q.beginPath();q.moveTo(118,-29);q.quadraticCurveTo(126,-26,131,-12);q.lineTo(126,-10);q.quadraticCurveTo(122,-22,116,-26);q.fill();q.fillStyle='#f7fbfb';q.fillRect(112,8,25,6)}
  laBox(q,0,-20,lead?116:120,36,9,{r:9,ac:'#38b8ac'});mvR(q,5,-26,110,30,5,'#d7e6e6')}
-function mvGuide(){if(!zoneShown(ZN.utlast))return;const y=POS.railY,rx=ZN.utlast.x0+10,w=WW-rx;if(!inView((rx+WW)/2,y,w/2+20))return;
+function mvGuide(){if(!zoneShown(ZN.utlast))return;const y=POS.railY,rx=ZN.utlast.x0+10,w=WW+1400-rx;if(!inView(rx+w/2,y,w/2+20))return;
  lkPut(mvS('guide',0,-30,w,34,q=>{laBox(q,0,-22,w,44,8,{r:4});q.fillStyle='#8fb0b2';q.fillRect(4,-20,w-8,5);q.fillRect(4,4,w-8,5);q.fillStyle='#f4fafa';q.fillRect(4,-20.6,w-8,1.4);q.fillRect(4,3.4,w-8,1.4);mvR(q,4,-11,w-8,11,2,'#5f9a9c');q.fillStyle=mvVG(q,-10,-1,'#2f6f74','#7fcfcb');q.fillRect(4,-9.4,w-8,8);q.fillStyle='rgba(255,255,255,.4)';for(let x=60;x<w;x+=60)q.fillRect(x,-9.4,1.6,8)}),rx,y)}
-LK.drawTrain=()=>{const s=mvSt(),y=POS.railY;if(s===4)mvGuide();if(!B_('tog')||!inView(QX+300,y,700))return;const v=VEH.tog,d=v.drive,mv=d>0&&(d<1.2||d>1.8),lx=3200,ld=mvCargo(v),t=RM?0:T,off=v.off;
+LK.drawTrain=()=>{const s=mvSt(),y=POS.railY;if(s<4)mvLineOut();if(s===4)mvGuide();if(!B_('tog')||!inView(QX+300,y,700))return;const v=VEH.tog,d=v.drive,mv=d>0&&(d<1.2||d>1.8),lx=3200,ld=mvCargo(v),t=RM?0:T,off=v.off;
  if(off<900){dpB(lx-396+off,y-16,388,38,s===4?20:28);dpB(lx+off,y-16,s===4?4:106,38,s===4?20:40)}
- const al=()=>{g.beginPath();g.rect(0,y-120,WW,220);g.clip();g.translate(off,0);g.globalAlpha*=1-clamp(off/1400,0,.6)};
+ const al=()=>{g.beginPath();g.rect(0,y-120,WW+1400,220);g.clip();g.translate(off,0);g.globalAlpha*=1-clamp(off/1400,0,.6)};
  lkTall(y+22,null,()=>{g.save();al();for(let w=2;w>=0;w--){const wx=lx-132-w*132;if(wx+off>VX1||wx+140+off<VX0)continue;const n=clamp(ld-w*8,0,8),open=s===4||n<8;
    const goods=(z,x0)=>{for(let i=0;i<n;i++)mvPutGoods(i+w,wx+x0+(i%4)*27.4,y+(i<4?0:14)-z,26,12)};
    if(s===4){const lead=w===0,bo=RM||!mv?0:Math.sin(T*2.2+w)*.7;lkPut(mvS('mag'+lead,-4,-40,146,30,q=>mvMag(q,lead)),wx,y+bo);goods(9,6);lkPut(mvCanopy(116,36,14),wx+2,y-26);if(w<2){g.fillStyle='rgba(56,184,172,.8)';g.fillRect(wx-12,y+2,12,3)}if(lead){vLamp(wx+134,y+4,2,'#f4fffd',true,mv?1.8:.8);if(mv)laLit(wx+170,y+12,44,14,'#bff4ee',.5)}}
@@ -13961,11 +14012,11 @@ function mvShipTop(q,s,A){q.save();q.translate(0,-MVFB);
  else if(s<4){lkBox(q,14,44,20,18,22,'#2a9a8a',{z:60,r:7});q.fillStyle='#ffffff';q.fillRect(14.6,62-70*OK,18.8,3);lkCone(q,560,62,2.8,1.8,60,'#f4f5ef');q.strokeStyle='#dfe8e4';q.lineWidth=2;q.beginPath();q.moveTo(552,62-48*OK);q.lineTo(568,62-48*OK);q.stroke()}
  else for(const x of[150,342,534]){/* tall sails of thin solar glass */const y=62,h=150*OK;lkCyl(q,x,y,7,8,'#ffffff');q.fillStyle='rgba(20,60,70,.16)';q.beginPath();q.ellipse(x+3,y+2,13,3.6,0,0,TAU);q.fill();const P=()=>{q.beginPath();q.moveTo(x-17,y-6);q.quadraticCurveTo(x-20,y-h*.6,x-4,y-h);q.quadraticCurveTo(x+15,y-h*.66,x+19,y-6);q.quadraticCurveTo(x,y,x-17,y-6);q.closePath()},k=q.createLinearGradient(x-18,0,x+20,0);k.addColorStop(0,'rgba(236,255,252,.82)');k.addColorStop(.4,'rgba(160,226,224,.56)');k.addColorStop(1,'rgba(72,160,176,.66)');q.fillStyle=k;P();q.fill();q.save();P();q.clip();q.strokeStyle='rgba(255,255,255,.6)';q.lineWidth=1;q.beginPath();for(let i=1;i<7;i++){q.moveTo(x-22,y-i*h/7);q.lineTo(x+22,y-i*h/7-3)}q.moveTo(x-1,y);q.lineTo(x-3,y-h);q.stroke();q.fillStyle='rgba(255,255,255,.4)';q.beginPath();q.moveTo(x-12,y);q.lineTo(x-5,y);q.lineTo(x-3,y-h);q.lineTo(x-8,y-h);q.fill();q.restore();q.strokeStyle='#ffffff';q.lineWidth=2;P();q.stroke()}
  q.restore();if(s<4&&A)mvDirt(q,0,-110,560,200,A*.4,'shipt',{rust:.2})}
-LK.drawShip=()=>{if(!B_('kai')||!inView(QX+400,QY+150,500))return;const v=VEH.kai,s=mvSt(),bob=RM?0:Math.sin(T*.9)*1.2,d=v.drive,mv=d>0&&(d<1.2||d>1.8),t=RM?0:T,A=vWear('ship'),sk=s===3?2:s,dk=MVFB+6;
- g.save();g.beginPath();g.rect(QX,QY,WW-QX,WH-QY);g.clip();g.translate(QX+60+v.off,QY+120+bob);
+LK.drawShip=()=>{if(!B_('kai')||!inView(QX+900,QY+100,1000))return;const v=VEH.kai,s=mvSt(),bob=RM?0:Math.sin(T*.9)*1.2,d=v.drive,mv=d>0&&(d<1.2||d>1.8),t=RM?0:T,A=vWear('ship'),sk=s===3?2:s,dk=MVFB+6;
+ g.save();g.beginPath();g.rect(QX,QY-150,WW+1400-QX,700);g.clip();g.translate(QX+60+v.off,QY+SHIPY+bob);
  g.strokeStyle=`rgba(224,240,248,${RM?.3:.24+.12*Math.sin(t*1.7)})`;g.lineWidth=2.4;g.beginPath();g.moveTo(20,122.5);g.lineTo(500,122.5);g.quadraticCurveTo(590,120,630,64);g.stroke();
  if(mv&&!RM){const k=d<1.2?1:-1;for(let i=0;i<6;i++){const u=(t*.45+i/6)%1,x=(k>0?-6:632)-k*u*130;g.strokeStyle=`rgba(236,247,252,${.5*(1-u)})`;g.lineWidth=2.4;g.beginPath();g.ellipse(x,62,6+u*12,22+u*38,0,k>0?PI*.6:-PI*.4,k>0?PI*1.4:PI*.4);g.stroke()}}
- else if(v.off<1){g.strokeStyle='rgba(60,46,30,.85)';g.lineWidth=1.5;for(const[a,b]of[[40,11],[500,431]]){g.beginPath();g.moveTo(a,-12);g.quadraticCurveTo((a+b)/2,-52,b,-132-bob);g.stroke()}}
+ else if(v.off<1){g.strokeStyle='rgba(60,46,30,.85)';g.lineWidth=1.5;for(const[a,b]of[[40,11],[500,431]]){g.beginPath();g.moveTo(a,-12);g.quadraticCurveTo((a+b)/2,-22,b,-SHIPY-12-bob);g.stroke()}}
  lkPut(mvS('ship'+sk+'|'+A,-10,-78,646,140,q=>mvShipB(q,sk,A)),0,0);
  const ld=mvCargo(v);for(let h=0;h<5;h++){const n=clamp(ld-h*8,0,8);for(let i=0;i<n;i++)mvPutGoods(i+h*3,62+h*96+(i%2)*41,46+floor(i/2)*17-dk+4,39,15,g,1)}
  lkPut(mvS('shipt'+sk+'|'+A,0,-114,564,92,q=>mvShipTop(q,sk,A)),0,0);vLamp(596,26,2,'#ff5a44',true,1.1);vLamp(18,100,2,'#3ad17a',true,1.1);if(s===4)fdStrip(40,107,500,107,true,.5);
@@ -14056,6 +14107,22 @@ function mvCups(c,x,ry,hx,my,K,t){const n=c.pay?min(6,c.pay.length):0,yb=my-(n?7
 
 /* =================================== SHADOWS OF WHAT STANDS STILL =================================== */
 DPG.push(A=>{if(!LOOK)return;for(const c of CRANES){if(!mvHas(c))continue;const z=mvH(c.id)/OK,d=c.d;for(const y of crnRails(c.id,d)){const top=y<d.y0,x1=mvCut(c.id,top)||d.x1+18,r=dpRect(d.x0-18,y-2,x1-d.x0+18,3,z);A([r,r.map(p=>[p[0]+.01,p[1]])]);for(const x of mvCols(c.id,top))A(dpBar(x,y,0,x,y,z,2.6))}}});
+DPG.push(A=>{for(const id of['tog','kai']){if(!B_(id))continue;const G=MVGY[id],z=G.H/OK,sea=id==='kai';/* nothing falls on the water */for(const u of[-1,1]){const x=G.x+u*G.w;for(const y of[G.y0,G.y1])A(dpBar(x,y,0,x,y,sea&&y===G.y1?22:z,3.4));if(!sea)A(dpBar(G.x+u*G.w*.52,G.y0,z,G.x+u*G.w*.52,G.ye,z,4))}for(const y of sea?[G.y0]:[G.y0,G.y1])A(dpBar(G.x-G.w,y,z,G.x+G.w,y,z,4))}
+ if(B_('kai'))A(dpBox(MVSTK.x,MVSTK.y,120,42,mvSt()>=2?40:18))});
+/* =================================== THE QUAY (floor bake) ===================================
+   f = the floor in world coordinates, t = wgTier(). Called after the water: stone face, capping, fenders, ladders, bollards along y = QY and
+   down the west side; the rails under the gantries and the buffer stop where the line begins. */
+function lfQuayWall(f,t){const W=WW-QX,st=['#a89878','#aaa292','#cfd3ca','#eef2ef'][t],hb=min(WH,WHM)-QY,HF=26,k=f.createLinearGradient(0,QY,0,QY+HF);k.addColorStop(0,lkL(st,-.16));k.addColorStop(.62,lkL(st,-.4));k.addColorStop(1,'#26413f');f.fillStyle=k;f.fillRect(QX,QY,W,HF);
+ /* courses of stone, or cast panels from 1962 */f.fillStyle='rgba(10,16,14,.3)';if(t<2)for(let j=0;j<3;j++){f.fillRect(QX,QY+8+j*8,W,1);for(let x=QX+(j&1?20:0);x<WW;x+=40)f.fillRect(x,QY+j*8,1,8)}else for(let x=QX;x<WW;x+=70)f.fillRect(x,QY,1.4,HF);
+ f.fillStyle='rgba(70,110,80,.4)';f.fillRect(QX,QY+HF-5,W,5);f.fillStyle='rgba(6,20,26,.32)';f.fillRect(QX,QY+HF,W,9);f.fillStyle=lkL(st,-.35);f.fillRect(QX,QY+HF,5,hb-HF);
+ const cap=(x,y,w,h)=>{f.fillStyle='rgba(24,20,14,.22)';f.fillRect(x-2,y-2,w>h?w:h>w?w:w,2);f.fillStyle=st;f.fillRect(x,y,w,h);f.fillStyle='rgba(255,255,255,.45)';w>h?f.fillRect(x,y,w,1.6):f.fillRect(x,y,1.6,h);f.fillStyle='rgba(30,28,22,.36)';if(w>h)for(let a=x+40;a<x+w;a+=40)f.fillRect(a,y,1,h);else for(let a=y+40;a<y+h;a+=40)f.fillRect(x,a,w,1)};cap(QX-14,QY-14,W+14,14);cap(QX-14,QY,14,hb);
+ if(t>1){f.fillStyle='#e8b23e';f.fillRect(QX+2,QY-17,W-2,2.4)}
+ for(let x=QX+40;x<WW-20;x+=140){if(t<2){for(const o of[0,11]){f.fillStyle=mvVG(f,QY-2,QY+30,'#7d5a36','#3f2c1c');f.fillRect(x+o,QY-2,7,31);f.fillStyle='rgba(255,220,180,.28)';f.fillRect(x+o,QY-2,2,31)}f.fillStyle='#4a4640';f.fillRect(x-1,QY+7,20,2)}else{mvR(f,x,QY+3,18,20,8,'#242c30');mvR(f,x+3,QY+5,4,15,2,'rgba(255,255,255,.2)');mvC(f,x+9,QY+13,4,'#46525a')}
+  /* ladder */const l=x+62;f.strokeStyle=t<2?'#4b504e':'#e8b23e';f.lineWidth=1.8;f.beginPath();for(const o of[0,9]){f.moveTo(l+o,QY-3);f.lineTo(l+o,QY+25)}for(let y=2;y<25;y+=5){f.moveTo(l,QY+y);f.lineTo(l+9,QY+y)}f.stroke();
+  const b=x+100,c=t<2?'#4b504e':'#5f7672';lkCyl(f,b,QY-6,5.4,11,c,{k:.5});lkCyl(f,b,QY-6,8,3.4,c,{z:10,k:.5})}
+ /* rails of the gantries, and the end of the railway */const rail=(x0,x1,y)=>{f.fillStyle='rgba(20,18,14,.3)';f.fillRect(x0,y-3,x1-x0,8);f.fillStyle=WGC[t].rail;f.fillRect(x0,y-1.4,x1-x0,3);f.fillStyle='rgba(255,255,255,.5)';f.fillRect(x0,y-1.4,x1-x0,1);for(const x of[x0-3,x1])lkBox(f,x,y-5,4,10,8,'#c4472e',{r:1})};
+ for(const id of['tog','kai'])if(B_(id)){const G=MVGY[id],r=id==='kai'?150:80;for(const y of[G.y0,G.y1])rail(G.x-r,G.x+r,y+1)}
+ if(zoneShown(ZN.utlast)){const x=ZN.utlast.x0+14,y=POS.railY;lkBox(f,x-4,y-19,7,38,17,t<2?'#8a5a34':'#dfe6e2',{r:1.5});f.fillStyle='#c4472e';f.fillRect(x-4,y+11,7,3);for(const v of[-12,12])lkBox(f,x+3,y+v-3,12,6,6,'#4b504e',{r:1})}}
 /* ================= 5q_quality – smooth on phones: floor bake in slices, memory, adaptive quality (23.12, Ørjan: "it must not lag") =================
    Visual only; nothing here touches positions, economy or the save.
    1. FLOOR JOB. bakeFloor() used to paint the whole works at once (up to 1–3 s when an era changed). Now it only asks for a new floor;
@@ -14554,7 +14621,7 @@ function hitInfo(wx,wy){if(G.mars)return MR_.tr?null:mrHit(wx,wy);/* (5n) */
  if(!rjClosed()||PILE.pig.length){if(inR(wx,wy,-56,630,32,280))return{type:'misc',key:'misc:pigm',id:'pigm',x:-40,y:760}}
  if(!rjClosed()&&Math.abs(wy-POS.oreTrainY)<26&&wx>WXL0+10&&wx<-150)return{type:'misc',key:'misc:train',id:'train',x:wx,y:POS.oreTrainY};
  if(inR(wx,wy,POS.truck1.x-48,POS.truck1.y-110,96,260))return{type:'ring',key:'ring:bil1',o:TGm.bil1,x:POS.truck1.x,y:POS.truck1.y};
- if(B_('tog')&&Math.abs(wy-POS.railY)<30&&wx>ZN.utlast.x0)return{type:'ring',key:'ring:tog',o:TGm.tog,x:wx,y:POS.railY};
+ if(B_('tog')&&Math.abs(wy-POS.railY)<30&&wx>ZN.utlast.x0&&wx<WW)return{type:'ring',key:'ring:tog',o:TGm.tog,x:wx,y:POS.railY};
  if(B_('kai')&&wx>QX&&wy>QY)return{type:'ring',key:'ring:kai',o:TGm.kai,x:wx,y:wy};
  for(const z of ZONES){if(zoneShown(z)&&inZone(z,wx,wy))return{type:'zone',key:'zone:'+z.id,z,x:wx,y:wy}}
  return null}
@@ -17186,18 +17253,28 @@ drawKob=function(){if(!B_('kob')||!inView(POS.kob.x,POS.kob.y,200))return;const 
  ldB('glf',2546,2216,2672,2268,(q,P)=>{for(const x of[2554,2656])ldBx(q,P,x,2240,10,9,26,P.f?P.b:P.b,{r:2})});
  /* finished units on a rack */ldRack(g,2694,2186,38,34,2+min(4,floor(rate('o:kob')*2)),'plate');ldRack(g,2694,2244,38,34,2+min(4,nodeQ('kob')),'sheet')};
 /* the display glass line: hot glass runs over both sides of a trough, meets under it and falls as one very thin sheet */
-drawEndless=function(){if(!lv('endless')||!B_('strang'))return;const E=ELG,y=E.y,on=EL.outE>.02||EL.buf>.05,feed=CAST.flow&&elDiv()<.6,mv=EL.v>.02,P=ldPal(),P_=elPts();if(!inView((1652+E.end)/2,(SY(nStr()-1)+y)/2,(E.end-1652)/2+80))return;
- const pth=()=>{g.beginPath();P_.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineTo(E.loop0,y)},br=P.f?'#efe6d8':P.br;g.lineJoin='round';for(const[c,w,o]of[['rgba(0,0,0,.3)',17,7],[lkL(P.f?'#aab6c0':P.b,-.35),16,4],[P.f?'#e6ecf0':lkL(P.b,.2),16,0],[lkL(br,.08),11.4,0]]){g.save();g.translate(0,o);pth();g.strokeStyle=c;g.lineWidth=w;g.stroke();g.restore()}pth();g.strokeStyle='#3a281c';g.lineWidth=5.4;g.stroke();pth();g.strokeStyle=feed?ldC(.82):'#5a4636';g.lineWidth=3.6;g.setLineDash([11,5]);g.lineDashOffset=RM?0:-14*lePhase('ufeed',feed);g.stroke();g.setLineDash([]);
+/* its own small furnace: a hopper of clean batch, a brick or white box, a covered channel up to the holding vessel. (The engine still counts
+   the glass for it with the sheet line; no channel crosses the hall.) */
+elPts=function(){const E=ELG,x=(E.loop0+E.loop1)/2;return[[x,ELF.y-26],[x,E.y+34]]};
+function ldFeedF(P,feed){const X=ELF.x,Y=ELF.y,br=P.f?'#efe6d8':P.br,st=P.f?'#f1f4f6':P.k===2?'#c3ccd3':P.br;
+ up(X-22,()=>ldB('elS',X-46,Y-150,X+2,Y,(q,P)=>{lkCone(q,X-22,Y-16,8,6,P.f?84:128,st,{bands:P.f?[[74,5,P.a]]:[[4,5],[116,4]],open:'#1a1512'})}));
+ ldB('elF',X-44,Y-90,X+46,Y+40,(q,P)=>{/* the channel */ldBx(q,P,X-13,Y-66,26,48,12,br,{r:3});q.fillStyle='rgba(0,0,0,.22)';for(let y=Y-68;y<Y-34;y+=9)q.fillRect(X-13,y,26,1);
+  /* the box, with steel posts and a crown */ldBx(q,P,X-36,Y-22,72,46,40,br,{r:P.f?8:4,ac:P.f?P.a:0});if(!P.f){for(const x of[X-34,X-13,X+8,X+29]){q.fillStyle=ldG(q,x,0,x+5,0,[lkL(P.b,.3),P.b,lkL(P.b,-.4)]);q.fillRect(x,Y-14,5,38)}ldBrk(q,X-27,Y+2,54,6,P,1)}
+  const k=P.f?'#fbf8f2':lkL(br,.12);q.fillStyle=ldG(q,X-30,0,X+30,0,[lkL(k,.2),k,lkL(k,-.25)]);lkRR(q,X-30,Y-50,60,34,14);q.fill();q.fillStyle='rgba(255,255,255,.35)';lkRR(q,X-24,Y-48,40,4,2);q.fill();
+  /* the working window */q.fillStyle=P.f?'#5d6b76':'#2a201a';lkRR(q,X-21,Y-4,42,17,4);q.fill()});
+ g.fillStyle=feed?ldC(.9):'#3a2a20';SK.rr(g,X-18,Y-1.6,36,12,2.6);g.fill();if(feed){g.fillStyle='rgba(255,252,220,.7)';g.fillRect(X-15,Y,30,2);ldGl(X-46,Y-20,X+46,Y+34,.34);ldGl(X-16,Y-66,X+16,Y-22,.22)}
+ up(X+25,()=>ldB('elH',X+4,Y-100,X+46,Y-10,(q,P)=>{const c=P.f?'#eef2f5':P.t;for(const x of[X+15,X+33]){q.fillStyle=P.d;q.fillRect(x,Y-46,2.4,18)}lkCone(q,X+25,Y-40,6,14,16,c);lkCyl(q,X+25,Y-50,14,22,c,{bands:[[8,3,P.a,.36]]});q.fillStyle='#f4efe0';q.beginPath();q.ellipse(X+25,Y-50-22*OK,11,3.8,0,0,TAU);q.fill()}))}
+drawEndless=function(){if(!lv('endless')||!B_('strang'))return;const E=ELG,y=E.y,on=EL.outE>.02||EL.buf>.05,feed=CAST.flow&&elDiv()<.6,mv=EL.v>.02,P=ldPal();if(!inView((E.bend+E.end)/2,y,(E.end-E.bend)/2+60)&&!inView(ELF.x,ELF.y,130))return;ldFeedF(P,feed);
  const lx=(E.loop0+E.loop1)/2,x0=E.st0-4,x1=E.st0+(E.stN-1)*E.stD+8,w=x1-x0,ty=y-36,by=y+46,pipe0=E.loop1,qx=lv('pass')>0;
- ldB('elA'+qx,1096,2088,1610,2220,(q,P)=>{/* holding vessel */lkCone(q,lx,y+20,34,32,34,P.f?'#eef2f5':P.b,{k:.6,top:P.f?'#fbf8f2':br,bands:P.f?[[4,4,P.a]]:[[3,4],[24,4]]});q.fillStyle='rgba(0,0,0,.35)';q.beginPath();q.ellipse(lx,y-2,25,15.4,0,0,TAU);q.fill();q.fillStyle='#2a1a12';q.beginPath();q.ellipse(lx,y-1,24,14,0,0,TAU);q.fill();
-  /* bright metal pipe with two stirring wells */for(const x of[pipe0+10,E.st0-26])ldBx(q,P,x-4,y+8,9,8,14,P.f?P.r:P.d,{r:1.5});ldLie(q,pipe0-2,E.st0-14,y,9,'#cfd6da',{b:[[pipe0+4,4,'#aab4ba'],[E.st0-24,4,'#aab4ba']]});for(let i=0;i<2;i++){const x=E.heat0+18+i*38;lkCone(q,x,y+18,17,15,32,P.f?'#eef2f5':P.b,{k:.6,top:'#dfe5e8'});q.fillStyle='rgba(0,0,0,.4)';q.beginPath();q.ellipse(x,y-2,12,8,0,0,TAU);q.fill()}
+ ldB('elA'+qx,1096,2088,1610,2220,(q,P)=>{
+  /* bright metal pipe with two stirring wells */for(const x of[pipe0+10,E.st0-26])ldBx(q,P,x-4,y+8,9,8,14,P.f?P.r:P.d,{r:1.5});ldLie(q,pipe0-2,E.st0-14,y,9,'#cfd6da',{b:[[pipe0+4,4,'#aab4ba'],[E.st0-24,4,'#aab4ba']]});
   /* the clean housing round the trough, open in front */ldBx(q,P,x0-16,ty-6,w+32,14,12,P.f?P.b:P.b,{r:5,ac:P.f?P.a:0});q.fillStyle=ldG(q,x0-14,0,x1+14,0,P.f?['#5b6b77','#33454d','#22323a']:['#38444b','#262f35','#1a2126']);lkRR(q,x0-13,ty-7,w+26,by-ty+12,4);q.fill();q.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<6;i++)q.fillRect(x0-8+i*w/5.6,ty-4,2,by-ty+4);
   for(const s of[x0-17,x1+7]){ldBx(q,P,s,by+2,11,11,by-ty+12,P.f?P.b:P.b,{r:2.5})}ldBx(q,P,x0-17,by+2,w+35,12,7,P.f?P.b:P.b,{r:3,ac:P.a});
   /* the trough: a wedge of fine ceramic */q.fillStyle=ldG(q,x0,0,x1,0,['#fbf1dd','#e2d5be','#a99a82']);q.beginPath();q.moveTo(x0,ty+2);q.lineTo(x1,ty+2);q.lineTo(x1-2,ty+18);q.lineTo(x1-10,ty+33);q.lineTo(x0+10,ty+33);q.lineTo(x0+2,ty+18);q.closePath();q.fill();q.fillStyle='rgba(90,60,30,.25)';q.beginPath();q.moveTo(x0+2,ty+18);q.lineTo(x1-2,ty+18);q.lineTo(x1-10,ty+33);q.lineTo(x0+10,ty+33);q.fill();q.fillStyle='#4a3a2c';lkRR(q,x0+3,ty-3,w-6,7,2);q.fill();
   ldLie(q,E.st0-22,x0+3,ty+2,5,'#cfd6da')});
- /* level of the holding vessel, stirrers */const lk=clamp(EL.buf/max(.01,bufCap()),0,1),hr=.45+.55*lk;g.fillStyle=ldC(on||feed?.86:.05);g.beginPath();g.ellipse(lx,y+1.5-lk*2,22*hr,12.6*hr,0,0,TAU);g.fill();if(on||feed){g.fillStyle='rgba(255,252,225,.45)';g.beginPath();g.ellipse(lx-6*hr,y-1-lk*2,9*hr,3.4*hr,0,0,TAU);g.fill();ldGl(lx-44,y-34,lx+44,y+36,.35)}
+ /* the holding vessel with its glass, upright */const br=P.f?'#efe6d8':P.br,lk=clamp(EL.buf/max(.01,bufCap()),0,1),hr=.45+.55*lk;up(lx,()=>{ldB('elV',lx-46,y-40,lx+46,y+48,(q,P)=>{/* holding vessel */lkCone(q,lx,y+20,34,32,34,P.f?'#eef2f5':P.b,{k:.6,top:P.f?'#fbf8f2':br,bands:P.f?[[4,4,P.a]]:[[3,4],[24,4]]});q.fillStyle='rgba(0,0,0,.35)';q.beginPath();q.ellipse(lx,y-2,25,15.4,0,0,TAU);q.fill();q.fillStyle='#2a1a12';q.beginPath();q.ellipse(lx,y-1,24,14,0,0,TAU);q.fill();});g.fillStyle=ldC(on||feed?.86:.05);g.beginPath();g.ellipse(lx,y+1.5-lk*2,22*hr,12.6*hr,0,0,TAU);g.fill();if(on||feed){g.fillStyle='rgba(255,252,225,.45)';g.beginPath();g.ellipse(lx-6*hr,y-1-lk*2,9*hr,3.4*hr,0,0,TAU);g.fill();ldGl(lx-44,y-34,lx+44,y+36,.35)}});
  g.fillStyle='rgba(20,26,30,.8)';SK.rr(g,E.loop1-7,y+2,5,24,2);g.fill();g.fillStyle=lk>.85?C.danger:P.a;g.fillRect(E.loop1-6,y+25-22*lk,3,22*lk);
- for(let i=0;i<2;i++){const x=E.heat0+18+i*38,a=RM?.4:T*(on?1.6:0)+i;g.fillStyle=on?ldC(.82):'#5a4636';g.beginPath();g.ellipse(x,y-1.4,10.6,6.8,0,0,TAU);g.fill();for(let q=0;q<2;q++){const b=a+q*PI/2;SK.line(g,x-Math.cos(b)*8,y-2-Math.sin(b)*4.8,x+Math.cos(b)*8,y-2+Math.sin(b)*4.8,'#f1f4f5',2.6)}ldS('stm',[8,26,8,4],x,y-3,(q,P)=>{lkCyl(q,0,0,2,20,'#e8edf0');ldBx(q,P,-6,-13,12,6,8,P.f?P.r:P.t,{r:2})})}
+ for(let i=0;i<2;i++){const x=E.heat0+18+i*38,a=RM?.4:T*(on?1.6:0)+i;up(x,()=>{ldB('elW'+i,x-24,y-30,x+24,y+34,(q,P)=>{lkCone(q,x,y+18,17,15,32,P.f?'#eef2f5':P.b,{k:.6,top:'#dfe5e8'});q.fillStyle='rgba(0,0,0,.4)';q.beginPath();q.ellipse(x,y-2,12,8,0,0,TAU);q.fill()});g.fillStyle=on?ldC(.82):'#5a4636';g.beginPath();g.ellipse(x,y-1.4,10.6,6.8,0,0,TAU);g.fill();for(let q=0;q<2;q++){const b=a+q*PI/2;SK.line(g,x-Math.cos(b)*8,y-2-Math.sin(b)*4.8,x+Math.cos(b)*8,y-2+Math.sin(b)*4.8,'#f1f4f5',2.6)}ldS('stm',[8,26,8,4],x,y-3,(q,P)=>{lkCyl(q,0,0,2,20,'#e8edf0');ldBx(q,P,-6,-13,12,6,8,P.f?P.r:P.t,{r:2})})})}
  g.fillStyle=on?ldC(.95):'#6a5a48';g.fillRect(x0+5,ty-2,w-10,4);
  if(on){lkPut(lkCache('ldfus',w+8,by-ty+8,4,4,q=>{const H=by-ty;q.fillStyle=ldG(q,0,0,0,H,[[0,'rgba(255,230,156,.98)'],[.25,'rgba(255,178,72,.95)'],[.42,'rgba(242,142,60,.85)'],[.62,'rgba(226,208,176,.55)'],[.8,'rgba(208,240,246,.42)'],[1,'rgba(222,248,252,.46)']]);q.beginPath();q.moveTo(3,0);q.lineTo(w-3,0);q.lineTo(w-4,18);q.lineTo(w-12,34);q.lineTo(w-13,H);q.lineTo(13,H);q.lineTo(12,34);q.lineTo(4,18);q.closePath();q.fill();q.fillStyle='rgba(255,255,255,.22)';for(const a of[.2,.27,.66]){q.beginPath();q.moveTo(w*a,34);q.lineTo(w*a+12,34);q.lineTo(w*a+2,H);q.lineTo(w*a-10,H);q.fill()}q.strokeStyle='rgba(255,252,228,.9)';q.lineWidth=1.2;q.beginPath();q.moveTo(12,34);q.lineTo(w-12,34);q.stroke();q.fillStyle='rgba(255,255,255,.9)';q.fillRect(13,38,1.2,H-38);q.fillStyle='#7fd0e0';q.fillRect(w-14.2,38,1.4,H-38)}),x0,ty);
   ldGl(x0-14,ty-22,x1+14,ty+54,.34);g.fillStyle='rgba(255,255,255,.2)';const d=mv&&!RM?(T*16)%22:0;for(let q=0;q<9;q++)g.fillRect(x0+20+q*w/9,ty+4+((d+q*7)%22),1.4,10)}
@@ -17249,7 +17326,7 @@ DPG.push(A=>{if(B_('tc')){A(dpBox(2930,602,70,32,74));A(dpBox(3000,590,130,42,20
  if(B_('stel')){A(dpBox(2618,182,478,14,16));for(let b=0;b<=5;b++)A(dpBar(2621+b*94,182,0,2621+b*94,182,98,4));A(dpBar(2622,176,104,3092,176,104,9))}
  if(B_('nett')){A(dpBox(2538,1486,164,18,20));A(dpBox(2538,1364,30,124,16));A(dpBox(2672,1364,26,126,18));for(const y of[1360,1498])A(dpBar(2581,y,0,2581,y,66,6));A(dpBar(2581,1360,66,2581,1498,66,6));A(dpBox(2484,1372,38,10,22))}
  if(B_('kob')){A(dpBox(2562,2146,96,96,20));for(const x of[2559,2661])for(const y of[2132,2245])A(dpBar(x,y,0,x,y,42,4));for(const y of[2186,2244])A(dpBox(2674,y-6,40,10,54))}});
-DPG.push(A=>{if(lv('endless')&&B_('strang')){const E=ELG,y=E.y,P_=elPts();A(dpCyl((E.loop0+E.loop1)/2,y+18,30,34));for(let i=1;i<P_.length;i++)A(dpBar(P_[i-1][0],P_[i-1][1]+4,8,P_[i][0],P_[i][1]+4,8,8));for(let i=0;i<2;i++)A(dpCyl(E.heat0+18+i*38,y+18,15,42));A(dpBox(E.st0-20,y+48,E.stN*E.stD-12,11,140));A(dpBox(1575,y-12,E.end-1575,44,16));A(dpBox(E.q0,y+10,E.q1-E.q0,24,64));A(dpBox(E.shear-6,y+24,12,9,44));A(dpBox(E.bund0,y+10,E.bund1-E.bund0,26,60))}
+DPG.push(A=>{if(lv('endless')&&B_('strang')){const E=ELG,y=E.y,P_=elPts();A(dpCyl((E.loop0+E.loop1)/2,y+18,30,34));A(dpBox(ELF.x-36,ELF.y-20,72,46,48));A(dpBar(ELF.x-22,ELF.y-16,0,ELF.x-22,ELF.y-16,120,6));for(let i=1;i<P_.length;i++)A(dpBar(P_[i-1][0],P_[i-1][1]+4,8,P_[i][0],P_[i][1]+4,8,8));for(let i=0;i<2;i++)A(dpCyl(E.heat0+18+i*38,y+18,15,42));A(dpBox(E.st0-20,y+48,E.stN*E.stD-12,11,140));A(dpBox(1575,y-12,E.end-1575,44,16));A(dpBox(E.q0,y+10,E.q1-E.q0,24,64));A(dpBox(E.shear-6,y+24,12,9,44));A(dpBox(E.bund0,y+10,E.bund1-E.bund0,26,60))}
  if(zoneBuilt(ZN.qa))for(let i=0;i<5;i++)if(lv(['tdheat','slagdet','ems','hss','insp'][i]))A(dpBox(QAX[i]-28,QAY+2,56,24,46));
  if(lv('robot')){const b=ROBG.bend,w=ROBG.weld;A(dpBox(b.x,b.y+5,b.w,b.h-5,8));A(dpBox(w.x,w.y+5,w.w,w.h-5,8));for(let i=0;i<2;i++)A(dpBox(b.x+13+i*66,b.y+42,60,42,28));for(const x of[10,88])A(dpBox(w.x+x,w.y+38,54,14,68))}});
 
@@ -19728,17 +19805,16 @@ function byFilter(P,X,y0,y1,l,run){const ym=(y0+y1)/2,bx=X.x0+44,bw=112,sx=X.x1-
   ldBx(q,P,bx,ym-10,bw,24,46,P.b,{r:4,riv:10});ldBx(q,P,bx+12,ym-52,bw-24,9,7,P.t,{r:3});
   for(let c=0;c<3;c++){const x=bx+6+c*35;q.fillStyle='#101618';lkRR(q,x,ym-30,31,38,3);q.fill();if(c>=l){q.strokeStyle='rgba(255,255,255,.2)';q.lineWidth=1;lkRR(q,x+3,ym-27,25,32,2);q.stroke()}
    const k=P.d;q.fillStyle=ldG(q,x,0,x+31,0,[lkL(k,.4),k,lkL(k,-.45)]);q.beginPath();q.moveTo(x-1,ym+14);q.lineTo(x+32,ym+14);q.lineTo(x+20,ym+32);q.lineTo(x+11,ym+32);q.closePath();q.fill();q.fillStyle='rgba(255,255,255,.35)';q.fillRect(x,ym+14,31,1)}
-  /* fan and stack: what comes out is clear */ldLie(q,bx+bw-2,X.x1-56,ym-16,7,P.t);ldBx(q,P,X.x1-68,ym+4,30,12,8,P.d,{r:2});lkPipe(q,[[X.x1-46,ym-10,0],[sx,ym-10,0]],9,P.t);lkCone(q,sx,sy,13,10,104,P.k===2?'#b9c5ce':'#8c9a90',{bands:[[2,5],[52,3],[96,4]],open:'#161a1c'})});
+  /* fan and stack: what comes out is clear */ldLie(q,bx+bw-2,X.x1-56,ym-16,7,P.t);ldBx(q,P,X.x1-68,ym+4,30,12,8,P.d,{r:2});lkPipe(q,[[X.x1-46,ym-10,0],[sx,ym-10,0]],9,P.t);});up(sx,()=>ldB('byfs',sx-16,sy-80,sx+16,sy+10,(q,P)=>lkCone(q,sx,sy,13,10,104,P.k===2?'#b9c5ce':'#8c9a90',{bands:[[2,5],[52,3],[96,4]],open:'#161a1c'})));
  for(let c=0;c<3;c++)if(c<l){const x=bx+6+c*35,pu=RM||!run?0:max(0,Math.sin(T*1.6-c*2.1))**6;for(let k=0;k<4;k++)ldS('bag',[5,20,7,22],x+5+k*7,ym-10,(q,P)=>{q.fillStyle=ldG(q,-3,0,4,0,['#fffaf0','#e6dccb','#9c9180']);lkRR(q,-2.6,-17,5.8,34,2.6);q.fill();q.fillStyle='rgba(90,70,45,.28)';q.fillRect(-2.2,4,5,12);q.strokeStyle='rgba(90,70,45,.35)';q.lineWidth=.7;q.beginPath();for(const y of[-8,0,8]){q.moveTo(-2.6,y);q.lineTo(3.2,y)}q.stroke()});
   if(pu>.05){g.fillStyle=`rgba(255,252,240,${.35*pu})`;g.fillRect(x+2,ym-27,27,33)}if(pu>.2){g.fillStyle='rgba(225,215,195,.85)';for(let k=0;k<4;k++)g.fillRect(x+12+k*2.4,ym+33+((T*2+k*.27)%1)*7,1.5,1.5)}}
  ldB('bybl',bx-4,ym+34,bx+bw+4,ym+56,(q,P)=>ldTbl(q,P,bx+2,bx+bw-2,ym+40,ym+47,4,6,0));ldFan(X.x1-54,ym-14,11,run?12:0);
  if(run&&!RM)SK.parts(5,.4,41,T,(f,a)=>{g.fillStyle=`rgba(235,240,240,${(.2-.05*l)*(1-f)})`;SK.circ(g,sx+(a-.5)*8,sy-104*OK-4-f*22,3+f*6);g.fill()})}
 /* from 2024: two washing columns, a compressor and one tank per level */
 function byCapture(P,X,y0,y1,l,run){const ym=(y0+y1)/2,by=y1-14,ax=X.x0+30,sx=X.x0+82;
- ldB('byc'+l,X.x0-10,y0-46,X.x1+12,y1+12,(q,P)=>{bySlab(q,P,X,y0,y1);ldLie(q,X.x0-4,ax-8,by-8,7,'#dfe6eb');for(const[x,r,H]of[[ax,19,64],[sx,14,52]]){laTank(q,x,by,r,H,{ac:P.a,dome:r*.5});laGl(q,x-3,by-H+12,6,H-22,3,['#dff6f2','#8fd8cf','#3fa99c'],1)}
-  lkPipe(q,[[ax,by-72,0],[ax,by-80,0],[sx,by-80,0],[sx,by-58,0]],4,'#c3ced7');lkPipe(q,[[sx+12,by-14,0],[X.x0+116,by-14,0]],4,'#c3ced7');laBox(q,X.x0+110,ym-8,50,26,28,{ac:P.a,r:6});
+ ldB('byc'+l,X.x0-10,y0-46,X.x1+12,y1+12,(q,P)=>{bySlab(q,P,X,y0,y1);ldLie(q,X.x0-4,ax-8,by-8,7,'#dfe6eb');  lkPipe(q,[[ax,by-72,0],[ax,by-80,0],[sx,by-80,0],[sx,by-58,0]],4,'#c3ced7');lkPipe(q,[[sx+12,by-14,0],[X.x0+116,by-14,0]],4,'#c3ced7');laBox(q,X.x0+110,ym-8,50,26,28,{ac:P.a,r:6});
   for(let k=0;k<3;k++){const y=ym-27+k*30,x=X.x0+180;if(k>=l)continue;lkPipe(q,[[X.x0+158,ym-2,0],[X.x0+169,ym-2,0],[X.x0+169,y,0],[x+4,y,0]],3.2,'#c3ced7');for(const u of[12,46])laBox(q,x+u-4,y+3,9,8,6,{p:MZG,r:2});ldLie(q,x+5,x+55,y-2,10.5,'#eef2f5',{face:1,b:[[x+16,2.4,P.a],[x+44,2.4,P.a]]})}});
- for(const[x,H]of[[ax,64],[sx,52]]){g.fillStyle='rgba(255,255,255,.75)';for(let k=0;k<5;k++){const f=RM||!run?k/5:(T*.45+k/5)%1;g.fillRect(x-2,by-H+14+f*(H-28),4,1.8)}}
+ for(const[x,r,H]of[[ax,19,64],[sx,14,52]])up(x,()=>{ldB('bycc'+r,x-26,by-H-24,x+26,by+14,(q,P)=>{laTank(q,x,by,r,H,{ac:P.a,dome:r*.5});laGl(q,x-3,by-H+12,6,H-22,3,['#dff6f2','#8fd8cf','#3fa99c'],1)});g.fillStyle='rgba(255,255,255,.75)';for(let k=0;k<5;k++){const f=RM||!run?k/5:(T*.45+k/5)%1;g.fillRect(x-2,by-H+14+f*(H-28),4,1.8)}});
  ldFan(X.x0+124,ym+5,8,run?12:0);ldFan(X.x0+146,ym+5,8,run?12:0);laLamp(g,X.x0+135,ym-17,2,P.a,run);for(let k=0;k<3;k++){const y=ym-27+k*30,x=X.x0+178;if(k>=l)siteBox(x,y-10,60,20);else txt('CO₂',x+31,y-1.4,8.5,'#33505a',800,'center')}}
 drawByp=function(){if(!AUTO()||!inView(2020,2468,440))return;const B=BYPG,y0=B.y0,y1=B.y1,P=byPal(),arc=F.arc>0?F.arc:0,b=(l,X,f)=>l?f():siteBox(X.x0,y0,X.x1-X.x0,y1-y0);let l;
  l=lv('slagmill');b(l,B.slag,()=>byCrusher(P,B.slag,y0,y1,l,F.rate>0));
@@ -19746,9 +19822,9 @@ drawByp=function(){if(!AUTO()||!inView(2020,2468,440))return;const B=BYPG,y0=B.y
  l=lv('co2');b(l,B.co2,()=>(era()>=8?byCapture:byFilter)(P,B.co2,y0,y1,l,arc>0||F.rate>0||era()===7&&ESF.rate>0))};
 /* before 1991 the plan of the works is a painted scale model on a round table with paper notes; the screen model comes later */
 {const D0=drawTwin;drawTwin=function(...a){if(FUT()||era()>=7)return D0(...a);if(!AUTO()||!lv('twin')||!inView(TWINP.x,TWINP.y,90))return;const l=lv('twin');
- ldS('twin'+l,[36,42,40,34],TWINP.x,TWINP.y,(q,P)=>{lkCyl(q,0,20,7,28,'#6b4a2c');for(const s of[-18,18])lkCyl(q,s,12,2.6,22,'#5a3d24');q.translate(0,-10);lkCone(q,0,2,28,29,7,'#8a6238',{k:.68,top:'#b08452'});q.fillStyle=ldG(q,-24,-20,24,16,['#7c9c80','#587662','#3f5a4a']);q.beginPath();q.ellipse(0,-2.4,25,16.6,0,0,TAU);q.fill();q.strokeStyle='rgba(224,163,58,.8)';q.lineWidth=1.2;q.beginPath();q.moveTo(-4,-2);q.lineTo(5,-2);q.lineTo(5,4);q.lineTo(16,4);q.stroke();
+ upA(TWINP.x,TWINP.y);try{ldS('twin'+l,[36,42,40,34],0,0,(q,P)=>{lkCyl(q,0,20,7,28,'#6b4a2c');for(const s of[-18,18])lkCyl(q,s,12,2.6,22,'#5a3d24');q.translate(0,-10);lkCone(q,0,2,28,29,7,'#8a6238',{k:.68,top:'#b08452'});q.fillStyle=ldG(q,-24,-20,24,16,['#7c9c80','#587662','#3f5a4a']);q.beginPath();q.ellipse(0,-2.4,25,16.6,0,0,TAU);q.fill();q.strokeStyle='rgba(224,163,58,.8)';q.lineWidth=1.2;q.beginPath();q.moveTo(-4,-2);q.lineTo(5,-2);q.lineTo(5,4);q.lineTo(16,4);q.stroke();
   const b=(x,y,w,d,H,c)=>{q.fillStyle='rgba(0,0,0,.28)';q.fillRect(x+3,y+2,w,d);lkBox(q,x,y,w,d,H/OK,'#d9ceb4',{r:.6,top:c})};b(-17,-9,13,6,5,'#b85f42');b(0,-11,16,5,4,'#8fa49e');lkCyl(q,-7,-9,1.9,22,'#b8623a');if(l>1)b(-13,3,19,4,4,'#9ab4bc');if(l>2)b(10,-1,8,5,5,'#c9a05a');
-  q.save();q.translate(-20,7);q.rotate(-.3);q.fillStyle='rgba(0,0,0,.25)';q.fillRect(-3,-2,8,6);q.fillStyle='#f6efdc';q.fillRect(-4,-3,8,6);q.fillStyle='rgba(70,60,50,.5)';for(let i=0;i<3;i++)q.fillRect(-3,-2+i*1.7,5.5,.6);q.restore()})}}
+  q.save();q.translate(-20,7);q.rotate(-.3);q.fillStyle='rgba(0,0,0,.25)';q.fillRect(-3,-2,8,6);q.fillStyle='#f6efdc';q.fillRect(-4,-3,8,6);q.fillStyle='rgba(70,60,50,.5)';for(let i=0;i<3;i++)q.fillRect(-3,-2+i*1.7,5.5,.6);q.restore()})}finally{upB()}}}
 /* shadows of the by-products yard (5o_depth) */
 DPG.push(A=>{if(!AUTO())return;const B=BYPG,y0=B.y0,y1=B.y1,ym=(y0+y1)/2,S1=X=>A(dpBox(X.x0,y0,X.x1-X.x0,y1-y0,5));
  if(lv('slagmill')){const X=B.slag;S1(X);A(dpBox(X.x0+82,ym+4,44,22,100));A(dpBar(X.x0+140,ym+8,52,X.x0+202,ym+8,52,14));A(dpBox(X.x0+134,ym+28,72,16,20));A(dpBox(X.x1-39,ym-10,36,32,18));A(dpMound(X.x0+34,ym+20,32,14,40))}
