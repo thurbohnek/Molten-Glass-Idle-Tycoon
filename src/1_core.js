@@ -256,22 +256,22 @@ const BUILDS=[
  {id:'vv',sn:'Valseverk',n:'Valseverk',z:'gjv',cost:1.2e5,mk:1.16,x:1455,y:1416,d:'Gjennomvarmingsovn og valselinje: emner blir armeringsstål.'},
  {id:'eaf1',sn:'Omlegging',n:'Omlegging: lysbueovn',z:'ovn',cost:8e5,mk:1.22,rep:9,x:990,y:1040,era:3,d:'Råjernsverket legges ned. Stålet lages av skrap i lysbueovn.'},
  {id:'uhp',sn:'UHP-ovn',n:'UHP-lysbueovn',z:'ovn',cost:5e6,mk:1.14,rep:15,x:990,y:1040,era:4,d:'Vannkjølte paneler, stor trafo, O₂-lanser og kullinjeksjon.'},
- {id:'stel',sn:'Valstråd',n:'Valstråd',z:'stel',cost:4.3e7,mk:1.12,x:2000,y:1898,d:'Ferdigblokk, leggehode og kjølebane. Med egen lastebil.'},
- {id:'tc',sn:'Bråkjøling',n:'Bråkjøling',z:'tc',cost:2.8e8,mk:1.12,x:2328,y:1416,d:'Bråkjøling gir B500-armering uten dyre legeringer.'},
- {id:'nett',sn:'Nettverk',n:'Nettverk',z:'nett',cost:6e8,mk:1.12,x:2630,y:1460,d:'Valstråd sveises til armeringsnett.'},
- {id:'kob',sn:'Klipp og bøy',n:'Klipp og bøy',z:'kob',cost:1.45e9,mk:1.12,x:2630,y:2210,d:'Ferdig bøyd armering per byggeprosjekt.'},
- {id:'consteel',sn:'Båndchargering',n:'Båndchargert ovn',z:'ovn',cost:2.6e9,mk:1.2,rep:21,x:990,y:1040,era:5,d:'Kontinuerlig chargering med forvarmingstunnel og flat bad.'},
- {id:'kai',sn:'Kai',n:'Kai',z:'utlast',cost:6.2e9,mk:1.1,x:3000,y:2024,d:'Skip gir best pris for eksport.'},
- {id:'h2',sn:'Hydrogen-DRI',n:'Hydrogen-DRI-anlegg',z:'dri',cost:1.75e10,mk:1.08,rep:28,x:-332,y:470,era:6,d:'Elektrolyse lager hydrogen som reduserer jernmalmpellets til DRI. Varm DRI mates inn i båndovnen.'},
- {id:'esf',sn:'El. smelteovn',n:'bygg§Elektrisk smelteovn',z:'esf',cost:2.5e10,mk:1.05,rep:35,x:-332,y:960,d:'Smelter DRI til grønt råjern. Start LD-konverteren igjen for å raffinere det.'},
- {id:'moe',sn:'Cellehall',n:'Smelteelektrolyse',z:'moe',cost:3.2e10,mk:1.03,x:164,y:2984,after:()=>ldRun(),d:'En lang hall med elektrolyseceller: likestrøm splitter jernmalm til flytende stål og oksygen.'},
- {id:'hold',sn:'Holdeovn',n:'Holdeovn',z:'ovn',cost:5e10,mk:1.06,rep:42,x:990,y:1040,era:8,d:'En induksjonsovn i stålverket tar imot stålet fra cellehallen og tapper det i støpeøsene. LD-konverteren legges ned.'},
- {id:'pls',sn:'Plasmareaktor',n:'Hydrogenplasma-reaktor',z:'pls',cost:8.6e10,mk:1.06,rep:49,x:948,y:3004,d:'Malmstøv blåses inn i en lysbue av hydrogenplasma: flytende stål og vanndamp. Start elektrolysørene igjen for hydrogenet.'},
- {id:'ew',sn:'Karhall',n:'Kald elektrolyse',z:'ew',cost:8.2e10,mk:1.03,x:1732,y:3004,after:()=>era()>=9,d:'Jern felles ut som plater i lunkne kar. Roboter høster platene; de smeltes i en induksjonsovn.'},
- {id:'ind',sn:'Induksjonsovn',n:'Induksjonsovn',z:'ovn',cost:1.4e11,mk:1.06,rep:56,x:990,y:1040,era:10,d:'Holdeovnen bygges om til en kraftig induksjonsovn som smelter jernplatene fra karhallen.'},
- {id:'strip',sn:'Båndstøping',n:'Båndstøpeanlegg',z:'strip',cost:2.8e11,mk:1.05,rep:64,x:668,y:3494,d:'Jernplater smeltes i en induksjonsfordeler og støpes mellom to kjølte stålbånd til et tynt bånd – rett til kveil på minutter.'},
- {id:'eroll',sn:'Endeløs valsing',n:'Endeløs valselinje',z:'strip',cost:4.8e11,mk:1.03,x:668,y:3494,d:'Valseverk i linja valser båndet endeløst ned til ferdig tykkelse. Tynnere kveiler gir bedre pris.'},
- {id:'mag',sn:'Maglev',n:'Maglev-terminal',z:'mag',cost:7.8e11,mk:1.05,rep:72,x:2518,y:3090,d:'Magnetsvevende godskapsler i et lavtrykksrør tar over eksporten. Alt som selges får maglev-pris.'}];
+ {id:'stel',sn:'Valstråd',n:'Valstråd',z:'stel',cost:5e7,mk:1.12,x:2000,y:1898,d:'Ferdigblokk, leggehode og kjølebane. Med egen lastebil.'},
+ {id:'tc',sn:'Bråkjøling',n:'Bråkjøling',z:'tc',cost:3.3e8,mk:1.12,x:2328,y:1416,d:'Bråkjøling gir B500-armering uten dyre legeringer.'},
+ {id:'nett',sn:'Nettverk',n:'Nettverk',z:'nett',cost:7.2e8,mk:1.12,x:2630,y:1460,d:'Valstråd sveises til armeringsnett.'},
+ {id:'kob',sn:'Klipp og bøy',n:'Klipp og bøy',z:'kob',cost:1.7e9,mk:1.12,x:2630,y:2210,d:'Ferdig bøyd armering per byggeprosjekt.'},
+ {id:'consteel',sn:'Båndchargering',n:'Båndchargert ovn',z:'ovn',cost:3.5e9,mk:1.2,rep:21,x:990,y:1040,era:5,d:'Kontinuerlig chargering med forvarmingstunnel og flat bad.'},
+ {id:'kai',sn:'Kai',n:'Kai',z:'utlast',cost:8.4e9,mk:1.1,x:3000,y:2024,d:'Skip gir best pris for eksport.'},
+ {id:'h2',sn:'Hydrogen-DRI',n:'Hydrogen-DRI-anlegg',z:'dri',cost:2.3e10,mk:1.08,rep:28,x:-332,y:470,era:6,d:'Elektrolyse lager hydrogen som reduserer jernmalmpellets til DRI. Varm DRI mates inn i båndovnen.'},
+ {id:'esf',sn:'El. smelteovn',n:'bygg§Elektrisk smelteovn',z:'esf',cost:3.2e10,mk:1.05,rep:35,x:-332,y:960,d:'Smelter DRI til grønt råjern. Start LD-konverteren igjen for å raffinere det.'},
+ {id:'moe',sn:'Cellehall',n:'Smelteelektrolyse',z:'moe',cost:4e10,mk:1.03,x:164,y:2984,after:()=>ldRun(),d:'En lang hall med elektrolyseceller: likestrøm splitter jernmalm til flytende stål og oksygen.'},
+ {id:'hold',sn:'Holdeovn',n:'Holdeovn',z:'ovn',cost:6e10,mk:1.06,rep:42,x:990,y:1040,era:8,d:'En induksjonsovn i stålverket tar imot stålet fra cellehallen og tapper det i støpeøsene. LD-konverteren legges ned.'},
+ {id:'pls',sn:'Plasmareaktor',n:'Hydrogenplasma-reaktor',z:'pls',cost:1e11,mk:1.06,rep:49,x:948,y:3004,d:'Malmstøv blåses inn i en lysbue av hydrogenplasma: flytende stål og vanndamp. Start elektrolysørene igjen for hydrogenet.'},
+ {id:'ew',sn:'Karhall',n:'Kald elektrolyse',z:'ew',cost:9e10,mk:1.03,x:1732,y:3004,after:()=>era()>=9,d:'Jern felles ut som plater i lunkne kar. Roboter høster platene; de smeltes i en induksjonsovn.'},
+ {id:'ind',sn:'Induksjonsovn',n:'Induksjonsovn',z:'ovn',cost:1.45e11,mk:1.06,rep:56,x:990,y:1040,era:10,d:'Holdeovnen bygges om til en kraftig induksjonsovn som smelter jernplatene fra karhallen.'},
+ {id:'strip',sn:'Båndstøping',n:'Båndstøpeanlegg',z:'strip',cost:2.7e11,mk:1.05,rep:64,x:668,y:3494,d:'Jernplater smeltes i en induksjonsfordeler og støpes mellom to kjølte stålbånd til et tynt bånd – rett til kveil på minutter.'},
+ {id:'eroll',sn:'Endeløs valsing',n:'Endeløs valselinje',z:'strip',cost:4.5e11,mk:1.03,x:668,y:3494,d:'Valseverk i linja valser båndet endeløst ned til ferdig tykkelse. Tynnere kveiler gir bedre pris.'},
+ {id:'mag',sn:'Maglev',n:'Maglev-terminal',z:'mag',cost:7e11,mk:1.05,rep:72,x:2518,y:3090,d:'Magnetsvevende godskapsler i et lavtrykksrør tar over eksporten. Alt som selges får maglev-pris.'}];
 const BLD=Object.fromEntries(BUILDS.map(b=>[b.id,b]));
 /* the price level of each phase (DEF, see "ECONOMY SCALE" at BASEP): the tables above and below hold design dollars, the player
    sees and pays them × DEFT[phase]. b.cost becomes a getter: what this build costs when it is the next one (rounded) */
@@ -279,7 +279,7 @@ const DEF_C0=2.5e4,DEF_E=.34;
 const DEFT=(()=>{let m=0;return BUILDS.map(b=>(m=max(m,b.cost),m<=DEF_C0?1:Math.pow(DEF_C0/m,DEF_E))).concat([0]).map((v,i,a)=>v||a[i-1])})();
 const nice=(v,sig)=>{if(!(v>0))return 0;if(v<1e3)return max(1,Math.round(v/5)*5||Math.round(v));const p=Math.pow(10,floor(Math.log10(v))-(sig||3)+1);return Math.round(v/p)*p};
 BUILDS.forEach((b,i)=>{b.c0=b.cost;Object.defineProperty(b,'cost',{get(){const k=typeof rpK==='function'?rpK(b):1;return DEFT[i]===1&&k===1?b.c0:nice(b.c0*DEFT[i]*k,2)},enumerable:true})});
-const PRES_NEED=1.4e10,PRES_E=.42,PRES_K=.4;/* design dollars (S.lvE): the first point comes about when the quay is built */
+const PRES_NEED=1.8e10,PRES_E=.42,PRES_K=.4;/* design dollars (S.lvE): the first point comes about when the quay is built */
 /* Nytt verk is offered from the quay on (the end of the game before Phase 4); the Phase 4 eras extend the run beyond it */
 const PRES_PH=BUILDS.findIndex(b=>b.id==='kai')+1,P4_PH=BUILDS.findIndex(b=>b.id==='h2'),P5_PH=BUILDS.findIndex(b=>b.id==='pls'),P5R_PH=BUILDS.findIndex(b=>b.id==='moe');
 /* Phase 6: the Earth band under the works opens once strip casting is the next build */
