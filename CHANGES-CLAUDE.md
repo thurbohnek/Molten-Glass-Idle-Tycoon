@@ -1,5 +1,10 @@
 # CHANGES – Claude (nyeste øverst)
 
+## 2026-12-24 – Nytt appikon: glødende glass på blåsepipa (gren `claude/glass-look`)
+- `app-assets/icon.svg` er tegnet på nytt. `node tools-icon.cjs` lager alle størrelsene: iOS, oppstartsbilder, Android (vanlig, rund, tilpasset lag) og `android/play-icon-512.png` til Play Console.
+- Skriptet kjører `studio-kit/tools/app-icons.py` og tegner så Android-ikonene om i fulle farger. Kjøres bare kit-verktøyet, blir Android-ikonet en liten firkant med stripete farger igjen.
+- `iconBackground` i `studio.config.json` er `#17635C`. Versjonen er ikke rørt.
+
 ## 2026-12-23 – Molten 7.16.8–7.18.0 er tatt inn, og hele spillet har fått ny grafikk (gren `claude/glass-look`)
 Motoren er flettet fra Molten `33e4cc3..ff385df`. Ni agenter tegnet hver sin del på nytt som glassverk. Moltens stålfiler (`5p_arc`, `5p_iron`, `5p_late`, `5p_mills`, `5p_rest`) er ikke med.
 - **Fra motoren:** dybde, lys og skygger (`5o_depth`, `5p_look`), kvalitetstrinn (`5q_quality`), Battery saver, bakken som ett hvilebilde, vask som ser søl, bestillingskort som krymper, Mars (`5n_*`) og byskipet (`5r_*`). Felles tegneverktøy ligger i `5p_kit.js`.
@@ -15,7 +20,7 @@ Motoren er flettet fra Molten `33e4cc3..ff385df`. Ni agenter tegnet hver sin del
 - **Tester:** flowtest6 792 tilstander uten feil, padlabel alle 15 epoker, endgame, helpertest6, harness6 60 og resten av hurtigtestene består. Nye fra Molten: batterytest, groundtest, cleantest, payfps, soundtest, marstest, marswalk, marsbugs, voyagetest, planetwalk. zoomtest6 er fortsatt utdatert.
 - **Lange simuleringer:** harness6 480 og 720 består. harness6 1080 stryker på tempokravet (når 2035, ikke 2050), uten feil i spillet. Molten 7.18.0 og `774cb3a` stryker likt; kravet er fra før LATEK gjorde sene bygg dyrere.
 - **Ikke prøvd:** ekte telefon. Ingen har spilt reisen helt fram til det nye hjemmet; prøvespilleren kom til planet 3.
-- **Til den felles chatten:** ikonet, `.github/play/notes.json` og butikktekstene er fortsatt stålspillets.
+- **Til den felles chatten:** `.github/play/notes.json` og butikktekstene er fortsatt stålspillets.
 
 ## 22.12 – Molten 7.16.5–7.16.7 taken over; the whole game checked by six agents (branch claude/glass-era1)
 - **From Molten:** late builds ×1.5 → ×5.5 (LATEK), second copy of the save (`glass.save6b`, new tests/savebackup.js), goal line from 1927 no longer points at heaps you cannot carry from, wider toasts, larger signs on desks, switches and the pot card.
