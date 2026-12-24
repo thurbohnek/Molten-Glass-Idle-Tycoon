@@ -154,6 +154,7 @@ const CRN={
  mag:{x0:1330,x1:1770,y0:590,y1:1716,park:{x:1560,y:1070}},malm:CRNX.malm};
 /* Phase 3 geometry: the endless line (along y), casting-tech cabinets, by-product plants, robot cells, scrap sorting line */
 const ELG={y:2148,bend:1090,loop0:1106,loop1:1170,heat0:1184,heat1:1258,st0:1300,stN:8,stD:36,q0:1600,q1:1730,gauge:1752,shear:1778,bund0:2000,bund1:2064,end:2070};
+const ELF={x:1138,y:2264};/* the small furnace that feeds the display line */
 const QAX=[1136,1214,1292,1370,1448],QAY=2458;
 const BYPG={slag:{x0:1630,x1:1880},heat:{x0:1916,x1:2130},co2:{x0:2166,x1:2412},y0:2404,y1:2512};
 const ROBG={bend:{x:2496,y:2420,w:150,h:96},weld:{x:2640,y:2496,w:160,h:150}};

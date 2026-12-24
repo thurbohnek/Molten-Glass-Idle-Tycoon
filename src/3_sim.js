@@ -44,6 +44,8 @@ function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
  if(AUTO()&&B_('strang'))for(let i=0;i<5;i++){const id=['tdheat','slagdet','ems','hss','insp'][i];if(lv(id))SOLIDS.push({x:QAX[i]-30,y:QAY-34,w:60,h:62})}
  if(AUTO()){const B=BYPG;if(lv('slagmill'))SOLIDS.push({x:B.slag.x0,y:B.y0,w:B.slag.x1-B.slag.x0,h:B.y1-B.y0});if(lv('dheat'))SOLIDS.push({x:B.heat.x0,y:B.y0,w:B.heat.x1-B.heat.x0,h:B.y1-B.y0});if(lv('co2'))SOLIDS.push({x:B.co2.x0,y:B.y0-6,w:B.co2.x1-B.co2.x0,h:B.y1-B.y0+6})}
  if(lv('robot'))SOLIDS.push(ROBG.bend,ROBG.weld);
+ if(B_('kai'))SOLIDS.push({x:3389,y:1720,w:122,h:42});/* freight waiting on the yard (5p_move) */
+ if(lv('endless'))SOLIDS.push({x:ELF.x-36,y:ELF.y-28,w:72,h:56});/* the display line's own furnace */
  if(AUTO()&&lv('sort'))SOLIDS.push({x:SORTG.x0-4,y:SORTG.y-18,w:SORTG.x1-SORTG.x0+8,h:36});
  if(AUTO()&&lv('twin'))SOLIDS.push({x:TWINP.x,y:TWINP.y,r:28});
  /* Phase 4: electrolyser hall, H₂ tanks, shaft furnace + stack, DRI bin, pellet hopper; the electric smelting furnace */
