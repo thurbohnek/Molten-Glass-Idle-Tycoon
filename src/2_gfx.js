@@ -3,7 +3,7 @@
 const AU={ac:null,m:null,roar:null,lastCoin:0,nb:null,idle:false,want:false,rT:-1e9,sT:0};
 /* (23.12, battery) a running AudioContext keeps the phone's audio hardware and a real-time thread awake even when every gain is 0.
    auSync is the one place that decides: it runs only while the app is in front (AU.hold, 6_main), the sound is on, and there is
-   something to hear (AU.idle: Ambience off or Mars, and no effect for 10 s – the next effect wakes it, see auOK). */
+   something to hear (AU.idle: Ambience off, and no effect for 10 s – the next effect wakes it, see auOK). */
 function auSync(){const ac=AU.ac;if(!ac)return;try{const off=AU.hold||S.mute;
  if(off||AU.idle){if(off&&AU.m){AU.m.gain.cancelScheduledValues(0);AU.m.gain.setValueAtTime(0,ac.currentTime)}if(ac.state!=='suspended')ac.suspend().catch(()=>{});return}
  AU.rT=performance.now();ac.resume().then(()=>{if(AU.m&&AU.ac===ac&&!AU.hold&&!S.mute)AU.m.gain.setTargetAtTime(.7,ac.currentTime,.08)}).catch(()=>{})}catch(e){}}
@@ -24,7 +24,7 @@ function initAudio(){
  }catch(e){AU.ac=null}}
 function blip(f0,f1,d,type,v,delay){if(!auOK())return;try{const ac=AU.ac,t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(max(20,f1),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(AU.m);o.start(t);o.stop(t+d+.02)}catch(e){}}
 function noise(d,f,v,q){if(!auOK())return;try{const ac=AU.ac,t=ac.currentTime,s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=AU.nb;b.type='bandpass';b.frequency.value=f;b.Q.value=q||1;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(b);b.connect(g);g.connect(AU.m);s.start(t,Math.random());s.stop(t+d+.02)}catch(e){}}
-function sfx(n,k){if(G.mrMute)return;/* (5n) the works on Earth is not heard on the Moon */k=k||0;switch(n){
+function sfx(n,k){k=k||0;switch(n){
  case'pop':blip(380+k*45,760+k*45,.07,'sine',.16);break;
  case'drop':blip(240,130,.08,'square',.05);noise(.06,1200,.08,2);break;
  case'clank':noise(.14,900,.18,3);blip(160,90,.1,'triangle',.08);break;
@@ -41,9 +41,8 @@ function setLoops(){if(!AU.ac){if(AU.want&&!S.mute&&!AU.hold)initAudio();return}
  if(!AU.idle&&AMB.duck===0&&!AU.rv.on&&performance.now()-AU.sT>1e4){AU.idle=true;auSync()}
  const t=AU.ac.currentTime;let roar=0;
  {const d=hyp(P.x-F.x,P.y-F.y),k=clamp(1.2-d/700,0,1);/* (glass) only a breath of it while glass is taken out: molten glass is quiet */if(F.state==='tapping'&&F.tapT>.6&&F.tapT<3.4)roar=.06*k}
- if(G.mars)roar=0;
  if(roar>0&&AU.idle){AU.idle=false;auSync()}ambPut(AU.rv,AU.roar.gain,roar,t,.15);ambFrame()}
-const buzz=ms=>{if(!S.vib||G.mrMute)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const buzz=ms=>{if(!S.vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 
 /* ---------- drawing helpers ---------- */

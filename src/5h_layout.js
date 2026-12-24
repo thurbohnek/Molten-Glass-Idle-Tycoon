@@ -14,7 +14,7 @@
       paid back. Once per save (S.futClr; a New Mill or a reset starts without it). Hook: futClear() from update().
    3. The flow line. A painted path on the floor showing where the material goes in the current era: raw materials →
       furnace → ladle furnace → caster → mill → finishing → outlet (and the source plant + transfer line from era 8, the
-      strip line in eras 11–14 with its link from the transfer corridor). Amber chevrons on the dark floor in eras 0–7, a
+      strip line in eras 11–12 with its link from the transfer corridor). Amber chevrons on the dark floor in eras 0–7, a
       cyan conduit with chevrons in the future eras. The static part is baked into the floor (flowBake, called from
       bakeOn before the plates); the band (y ≥ 1560, x ≥ OUTX) is drawn live from a cached Path2D (flowBand, called from
       neDrawUnder before the band's plates, like the band floor itself); the future eras get light pulses (flowPulse,
@@ -144,7 +144,7 @@ function flowBand(g){if(!FLOW.paths.length||!bandOn())return;if(!inView((OUTX+QX
 /* light pulses along the conduit (future eras only; skipped under the name plates so no text is covered) */
 let FLPLT=null,FLPK='';
 function flowPulse(){FLOW.chk-=1/60;if(FLOW.chk<=0){FLOW.chk=1;if(flowKey()!==FLOW.key){FLOW.key='';bakeFloor()}}
- if(!(FUT()&&FUTOK)||RM||END.on)return;const g=ctx;
+ if(!(FUT()&&FUTOK)||RM)return;const g=ctx;
  const pk=FLOW.key+':'+(S.clr?Object.keys(S.clr).join(''):'');if(pk!==FLPK){FLPK=pk;FLPLT=[];for(const z of ZONES)if(zoneShown(z)){const p=zonePlate0(z);FLPLT.push([p.x-8,p.y-8,p.x+plateW(p)+8,p.y+p.h+8])}}
  const Q=[];
  for(const f of FLOW.paths){if(!f.m)continue;const sp=240,v=110,n=Math.ceil(f.L/sp);for(let i=0;i<n;i++){const d=((T*v)+i*sp)%(n*sp);if(d>f.L)continue;const q=flowAt(f,d);if(!q||!inView(q.x,q.y,20))continue;

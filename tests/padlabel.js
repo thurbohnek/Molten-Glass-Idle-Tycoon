@@ -3,7 +3,7 @@
 // Run: node tests/padlabel.js [index.html]   (PLERAS=0,1,2 picks eras)
 const {chromium}=require('playwright');
 const FILE=process.argv[2]||require('path').join(__dirname,'../index.html');
-const ERAS=(process.env.PLERAS||'0,1,2,3,4,5,6,7,8,9,10,11,12,13,14').split(',').map(Number);
+const ERAS=(process.env.PLERAS||'0,1,2,3,4,5,6,7,8,9,10,11,12').split(',').map(Number);
 (async()=>{const b=await chromium.launch();const bad={};let errs=[];
 for(const [VW,VH] of [[390,800],[800,390]]){const p=await b.newPage({viewport:{width:VW,height:VH}});p.on('pageerror',e=>errs.push(e.message));
  await p.goto('file://'+FILE);await p.waitForTimeout(3000);

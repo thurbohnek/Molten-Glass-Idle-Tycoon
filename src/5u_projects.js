@@ -500,7 +500,7 @@ function gpTick(dt){const e=era();if(e>S.gps.mx)S.gps.mx=e;updVeh(GPS.v,dt,760);
  /* standing on the ring with empty hands opens the page */
  const r=gpRing();if(r){const at=near(P,r.x-62,r.y,40)&&!P.moving&&!P.stack.length&&!J.on&&!G.modal&&!G.mapOn&&G.mode==='play';GPS.near=at?GPS.near+.5:near(P,r.x-62,r.y,70)?min(GPS.near,99):0;if(GPS.near>=1&&GPS.near<90){GPS.near=99;gpOpen()}}}
 {const D0=draw;draw=function(){if(GPU.on)return gpDraw();D0()}}
-{const B0=drawByp;drawByp=function(){B0();gpDrawYard()}}
+/* gpDrawYard() itself is called by the world's ground pass in 5_draw.js */
 {const K0=deskTap;deskTap=function(wx,wy){return gpTap(wx,wy)||K0(wx,wy)}}
 {const R0=rebuildSolids;rebuildSolids=function(){R0();const a=gpSolids();if(a.length){SOLIDS.push(...a);navDirty=true}}}
 /* the sites live through a cold repair */

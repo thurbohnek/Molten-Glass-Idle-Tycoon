@@ -8,7 +8,7 @@ function mbSolids(u){const G2=mbGeo(u),M=MBU[u];if(!G2)return[];const{cx,cy}=G2;
  if(M.kind==='sm')return[{x:cx-148,y:cy-90,w:296,h:180}];
  return[{x:cx,y:cy,r:94},{x:cx-56,y:cy-128,w:112,h:44}]}
 /* the world is 1140 tall until the first old plant is mothballed (or the control room is needed); then 1560 */
-function setWorldH(){const h=spaceOn()?WHS:S.ph>=P5_PH?WHMAX:AUTO()||MBK.some(u=>S.mb&&S.mb[u])?WHM:WH0;if(h!==WH){WH=h;navDirty=true}/* Phase 5: the column under the Phase 4 plots grows down once the plasma plot is next */
+function setWorldH(){const h=bandOn()?WHMAX:S.ph>=P5R_PH?WHR:AUTO()||MBK.some(u=>S.mb&&S.mb[u])?WHM:WH0;if(h!==WH){WH=h;navDirty=true}/* Phase 5: the column under the Phase 4 plots grows down once the plasma plot is next */
  /* Phase 4: the world grows to the left once the hydrogen plant is the next build */
  const xl=S.ph>=P4_PH?WX0:WXL0;if(xl!==WXL){WXL=xl;navDirty=true}}
 const FURN_SOL=()=>ET()==='hold'||ET()==='ind'?[{x:POS.F.x,y:POS.F.y,r:84}]:ET()==='sm'?[{x:688,y:416,w:226,h:370}]:ET()==='conv'?[{x:POS.F.x,y:POS.F.y+6,r:90},{x:POS.F.x-50,y:POS.F.y-136,w:100,h:70}]:[{x:POS.F.x,y:POS.F.y,r:98}];
@@ -20,9 +20,9 @@ function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
  if(carOn())SOLIDS.push({x:POS.rail.w1,y:POS.tap.y-30,w:POS.rail.x1-POS.rail.w1,h:60});if(usesHM())SOLIDS.push({x:POS.hmL.x,y:POS.hmL.y,r:30});
  /* råjernsverk: furnace, cowpers / transformers, coke plant, dust catcher (they stay standing after the Omlegging) */
  /* tall equipment is drawn rising up the screen, so its solid covers the whole drawn body (no walking "behind" it) */
- if(!rjGone()){SOLIDS.push({x:POS.rjF.x,y:POS.rjF.y,r:86},rjEra()?{x:POS.rjF.x-44,y:POS.rjF.y-158,w:88,h:90}:{x:POS.rjF.x-62,y:POS.rjF.y-196,w:124,h:130},{x:-150,y:426,r:28},{x:-174,y:330,w:48,h:100});
- if(rjEra())SOLIDS.push({x:-480,y:190,w:216,h:46});else if(lv('cowper')){const n=min(4,1+floor(lv('cowper')/5));SOLIDS.push({x:-496,y:118,w:48+70*(n-1),h:146})}else SOLIDS.push({x:-300,y:200,w:64,h:40});
- if(lv('koks')){const n=min(3,1+floor(lv('koks')/6));SOLIDS.push({x:-714,y:140,w:44+52*(n-1),h:96})}}
+ if(!rjGone()){SOLIDS.push({x:POS.rjF.x,y:POS.rjF.y,r:86},rjEra()?{x:POS.rjF.x-44,y:POS.rjF.y-158,w:88,h:90}:{x:POS.rjF.x-62,y:POS.rjF.y-196,w:124,h:130},{x:334,y:1534,r:28},{x:310,y:1438,w:48,h:100});
+ if(rjEra())SOLIDS.push({x:4,y:1298,w:216,h:46});else if(lv('cowper')){const n=min(4,1+floor(lv('cowper')/5));SOLIDS.push({x:-12,y:1226,w:48+70*(n-1),h:146})}else SOLIDS.push({x:184,y:1308,w:64,h:40});
+ if(lv('koks')){const n=min(3,1+floor(lv('koks')/6));SOLIDS.push({x:-230,y:1248,w:44+52*(n-1),h:96})}}
  /* mothballed plants on their reserve plots, and the control room's screen wall */
  setWorldH();for(const u of MBK)if(mbOn(u)&&u!=='rj'&&!MBU[u].own)SOLIDS.push(...mbSolids(u));
  if(AUTO())SOLIDS.push({x:CRB.x0+10,y:CRB.y0,w:CRB.x1-CRB.x0-20,h:18});
@@ -34,11 +34,11 @@ function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
  SOLIDS.push({x:1415,y:216,w:240,h:168});/* bottom plate */
  if(B_('strang'))SOLIDS.push({x:1414,y:640,w:348,h:352},{x:1366,y:823,r:22});/* tundish car … cooling bed; turret pedestal */
  SOLIDS.push({x:1852,y:586,w:92,h:212});/* truck 1 */
- if(B_('vv'))SOLIDS.push({x:2035,y:520,w:240,h:160},{x:2318,y:540,w:304,h:120},{x:2648,y:420,w:240,h:362});
- if(B_('tc'))SOLIDS.push({x:2930,y:566,w:196,h:68});
- if(B_('stel'))SOLIDS.push({x:2622,y:106,w:470,h:88},{x:3246,y:548,w:296,h:88});
- if(B_('nett'))SOLIDS.push({x:3240,y:90,w:160,h:176});
- if(B_('kob'))SOLIDS.push({x:3262,y:878,w:156,h:110});
+ if(B_('vv'))SOLIDS.push({x:1335,y:1336,w:240,h:160},{x:1618,y:1356,w:304,h:120},{x:1948,y:1236,w:240,h:362});
+ if(B_('tc'))SOLIDS.push({x:2230,y:1382,w:196,h:68});
+ if(B_('stel'))SOLIDS.push({x:1922,y:1854,w:470,h:88},{x:2546,y:1808,w:296,h:88});
+ if(B_('nett'))SOLIDS.push({x:2540,y:1350,w:160,h:176});
+ if(B_('kob'))SOLIDS.push({x:2562,y:2138,w:156,h:110});
  /* Phase 3 equipment */
  if(lv('endless')){const E=ELG,y=E.y;SOLIDS.push({x:E.heat0-4,y:y-28,w:E.heat1-E.heat0+8,h:56},{x:E.st0-14,y:y-44,w:E.stN*E.stD-8,h:88},{x:E.q0-4,y:y-26,w:E.q1-E.q0+8,h:52},{x:E.shear-11,y:y-28,w:22,h:56},{x:E.bund0,y:y-36,w:E.bund1-E.bund0,h:72})}
  if(AUTO()&&B_('strang'))for(let i=0;i<5;i++){const id=['tdheat','slagdet','ems','hss','insp'][i];if(lv(id))SOLIDS.push({x:QAX[i]-30,y:QAY-34,w:60,h:62})}
@@ -50,7 +50,7 @@ function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
  if(B_('h2')&&mbSt('dri')!=='gone')SOLIDS.push(...P4SOL());if(B_('esf')&&mbSt('esf')!=='gone')SOLIDS.push(...ESFSOL());
  /* Phase 5: the cell hall, the plasma reactor, the tank house */
  SOLIDS.push(...P5SOL());
- /* Phase 6: the strip line, the spaceport, the control plots, the maglev terminal (5g_new_eras.js) */
+ /* Phase 6: the strip line, the maglev terminal (5g_new_eras.js) */
  SOLIDS.push(...neSolids());
  navDirty=true}
 /* the scrap yard is laid out per era (the Consteel line runs through it): pile 1, the hand-charging ring, the pad rows,
@@ -58,7 +58,7 @@ function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
 let layEra=-1;
 function eraLayout(){const L=CS()?LAY5:LAY0;if(layEra===era())return;layEra=era();
  /* the torpedo cars fill at the ironworks' cast house – or, in the electric smelting era, at the ESF's taphole */
- POS.torpX0=era()>=8?0:era()===7?ESFG.tapX:-110;tlSet();POS.torpX1=era()>=8?TL.LA:550;/* Phase 5: u along the transfer line */
+ tlSet();POS.torpX0=0;POS.torpX1=TL.LA;/* the wagons' x is the way u along the line (tlPt) */
  POS.y0.x=L.y0.x;POS.y0.y=L.y0.y;const y=SRCm.y0;y.x=L.y0.x;y.y=L.y0.y;
  POS.drop.x=L.drop.x;POS.drop.y=L.drop.y;const d=TGm.drop;d.x=L.drop.x;d.y=L.drop.y;d.fx={x:L.drop.x+(CS()?0:30),y:L.drop.y-(CS()?40:0)};
  POSTS.skrap.x=L.post.x;POSTS.skrap.y=L.post.y;CRN.skrap.x1=L.x1;CRN.skrap.park=L.park;
@@ -68,7 +68,7 @@ function eraLayout(){const L=CS()?LAY5:LAY0;if(layEra===era())return;layEra=era(
  for(const h of helpers)if(h.r==='skrap'&&h.state==='unload'&&h.tg===d){const[sx,sy]=slot(d,h.gi);h.x=sx;h.y=sy;h.vx=h.vy=0}}
 const NC=20,GW=Math.ceil((WW-WX0)/NC),GH=Math.ceil(WHMAX/NC);
 const BLK=new Uint8Array(GW*GH);let navDirty=true;let FIELDS={},nFields=0;const QUE=new Int32Array(GW*GH);
-function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16)||(WH>WHM&&!bandOn()&&x>OUTX-26&&y>WHM-26))return true;/* Phase 6: the Earth band opens; the space area below WHMAX is never walked */
+function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16)||(y>WHR-26&&x>1552+300&&x<2200))return true;/* Phase 6: the Earth band opens */
  for(const s of SOLIDS){if(s.r){if(hyp(x-s.x,y-s.y)<s.r+m)return true}else if(x>s.x-m&&x<s.x+s.w+m&&y>s.y-m&&y<s.y+s.h+m)return true}return false}
 function rebuildNav(){for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,12)?1:0;FIELDS={};nFields=0;navDirty=false}
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
@@ -783,17 +783,21 @@ mkNode('kob',8,()=>kobRate(),it=>{it.tc=it.k==='tcore';prod(it,'bent')},()=>B_('
 mkNode('rob',8,()=>robRate(),it=>prod(it,'cage'),()=>lv('robot')>0);
 function wantCoil(){if(!B_('stel'))return false;if(S.mix==='vals')return true;if(S.mix==='arm')return false;G.mixN=(G.mixN||0)+1;return G.mixN%2===0}
 const ROLL={
- 'strang>gjv':[[1762,990],[1992,990],[1992,600],[2034,600]],
- 'gjv>vv':[[2276,600],[2318,600]],
- 'vv>stel':[[2604,560],[2604,150],[2622,150]],
- 'vv>tc':[[2888,600],[2930,600]],
- 'vv>kob':[[2888,690],[3148,690],[3148,840],[3172,840]],
- 'tc>kob':[[3126,600],[3148,600],[3148,840],[3172,840]],
- 'stel>nett':[[3092,150],[3148,150],[3148,330],[3172,330]],
- 'endl>rob':[[2770,1040],[3148,1040],[3148,1200],[3196,1200]]};
+ /* the sheet leaves the sorting tables, runs west under them, turns south at the transfer arms and goes into the lehr */
+ 'strang>gjv':[[1766,985],[1766,1106],[1350,1106],[1350,1416],[1389,1416]],
+ 'gjv>vv':[[1576,1416],[1618,1416]],
+ /* glass marbles roll down a trough to the hopper on the fibre hearth */
+ 'vv>stel':[[1938,1484],[1938,1822]],
+ 'vv>tc':[[2188,1416],[2230,1416]],
+ 'vv>kob':[[2188,1506],[2208,1506],[2208,1764],[2448,1764],[2448,2100],[2472,2100]],
+ 'tc>kob':[[2426,1416],[2448,1416],[2448,2100],[2472,2100]],
+ /* spools hang from an overhead rail (it crosses the table to the glazing shop) */
+ 'stel>nett':[[2392,1890],[2434,1890],[2434,1590],[2472,1590]],
+ 'endl>rob':[[2070,2148],[2448,2148],[2448,2460],[2496,2460]]};
 for(const k in ROLL){const p=ROLL[k];let L=0;for(let i=1;i<p.length;i++)L+=hyp(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);p.len=L}
-ROLLS.push([ROLL['strang>gjv'],()=>B_('vv')&&lv('varm')>0],[ROLL['gjv>vv'],()=>B_('vv')],[ROLL['vv>stel'],()=>B_('stel')],[ROLL['vv>tc'],()=>B_('tc')],
- [ROLL['endl>rob'],()=>lv('robot')>0],[ROLL['vv>kob'],()=>B_('kob')&&lv('rullkob')>0&&!B_('tc')],[ROLL['tc>kob'],()=>B_('kob')&&lv('rullkob')>0&&B_('tc')],[ROLL['stel>nett'],()=>B_('nett')&&lv('ktrans')>0]);
+/* third entry: the line paints its own floor part (5zd) */
+ROLLS.push([ROLL['strang>gjv'],()=>B_('vv')&&lv('varm')>0,f=>ldCorner(f)],[ROLL['gjv>vv'],()=>B_('vv')],[ROLL['vv>stel'],()=>B_('stel'),f=>ldTrough(f)],[ROLL['vv>tc'],()=>B_('tc')],
+ [ROLL['endl>rob'],()=>lv('robot')>0],[ROLL['vv>kob'],()=>B_('kob')&&lv('rullkob')>0&&!B_('tc')],[ROLL['tc>kob'],()=>B_('kob')&&lv('rullkob')>0&&B_('tc')],[ROLL['stel>nett'],()=>B_('nett')&&lv('ktrans')>0,f=>ldTrolFeet(f)]);
 const PILEOF={strang:'billet',vv:'rebar',tc:'tcore',stel:'coil',nett:'mesh',kob:'bent',rob:'cage'};
 /* automated next station (roller table / inline) or null */
 function nextOf(from,it){switch(from){
@@ -905,7 +909,7 @@ for(const st in HIRE){const hp=HIREPOS[st];PADS.push({id:'hire_'+st,kind:'hire',
 PADS.push({id:'build',kind:'build',x:0,y:0},{id:'prestige',kind:'prestige',x:PRESPAD.x,y:PRESPAD.y});
 for(const u of MBK){PADS.push({id:'dem_'+u,kind:'demol',u,x:-9999,y:-9999,st:'rj'});if(MBU[u].re)PADS.push({id:'rst_'+u,kind:'restart',u,x:-9999,y:-9999,st:'rj'})}
 /* pad position of a mothballed plant's Demolish / Restart pad */
-function mbPadPos(d){if(d.u==='rj'){d.x=-366;d.y=940;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
+function mbPadPos(d){if(d.u==='rj'){d.x=118;d.y=2048;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
 /* a pad the player can pay into now (a locked Restart pad is shown but takes no money) */
 const payable=d=>d.kind!=='prestige'&&vis(d)&&!(d.kind==='restart'&&!restartOK(d.u));
 const PAD=Object.fromEntries(PADS.map(d=>[d.id,d]));
@@ -1040,7 +1044,7 @@ function updPads(dt){let onPres=false;layoutPads();
  for(const d of PADS){if(!vis(d))continue;
   if(d.kind==='prestige'){if(near(P,d.x,d.y,34)){onPres=true;G.presT+=dt;if(G.presT>.7&&!G.modal&&!G.presShown){G.presShown=true;openPresModal()}}continue}
   if(!near(P,d.x,d.y,40)){d.lock=false}/* one purchase per visit: step off and back on, or tap the pad, for the next */
-  if(G.crane||G.mars/* he is away: no paying on the pad he left from */||!near(P,d.x,d.y,34)||hyp(P.vx,P.vy)>70||d.lock||goAway(d.x,d.y,34)){d.dw=0;continue}d.dw=(d.dw||0)+dt;
+  if(G.crane||!near(P,d.x,d.y,34)||hyp(P.vx,P.vy)>70||d.lock||goAway(d.x,d.y,34)){d.dw=0;continue}d.dw=(d.dw||0)+dt;
   if(d.kind==='restart'&&!restartOK(d.u)){if(d.dw>.3&&T-(G.rstHint||-9)>3){G.rstHint=T;ftext(t_('Låst – en senere ovn trenger den'),d.x,d.y-70,C.uidim)}continue}/* walking across a pad never pays; stop on it to buy */
   const key=paidKey(d),c0=cost(d);if(c0-(S.paid[key]||0)<=.5){buy(d);d.lock=true;continue}
   if(d.dw>.3&&S.money>.001){const c=cost(d),paid=S.paid[key]||0,need=c-paid;let amt=min(need,S.money,max(40,c*.85)*dt);if(need-amt<.5&&S.money>=need)amt=need;S.paid[key]=paid+amt;S.money-=amt;G.payAt=performance.now();
@@ -1048,7 +1052,7 @@ function updPads(dt){let onPres=false;layoutPads();
    if(S.paid[key]>=c-.01){buy(d);d.lock=true}}}
  if(!onPres){G.presT=0;G.presShown=false}
  /* switches flip only when you stop on them (walking across never flips) */
- for(const s of SW){const on=s.on(),inside=on&&near(P,s.x,s.y,30)&&!G.crane&&!G.mars;G.swT=G.swT||{};if(!inside){G.swT[s.id]=0;G.swIn[s.id]=false;continue}
+ for(const s of SW){const on=s.on(),inside=on&&near(P,s.x,s.y,30)&&!G.crane;G.swT=G.swT||{};if(!inside){G.swT[s.id]=0;G.swIn[s.id]=false;continue}
   if(hyp(P.vx,P.vy)<70)G.swT[s.id]+=dt;if(G.swT[s.id]>.35&&!G.swIn[s.id]){G.swIn[s.id]=true;flipSw(s.id,true)}}}
 const CASTN={auto:'Auto',blokk:'Blokk',strang:'Streng'},MIXN={arm:'Armering',begge:'Begge',vals:'Valstråd'};
 function flipSw(id,fx){if(id==='cast'){const o=['auto','blokk','strang'];S.cast=o[(o.indexOf(S.cast)+1)%3]}else if(id==='mix'){const o=['arm','begge','vals'];S.mix=o[(o.indexOf(S.mix)+1)%3]}else if(id==='drimix'){const o=[.3,.5,.7];S.drimix=o[(o.indexOf(S.drimix)+1)%3]}else if(id==='pgrade'){S.pgrade=S.pgrade==='bf'?'dr':'bf'}else{const k=id==='rjsw'?'rj':id;S.tg[k]=S.tg[k]?0:1}
@@ -1139,9 +1143,9 @@ const oseLim=()=>G.oseQ>3&&(lv('osekran')<UPm.osekran.max||CRm.ose.busy>.88);
 function bottlenecks(){const o=[];for(const z of ZONES){const s=status(z.id);if(s&&s.lv===2)o.push([z.id,s.t])}return o}
 
 /* ---------- prestige / reset ---------- */
-function doPrestige(){const g=presGain();if(g<1)return;const keep={...(S.mars?{mars:S.mars}:{}),/* the city on Mars lives on */mute:S.mute,ambOff:S.ambOff,vib:S.vib,moved:true,infoHint:S.infoHint,wn:S.wn,bxTip:S.bxTip/* (23.12) What's new and the 2× tip came again after every New Mill */,life:S.life,st:S.st,rep:S.rep|0/* contract reputation stays */,futRev:S.futRev/* the 2040 light sweep plays once per save, not again after New Mill */,pres:{pts:S.pres.pts+g,n:S.pres.n+1}};
+function doPrestige(){const g=presGain();if(g<1)return;const keep={mute:S.mute,ambOff:S.ambOff,vib:S.vib,moved:true,infoHint:S.infoHint,wn:S.wn,bxTip:S.bxTip/* (23.12) What's new and the 2× tip came again after every New Mill */,life:S.life,st:S.st,rep:S.rep|0/* contract reputation stays */,futRev:S.futRev/* the 2040 light sweep plays once per save, not again after New Mill */,pres:{pts:S.pres.pts+g,n:S.pres.n+1}};
  S=Object.assign(freshS(),keep);initRun();grimeReset();save();kitEv('prestige',{works:S.pres.n+1,gain:g});KIT_ERA=era();toast(t_('Nytt verk! Inntekt ×{0}',L1(gm())),true);confetti(P.x,P.y-30,70);sfx('mile');if(typeof adMoment==='function')adMoment('newworks',3000)}
-function doReset(){/* (23.12) reset from Mars: home first (the new game used to go on on Mars), and nothing of the old city is remembered */if(G.mars)mrSwap(false);avReset();Object.assign(MR_,{tr:null,left:null,back:null,homeEv:[],awayEv:[],ep:null,storm:null,dusty:false,told:0});
+function doReset(){
  const keep={mute:S.mute,ambOff:S.ambOff,vib:S.vib,infoHint:S.infoHint,wn:S.wn,bxTip:S.bxTip/* seen once is seen: What's new and the 2× tip do not come again */};S=Object.assign(freshS(),keep);initRun();grimeReset();save();kitEv('reset',{});KIT_ERA=era();toast(t_('Nytt spill startet'));/* a reset is a new game: show the start card */showStart()}
 
 /* ---------- useful-work check (idle stats) ---------- */
@@ -1225,13 +1229,16 @@ function startESF(){if(F.state==='tapping')finishTap();
    Each plant fills its outlet buffer (S.rj.hearth): the MOE cell hall and the plasma reactor with liquid steel, the tank house with
    harvested iron plates. Transfer cars (the torpedo-car logic, on a new line) take it to the melt shop: liquid steel is poured into
    the induction holding furnace (eras 8–9), plates are tipped into the induction furnace's plate bin (era 10). */
-const P5={held:0,carLim:0,heat:0,short:0,an:{i:0,t:0,st:'move',x:-1457},hv:{t:0,row:0}};
+const P5={held:0,carLim:0,heat:0,short:0,an:{i:0,t:0,st:'move',x:-73},hv:{t:0,row:0}};
 const MOE={rate:0,heat:0},PLS={rate:0,heat:0,L:{mw:0,fines:0,h2:0},steam:0},EW={rate:0,harv:0,heat:0,L:{tanks:0,harv:0}};
 /* the transfer line: track A (out) from the plant's fill point north up the corridor, then east along the old torpedo track to the
    melt shop; track B (back) parallel to it. u = distance along A from the fill point (cars on B use u scaled to B's length). */
 const TL={yF:1400,A:[[0,0],[1,0]],B:[[0,0],[1,0]],LA:1,LB:1};
 const plen=p=>{let L=0;for(let i=1;i<p.length;i++)L+=hyp(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L};
-function tlSet(){const yF=era()>=10?P5G.ew.fill:era()===9?P5G.pls.fill:P5G.moe.fill;TL.yF=yF;TL.A=[[P5G.A,yF],[P5G.A,692],[680,692]];TL.B=[[P5G.B,yF],[P5G.B,722],[620,722]];TL.LA=plen(TL.A);TL.LB=plen(TL.B)}
+function tlSet(){const e=era(),G=P5G,q=e>=10?G.ew:e===9?G.pls:G.moe,A=G.A,B=G.B;
+ if(e<7){const t=POS.tapRJ;TL.yF=t.y;/* the batch wagons: from the batch house up the lane between the halls to the furnace */TL.A=[[t.x,t.y],[A,t.y],[A,692],[660,692]];TL.B=[[t.x,t.y+30],[B,t.y+30],[B,722],[600,722]]}
+ else if(e===7){TL.yF=692;TL.A=[[ESFG.tapX,692],[660,692]];TL.B=[[ESFG.tapX,722],[600,722]]}
+ else{TL.yF=q.fill;TL.A=[[q.tx,q.fill],[q.tx,G.Y-8],[A,G.Y-8],[A,692],[680,692]];TL.B=[[q.tx+28,q.fill],[q.tx+28,G.Y+20],[B,G.Y+20],[B,722],[620,722]]}TL.LA=plen(TL.A);TL.LB=plen(TL.B)}
 function tlPt(u,onA){const p=onA?TL.A:TL.B;let d=onA?u:u*TL.LB/TL.LA;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],l=hyp(b[0]-a[0],b[1]-a[1]);if(d<=l||i===p.length-1){const k=l?clamp(d/l,0,1):0;return[lerp(a[0],b[0],k),lerp(a[1],b[1],k),Math.atan2(b[1]-a[1],b[0]-a[0])]}d-=l}return[p[0][0],p[0][1],0]}
 /* what the melt shop can take now (the car leaves part-loaded only when it is short and nothing else is on the way) */
 function p5Need(){if(era()>=10)return max(0,hmCap()-S.hm);return F.state==='melt'?max(0,fcap()-F.bath):0}
@@ -1292,7 +1299,7 @@ function p5Status(id){const run={moe:8,pls:9,ew:10}[id];
  return{lv:0,t:id==='moe'?t_('{0} t/min stål · {1} celler',tf(MOE.rate*60),nCell()):t_('{0} t/min stål · {1} MW',tf(PLS.rate*60),Math.round(plsMW()))}}
 /* solids: the MOE yard + hall + O₂ unit, the plasma silo / reactor / condenser, the dissolution tank, rectifier, tank house, stacker */
 function P5SOL(){const o=[],g=P5G;
- if(B_('moe')&&mbSt('moe')!=='gone'){const m=g.moe;o.push({x:m.yx0-6,y:m.hy0-6,w:m.hx1-m.yx0+12,h:m.hy1-m.hy0+12},{x:m.o2.x,y:m.o2.y,r:m.o2.r+4},{x:-940,y:1276,w:46,h:40})}
+ if(B_('moe')&&mbSt('moe')!=='gone'){const m=g.moe;o.push({x:m.yx0-6,y:m.hy0-6,w:m.hx1-m.yx0+12,h:m.hy1-m.hy0+12},{x:m.o2.x,y:m.o2.y,r:m.o2.r+4},{x:444,y:2960,w:46,h:40})}
  if(B_('pls')&&mbSt('pls')!=='gone'){const q=g.pls;o.push({x:q.silo.x,y:q.silo.y,r:q.silo.r+4},{x:q.R.x,y:q.R.y,r:q.R.r+8},{x:q.cond.x0,y:q.cond.y0,w:q.cond.x1-q.cond.x0,h:q.cond.y1-q.cond.y0},{x:q.stack.x,y:q.stack.y,r:16})}
  if(B_('ew')){const w=g.ew;o.push({x:w.leach.x,y:w.leach.y,r:w.leach.r+4},{x:w.rect.x0,y:w.rect.y0,w:w.rect.x1-w.rect.x0,h:w.rect.y1-w.rect.y0},{x:w.hx0,y:w.hy0,w:w.hx1-w.hx0,h:w.hy1-w.hy0},{x:w.stack.x-25,y:w.stack.y-30,w:50,h:60})}
  return o}
