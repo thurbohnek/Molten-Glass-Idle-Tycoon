@@ -920,7 +920,7 @@ function hwSign(q,p,w){const x=p.x,y=p.y,h=p.h,plot=p.col==='#7d8590',off=p.col=
  q.font=`800 11px ${FONT}`;q.textAlign='center';q.textBaseline='middle';q.fillStyle=plot?'#35566b':off?'#53686a':'#1f3236';q.fillText(p.t,x+w/2,y+h/2+.5)}
 drawStatus=function(){for(const z of ZONES){if(!zoneShown(z)||!inView(z.x0+120,z.y0+20,160))continue;const p=zonePlate(z),pw=plateW(p);LOBS.push({x:p.x,y:p.y,w:pw,h:p.h,chip:PLB&&p.y===PLB.y?1:0});
   up(p.x+pw/2,()=>hwSign(ctx,p,pw));/* drawn live over the baked one: clean, and bright in the dark sheds */if(!zoneBuilt(z))continue;
-  const s=statusQ(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),x=L.x,y=L.y,w=L.w;up(x+w/2,()=>{
+  const s=statusQ(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),y=L.y,w=L.w,x=y>p.y+8?p.x+(pw-w)/2:L.x;/* a lamp below the sign hangs from the middle of it: both stand upright, so any other place slides it up over the sign */up(x+w/2,()=>{
   hwTag(ctx,x,y,w,20,bad?'#b8402c':'#c98a2a',bad?'#f8ddd4':'#fdf3dc');ctx.globalAlpha=bad&&!RM?.6+.4*Math.sin(T*5):1;ctx.fillStyle=bad?'#b8402c':'#d98a1c';circ(x+9,y+10,3.6);ctx.fill();ctx.globalAlpha=1;
   txt(L.t,x+16,y+10.5,L.fs,bad?'#8c2c1c':'#5a3f10',800,'left')});LOBS.push({x,y,w,h:20,chip:1})}};
 /* the furnace card: heat, what it is doing, and how full it is (a small glass tube filled with molten glass) */

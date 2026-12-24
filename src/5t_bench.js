@@ -368,7 +368,7 @@ const BNST=[
    const away=bnReheat(dt);BN.ang+=dt*2.4;if(!away)bnCool(dt,.8);const S_=BN.O;S_[0]*=1-dt*.15;S_[1]*=1-dt*.15;
    if(BN.cutm){if(p.on&&!p.hole&&!away){/* a swipe or a tap across the end */const xt=this.end();if((p.sy-L.ay)*(p.y-L.ay)<0||Math.abs(p.y-L.ay)<26){if(Math.abs(p.x-xt)<60)bnCut(p.x)}}return}
    if(BN.done||away)return;let fx=null,fy=null;if(p.on&&!p.hole){fx=p.x;fy=p.y}else if(BN.kk.l||BN.kk.r||BN.kk.go){BN.kx=clamp(BN.kx+((BN.kk.r?1:0)-(BN.kk.l?1:0))*dt*.55,0,1);fx=L.x0+BN.kx*BN.sh.L*BN.k;const i=Math.round(BN.kx*(BNN-1));fy=L.ay+bnBy(i)+BN.Rt[i]*BN.k}
-   if(fx==null){BN.tx=null;return}const X1=BN.tx==null?fx:BN.tx,Y1=BN.tx==null?fy:BN.ty,d=hyp(fx-X1,fy-Y1),n=clamp(Math.ceil(d/3),1,60);for(let s=1;s<=n;s++)this.work(X1+(fx-X1)*s/n,Y1+(fy-Y1)*s/n,n>1?1:dt*60);BN.tx=fx;BN.ty=fy;
+   if(fx==null){BN.tx=null;/* the finger is lifted and the whole line is green: on to the cut */if(this.m()>=.97&&BN.t>.6)this.next();return}const X1=BN.tx==null?fx:BN.tx,Y1=BN.tx==null?fy:BN.ty,d=hyp(fx-X1,fy-Y1),n=clamp(Math.ceil(d/3),1,60);for(let s=1;s<=n;s++)this.work(X1+(fx-X1)*s/n,Y1+(fy-Y1)*s/n,n>1?1:dt*60);BN.tx=fx;BN.ty=fy;
    const m=this.m();if(m>BN.mt+.045){BN.mt=m;blip(880+m*700,880+m*700,.07,'sine',.03)}
    if(m>=.97&&!BN.cutm&&!p.on)this.next()},
   work(x,y,w){const L=BN.L,k=BN.k,Lp=BN.sh.L*k,u=(x-L.x0)/Lp;if(u<-.06||u>1.06){BN.grip=0;return}const i0=clamp(Math.round(u*(BNN-1)),0,BNN-1),c=L.ay+bnBy(i0),rf=Math.abs(y-c)/k;
@@ -495,7 +495,7 @@ function bnDrShow(q){const W=BN.W,H=BN.H,L=BN.L,bg=bnBack('show');q.drawImage(bg
  if(!RM&&r.q>.6&&BN.pt.length<14&&Math.random()<.12)BN.pt.push({x:Z.x+(Math.random()-.5)*w,y:Z.y-Math.random()*h,vx:0,vy:-8,l:.8,m:.8,c:'#fff6d0',g:0,r:2.2,st:1})}
 
 /* ===== 8. the page: top bar, hint, button, shelf, result ===== */
-const BNCSS='#bn{position:absolute;inset:0;z-index:5;display:none;background:#1d130e;color:#1f3236;font-size:14px;--serif:Georgia,"Iowan Old Style","Palatino Linotype","Noto Serif",serif;overflow:hidden;touch-action:none}#bn.on{display:block}#bn canvas.bc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}'+
+const BNCSS='#bn button{touch-action:manipulation}#bn{position:absolute;inset:0;z-index:5;display:none;background:#1d130e;color:#1f3236;font-size:14px;--serif:Georgia,"Iowan Old Style","Palatino Linotype","Noto Serif",serif;overflow:hidden;touch-action:none}#bn.on{display:block}#bn canvas.bc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}'+
 '#bn button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#bn button:focus-visible{outline:3px solid #e3a33c;outline-offset:2px}'+
 '#bn .bt{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;gap:8px;align-items:stretch;pointer-events:none}#bn .bx{pointer-events:auto;flex:none;width:46px;height:46px;border-radius:15px;border:1px solid #fff;background:linear-gradient(170deg,#fffefa,#e9eee2);box-shadow:0 4px 14px rgba(8,14,14,.4);font-size:24px;line-height:1;padding:0}'+
 '#bn .bh{flex:1;min-width:0;height:46px;box-sizing:border-box;border-radius:15px;border:1px solid #fff;background:linear-gradient(170deg,#fffefa,#e9eee2);box-shadow:0 4px 14px rgba(8,14,14,.4);padding:5px 11px 0}#bn .bh .l{display:flex;justify-content:space-between;gap:8px;align-items:baseline;white-space:nowrap;line-height:1.25}#bn .bh b{font-size:14.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis}#bn .bh i{font-family:var(--serif);font-size:12.5px;color:#53686a}'+
