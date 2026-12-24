@@ -17343,8 +17343,10 @@ function gpRaise(id,q){const p=GPM[id],a=gpMk(id);if(a.s>=5)return null;q=clamp(
  try{kitEv('project',{id,s:a.s,q:Math.round(q*100)})}catch(e){}try{save()}catch(e){}GPS.k='';
  return{id,from,to:a.s,pay:m,b0,b1:gpBonus(),whole,q,name:p.stages[from].n}}
 /* the keystone: a job for the bench. When it is delivered the stage goes up in front of the player */
-function gpKey(id){const a=gpSt(id);if(!gpFull(id)||typeof bnOpen!=='function')return false;const p=GPM[id],st=p.stages[a.s];let sh=st.shape;
- gpClose();bnOpen({id:'gp:'+id+':'+a.s,shape:sh,color:st.col,min:GPC.minQ,title:st.kn+' for '+p.n,done:q=>{if(gpSt(id).s!==a.s||!gpFull(id))return;gpShow(gpRaise(id,q))}});return true}
+/* the keystone as a job for the bench; null while glass is missing */
+function gpJob(id){const a=gpSt(id);if(!gpFull(id))return null;const p=GPM[id],st=p.stages[a.s];let sh=st.shape;
+ return{id:'gp:'+id+':'+a.s,shape:sh,color:st.col,min:GPC.minQ,title:st.kn+' for '+p.n,done:q=>{if(gpSt(id).s!==a.s||!gpFull(id))return;gpShow(gpRaise(id,q))}}}
+function gpKey(id){const j=typeof bnOpen==='function'&&gpJob(id);if(!j)return false;gpClose();return bnOpen(j)!==false}
 function gpShow(r){if(!r)return;gpOpen(r.id);gpCineStart(r)}
 /* while the game was closed the wagons kept driving: the same share of the same money away also sent its glass */
 function gpAway(sec){const s=sec==null?(G.offline>0?+G.offAway||0:0):sec;if(!(s>60)||GPS.aw===s)return;GPS.aw=s;const id=gpAct();if(!id||!S.gps.sh||gpDone(id)||gpFull(id))return;let r=0;try{for(const k in S.ob.r)if(gpGlass(k))r+=+S.ob.r[k]||0}catch(e){}
@@ -17704,7 +17706,7 @@ function gpTick(dt){const e=era();if(e>S.gps.mx)S.gps.mx=e;updVeh(GPS.v,dt,760);
 {const B1=backPay;backPay=function(){const t0=G.hidAt;B1();if(t0&&G.mode==='play'){const s=(Date.now()-t0)/1000;if(s>60&&helpers.length>=2&&GPS.S===S){GPS.aw=0;gpAway(s)}}}}
 /* the plan's road to the yard ends at the ring */
 if(typeof mvGoZone==='function'){const M0=mvGoZone;mvGoZone=function(z){const r=z&&z.id==='yard2p'&&gpRing();return r&&goTo(r.x-62,r.y+52)?true:M0(z)}}
-Object.assign(CTAPI,{gp:{GPL,GPM,GPC,GPS,GPU,GPMOD,gpLoad,gpOpen,gpClose,gpOn,gpBadge,gpDeliver,gpBonus,gpNeed,gpRate,gpFull,gpCut,gpPick,gpShare,gpRaise,gpShow,gpKey,gpSet,gpFilm,gpFilmEnd,gpIsOpen,gpAway,gpDrawYard,gpPage,gpModel,gpTap,gpSolids,gpPay,gpFrac}});
+Object.assign(CTAPI,{gp:{GPL,GPM,GPC,GPS,GPU,GPMOD,gpLoad,gpOpen,gpClose,gpOn,gpBadge,gpJob,gpDeliver,gpBonus,gpNeed,gpRate,gpFull,gpCut,gpPick,gpShare,gpRaise,gpShow,gpKey,gpSet,gpFilm,gpFilmEnd,gpIsOpen,gpAway,gpDrawYard,gpPage,gpModel,gpTap,gpSolids,gpPay,gpFrac}});
 /* ======================= 5t_bench – THE GLASSBLOWER'S BENCH (prefix bn) =======================
    The player makes one piece of glass by hand, about half a minute: gather, blow, turn, shape, colour, anneal.
    The body is a simulated profile, nothing canned: BN.R (radius along the axis), BN.Te (heat along the axis), BN.O (how far the
