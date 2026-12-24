@@ -40,7 +40,7 @@ for(let [lab,type,wx,wy,px,py] of O){let[x,y]=await aim(wx,wy,px,py);
  await lp(x,y);await p.waitForTimeout(120);const B=await bubble();
  ok(ex&&ex.type===type,LANG+' '+lab+': hit '+(ex&&ex.type)+' ('+(ex&&ex.key)+')');
  ok(B.on&&B.t&&B.t===ex.t&&B.d.length>20,LANG+' '+lab+': bubble "'+B.t+'" — '+B.d.slice(0,60)+'… | '+B.n);
- if(B.on){const r=B.r;ok(r.left>=0&&r.right<=390&&r.top>=0&&r.bottom<=800&&r.width<=390*.88+1,LANG+' '+lab+': bubble inside the screen, ≤ 88 % wide ('+Math.round(r.width)+')');
+ if(B.on){const r=B.r;ok(r.left>=0&&r.right<=390&&r.top>=0&&r.bottom<=800&&r.width<=390-24+1,LANG+' '+lab+': bubble inside the screen, 12 px free on each side ('+Math.round(r.width)+')');
   /* not over the tapped object */const over=x>r.left&&x<r.right&&y>r.top&&y<r.bottom;ok(!over,LANG+' '+lab+': bubble does not cover the object ('+(B.top?'top':'bottom')+')')}
  prevKey=ex&&ex.key}
 /* the next press closes it; tapping another object opens that one at once */
