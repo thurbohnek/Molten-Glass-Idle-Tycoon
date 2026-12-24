@@ -1,5 +1,5 @@
 /* Molten Glass Idle Tycoon (started from Molten Mill Idle) — Copyright (c) 2026 Studio.grane. All rights reserved. */
-/* (22.12, Ørjan: "the way things were done on the Moon must be done in the whole game") THE LOOK. LK.<name> takes over the draw function
+/* (22.12, Ørjan: one look for the whole game) THE LOOK. LK.<name> takes over the draw function
    <name> (the hook is the first thing in every draw…/fut… function); lkOld(name,…) draws the old one. LOOK=0 = the old look everywhere.
    The new drawings live in 5p_*.js and are visual only: no positions, hit areas, solids, saves or economy. */
 var LOOK=1,LK={},LKX={};function lkOld(n,f,...a){const w=LKX[n];LKX[n]=1;try{return f(...a)}finally{LKX[n]=w}}
@@ -70,9 +70,7 @@ const tf=v=>v>=100?fmt(v):v>=10?L1(v):dsep((Math.round(v*100)/100).toFixed(2));
 /* WX0 is the grid / floor origin (the Phase 4 plots left of the ironworks included); WXL is the walkable left edge:
    -760 until the hydrogen plant's plot opens (the build after the quay), then the world grows to the left */
 const WX0=-900,WXL0=-300,WW=3600,WH0=2400,WHM=2808,WHR=3236,WHMAX=4080,CY=600,QX=2860,QY=2110;
-/* Phase 6 (2060 →, 5g_new_eras.js): the Earth band y 1560–2400 under the whole works opens for walking; below it (y 2440–WHS) lies
-   the space area (Moon base, asteroid refinery) – only seen, never walked (WH grows to WHS once the spaceport stands) */
-const WHS=3400;
+/* the last rows (2060 →, 5g_new_eras.js) open below WHR; WHR = the end of the row of late melters */
 /* Phase 5: the world grows down to 2400 in a column under the Phase 4 plots only (x < OUTX); the rest stays 1560 tall */
 const OUTX=WX0;
 /* ---------- THE SLANTED VIEW ----------
@@ -126,12 +124,8 @@ const ZONES=[
  {id:'moe',x0:-220,y0:2816,x1:548,y1:3220,col:'#f2b84b',n:'SMELTEELEKTROLYSE',b:'moe',mbu:'moe'},
  {id:'pls',x0:564,y0:2816,x1:1332,y1:3220,col:'#d08cff',n:'PLASMAREAKTOR',b:'pls',mbu:'pls'},
  {id:'ew',x0:1348,y0:2816,x1:2116,y1:3220,col:'#5cc8e8',n:'KALD ELEKTROLYSE',b:'ew'},
- /* Phase 6 (2060 →): one row of tall plots in the Earth band under the whole works (5g_new_eras.js). The Moon base and the asteroid
-    refinery are run from their control plots here; the plants themselves stand in the space area below (drawn, not walkable). */
+ /* Phase 6 (2060 →): one row of tall plots in the Earth band under the whole works (5g_new_eras.js) */
  {id:'strip',x0:-220,y0:3236,x1:1552,y1:4040,col:'#3fd8e6',n:'BÅNDSTØPING',b:'strip',ne:1},
- {id:'port',x0:1060,y0:1572,x1:1780,y1:2376,col:'#9fb8ff',n:'ROMHAVN',b:'lpad',ne:1},
- {id:'moon',x0:1796,y0:1572,x1:2290,y1:2376,col:'#dfe5f0',n:'MÅNEDRIFT',b:'moon',ne:1},
- {id:'ast',x0:2306,y0:1572,x1:2900,y1:2376,col:'#ffb86b',n:'ASTEROIDEDRIFT',b:'ast',ne:1},
  {id:'mag',x0:2216,y0:2832,x1:2820,y1:3636,col:'#7ef0c8',n:'MAGLEV-TERMINAL',b:'mag',ne:1}];
 const ZN=Object.fromEntries(ZONES.map(z=>[z.id,z]));
 const inZone=(z,x,y,m)=>{m=m||0;return x>=z.x0+m&&x<=z.x1-m&&y>=z.y0+m&&y<=z.y1-m};
@@ -209,7 +203,7 @@ const PR={
  ebar:{n:'Endeløs armering',p:14.6,z:'endl',pile:{x:2130,y:2258},col:'#ffb36b'},
  cage:{n:'Armeringskurv',p:19,z:'rob',pile:{x:2746,y:2720},col:'#f0a0ff'},
  /* Phase 6 line products (never carried, not in PRK): sold straight from their line at the best export price (5g_new_eras.js) */
- scoil:{n:'Stålkveil',p:34,z:'strip',col:'#8fe3ff'},lsteel:{n:'Romstål',p:120,z:'moon',col:'#e6ecff'},feni:{n:'Nikkelstål fra asteroide',p:160,z:'ast',col:'#ffc98a'},
+ scoil:{n:'Stålkveil',p:34,z:'strip',col:'#8fe3ff'},
  slag:{n:'Slagg (pukk)',p:.6}};
 const PRK=['pig','ingot','billet','rebar','tcore','coil','mesh','bent','ebar','cage'];
 const KNAME={scrap:'skrap',ore:'malm',pig:'masseljern',slag:'slagg',elek:'elektroder',kokk:'kokiller',kokv:'varme kokiller',kanal:'kanalstein',hette:'varmholdsmasse',ingot:'støpeblokker',billet:'emner',rebar:'armeringsstål',tcore:'Bråkjølt armering',coil:'valstråd',mesh:'armeringsnett',bent:'bøyd armering',ebar:'endeløs armering',cage:'armeringskurver'};
@@ -234,7 +228,7 @@ const ERA=[
  {n:'Hydrogenplasma',k:'HOLDEOVN',yr:2035,type:'hold',cap:48,P:0,E:0,ref:.6,ch:'none',req:[],fb:.6,elek:0,slag:0,heel:0,tap:'ind',pu:'MW',tt:'≈6 s',hm:[0,0],needs:['dri'],gate:'pls'},
  {n:'Kald elektrolyse',k:'INDUKSJONSOVN',yr:2050,type:'ind',cap:90,P:320,E:550,ref:1,ch:'plate',req:[],fb:.45,elek:0,slag:0,heel:.45,tap:'ind',pu:'MW',tt:'≈40 min',hm:[0,0],gate:'ind'},
  /* Phase 6 (5g_new_eras.js): the melt shop keeps the induction furnace; each era adds a new line or outlet beside it */
- ...[['Båndstøping',2060,'strip'],['Maglev-frakt',2070,'mag'],['Månebase',2085,'moon'],['Asteroideraffineri',2100,'ast']].map(([n,yr,gate])=>({n,k:'INDUKSJONSOVN',yr,type:'ind',cap:90,P:320,E:550,ref:1,ch:'plate',req:[],fb:.45,elek:0,slag:0,heel:.45,tap:'ind',pu:'MW',tt:'≈40 min',hm:[0,0],gate}))];
+ ...[['Båndstøping',2060,'strip'],['Maglev-frakt',2070,'mag']].map(([n,yr,gate])=>({n,k:'INDUKSJONSOVN',yr,type:'ind',cap:90,P:320,E:550,ref:1,ch:'plate',req:[],fb:.45,elek:0,slag:0,heel:.45,tap:'ind',pu:'MW',tt:'≈40 min',hm:[0,0],gate}))];
 ERA.forEach(e=>{e.needs=e.needs||[]});
 const SUPC={kalk:.7,o2:1.4,kull:5},SUPN={kalk:'kalk/dolo',o2:'oksygen',kull:'kull',koks:'koks',cowper:'cowpere'};
 /* råjernsovn on its own plot: coke blast furnace → electric pig-iron furnace (Søderberg electrodes, closed top) */
@@ -271,21 +265,16 @@ const BUILDS=[
  {id:'pls',sn:'Plasmareaktor',n:'Hydrogenplasma-reaktor',z:'pls',cost:1.4e10,x:948,y:3004,d:'Malmstøv blåses inn i en lysbue av hydrogenplasma: flytende stål og vanndamp. Start elektrolysørene igjen for hydrogenet.'},
  {id:'ew',sn:'Karhall',n:'Kald elektrolyse',z:'ew',cost:8e9,x:1732,y:3004,after:()=>era()>=9,d:'Jern felles ut som plater i lunkne kar. Roboter høster platene; de smeltes i en induksjonsovn.'},
  {id:'ind',sn:'Induksjonsovn',n:'Induksjonsovn',z:'ovn',cost:1.65e10,x:990,y:1040,era:10,d:'Holdeovnen bygges om til en kraftig induksjonsovn som smelter jernplatene fra karhallen.'},
- /* Phase 6 (2060 → 2100, 5g_new_eras.js): strip casting (era 11), maglev freight (12), the spaceport + Moon base (13), the asteroid
-    refinery (14). Costs continue the curve; the last one ends the game */
+ /* Phase 6 (2060 → 2070, 5g_new_eras.js): strip casting (era 11), the freight terminal (12), the last build */
  {id:'strip',sn:'Båndstøping',n:'Båndstøpeanlegg',z:'strip',cost:3e10,x:668,y:3494,d:'Jernplater smeltes i en induksjonsfordeler og støpes mellom to kjølte stålbånd til et tynt bånd – rett til kveil på minutter.'},
  {id:'eroll',sn:'Endeløs valsing',n:'Endeløs valselinje',z:'strip',cost:4e10,x:668,y:3494,d:'Valseverk i linja valser båndet endeløst ned til ferdig tykkelse. Tynnere kveiler gir bedre pris.'},
- {id:'mag',sn:'Maglev',n:'Maglev-terminal',z:'mag',cost:6e10,x:2518,y:3090,d:'Magnetsvevende godskapsler i et lavtrykksrør tar over eksporten. Alt som selges får maglev-pris.'},
- {id:'lpad',sn:'Romhavn',n:'Romhavn',z:'port',cost:1e11,x:1420,y:1830,d:'En oppskytningsrampe for gjenbrukbare romferger. Herfra bygges og forsynes månebasen.'},
- {id:'moon',sn:'Månebase',n:'Månebase',z:'moon',cost:1.4e11,x:2043,y:1830,d:'På Månen smeltes regolitt og splittes med strøm: jern samles ved katoden, oksygen ved anoden. Jernet blir romstål.'},
- {id:'ast',sn:'Asteroideraffineri',n:'Asteroideraffineri',z:'ast',cost:1.5e11,x:2603,y:1830,d:'En jern-nikkel-asteroide skjæres med lasere, metallet skilles ut med magneter og smeltes med induksjon – drevet av solkraft.'},
- {id:'smir',sn:'Solspeil',n:'Solspeilfelt',z:'ast',cost:2.4e11,x:2603,y:1830,d:'Et enormt speilfelt samler sollys til raffineriet: induksjonssmelterne får 50 % mer kraft. Verket er komplett.'}];
+ {id:'mag',sn:'Maglev',n:'Maglev-terminal',z:'mag',cost:6e10,x:2518,y:3090,d:'Magnetsvevende godskapsler i et lavtrykksrør tar over eksporten. Alt som selges får maglev-pris.'}];
 const BLD=Object.fromEntries(BUILDS.map(b=>[b.id,b]));
 /* the price level of each phase (DEF, see "ECONOMY SCALE" at BASEP): the tables above and below hold design dollars, the player
    sees and pays them × DEFT[phase]. b.cost becomes a getter: what this build costs when it is the next one (rounded) */
 /* (Molten 7.16.5) the end of the game is dearer, the start is untouched: from the 1977 recycling plant each build costs more
    (×1.5 → ×5.5 in design dollars, so the time to save up grows by the same factor) */
-const LATEK={h2:1.5,esf:1.7,moe:2,hold:2.2,pls:2.5,ew:2.8,ind:3,strip:3.3,eroll:3.6,mag:4,lpad:4.3,moon:4.6,ast:5,smir:5.5};
+const LATEK={h2:1.5,esf:1.7,moe:2,hold:2.2,pls:2.5,ew:2.8,ind:3,strip:3.3,eroll:3.6,mag:4};
 BUILDS.forEach(b=>{if(LATEK[b.id])b.cost*=LATEK[b.id]});
 const DEF_C0=1e4,DEF_E=.3;
 const DEFT=(()=>{let m=0;return BUILDS.map(b=>(m=max(m,b.cost),m<=DEF_C0?1:Math.pow(DEF_C0/m,DEF_E))).concat([0]).map((v,i,a)=>v||a[i-1])})();
@@ -294,8 +283,8 @@ BUILDS.forEach((b,i)=>{b.c0=b.cost;Object.defineProperty(b,'cost',{get(){return 
 const PRES_NEED=8e9;/* design dollars (S.lvE): the first point comes about when the quay is built */
 /* Nytt verk is offered from the quay on (the end of the game before Phase 4); the Phase 4 eras extend the run beyond it */
 const PRES_PH=BUILDS.findIndex(b=>b.id==='kai')+1,P4_PH=BUILDS.findIndex(b=>b.id==='h2'),P5_PH=BUILDS.findIndex(b=>b.id==='pls'),P5R_PH=BUILDS.findIndex(b=>b.id==='moe');
-/* Phase 6: the Earth band under the works opens once strip casting is the next build; the space area once the spaceport stands */
-const P6_PH=BUILDS.findIndex(b=>b.id==='strip'),bandOn=()=>S.ph>=P6_PH,spaceOn=()=>!!S.b.lpad;
+/* Phase 6: the Earth band under the works opens once strip casting is the next build */
+const P6_PH=BUILDS.findIndex(b=>b.id==='strip'),bandOn=()=>S.ph>=P6_PH;
 
 /* ---------- upgrades: every upgrade has its own pad in its station's upgrade row; the player picks the order.
    req = only real progress gates (furnace era, building, the plant it needs); intro:1 = shown during the first two heats too ---------- */
@@ -408,23 +397,14 @@ const UP=[
  {id:'tanks',st:'ew',n:'Flere elektrolysekar',max:4,costs:[2.5e9,4.5e9,7e9,1.1e10]},
  {id:'ewcur',st:'ew',n:'Strømtetthet',max:20,base:8e8,m:1.2},
  {id:'harv',st:'ew',n:'Høsterobot',max:12,base:8e8,m:1.28},
- /* Phase 6 (5g_new_eras.js): the strip line, the maglev terminal, the spaceport, Moon base and asteroid refinery (their pads stand
+ /* Phase 6 (5g_new_eras.js): the strip line and the maglev terminal (their pads stand
     on the control plots on Earth) */
  {id:'bspd',st:'strip',n:'Båndfart',max:20,base:2e9,m:1.25},
  {id:'tund',st:'strip',n:'Induksjonsfordeler',max:20,base:2.5e9,m:1.25},
  {id:'coiler',st:'strip',n:'Ekstra haspel',max:3,costs:[6e9,1.5e10,4e10]},
  {id:'gauge',st:'strip',n:'Tynnere bånd',max:10,base:2e10,m:1.35,req:()=>B_('eroll')},
  {id:'magp',st:'mag',n:'Kapselfart',max:12,base:2e10,m:1.4},
- {id:'vac',st:'mag',n:'Rørvakuum',max:8,base:3e10,m:1.5},
- {id:'lcad',st:'port',n:'Oppskytningstakt',max:10,base:3e10,m:1.4},
- {id:'mpow',st:'moon',n:'Solcellefelt',max:20,base:1.2e10,m:1.22},
- {id:'mexc',st:'moon',n:'Regolittgravere',max:20,base:1e10,m:1.22},
- {id:'mcell',st:'moon',n:'Flere reaktorer',max:4,costs:[2e10,4e10,8e10,1.6e11]},
- {id:'mland',st:'moon',n:'Lastelandere',max:10,base:2e10,m:1.35},
- {id:'alas',st:'ast',n:'Skjærelasere',max:20,base:4e10,m:1.22},
- {id:'amag',st:'ast',n:'Magnetseparatorer',max:20,base:3e10,m:1.22},
- {id:'aind',st:'ast',n:'Induksjonssmelter',max:10,base:6e10,m:1.3},
- {id:'atug',st:'ast',n:'Returslepere',max:8,base:8e10,m:1.4}];
+ {id:'vac',st:'mag',n:'Rørvakuum',max:8,base:3e10,m:1.5}];
 const UPm=Object.fromEntries(UP.map(u=>[u.id,u]));
 UP.forEach(u=>{if(u.costs)u.max=u.costs.length});
 /* the 4th and 5th ladle come with the automated melt shop (the ladle car and both casting lines need them) */
@@ -458,7 +438,7 @@ const UPROW={
  blokk:{s:R_(1418,484,6,66),lw:62},
  strang:{s:R_(1346,1056,4,78),lw:74},
  salg1:{s:[...R_(1822,886,3,66),[1824,452],[1972,582],[1972,452]]/* second row: Nattskift, Renholdsavtale (beside the cleaning ring), Skiftleder */,lw:62},
- gjv:{s:[...R_(1356,1286,3,78),[1526,1666]],lw:74},
+ gjv:{s:[...R_(1408,1286,3,72),[1526,1666]],lw:68},
  vv:{s:R_(1652,1656,3,78),lw:74},
  tc:{s:[[2328,1246]],lw:74},
  stel:{s:R_(1652,1984,3,78),lw:74},
@@ -473,11 +453,11 @@ const UPROW={
  dri:{s:R_(-788,548,5,78),lw:74},
  esf:{s:R_(-788,1056,3,78),lw:74},
  moe:{s:R_(-172,3172,5,78),lw:74},pls:{s:R_(612,3174,5,78),lw:74},ew:{s:R_(1396,3174,5,78),lw:74},
- /* Phase 6 */strip:{s:R_(-132,3364,4,78),lw:74},port:{s:[[1130,1700]],lw:74},moon:{s:R_(1856,1700,4,78),lw:74},ast:{s:R_(2380,1700,4,78),lw:74},mag:{s:R_(2284,2960,2,78),lw:74}};
+ /* Phase 6 */strip:{s:R_(-132,3364,4,78),lw:74},mag:{s:R_(2284,2960,2,78),lw:74}};
 const HIREPOS={rj:{x:40,y:2040},skrap:{x:296,y:930},ovn:{x:600,y:930},blokk:{x:1346,y:484,lw:74},strang:{x:1354,y:690},vv:{x:1896,y:1656},tc:{x:2268,y:1646},stel:{x:1652,y:1878},nett:{x:2756,y:1390},kob:{x:2650,y:2322},dri:{x:-398,y:548},moe:{x:218,y:3172},pls:{x:1002,y:3174},ew:{x:1786,y:3174}};
 /* where an idle helper goes when automation has his route covered: a control desk in the station (and the crane cab) */
 const POSTS={rj:{x:-176,y:1668,crane:'malm'},skrap:{x:490,y:840,crane:'skrap'},ovn:{x:900,y:745},blokk:{x:1372,y:196},strang:{x:1700,y:628,crane:'mag'},
- vv:{x:1980,y:1678},tc:{x:2360,y:1540},stel:{x:1960,y:2004},nett:{x:2496,y:1440},kob:{x:2770,y:2160},dri:{x:-242,y:500},
+ vv:{x:1997,y:1678},tc:{x:2360,y:1540},stel:{x:1960,y:2004},nett:{x:2496,y:1440},kob:{x:2770,y:2160},dri:{x:-242,y:500},
  moe:{x:374,y:3146},pls:{x:1158,y:3148},ew:{x:1942,y:3148}};
 const TAPDESK={x:1018,y:520};
 /* the control room (arc-furnace eras): furnace, ladle-crane and caster desks; control-room / caster operators sit here */
@@ -521,7 +501,7 @@ const MBU={
  moe:{n:'Smelteelektrolyse',yr:2024,from:'pls',when:()=>era()>=9,own:'moe',dem:8e9,up:4e5,scrap:450},
  pls:{n:'Hydrogenplasma-reaktor',yr:2035,from:'ind',own:'pls',dem:2e10,up:8e5,scrap:500}};
 /* Demolish / Restart pads of the plants laid down on their own plots */
-const OWNP={esf:{dem:{x:-1478,y:1056}},dri:{rst:{x:-1478,y:548},dem:{x:-1322,y:548}},moe:{dem:{x:-1478,y:1488}},pls:{dem:{x:-1478,y:1910}}};
+const OWNP={esf:{dem:{x:-710,y:1056}},dri:{rst:{x:-710,y:548},dem:{x:-554,y:548}},moe:{dem:{x:-94,y:3172}},pls:{dem:{x:690,y:3174}}};
 const MBK=Object.keys(MBU);
 const MBPLOTS=['mbp0','mbp1','mbp2','mbp3','mbp4'];
 const mbSt=u=>(S.mb&&S.mb[u]&&S.mb[u].st)||'';
@@ -555,8 +535,8 @@ function freshS(){return{v:6,money:0,earned:0,life:0,heats:0,ph:0,lv:{},paid:{},
  dri:{h2:0,pel:0,bin:0},drimix:.5,pgrade:'bf',
  /* Phase 5: ore fines in the plasma reactor's silo (t), iron plates growing on the cathodes in the tank house (t) */
  p5:{fines:0,cath:0},
- /* Phase 6 (5g): plates in the strip line's magazine, steel towards the next coil, lunar regolith / iron, asteroid metal, cargo in transit (t) */
- ne:{mag:0,cacc:0,reg:0,fe:0,met:0,lacc:0,tacc:0}}}
+ /* Phase 6 (5g): plates in the strip line's magazine, steel towards the next coil (t) */
+ ne:{mag:0,cacc:0}}}
 let S=freshS();
 const num=v=>isFinite(v)&&v>=0?+v:0;
 (()=>{const s=loadMain()||rawLoad(KEY_OLD);
@@ -565,6 +545,7 @@ const num=v=>isFinite(v)&&v>=0?+v:0;
   for(const k in S.lv){if(!UPm[k]&&!HIREbyId(k)){delete S.lv[k];continue}S.lv[k]=clamp(S.lv[k]|0,0,(UPm[k]?UPm[k].max:HIREbyId(k).costs.length))}
   for(const k in S.paid){const v=S.paid[k];if(!isFinite(v)||v<0)delete S.paid[k]}
   /* phases are sequential: trust only the prefix of builds that actually exists */
+  /* an old save from the time of the voyage: those fields go */delete S.mars;delete S.endSeen;for(const k in S.paid)if(k.startsWith('b:')&&!BLD[k.slice(2)])delete S.paid[k];
   let ph=0;while(ph<BUILDS.length&&S.b[BUILDS[ph].id])ph++;for(const k in S.b)if(!BLD[k]||BUILDS.indexOf(BLD[k])>=ph)delete S.b[k];S.ph=ph;
   S.dv=s.dv===1?1:0/* 0: saved before the economy scale, converted by defMigrate() */}
  else{/* a v5 (or older) save: new integrated works, so a modest log-scaled starting bonus instead of converting */
@@ -584,8 +565,8 @@ const lv=id=>S.lv[id]||0;
 const B_=id=>!!S.b[id];
 /* Phase 5: era 8 = the holding furnace takes the cell hall's steel; era 9 = the plasma reactor runs (its H₂ plant restarted);
    era 10 = the induction furnace melts the tank house's plates */
-/* Phase 6 (5g_new_eras.js): 11 = strip casting, 12 = maglev freight, 13 = the Moon base, 14 = the asteroid refinery */
-const era=()=>B_('ast')?14:B_('moon')?13:B_('mag')?12:B_('strip')?11:B_('ind')?10:B_('hold')?(B_('pls')&&mbSt('dri')==='run'?9:8):B_('esf')&&ldRun()?7:B_('h2')?6:B_('consteel')?5:B_('uhp')?4:B_('eaf1')?3:B_('ld')?2:B_('sm')?1:0;
+/* Phase 6 (5g_new_eras.js): 11 = strip casting, 12 = maglev freight */
+const era=()=>B_('mag')?12:B_('strip')?11:B_('ind')?10:B_('hold')?(B_('pls')&&mbSt('dri')==='run'?9:8):B_('esf')&&ldRun()?7:B_('h2')?6:B_('consteel')?5:B_('uhp')?4:B_('eaf1')?3:B_('ld')?2:B_('sm')?1:0;
 /* the conveyor-fed (Consteel) charging line runs: the conveyor-charged arc furnace, with or without DRI */
 const CS=()=>E_().ch==='belt';
 const E_=()=>ERA[era()];
@@ -812,7 +793,7 @@ const upRaw=u=>typeof u.n==='function'?u.n():u.n;
 const PN={tapauto:'Tappe\u00ADautomatikk',elyz:'Elektro\u00ADlysører',pellet:'Pellet\u00ADtilførsel',etorp:'Større torpedo\u00ADvogner',etorpn:'Ekstra torpedo\u00ADvogn',esfmw:'Mer effekt (MW)',yard:'Skrap\u00ADtilførsel',forvarm:'Kurv\u00ADforvarming',elekkran:'Elektrode\u00ADkran',o2:'Oksygen\u00ADanlegg',kull:'Kull\u00ADinjeksjon',malmtog:'Malm\u00ADtilførsel',
  kanal:'Kanalstein\u00ADlager',hette:'Varmholds\u00ADmasse',torch:'Skjære\u00ADbrenner',varm:'Varm\u00ADinnsetting',hcap:'Hjelper\u00ADkapasitet',gjvup:'Ovns\u00ADkapasitet',
  splitt:'Splitt\u00ADvalsing',stelup:'Finverks\u00ADfart',ktrans:'Kveile\u00ADtransport',hspeed:'Hjelper\u00ADfart',slagcap:'Større slagg\u00ADpotte',kokup:'Flere kokiller',
- operator:'Tapper',sort:'Skrap\u00ADsortering',cells:'Flere celler',rect:'Like\u00ADretter',anode:'Anode\u00ADrobot',o2c:'O₂-kom\u00ADpressor',indmw:'Induksjons\u00ADeffekt',pmw:'Plasma\u00ADeffekt (MW)',ptorch:'Flere plasma\u00ADbrennere',fines:'Malmstøv\u00ADtilførsel',cond:'Damp\u00ADkondensator',tanks:'Flere elektrolyse\u00ADkar',ewcur:'Strøm\u00ADtetthet',harv:'Høste\u00ADrobot',tund:'Induksjons\u00ADfordeler',amag:'Magnet\u00ADseparatorer',aind:'Induksjons\u00ADsmelter',lcad:'Oppskytnings\u00ADtakt',mexc:'Regolitt\u00ADgravere',alas:'Skjære\u00ADlasere',atug:'Retur\u00ADslepere',mpow:'Solcelle\u00ADfelt',mland:'Laste\u00ADlandere',tdheat:'Fordeler\u00ADvarme',hss:'Hurtig\u00ADstreng',insp:'Inspeksjons\u00ADbue',loop:'Sløyfe\u00ADbuffer',slagmill:'Slagg til sement',dheat:'Fjern\u00ADvarme',twin:'Digital tvilling'};
+ operator:'Tapper',sort:'Skrap\u00ADsortering',cells:'Flere celler',rect:'Like\u00ADretter',anode:'Anode\u00ADrobot',o2c:'O₂-kom\u00ADpressor',indmw:'Induksjons\u00ADeffekt',pmw:'Plasma\u00ADeffekt (MW)',ptorch:'Flere plasma\u00ADbrennere',fines:'Malmstøv\u00ADtilførsel',cond:'Damp\u00ADkondensator',tanks:'Flere elektrolyse\u00ADkar',ewcur:'Strøm\u00ADtetthet',harv:'Høste\u00ADrobot',tund:'Induksjons\u00ADfordeler',tdheat:'Fordeler\u00ADvarme',hss:'Hurtig\u00ADstreng',insp:'Inspeksjons\u00ADbue',loop:'Sløyfe\u00ADbuffer',slagmill:'Slagg til sement',dheat:'Fjern\u00ADvarme',twin:'Digital tvilling'};
 const padTitleNo=u=>{const n=upRaw(u);if(u.id==='ltc')return era()>=10?'Større plate\u00ADvogner':'Større over\u00ADføringsøse';if(u.id==='ltcn')return era()>=10?'Ekstra plate\u00ADvogn':'Ekstra over\u00ADføringsvogn';if(u.id==='hcap'&&AUTO())return'Vogn\u00ADkapasitet';if(u.id==='hspeed'&&AUTO())return'Vognfart';if(u.id==='lans')return lv('lans')?'Vegg\u00ADinjektorer':'Dørlanse';if(u.id==='charge'&&era()===1)return'Flere kasser';if(u.id==='charge'&&CS())return'Raskere bånd';if(u.id==='skip'&&rjEra())return'Større bånd';
  if(u.id==='power'&&era()===0)return'Sterkere blåse\u00ADmaskin';return PN[u.id]||n};
 /* English pad titles come from the dictionary (keyed by the Norwegian text without soft hyphens) */

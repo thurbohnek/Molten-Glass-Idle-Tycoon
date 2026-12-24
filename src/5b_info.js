@@ -346,9 +346,7 @@ const scase=s=>s?s.charAt(0)+s.slice(1).toLowerCase():s;
 /* ---- what is at a world point: pads first (buying keeps priority over the bubble in pUp), then switches, rings and stores,
    ladles / torpedo cars / cranes, the two furnaces, plant equipment, and finally the station zone itself ---- */
 const inR=(wx,wy,x,y,w,h)=>wx>=x&&wx<=x+w&&wy>=y&&wy<=y+h;
-function hitInfo(wx,wy){if(G.mars)return MR_.tr?null:mrHit(wx,wy);/* (5n) */
- if(mrOpen()&&hyp(wx-MRPORT.x,wy-MRPORT.y)<46)return{type:'marsring',key:'marsring',x:MRPORT.x,y:MRPORT.y};
- /* (18.12, Ørjan) hold on the worker or on what he carries: what is in the stack, with an explanation of each kind */
+function hitInfo(wx,wy){/* (18.12, Ørjan) hold on the worker or on what he carries: what is in the stack, with an explanation of each kind */
  if(P.stack.length&&G.mode==='play'){const n=P.stack.length,top=P.y-40-n*stackSp(n)-10;if(Math.abs(wx-P.x)<22&&wy<P.y-4&&wy>top)return{type:'carry',key:'carry',x:P.x,y:P.y-30}}
  for(const d of PADS){if(!(vis(d)||padMaks(d)))continue;const row=d.kind==='up'||d.kind==='hire',s=(d.kind==='build'?34:row?24:30)+4;
   let hit=Math.abs(wx-d.x)<=s&&Math.abs(wy-d.y)<=s;if(!hit&&row){const L=padLab(d);hit=inR(wx,wy,L.x,L.y,L.w,L.h)}
@@ -422,8 +420,6 @@ function upNums(u){const l=lv(u.id),mx=l>=u.max,lvT=u.person?t_('Hjelpere {0} av
 function furnNums(){const E=E_(),st=status('ovn');return gT(F.temp)+' °C · '+tf(F.bath)+'/'+fcap()+' t'+(E.type==='conv'?' · '+tf(blowT())+' s':E.type==='hold'?'':' · '+Math.round(MW())+' '+t_(E.pu))+(st&&st.t?' · '+st.t:'')}
 function infoFor(h){if(!h)return null;const sn=x=>t_(SUPN[x]);
  switch(h.type){
- case'mr':return G.mars?mrInfo(h):null;
- case'marsring':return{t:'To Mars',d:'Stand still on the ring and the ship takes you to Mars, where you build a city of your own. The works here keeps running while you are away.',n:''};
  case'pad':{const d=h.d;if(!d)return null;
   if(d.kind==='up'){const u=d.u;let n=upNums(u);if(['kalk','o2','kull'].indexOf(u.id)>=0&&lv(u.id))n+=' · '+t_('{0} av {1} t/min',tf(supCap(u.id)*60),tf(F.rp*60));if(['koks','cowper'].indexOf(u.id)>=0&&lv(u.id))n+=' · '+t_('{0} av {1} t/min',tf(rjSupCap(u.id)*60),tf(RJ.rp*60));
    return{t:upName(u),d:ixs(IX.up[u.id]),n}}
@@ -586,32 +582,18 @@ function p5Hit(wx,wy){const o=(id,x,y)=>({type:'p5',key:'p5:'+id,id,x,y}),g5=P5G
  for(const u of['esf','dri','moe','pls'])if(mbOn(u)&&inZone(ZN[MBU[u].own],wx,wy,0)){const c=ownC(u);return{type:'mb',key:'mb:'+u,u,x:c.cx,y:c.cy}}
  return null}
 
-/* ---------- Phase 6 (2060 → 2100, 5g_new_eras.js): strip casting, maglev freight, the spaceport, the Moon base, the asteroid refinery ---------- */
+/* ---------- Phase 6 (2060 → 2070, 5g_new_eras.js): strip casting, maglev freight ---------- */
 IX.era[11]=['Båndstøping (rundt 2060): induksjonsovnen smelter fortsatt plater til støpeøsene, men en ny linje under verket støper plater rett til tynt bånd mellom to kjølte stålbånd og valser det til kveil på minutter.','Strip casting (around 2060): the induction furnace still melts plates for the casting ladles, but a new line below the works casts plates straight into a thin strip between two cooled steel belts and rolls it to coil in minutes.'];
 IX.era[12]=['Maglev-frakt (rundt 2070): magnetsvevende godskapsler i et lavtrykksrør frakter all eksport – bedre pris enn skipet.','Maglev freight (around 2070): magnetically levitated cargo pods in a low-pressure tube carry all exports – a better price than the ship.'];
-IX.era[13]=['Månebase (rundt 2085): på Månen smeltes regolitt og splittes med strøm til jern og oksygen. Jernet blir romstål og flys ned med lastelandere.','Moon base (around 2085): on the Moon regolith is melted and split by electricity into iron and oxygen. The iron becomes space-grade steel and is flown down by cargo landers.'];
-IX.era[14]=['Asteroideraffineri (rundt 2100): en jern-nikkel-asteroide skjæres med lasere, metallet skilles ut med magneter og smeltes med induksjon – alt på solkraft.','Asteroid refinery (around 2100): an iron-nickel asteroid is cut by lasers, the metal separated by magnets and melted by induction – all on solar power.'];
 Object.assign(IX.up,{
  bspd:['Båndstøperen: to vannkjølte stålbånd løper med stålet mellom seg. Raskere bånd støper mer bånd per minutt.','The belt caster: two water-cooled steel belts run with the steel between them. Faster belts cast more strip per minute.'],
  tund:['Induksjonsfordeleren smelter jernplatene og holder stålet varmt foran båndstøperen. Mer induksjonseffekt smelter flere plater.','The induction tundish melts the iron plates and keeps the steel hot in front of the belt caster. More induction power melts more plates.'],
  coiler:['En haspel til: mens én kveil tas av, vikler den neste allerede. Flere haspler tar unna mer bånd.','One more down-coiler: while one coil is taken off, the next is already winding. More coilers take away more strip.'],
  gauge:['Valseverkene i linja valser båndet tynnere. Tynne varmvalsede kveiler kan erstatte kaldvalset stål og gir bedre pris.','The stands in the line roll the strip thinner. Thin hot-rolled coils can replace cold-rolled steel and fetch a better price.'],
  magp:['Raskere kapsler i røret: varene kommer fram tidligere, og kjøperne betaler mer.','Faster pods in the tube: the goods arrive sooner and the buyers pay more.'],
- vac:['Lavere trykk i røret gir mindre luftmotstand: flere kapsler i timen for samme strøm.','Lower pressure in the tube means less air drag: more pods an hour for the same power.'],
- lcad:['Romhavna skyter opp og tar imot ferger oftere: lastelandere og returslepere får mer kapasitet.','The spaceport launches and receives shuttles more often: cargo landers and return tugs get more capacity.'],
- mpow:['Større solcellefelt på Månen gir reaktorene mer strøm, så de smelter og splitter mer regolitt.','Bigger solar arrays on the Moon give the reactors more power, so they melt and split more regolith.'],
- mexc:['Flere og større gravere henter regolitt fra gruva. Bare rundt en femdel av steinen blir jern.','More and bigger excavators bring regolith from the pit. Only about a fifth of the rock becomes iron.'],
- mcell:['En reaktor til for smelteelektrolyse av regolitt: jern ved katoden, oksygen ved anoden.','One more reactor for molten regolith electrolysis: iron at the cathode, oxygen at the anode.'],
- mland:['Større lastelandere frakter mer romstål fra Månen til romhavna.','Bigger cargo landers fly more space-grade steel from the Moon to the spaceport.'],
- alas:['Sterkere skjærelasere på dronene rundt asteroiden skjærer løs mer jern-nikkel.','Stronger cutting lasers on the drones round the asteroid cut loose more iron-nickel.'],
- amag:['Magnetseparatorene skiller metallet fra stein og støv. Flere separatorer tar imot mer.','The magnetic separators pick the metal out of the rock and dust. More separators take in more.'],
- aind:['Induksjonssmelterne smelter metallet til nikkelstål. Mer effekt smelter mer.','The induction melters melt the metal into nickel steel. More power melts more.'],
- atug:['Returslepere frakter metallet fra asteroiden hjem. Flere slepere frakter mer.','Return tugs bring the metal home from the asteroid. More tugs carry more.']});
+ vac:['Lavere trykk i røret gir mindre luftmotstand: flere kapsler i timen for samme strøm.','Lower pressure in the tube means less air drag: more pods an hour for the same power.']});
 Object.assign(IX.zone,{
  strip:['Båndstøping: jernplater fra karhallen smeltes og støpes mellom to kjølte stålbånd til et tynt bånd, som valses og vikles til kveil – fra flytende stål til kveil på minutter.','Strip casting: iron plates from the tank house are melted and cast between two cooled steel belts into a thin strip, which is rolled and coiled – from liquid steel to coil in minutes.'],
- port:['Romhavna: gjenbrukbare ferger skyter opp med forsyninger og lander med romstål fra Månen og nikkelstål fra asteroiden.','The spaceport: reusable shuttles launch with supplies and land with space-grade steel from the Moon and nickel steel from the asteroid.'],
- moon:['Månedrift: herfra styres og oppgraderes månebasen. Hologrammet viser basen live.','Lunar operations: the Moon base is run and upgraded from here. The hologram shows the base live.'],
- ast:['Asteroidedrift: herfra styres og oppgraderes asteroideraffineriet. Hologrammet viser asteroiden og skjæredronene.','Asteroid operations: the asteroid refinery is run and upgraded from here. The hologram shows the asteroid and the cutter drones.'],
  mag:['Maglev-terminalen: varene lastes i kapsler som svever på magneter gjennom et rør med lavt trykk.','The maglev terminal: goods are loaded into pods that float on magnets through a low-pressure tube.']});
 IX.ne={
  magazine:['Platemagasin','En robot legger jernplatene fra karhallen inn i induksjonsfordeleren.','Plate magazine','A robot feeds the iron plates from the tank house into the induction tundish.'],
@@ -621,14 +603,5 @@ IX.ne={
  cooling:['Laminær kjøling','Vannteppe kjøler båndet kontrollert, så stålet får riktig struktur før det vikles.','Laminar cooling','Curtains of water cool the strip in a controlled way so the steel gets the right structure before coiling.'],
  coilers:['Haspler','Båndet vikles til kveiler på 25 t som går rett til eksport.','Down-coilers','The strip is wound into 25 t coils that go straight to export.'],
  rail:['Kveilbane','Selvkjørende vogner tar kveilene langs kanten av verket til havna.','Coil track','Driverless cars take the coils along the edge of the works to the harbour.'],
- tube:['Maglev-rør','Kapslene svever på magneter i et rør med lavt trykk. Her går kveilene og romlasten til terminalen.','Maglev tube','The pods float on magnets in a low-pressure tube. Coils and space cargo ride it to the terminal.'],
- terminal:['Maglev-terminal','Alt verket selger lastes i kapsler og sendes ut gjennom røret over havet.','Maglev terminal','Everything the works sells is loaded into pods and sent out through the tube over the sea.'],
- pad:['Oppskytningsrampe','Gjenbrukbare ferger skyter opp med forsyninger og lander igjen med last fra rommet.','Launch pad','Reusable shuttles launch with supplies and land again with cargo from space.'],
- holom:['Hologram: månebasen','Basen vist live: reaktorene som er i drift lyser opp.','Hologram: the Moon base','The base shown live: the reactors that run light up.'],
- holoa:['Hologram: asteroiden','Asteroiden og skjæredronene vist live.','Hologram: the asteroid','The asteroid and the cutter drones shown live.'],
- earth:['Jorda','Jorda stiger opp over månehorisonten. Herfra kommer forsyningene, og hit går stålet.','Earth','Earth rising over the lunar horizon. The supplies come from here, and the steel goes there.'],
- moon:['Månen','Her skal månebasen stå. Bygg den fra kontrollrommet for månedrift.','The Moon','The Moon base will stand here. Build it from the lunar operations room.'],
- moonbase:['Månebasen','Gravere henter regolitt, glasskuplene smelter og splitter den med strøm: jern og silisium ved katoden, oksygen ved anoden. Solcellefelt gir strømmen.','The Moon base','Excavators bring regolith, the glass domes melt and split it with electricity: iron and silicon at the cathode, oxygen at the anode. Solar arrays supply the power.'],
- asteroid:['Jern-nikkel-asteroiden','En asteroide av nesten rent metall. Droner skjærer den opp med lasere.','The iron-nickel asteroid','An asteroid of almost pure metal. Drones cut it up with lasers.'],
- refinery:['Asteroideraffineriet','Magnetringen skiller metallet fra steinen, induksjonsmodulen smelter det. Solvinger – og til slutt et speilfelt – gir kraften.','The asteroid refinery','The magnetic ring separates the metal from the rock, the induction module melts it. Solar wings – and at last a mirror array – supply the power.'],
- space:['Rommet','Ferger, landere og slepere går mellom romhavna, Månen og asteroiden.','Space','Shuttles, landers and tugs travel between the spaceport, the Moon and the asteroid.']};
+ tube:['Maglev-rør','Kapslene svever på magneter i et rør med lavt trykk. Her går kveilene til terminalen.','Maglev tube','The pods float on magnets in a low-pressure tube. Coils ride it to the terminal.'],
+ terminal:['Maglev-terminal','Alt verket selger lastes i kapsler og sendes ut gjennom røret over havet.','Maglev terminal','Everything the works sells is loaded into pods and sent out through the tube over the sea.']};

@@ -11,8 +11,8 @@ const STATES={
  all:"for(const b of W.BUILDS)W.build(b.id);for(const u of W.UP)W.S.lv[u.id]=u.max;W.setLv('strands',8);W.bakeFloor()",
  /* Phase 4 */era6:"W.toEra(6);for(const u of W.UP)if(W.upOpen(u))W.S.lv[u.id]=Math.min(u.max,8);W.bakeFloor()",
  era7:"W.toEra(7);for(const u of W.UP)if(W.upOpen(u))W.S.lv[u.id]=Math.min(u.max,8);W.bakeFloor()"};
-/* Phase 5–6: eras 8–14 (future look; from era 11 the band y 1560–2376 under the whole works is walkable) */
-for(const e of [8,10,11,12,13,14])STATES['era'+e]=`W.toEra(${e});W.devMax();W.rebuildSolids();W.bakeFloor()`;
+/* Phase 5–6: eras 8–12 (future look; from era 11 the band y 1560–2376 under the whole works is walkable) */
+for(const e of [8,10,11,12])STATES['era'+e]=`W.toEra(${e});W.devMax();W.rebuildSolids();W.bakeFloor()`;
 /* SOLONLY=<regexp> runs only the matching states; OUT=<dir> for the pictures */
 const OUTD=process.env.OUT||require('os').tmpdir();
 (async()=>{const b=await chromium.launch();

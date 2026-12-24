@@ -344,7 +344,7 @@ function drawGjv(){if(LOOK&&LK.drawGjv&&!LKX.drawGjv)return LK.drawGjv();if(FUT(
  for(let i=0;i<q;i++){const x=x1-14-i*16-(walk?0:pp*6);if(x<x0+4)break;g.fillStyle=SK.heat(clamp((x-x0)/(x1-x0)*.9+.05,0,1));g.fillRect(x,y0+10,8,h-20)}
  if(!walk&&q){const rx=x0-40+pp*8;SK.box(g,rx,y0+h/2-8,30,16,'#4a5058','#111',2)}
  const sp=RM?.6:max(0,Math.sin(T*3));if(busy)SK.parts(8,2.5,y0,T,(f,a)=>{g.fillStyle=`rgba(160,210,255,${.7*(1-f)*sp})`;SK.circ(g,x1+8+f*14,y0+h/2+(a-.5)*30*f,1.5);g.fill()})}
-const STANDS=[[2330,'H'],[2366,'V'],[2402,'H'],[2448,'V'],[2484,'H'],[2540,'H'],[2576,'V'],[2612,'H']];
+const STANDS=[[1630,'H'],[1666,'V'],[1702,'H'],[1748,'V'],[1784,'H'],[1840,'H'],[1876,'V'],[1912,'H']];
 function drawVV(){if(LOOK&&LK.drawVV&&!LKX.drawVV)return LK.drawVV();if(FUT()&&futVV())return;if(!B_('vv')||!inView(2600,600,320))return;const y=600,n=NODE.vv,busy=!!n.cur,loop=RM?12:12+6*Math.sin(T*2.2);
  g.fillStyle='#2a2d33';g.fillRect(2310,y-10,320,20);
  if(busy){g.lineCap='round';const xs=[2296].concat(STANDS.map(a=>a[0])).concat([2640]);for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1],w=max(1.6,7-i*.7);g.beginPath();g.moveTo(a,y);if(a===2484){g.lineTo(2498,y);g.bezierCurveTo(2508,y,2510,y+loop,2512,y+loop);g.bezierCurveTo(2522,y+loop,2526,y,2540,y)}else g.lineTo(b,y);g.strokeStyle=SK.heat(.84-i*.01);g.lineWidth=w;g.stroke()}g.lineCap='butt'}
@@ -537,7 +537,7 @@ function padLab(d){const row=d.kind==='up'||d.kind==='hire';
  ctx.font=`800 11px ${FONT}`;let w=ctx.measureText(nm).width;ctx.font=`600 9px ${FONT}`;w=max(w,ctx.measureText(sub).width,60)+16;
  return{x:d.x-w/2,y:d.y-s-34-goalLift(d),w,h:28,nm,sub,s}}
 /* (19.12, Ørjan) the goal pad's name plate moves up to make room for the goal arrow, which stays with its tip on the pad */
-function goalLift(d){return gCache.x===d.x&&gCache.y===d.y&&!G.crane&&!END.on&&G.mode==='play'?42/zoom:0}
+function goalLift(d){return gCache.x===d.x&&gCache.y===d.y&&!G.crane&&G.mode==='play'?42/zoom:0}
 function drawRowLab(L,lx,ly,urg,maks){ctx.fillStyle=urg?'rgba(48,14,12,.94)':'rgba(16,19,26,.9)';rr(lx,ly,L.w,L.h,7);ctx.fill();ctx.strokeStyle=urg?rgba(C.danger,.9):'rgba(255,255,255,.1)';ctx.lineWidth=urg?1.5:1;rr(lx+.5,ly+.5,L.w-1,L.h-1,7);ctx.stroke();
  let y=ly+3.5+(L.fs+1)/2;for(const t of L.lines){txt(t,lx+L.w/2,y,L.fs,maks?C.uidim:C.ui,800);y+=L.fs+1}txt(L.sub,lx+L.w/2,y-(L.fs+1)/2+L.sf/2+1.5,L.sf,maks?C.good:urg?'#ffb0a6':C.uidim,maks?800:600)}
 function drawUpPads(){layoutPads();for(const d of PADS){const maks=padMaks(d);if(!maks&&!vis(d)||!inView(d.x,d.y,90))continue;const pres=d.kind==='prestige',bld=d.kind==='build',row=d.kind==='up'||d.kind==='hire';
@@ -845,12 +845,11 @@ function gbFlush(){const L=GB.L;if(!L)return;GB.L=null;const D=GB.D.length?GB.D.
   const q=GB.q;if(!q){GB.off=1;gbRun(ctx,L,t,D);return}q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,W,Hh);gbRun(q,L,t);GB.ok=1}
  GB.hit++;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(GB.cv,0,0);ctx.restore();
  for(const b of B){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.beginPath();ctx.rect(b[0],b[1],b[2]-b[0],b[3]-b[1]);ctx.clip();gbRun(ctx,L,t,D,b);ctx.restore()}}
-function gbFree(){if(GB.cv){GB.cv.width=GB.cv.height=1;GB.cv=GB.q=null}GB.P=null;GB.k=GB.ok=0}
 try{window.__ground=GB}catch(e){}/* test hook: .off = 1 draws the layers one by one, .hit / .miss count */
 /* the floor's cells (5q) as blits; the same rule for the extra pixel as in flDraw */
 function gbFloor(x0,y0,x1,y1){if(!FLJ.ready||!LFT[lfMat()]&&FLC.size===0)return false;const C1=flCells().filter(a=>a[1]<x1&&a[1]+a[3]>x0&&a[2]<y1&&a[2]+a[4]>y0);for(const a of C1)if(!FLC.get(a[0]))return false;
  for(const a of C1){const c=FLC.get(a[0]),w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;gbPut(c.cv,c.gen,0,1,0,0,w,h,a[1],a[2],w,h)}return true}
-function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4);else if(MR_.tr&&!MR_.tr.to)flPump(12);if(zoom!==ZC.z){ZC.z=zoom;ZC.t=performance.now()}if(G.mars){if(GB.cv)gbFree();mrDraw();return}
+function draw(){ZC.f=(ZC.f|0)+1;qEraTick();flPump(G.fling||J.drag?2:4);if(zoom!==ZC.z){ZC.z=zoom;ZC.t=performance.now()}
  VX0=cam.x-cssW/2/zoom-20;VX1=cam.x+cssW/2/zoom+20;{const s=VSL*(cssW/2/zoom+20);VY0=cam.y-cssH/2/zoom-60-s;VY1=cam.y+cssH/2/zoom+60+s}
  ctx.setTransform(dpr,0,0,dpr,0,0);/* the background only where the floor does not cover the whole screen */if(!LOOK){ctx.fillStyle=C.frame;ctx.fillRect(0,0,cssW,cssH)}
  ctx.save();ctx.translate(shx,shy);vTf(ctx);VSH=1;DIRT_W=1;/* 5k: world pass */
@@ -859,7 +858,7 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
    if(!GB.L){lfOut();if(on)flDraw(sx0,sy0,sx1,sy1)}}else if(sx1>sx0&&ya>sy0){if(FT.length){for(const t of FT){const tx0=WX0+t.x0/FS,tx1=tx0+t.width/FS,a=max(sx0,tx0),b=min(sx1,tx1);if(b>a)ctx.drawImage(t,(a-tx0)*FS,sy0*FS,(b-a)*FS,(ya-sy0)*FS,a,sy0,b-a,ya-sy0)}}else ctx.drawImage(fc,(sx0-WX0)*FS,sy0*FS,(sx1-sx0)*FS,(ya-sy0)*FS,sx0,sy0,sx1-sx0,ya-sy0)}
   /* Phase 5: the plot column below 1560 */const xb=min(sx1,OUTX),yb=max(sy0,WHM);if(!LOOK&&WH>WHM&&xb>sx0&&sy1>yb)ctx.drawImage(fc2,(sx0-WX0)*FS,(yb-WHM)*FS,(xb-sx0)*FS,(sy1-yb)*FS,sx0,yb,xb-sx0,sy1-yb)}
  ctx.lineCap='butt';ctx.lineJoin='miter';if(LOOK)lkFrame();
- if(!GB.L)neDrawUnder();/* Phase 6 (5g): the Earth band floor, the sea beside it, the space area */
+ if(!GB.L)neDrawUnder();/* Phase 6 (5g): the band floor, the sea beside it */
  flowPulse();/* (5h) light pulses along the flow line (future eras), under machines, pads and labels */
  if(LOOK&&!GB.L&&FUT())gbStart(0);drawGrimeFloor();if(DPK)dpDraw();gbFlush();/* 5o: light and cast shadows, under everything that stands on the floor */if(LOOK)lkPrints();drawSweeper();
  const wm=qWarm();if(wm){VX0-=wm;VX1+=wm;VY0-=wm;VY1+=wm}/* 5q: now and then the machines just outside the screen are drawn too, so that their pictures are ready before they come into view */
@@ -878,7 +877,7 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
  drawMovers();
  for(const s of SRC){if(s.yard)drawYard(s);else if(s.store)drawStore(s)}
  drawRJ();drawDRI();drawESF();drawMOE();drawPLS();drawEW();if(FUT())futPlantsTop();neDraw();drawTorps();drawMB();drawCR();drawTwin();
- mrPort();drawKok();for(const k of PRK)drawPileK(k);
+ drawKok();for(const k of PRK)drawPileK(k);
  for(const z of TG)drawCash(z);
  drawSupply();if(E_().ch!=='belt'&&era()<8)dropRing();drawCharge();if(E_().ch==='belt')dropRing();drawPit();drawCaster();drawEndless();drawGjv();drawVV();drawTC();drawStel();drawNett();drawKob();drawQA();drawByp();drawRob();drawSort();drawOvnSide();
  if(inView(POS.truck1.x,POS.truck1.y,300))drawTruckV(POS.truck1.x,POS.truck1.y,VEH.bil1);if(B_('stel')&&inView(POS.truck2.x+200,POS.truck2.y,400))drawTruckH(POS.truck2.x,POS.truck2.y,VEH.bil2);
@@ -909,31 +908,29 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
  if(inView(POS.pit.x,POS.pit.y,200)){const st=PIT.state;if(st==='pour'){const L=PIT.L;if(L){const w=PIT.fill<.08?PIT.fill/.08:PIT.fill>.94?(1-PIT.fill)/.06:1;stream(L.x,L.y+12,POS.pit.x,POS.pit.y-4,w)}glowC(POS.pit.x,POS.pit.y,160,C.molten,.35)}else if(st==='solid'||st==='strip'){glowC(POS.pit.x,POS.pit.y,140,C.molten,.2)}}
  if(B_('strang')&&inView(1500,830,260)){const k=CAST.tlev;if(k>.02)glowC(1450,830,150,C.molten,.14*k);if(CAST.pour)glowC(PBX,TUR.y,46,C.molten,.32);if(CAST.flow)glowC(1520,830,110,C.molten,.08)}
  if(LADLES.some(l=>l.state==='lf')&&inView(POS.lf.x,POS.lf.y,120)){const x=POS.lf.x,y=POS.lf.y-(LOOK?12:0);glowC(x,y,70,C.arc,.14);if(!RM){ctx.strokeStyle=rgba(C.arc,.9);ctx.lineWidth=2;for(let i=0;i<3;i++){const a=-PI/2+i*TAU/3;if(Math.random()<.6)bolt(x+Math.cos(a)*8,y+Math.sin(a)*8,rnd(6,14))}}}
- glowP4();glowP5();neGlow();emSparks();if(NODE.gjv.cur)glowC(POS.gjv.x,POS.gjv.y,130,C.molten,.16);if(NODE.vv.cur)glowC(2470,600,110,C.molten,.14);
+ glowP4();glowP5();neGlow();emSparks();if(NODE.gjv.cur)glowC(POS.gjv.x,POS.gjv.y,130,C.molten,.16);if(NODE.vv.cur)glowC(POS.vv.x,POS.vv.y,110,C.molten,.14);
  for(const p of parts){if(!inView(p.x,p.y,10))continue;const a=clamp(p.l/p.m,0,1);if(p.sq){ctx.globalCompositeOperation='source-over';ctx.fillStyle=p.c;ctx.globalAlpha=a;ctx.fillRect(p.x-3,p.y-3,6,6);ctx.globalAlpha=1;ctx.globalCompositeOperation='lighter'}else{ctx.strokeStyle=rgba(p.c.startsWith('#')?p.c:C.moltenhi,a);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*.04,p.y-p.vy*.04);ctx.stroke()}}
  ctx.globalCompositeOperation='source-over';
- neDrawOver();/* Phase 6: name plates of the plots on Earth and the plants in space */
  /* zoomed far out (only in the ending's camera now: play zoom stops at PLAY_ZMIN), labels, pads and chips would be 1-3 px noise (review D4) */
- /* the ending's camera flight is a cinematic: no pads, prices, chips or labels in it (at 874×402 it flew at zoom ≥ 0.5 and showed them all) */
- if(zoom>=PLAY_ZMIN-.001&&!END.on){drawStatus();drawSwitches();drawUpPads();drawGauge();drawLabels()}else{LBL.length=0;LOBS.length=0;if(!END.on)drawPadDots()}
+ if(zoom>=PLAY_ZMIN-.001){drawStatus();drawSwitches();drawUpPads();drawGauge();drawLabels()}else{LBL.length=0;LOBS.length=0;drawPadDots()}
  for(const f of flyers){let ex,ey;if(f.tg.stack){ex=f.tg.x;ey=f.tg.y-40-f.i*stackSp(f.tg.stack.length)}else{ex=f.tg.x;ey=f.tg.y}const t=ease(min(1,f.t)),x=lerp(f.x0,ex,t),y=lerp(f.y0,ey,t)-Math.sin(PI*t)*40;
   if(!inView(x,y,30))continue;if(f.it)drawItem(f.it,x,y,1);else{ctx.fillStyle=C.coin;circ(x,y,5);ctx.fill();ctx.fillStyle='#c98a00';circ(x,y,2.5);ctx.fill()}}
  for(const t of texts){ctx.globalAlpha=clamp(1.2-t.a,0,1);txt(t.t,t.x,t.y,15,t.c,800,'center',4);ctx.globalAlpha=1}
  VSH=0;ctx.restore();
  /* screen space */
  ctx.setTransform(dpr,0,0,dpr,0,0);
- if(gCache.x!=null&&!G.crane&&!END.on)arrow(gCache.x,gCache.y);
- if(!END.on)drawPin();
+ if(gCache.x!=null&&!G.crane)arrow(gCache.x,gCache.y);
+ drawPin();
  for(const c of coins){const t=ease(min(1,c.t)),x=lerp(c.x0,c.tx,t),y=lerp(c.y0,c.ty,t)-Math.sin(PI*t)*60;ctx.fillStyle=C.coin;circ(x,y,7);ctx.fill();ctx.fillStyle='#fff3b0';circ(x-2,y-2,2.5);ctx.fill();ctx.strokeStyle='#c98a00';ctx.lineWidth=1.5;circ(x,y,7);ctx.stroke()}
  if(G.lvlFx>0&&!RM){ctx.globalAlpha=clamp(G.lvlFx,0,1)*.35;ctx.strokeStyle=C.good;ctx.lineWidth=10;ctx.strokeRect(5,5,cssW-10,cssH-10);ctx.globalAlpha=1}
  if(G.chFx>0&&!RM){ctx.globalAlpha=clamp(G.chFx,0,1)*.4;ctx.strokeStyle=C.hazard;ctx.lineWidth=12;ctx.strokeRect(6,6,cssW-12,cssH-12);ctx.globalAlpha=1}
- mrTrans();futReveal();/* era 7 → 8: the future look's light sweep, once per save (5e) */
+ futReveal();/* era 7 → 8: the future look's light sweep, once per save (5e) */
  if(false){ctx.fillStyle='rgba(255,255,255,.08)';circ(J.ox,J.oy,JR);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=2;ctx.stroke();const dx=J.x-J.ox,dy=J.y-J.oy,m=hyp(dx,dy),k=m>JR?JR/m:1;ctx.fillStyle=G.crane?'rgba(224,176,32,.9)':'rgba(245,197,24,.85)';circ(J.ox+dx*k,J.oy+dy*k,22);ctx.fill()}
- else if(!S.moved&&!END.on&&!G.modal&&!(tOn>0)){const a=.6+.4*Math.sin(T*4);ctx.globalAlpha=a;txt(t_('Trykk for å gå · sveip for å se deg rundt'),cssW/2,cssH-132/* above the Orders button */,15,C.ui,800,'center',4);ctx.globalAlpha=1}}
+ else if(!S.moved&&!G.modal&&!(tOn>0)){const a=.6+.4*Math.sin(T*4);ctx.globalAlpha=a;txt(t_('Trykk for å gå · sveip for å se deg rundt'),cssW/2,cssH-132/* above the Orders button */,15,C.ui,800,'center',4);ctx.globalAlpha=1}}
 /* goal arrow: above pads and their labels, or at the screen edge pointing the way */
 /* where am I: when the player is off screen (after a swipe, or while steering a crane), a small bubble with his
    picture sits at the screen edge and points to him; tap it to bring the camera back */
-function drawPin(){G.pin=null;if(G.mode!=='play')return;const pp=G.mars?MR_.P:P,[sx,sy]=ws(pp.x,pp.y-18),R=22,m=R+8,top=max(124,HUDM.top+10)+R*.4,bot=cssH-max(56,HUDM.bot+6)-R*.4;
+function drawPin(){G.pin=null;if(G.mode!=='play')return;const[sx,sy]=ws(P.x,P.y-18),R=22,m=R+8,top=max(124,HUDM.top+10)+R*.4,bot=cssH-max(56,HUDM.bot+6)-R*.4;
  if(sx>-6&&sx<cssW+6&&sy>top-30&&sy<bot+40)return;
  const cx0=cssW/2,cy0=(top+bot)/2,dx=sx-cx0,dy=sy-cy0;let t=1e9;
  if(dx>0)t=min(t,(cssW-m-cx0)/dx);else if(dx<0)t=min(t,(m-cx0)/dx);if(dy>0)t=min(t,(bot-cy0)/dy);else if(dy<0)t=min(t,(top-cy0)/dy);
@@ -944,7 +941,6 @@ function drawPin(){G.pin=null;if(G.mode!=='play')return;const pp=G.mars?MR_.P:P,
  /* bubble with the worker: helmet, face, vest */
  ctx.fillStyle='rgba(0,0,0,.35)';circ(1.5,3,R);ctx.fill();ctx.fillStyle='#1b2029';circ(0,0,R);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#f5c518';circ(0,0,R);ctx.stroke();
  ctx.save();circ(0,0,R-2);ctx.clip();
- if(G.mars){/* the astronaut's helmet */ctx.fillStyle='#c5ced8';circ(0,1,R*.72);ctx.fill();ctx.fillStyle='#f3f6f9';circ(-.8,-.4,R*.68);ctx.fill();ctx.fillStyle='#c9862c';ctx.beginPath();ctx.ellipse(0,.5,R*.5,R*.4,0,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,246,205,.9)';ctx.beginPath();ctx.ellipse(-4,-3,3.4,1.8,-.5,0,TAU);ctx.fill();ctx.restore();ctx.restore();return}
  if(LOOK&&LK.drawPerson){/* the player himself, as on the floor */ctx.scale(1.15,1.15);const o={face:P.face,stack:P.stack,moving:P.moving,vx:P.vx,vy:P.vy};Object.assign(P,{face:'d',stack:[],moving:false,vx:0,vy:0});try{LK.drawPerson(P,0,30,0,0,C.vest,C.helmet)}catch(e){}Object.assign(P,o);try{}catch(e){}ctx.restore();ctx.restore();return}
  /* dressed for the era like the player on the floor: flat cap and shirt with an apron, helmet and overalls/hi-vis, or the clean suit */
  const pe=era(),po=pe<=1,pf=pe>=8;
@@ -1387,11 +1383,11 @@ function drawEmissions(){if(LOOK&&LK.drawEmissions&&!LKX.drawEmissions)return LK
  /* the ironworks: blast furnace top gas and coke ovens, while it runs */
  if(typeof rjRun==='function'&&rjRun()>0){const r=rjRun()*max(d,.3);plume(RJX,RJY-250,SMK.black,r,420,10,6.5);if(lv('koks'))plume(-640,120,SMK.black,r*1.1,380,9,5.5,40)}
  /* the reheating furnace's stack: soot early, faint later */
- if(B_('vv')&&NODE.gjv.cur)plume(2155,440,d>.5?SMK.black:SMK.grey,.8*d+.03,300,7,7);
+ if(B_('vv')&&NODE.gjv.cur)plume(1412,1308,d>.5?SMK.black:SMK.grey,.8*d+.03,300,7,7);
  /* ingot pit: fumes while a ladle pours */
  if(PIT.state==='pour')plume(POS.pit.x,POS.pit.y-30,SMK.brown,.7*d,220,6,4);
  /* rolling mill: steam from the roll cooling, in every era */
- if(B_('vv')&&NODE.vv.cur)plume(2470,560,SMK.white,.35,160,6,3.5,20)}
+ if(B_('vv')&&NODE.vv.cur)plume(POS.vv.x,POS.vv.y-40,SMK.white,.35,160,6,3.5,20)}
 /* sparks wherever liquid or red-hot steel is handled: the converter blow, the tap stream into the ladle, teeming into the ingot
    moulds, the blast-furnace taphole, the strand cut-off (torch or shear), the ladle furnace and the rolls. Old eras throw more,
    but liquid steel always sparks a little. Drawn from the clock in the additive pass, no particle objects. */
@@ -1415,4 +1411,4 @@ function emSparks(){if(RM)return;const d=dirt(),k=.45+.55*d,e=era();
  /* ladle furnace arcs */
  if(LADLES.some(l=>l.state==='lf'))shower(POS.lf.x,POS.lf.y-10,18*k,70,C.arc,-PI/2,PI*1.6,.4,9);
  /* the rolls */
- if(B_('vv')&&NODE.vv.cur)shower(2470,600,16*d+3,60,C.molten,-PI/2,2.2,.6,10)}
+ if(B_('vv')&&NODE.vv.cur)shower(POS.vv.x,POS.vv.y,16*d+3,60,C.molten,-PI/2,2.2,.6,10)}

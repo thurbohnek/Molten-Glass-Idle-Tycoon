@@ -52,7 +52,7 @@ function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
  if(B_('h2')&&mbSt('dri')!=='gone')SOLIDS.push(...P4SOL());if(B_('esf')&&mbSt('esf')!=='gone')SOLIDS.push(...ESFSOL());
  /* Phase 5: the cell hall, the plasma reactor, the tank house */
  SOLIDS.push(...P5SOL());
- /* Phase 6: the strip line, the spaceport, the control plots, the maglev terminal (5g_new_eras.js) */
+ /* Phase 6: the strip line, the maglev terminal (5g_new_eras.js) */
  SOLIDS.push(...neSolids());
  navDirty=true}
 /* the scrap yard is laid out per era (the Consteel line runs through it): pile 1, the hand-charging ring, the pad rows,
@@ -70,7 +70,7 @@ function eraLayout(){const L=CS()?LAY5:LAY0;if(layEra===era())return;layEra=era(
  for(const h of helpers)if(h.r==='skrap'&&h.state==='unload'&&h.tg===d){const[sx,sy]=slot(d,h.gi);h.x=sx;h.y=sy;h.vx=h.vy=0}}
 const NC=20,GW=Math.ceil((WW-WX0)/NC),GH=Math.ceil(WHMAX/NC);
 const BLK=new Uint8Array(GW*GH);let navDirty=true;let FIELDS={},nFields=0;const QUE=new Int32Array(GW*GH);
-function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16)||(y>WHR-26&&x>1552+300&&x<2200))return true;/* Phase 6: the Earth band opens; the space area below WHMAX is never walked */
+function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16)||(y>WHR-26&&x>1552+300&&x<2200))return true;/* Phase 6: the Earth band opens */
  for(const s of SOLIDS){if(s.r){if(hyp(x-s.x,y-s.y)<s.r+m)return true}else if(x>s.x-m&&x<s.x+s.w+m&&y>s.y-m&&y<s.y+s.h+m)return true}return false}
 function rebuildNav(){for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,12)?1:0;FIELDS={};nFields=0;navDirty=false}
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
@@ -785,17 +785,21 @@ mkNode('kob',8,()=>kobRate(),it=>{it.tc=it.k==='tcore';prod(it,'bent')},()=>B_('
 mkNode('rob',8,()=>robRate(),it=>prod(it,'cage'),()=>lv('robot')>0);
 function wantCoil(){if(!B_('stel'))return false;if(S.mix==='vals')return true;if(S.mix==='arm')return false;G.mixN=(G.mixN||0)+1;return G.mixN%2===0}
 const ROLL={
- 'strang>gjv':[[1762,990],[1992,990],[1992,600],[2034,600]],
- 'gjv>vv':[[2276,600],[2318,600]],
- 'vv>stel':[[2604,560],[2604,150],[2622,150]],
- 'vv>tc':[[2888,600],[2930,600]],
- 'vv>kob':[[2888,690],[3148,690],[3148,840],[3172,840]],
- 'tc>kob':[[3126,600],[3148,600],[3148,840],[3172,840]],
- 'stel>nett':[[3092,150],[3148,150],[3148,330],[3172,330]],
- 'endl>rob':[[2770,1040],[3148,1040],[3148,1200],[3196,1200]]};
+ /* the sheet leaves the sorting tables, runs west under them, turns south at the transfer arms and goes into the lehr */
+ 'strang>gjv':[[1766,985],[1766,1106],[1350,1106],[1350,1416],[1389,1416]],
+ 'gjv>vv':[[1576,1416],[1618,1416]],
+ /* glass marbles roll down a trough to the hopper on the fibre hearth */
+ 'vv>stel':[[1938,1484],[1938,1822]],
+ 'vv>tc':[[2188,1416],[2230,1416]],
+ 'vv>kob':[[2188,1506],[2208,1506],[2208,1764],[2448,1764],[2448,2100],[2472,2100]],
+ 'tc>kob':[[2426,1416],[2448,1416],[2448,2100],[2472,2100]],
+ /* spools hang from an overhead rail (it crosses the table to the glazing shop) */
+ 'stel>nett':[[2392,1890],[2434,1890],[2434,1590],[2472,1590]],
+ 'endl>rob':[[2070,2148],[2448,2148],[2448,2460],[2496,2460]]};
 for(const k in ROLL){const p=ROLL[k];let L=0;for(let i=1;i<p.length;i++)L+=hyp(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);p.len=L}
-ROLLS.push([ROLL['strang>gjv'],()=>B_('vv')&&lv('varm')>0],[ROLL['gjv>vv'],()=>B_('vv')],[ROLL['vv>stel'],()=>B_('stel')],[ROLL['vv>tc'],()=>B_('tc')],
- [ROLL['endl>rob'],()=>lv('robot')>0],[ROLL['vv>kob'],()=>B_('kob')&&lv('rullkob')>0&&!B_('tc')],[ROLL['tc>kob'],()=>B_('kob')&&lv('rullkob')>0&&B_('tc')],[ROLL['stel>nett'],()=>B_('nett')&&lv('ktrans')>0]);
+/* third entry: the line paints its own floor part (5zd) */
+ROLLS.push([ROLL['strang>gjv'],()=>B_('vv')&&lv('varm')>0,f=>ldCorner(f)],[ROLL['gjv>vv'],()=>B_('vv')],[ROLL['vv>stel'],()=>B_('stel'),f=>ldTrough(f)],[ROLL['vv>tc'],()=>B_('tc')],
+ [ROLL['endl>rob'],()=>lv('robot')>0],[ROLL['vv>kob'],()=>B_('kob')&&lv('rullkob')>0&&!B_('tc')],[ROLL['tc>kob'],()=>B_('kob')&&lv('rullkob')>0&&B_('tc')],[ROLL['stel>nett'],()=>B_('nett')&&lv('ktrans')>0,f=>ldTrolFeet(f)]);
 const PILEOF={strang:'billet',vv:'rebar',tc:'tcore',stel:'coil',nett:'mesh',kob:'bent',rob:'cage'};
 /* automated next station (roller table / inline) or null */
 function nextOf(from,it){switch(from){
@@ -907,7 +911,7 @@ for(const st in HIRE){const hp=HIREPOS[st];PADS.push({id:'hire_'+st,kind:'hire',
 PADS.push({id:'build',kind:'build',x:0,y:0},{id:'prestige',kind:'prestige',x:PRESPAD.x,y:PRESPAD.y});
 for(const u of MBK){PADS.push({id:'dem_'+u,kind:'demol',u,x:-9999,y:-9999,st:'rj'});if(MBU[u].re)PADS.push({id:'rst_'+u,kind:'restart',u,x:-9999,y:-9999,st:'rj'})}
 /* pad position of a mothballed plant's Demolish / Restart pad */
-function mbPadPos(d){if(d.u==='rj'){d.x=-366;d.y=940;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
+function mbPadPos(d){if(d.u==='rj'){d.x=118;d.y=2048;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
 /* a pad the player can pay into now (a locked Restart pad is shown but takes no money) */
 const payable=d=>d.kind!=='prestige'&&vis(d)&&!(d.kind==='restart'&&!restartOK(d.u));
 const PAD=Object.fromEntries(PADS.map(d=>[d.id,d]));
@@ -1042,7 +1046,7 @@ function updPads(dt){let onPres=false;layoutPads();
  for(const d of PADS){if(!vis(d))continue;
   if(d.kind==='prestige'){if(near(P,d.x,d.y,34)){onPres=true;G.presT+=dt;if(G.presT>.7&&!G.modal&&!G.presShown){G.presShown=true;openPresModal()}}continue}
   if(!near(P,d.x,d.y,40)){d.lock=false}/* one purchase per visit: step off and back on, or tap the pad, for the next */
-  if(G.crane||G.mars/* he is away: no paying on the pad he left from */||!near(P,d.x,d.y,34)||hyp(P.vx,P.vy)>70||d.lock||goAway(d.x,d.y,34)){d.dw=0;continue}d.dw=(d.dw||0)+dt;
+  if(G.crane||!near(P,d.x,d.y,34)||hyp(P.vx,P.vy)>70||d.lock||goAway(d.x,d.y,34)){d.dw=0;continue}d.dw=(d.dw||0)+dt;
   if(d.kind==='restart'&&!restartOK(d.u)){if(d.dw>.3&&T-(G.rstHint||-9)>3){G.rstHint=T;ftext(t_('Låst – en senere ovn trenger den'),d.x,d.y-70,C.uidim)}continue}/* walking across a pad never pays; stop on it to buy */
   const key=paidKey(d),c0=cost(d);if(c0-(S.paid[key]||0)<=.5){buy(d);d.lock=true;continue}
   if(d.dw>.3&&S.money>.001){const c=cost(d),paid=S.paid[key]||0,need=c-paid;let amt=min(need,S.money,max(40,c*.85)*dt);if(need-amt<.5&&S.money>=need)amt=need;S.paid[key]=paid+amt;S.money-=amt;G.payAt=performance.now();
@@ -1050,7 +1054,7 @@ function updPads(dt){let onPres=false;layoutPads();
    if(S.paid[key]>=c-.01){buy(d);d.lock=true}}}
  if(!onPres){G.presT=0;G.presShown=false}
  /* switches flip only when you stop on them (walking across never flips) */
- for(const s of SW){const on=s.on(),inside=on&&near(P,s.x,s.y,30)&&!G.crane&&!G.mars;G.swT=G.swT||{};if(!inside){G.swT[s.id]=0;G.swIn[s.id]=false;continue}
+ for(const s of SW){const on=s.on(),inside=on&&near(P,s.x,s.y,30)&&!G.crane;G.swT=G.swT||{};if(!inside){G.swT[s.id]=0;G.swIn[s.id]=false;continue}
   if(hyp(P.vx,P.vy)<70)G.swT[s.id]+=dt;if(G.swT[s.id]>.35&&!G.swIn[s.id]){G.swIn[s.id]=true;flipSw(s.id,true)}}}
 const CASTN={auto:'Auto',blokk:'Blokk',strang:'Streng'},MIXN={arm:'Armering',begge:'Begge',vals:'Valstråd'};
 function flipSw(id,fx){if(id==='cast'){const o=['auto','blokk','strang'];S.cast=o[(o.indexOf(S.cast)+1)%3]}else if(id==='mix'){const o=['arm','begge','vals'];S.mix=o[(o.indexOf(S.mix)+1)%3]}else if(id==='drimix'){const o=[.3,.5,.7];S.drimix=o[(o.indexOf(S.drimix)+1)%3]}else if(id==='pgrade'){S.pgrade=S.pgrade==='bf'?'dr':'bf'}else{const k=id==='rjsw'?'rj':id;S.tg[k]=S.tg[k]?0:1}
@@ -1141,9 +1145,9 @@ const oseLim=()=>G.oseQ>3&&(lv('osekran')<UPm.osekran.max||CRm.ose.busy>.88);
 function bottlenecks(){const o=[];for(const z of ZONES){const s=status(z.id);if(s&&s.lv===2)o.push([z.id,s.t])}return o}
 
 /* ---------- prestige / reset ---------- */
-function doPrestige(){const g=presGain();if(g<1)return;const keep={...(S.mars?{mars:S.mars}:{}),/* the city on Mars lives on */mute:S.mute,ambOff:S.ambOff,vib:S.vib,moved:true,infoHint:S.infoHint,wn:S.wn,bxTip:S.bxTip/* (23.12) What's new and the 2× tip came again after every New Mill */,life:S.life,st:S.st,rep:S.rep|0/* contract reputation stays */,futRev:S.futRev/* the 2040 light sweep plays once per save, not again after New Mill */,pres:{pts:S.pres.pts+g,n:S.pres.n+1}};
+function doPrestige(){const g=presGain();if(g<1)return;const keep={mute:S.mute,ambOff:S.ambOff,vib:S.vib,moved:true,infoHint:S.infoHint,wn:S.wn,bxTip:S.bxTip/* (23.12) What's new and the 2× tip came again after every New Mill */,life:S.life,st:S.st,rep:S.rep|0/* contract reputation stays */,futRev:S.futRev/* the 2040 light sweep plays once per save, not again after New Mill */,pres:{pts:S.pres.pts+g,n:S.pres.n+1}};
  S=Object.assign(freshS(),keep);initRun();grimeReset();save();kitEv('prestige',{works:S.pres.n+1,gain:g});KIT_ERA=era();toast(t_('Nytt verk! Inntekt ×{0}',L1(gm())),true);confetti(P.x,P.y-30,70);sfx('mile');if(typeof adMoment==='function')adMoment('newworks',3000)}
-function doReset(){/* (23.12) reset from Mars: home first (the new game used to go on on Mars), and nothing of the old city is remembered */if(G.mars)mrSwap(false);avReset();Object.assign(MR_,{tr:null,left:null,back:null,homeEv:[],awayEv:[],ep:null,storm:null,dusty:false,told:0});
+function doReset(){
  const keep={mute:S.mute,ambOff:S.ambOff,vib:S.vib,infoHint:S.infoHint,wn:S.wn,bxTip:S.bxTip/* seen once is seen: What's new and the 2× tip do not come again */};S=Object.assign(freshS(),keep);initRun();grimeReset();save();kitEv('reset',{});KIT_ERA=era();toast(t_('Nytt spill startet'));/* a reset is a new game: show the start card */showStart()}
 
 /* ---------- useful-work check (idle stats) ---------- */

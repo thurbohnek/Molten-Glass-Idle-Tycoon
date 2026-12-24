@@ -70,7 +70,7 @@ function ambSteps(c){const V=AMB.v;if(!V)return;
   const[a,p]=ambAt(h.x,h.y,.55);if(a<.05)continue;AMB.hT=T;const m=ambMetal(h.x,h.y);ambHit('hstep',p,.016*a*(.8+.3*Math.random()),m?.045:.026,m?2000+Math.random()*600:(c===2?1100:700)+Math.random()*400,m?4:.9);break}}
 /* every frame from setLoops: steps, and the machine layer at most ~14 times a second */
 function ambFrame(){if(!AU.ac||!AMB.v||S.mute)return;const now=performance.now(),dt=AMB.last?min(.25,(now-AMB.last)/1000):0;AMB.last=now;
- const duck=S.ambOff||G.mars?0:(G.modal||G.mapOn||menu.classList.contains('on')||END.on)?.4:1;
+ const duck=S.ambOff?0:(G.modal||G.mapOn||menu.classList.contains('on'))?.4:1;
  if(duck!==AMB.duck){AMB.duck=duck;AU.sT=now;/* time to ring out before the context may rest */try{AMB.bus.gain.setTargetAtTime(duck,AU.ac.currentTime,.25)}catch(e){}}
  if(!duck){/* off: let the voices ring out, then unplug them */if(AU.idle)return;const t=AU.ac.currentTime;for(const k in AMBV)ambPut(AMB.v[k].gt,AMB.v[k].g.gain,0,t,.15);ambRest(t);return}
  if(AU.idle){AU.idle=false;auSync()}const c=ambEra();ambSteps(c);AMB.acc+=dt;if(AMB.acc<.07)return;const tdt=AMB.acc;AMB.acc=0;ambTick(c,tdt)}
@@ -109,7 +109,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
     if(T-(AMB.ev.beat||-9)>=d){AMB.ev.beat=T;ambHit('thump',p,(c===2?.035:.06)*a,.05,c===2?210:130,1,'lowpass');ambHit('hstep',p,.012*a,.07,2600,.8,null,d*.45)}}}
   if(a>.03&&T-(AMB.ev.clink||-9)>(work?1.1:4)+2.4*hsh(floor(T*1.7))){AMB.ev.clink=T;ambClink(p,.02*a*(c===2?.6:1),1)}}
  /* --- cooling fans (wire-rod bed, Consteel off-gas fan) and the floor sweeper --- */
- if(B_('stel')&&stelRun())put('hiss',2900,150,lv('stelmor')?.7:.45,900,.9);
+ if(B_('stel')&&stelRun())put('hiss',POS.stel.x+160,POS.stel.y-30,lv('stelmor')?.7:.45,900,.9);
  if(CS())put('hiss',128,212,.35+.4*(CSB.gasK||0),700,.8);
  if(SWEEP.on&&SWEEP.z){put('hiss',SWEEP.x,SWEEP.y,.6,2600,.7);put('rumble',SWEEP.x,SWEEP.y,.3,200,.7)}
  /* --- eras 0–2: men with barrows (a quiet wheel on planks); later loaders and lifters with a soft motor --- */
@@ -125,7 +125,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
    else if(c===0&&v.drive<=0)put('hiss',lx,y,.25,2200,1)}
   if(B_('kai'))veh(VEH.kai,QX+370+VEH.kai.off,QY+SHIPY+60,1.4,.2);/* hull QX+60…+680 */
   if(FEED.t>=0){const q=FEEDP[FEED.to];if(q){const t=FEED.t,tOut=feedEnd()-FEED_OUT,mv=t<FEED_IN||t>tOut,dx=t<FEED_IN?(1-ease(t/FEED_IN))*360:t>tOut?ease((t-tOut)/FEED_OUT)*360:0;veh({drive:mv?1:0},q.x+dx,q.y,.9,.3)}}}
- /* --- Phase 6 (5g_new_eras, 2060→2100): clean synth layers --- */
+ /* --- Phase 6 (5g_new_eras, 2060→2070): clean synth layers --- */
  if(NE_ON&&B_('strip'))ambNE(put,c);
  /* --- set the voices: energy sum of the sources (capped), the pan and filter of the strongest ones --- */
  const fut=c===2?.6:1,log=AMB.log?{t:+T.toFixed(2),x:Math.round(cam.x),y:Math.round(cam.y)}:null;
@@ -135,8 +135,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
   if(log)log[k]=+g.toFixed(4)}
  ambRest(t);
  if(log){AMB.log.push(log);if(AMB.log.length>4000)AMB.log.shift()}}
-/* Phase 6: strip casting + endless rolling, maglev terminal, spaceport launches, Moon base, asteroid refinery, solar mirrors
-   (geometry NEG and state NE in 5g_new_eras.js; the space plants are heard when the camera looks at them, or at their hologram tables) */
+/* Phase 6: strip casting + endless rolling, maglev terminal (geometry NEG and state NE in 5g_new_eras.js) */
 function ambNE(put,c){const L=NEG.L,y=L.y,SL=NE.strip,k=SL.heat||0;
  /* the strip line: induction tundish hum, the belt caster's rumble, laminar-cooling hiss, a soft clean beat from the thinning rolls */
  const run=SL.r>.05;put('hum',L.mel.x,y,.35+.45*k,1100,1);if(run){put('rumble',...ambNear([[L.cas0,y],[L.cas1,y]]),.25+.4*k,170,.9);put('hiss',...ambNear([[L.cool0,y],[L.cool1,y]]),.2+.4*k,5200,.9)}
@@ -144,15 +143,4 @@ function ambNE(put,c){const L=NEG.L,y=L.y,SL=NE.strip,k=SL.heat||0;
  /* coils riding to the sea on the rail car (era 11) or whooshing through the feeder tube (era 12+) */
  {let best=null,bd=1e18;for(const cl of SL.coils){if(cl.t<1.6)continue;const q=nePath(cl),d=(q.x-cam.x)**2+(q.y-cam.y)**2;if(d<bd){bd=d;best=q}}if(best){if(best.tube)put('hiss',best.x,best.y,.5,2600,.8);else put('rumble',best.x,best.y,.5,140,.8)}}
  /* maglev terminal: the hall hums; pods whoosh east through the export tube */
- if(B_('mag')){const h=NEG.hall;put('hum',(h.x0+h.x1)/2,(h.y0+h.y1)/2,VEH.mag.drive>0?.85:.45,900,1);for(const pd of NE.pods)put('hiss',pd.x,NEG.etube,.8,1800,.9)}
- /* spaceport: a launch roars and rumbles over the whole band, a landing a bit less */
- if(B_('lpad')){const P0=NEG.pad,ev=NE.port.ev;put('hum',NEG.tower.x,NEG.tower.y,.2,1300,.8);
-  if(ev){const u=clamp(ev.t/4.2,0,1),lv0=ev.k==='up'?(u<.15?u/.15:1-u)*1:(1-u)*.6;put('roar',P0.x,P0.y,lv0,ev.k==='up'?170:260,1.8);put('rumble',P0.x,P0.y,lv0,90,1.8)}
-  /* landers and tugs on their way home, along the drawn arc (5g neDrawSpace) */
-  const M=NEG.moon,A=NEG.ast;for(const f of NE.flights){const u=ease(clamp(f.t/f.d,0,1)),mo=f.src==='moon',sx=mo?M.lpad.x:A.st.x+60,sy=mo?M.lpad.y-110:A.st.y-60,cx=mo?1300:1900,cy=mo?2700:2560,ex=NEG.pad.x,ey=WHMAX+10,w=1-u;
-   put('roar',w*w*sx+2*w*u*cx+u*u*ex,w*w*sy+2*w*u*cy+u*u*ey,.45,420,1.1)}}
- /* Moon base: reactors hum, excavators grind (on the lunar vista); a quiet hum at its hologram table on Earth */
- if(B_('moon')){const M=NEG.moon,m=NE.moon;put('hum',M.reac.x0+M.reac.dx,M.reac.y,.4+.4*(m.heat||0),1000,1.2);if(m.dig>0)put('rumble',M.pit.x,M.pit.y,.4,120,1);put('hum',NEG.holoM.x,NEG.holoM.y,.35,1600,.7)}
- /* asteroid refinery: cutting lasers sing, induction melters hum; the solar mirror array shimmers */
- if(B_('ast')){const A=NEG.ast,a=NE.ast;if(a.r>.05)put('whine',A.x,A.y,.7,1400,1.2);put('hum',A.x,A.y,.3+.4*(a.heat||0),1200,1.2);put('hum',NEG.holoA.x,NEG.holoA.y,.25,1600,.7);
-  if(B_('smir'))put('hiss',A.mir.x,A.mir.y,.35,7000,1.2)}}
+ if(B_('mag')){const h=NEG.hall;put('hum',(h.x0+h.x1)/2,(h.y0+h.y1)/2,VEH.mag.drive>0?.85:.45,900,1);for(const pd of NE.pods)put('hiss',pd.x,NEG.etube,.8,1800,.9)}}
