@@ -81,7 +81,7 @@ var darkPass;
    const ring=[POS.tapPad,POS.plate,POS.drop,POS.bil1];if(!rjClosed())ring.push(POS.skip);if(TGm.rjsale.open())ring.push(POS.rjsale);if(slagOn())ring.push(POS.slagp);for(const r of ring)if(r)hole(r.x,r.y,92,1);
    hole(P.x,P.y,e<=2?85:110,.7);q.globalAlpha=1}
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=true;ctx.drawImage(DC,0,0,pw,ph,0,0,W*dpr,H*dpr);
-  if(e<=2&&on){const X=sx(F.x)/R*dpr,Y=sy(F.y,F.x)/R*dpr,r=330*zoom*dpr;if(X>-r&&Y>-r&&X<W*dpr+r&&Y<H*dpr+r){ctx.globalCompositeOperation='lighter';/* (was soft-light: a phone's chip must then read the whole picture back first; this looks the same within a few levels) */if(!GS){GS=document.createElement('canvas');GS.width=GS.height=256;const k=GS.getContext('2d'),gr=k.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,60,0,.055)');gr.addColorStop(1,'rgba(255,60,0,0)');k.fillStyle=gr;k.fillRect(0,0,256,256)}ctx.drawImage(GS,X-r,Y-r,r*2,r*2)}}
+  if(e<=2&&on){const X=sx(F.x)/R*dpr,Y=sy(F.y,F.x)/R*dpr,r=330*zoom*dpr;if(X>-r&&Y>-r&&X<W*dpr+r&&Y<H*dpr+r){ctx.globalCompositeOperation='soft-light';if(!GS){GS=document.createElement('canvas');GS.width=GS.height=256;const k=GS.getContext('2d'),gr=k.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');k.fillStyle=gr;k.fillRect(0,0,256,256)}ctx.drawImage(GS,X-r,Y-r,r*2,r*2)}}
   ctx.restore()}}
 
 /* ======================= words ======================= */
