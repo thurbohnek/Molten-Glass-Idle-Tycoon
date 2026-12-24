@@ -25,10 +25,11 @@ $('stat').addEventListener('click',e=>{e.stopPropagation();initAudio();gaugeOpen
 /* ---------- what changes: the year, the tag, the thermometer, the badges ---------- */
 const DKB={bn:{open:()=>typeof bnOpen==='function'&&bnOpen,on:()=>typeof bnOn==='function'&&bnOn(),n:()=>typeof bnBadge==='function'?bnBadge():0,no:'The bench is not open yet'},
  gp:{open:()=>typeof gpOpen==='function'&&gpOpen,on:()=>typeof gpOn==='function'&&gpOn(),n:()=>typeof gpBadge==='function'?gpBadge():0,no:'No great project yet'}};
-let _hdT=-9,_hdM='';
+let _hdT=-9,_hdM='',_hdP='';
 {const H0=hud;hud=function(live){H0(live);if(live&&T-_hdT<.25&&T>=_hdT)return;_hdT=T;try{
   setT('yr',''+year());const c=Math.round(gT(F.temp)/5)*5,k=clamp((c-500)/1100,.04,1).toFixed(2);setT('tht',c+'°');if(lastHud.thk!==k){lastHud.thk=k;$('thv').style.transform='scaleY('+k+')'}
   setT('gtag','<small>Next job</small>'+(gCache.p==null?'See':Math.round(clamp(gCache.p,0,1)*100)+' %'),1);
+  /* a long furnace name gets smaller letters, never cut */const pv=$('pv'),pk=pv.textContent+cssW;if(_hdP!==pk){_hdP=pk;pv.style.fontSize='';for(let f=13;f>=9.5&&pv.scrollWidth>pv.clientWidth;f-=.5)pv.style.fontSize=f+'px'}
   if(_hdM!==gCache.m){const g=$('goal');if(_hdM&&g.classList.contains('fold')){g.classList.remove('nudge');void g.offsetWidth;g.classList.add('nudge')}_hdM=gCache.m}
   for(const id in DKB){const D=DKB[id],has=!!D.open(),n=has?D.n()|0:0,key=(has?1:0)+':'+n+':'+(D.on()?1:0);if(lastHud['dk'+id]===key)continue;lastHud['dk'+id]=key;const b=$(id+'Btn'),q=$(id+'B');
    b.setAttribute('aria-disabled',has?'false':'true');b.setAttribute('aria-expanded',D.on()?'true':'false');b.classList.toggle('hot',id==='bn'&&n>0);q.hidden=!n;q.textContent=n}}catch(e){}}}
@@ -119,7 +120,7 @@ function hudAwayModal(){$('modal').classList.add('away');hudModalArt('night');$(
 {const X0=eraCard;eraCard=function(...a){$('eracard').classList.remove('away');X0(...a);$('ecN').textContent=E_().yr;$('ecS').innerHTML=hudArt('pads')}}
 /* the same plaque for the money made while away (ten minutes or more): it does not stop the game, any touch closes it */
 function awayCard(add,sec){if(!(sec>=OFF_MIN)||G.modal||ecT>0||kitAds()||!S.introSeen)return false;const h=floor(sec/3600),m=floor(sec%3600/60),e=$('eracard');
- $('ecS').innerHTML=hudArt('night');$('ecN').textContent='';$('ecY').textContent='While you were away';$('ecT').textContent='+'+kr(add);$('ecP').textContent='The night shift kept the furnace hot for '+(h?h+' h ':'')+(m||!h?m+' min':'')+'.';
+ $('ecS').innerHTML=hudArt('night','xMidYMid');$('ecN').textContent='';$('ecY').textContent='While you were away';$('ecT').textContent='+'+kr(add);$('ecP').textContent='The night shift kept the furnace hot for '+(h?h+' h ':'')+(m||!h?m+' min':'')+'.';
  $('ecQ').textContent=sec>offCap()+60?'It is paid for up to '+Math.round(offCap()/3600)+' hours.':'';$('ecD').textContent='Tap to carry on.';e.classList.add('away','on');ecT=12;tOn=0;$('toast').classList.remove('on');return true}
 
 /* ---------- the title card: a gather on the pipe that is blown up to a bubble ---------- */
