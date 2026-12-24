@@ -1108,7 +1108,7 @@ function status0(id){const z=ZN[id];if(!z||!zoneBuilt(z))return null;const sn=x=
   if(CAST.on||c)return{lv:0,t:CAST.on&&CAST.nOn<n?t_('{0} av {1} strenger · {2} m/min',CAST.nOn,n,mpm):t_('Støper · {0} strenger · {1} m/min',n,mpm)};
   if(S.cast==='blokk')return{lv:1,t:t_('Bryteren står på Blokk')};return{lv:1,t:t_('Venter på stål')}}
  case'salg1':case'salg2':case'utlast':return{lv:0,t:''}
- case'endl':{if(!lv('endless'))return{lv:1,t:era()>=4?t_('Klar for endeløs linje'):t_('Linja kommer med UHP-ovnen')};if(!CAST.on&&EL.buf<.05&&EL.outE<.05)return{lv:1,t:t_('Venter på strengen')};
+ case'endl':{if(!lv('endless'))return{lv:1,t:era()>=5?t_('Klar for endeløs linje'):t_('Linja kommer med UHP-ovnen')};if(!CAST.on&&EL.buf<.05&&EL.outE<.05)return{lv:1,t:t_('Venter på strengen')};
   if(EL.rc>0)return{lv:1,t:t_('Valsebytte – sløyfa tar strengen')};if(elDiv()>.08)return{lv:1,t:t_('Strengen går fortere enn valsene – {0} % kappes',Math.round(elDiv()*100))};return{lv:0,t:tf(EL.outE*60)+' t/min'}}
  case'qa':{if(!B_('strang'))return{lv:0,t:''};const st=shState();if(st==='hot')return{lv:1,t:t_('For varmt i fordeleren – lavere støpefart')};if(st==='cold')return{lv:1,t:t_('For kaldt – dysene gror igjen')};
   return{lv:0,t:t_('Overheting {0} °C · {1} % feil',Math.round(CAST.sh),Math.round(P3.dq*100))}}

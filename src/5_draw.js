@@ -468,7 +468,7 @@ function mbSprite(u){const G2=mbGeo(u),M=MBU[u],z=G2.z,W2=z.x1-z.x0,H2=z.y1-z.y0
  q.fillStyle='rgba(0,0,0,.22)';q.beginPath();q.ellipse(cx,cy+8,150,M.kind==='sm'?110:128,0,0,TAU);q.fill();
  if(M.kind==='conv'){if(M.torp){const y=G2.torpY;q.fillStyle='#2b2620';for(let x=z.x0+18;x<z.x0+330;x+=8)q.fillRect(x,y-13,3.4,26);q.fillStyle='#5a4e44';q.fillRect(z.x0+16,y-9,316,2.6);q.fillRect(z.x0+16,y+7,316,2.6);
    SK2.torpedo(q,z.x0+92,y,130,0,0,{tilt:0});SK2.torpedo(q,z.x0+246,y,130,0,0,{tilt:0})}
-  SK2.converter(q,cx,cy,M.R,0,{tilt:0,ld:!!M.ld,blow:0,lance:0,hot:0,tapping:false})}
+  q.save();if(!M.ld)q.transform(1,-VSL,0,1,0,VSL*cx);/* the round pot furnace stands upright */SK2.converter(q,cx,cy,M.R,0,{tilt:0,ld:!!M.ld,blow:0,lance:0,hot:0,tapping:false});q.restore()}
  else if(M.kind==='sm'){q.save();q.translate(cx,cy);q.rotate(-PI/2);q.scale(.8,.8);SK.smFurnace(q,0,0,0,{heat:0,door:-1,tapping:false,fire:false,cold:true});q.restore()}
  else{const A={tap:-PI/2,door:0,car:PI/2,h4:-2.4-ROT,h5:-.9-ROT};SK.eaf(q,cx,cy,80,0,ROT,{a:A,trafo:M.e>=4?2:1,arc:0,tapping:false,slag:false,ductAng:-2.4-ROT,duct:84,smoke:false,refr:M.e===3?1:0,spout:M.e===3?1:0,h5:false,roofOff:0,bath:.2})}
  /* cold and dark: grey it, then darken only where the plant was drawn */
@@ -953,7 +953,7 @@ function drawPin(){G.pin=null;if(G.mode!=='play')return;const[sx,sy]=ws(P.x,P.y-
 const PADT={};function arrow(tx,ty){const[sx,sy]=ws(tx,ty),m=34,W1=cssW-HUDM.r,top=max(HUDM.it||124,HUDM.top)+10,bot=cssH-max(56,HUDM.ib+6);/* (19.12, Ørjan) see-through, so nothing under it is hidden */ctx.fillStyle=rgba(C.hazard,.6);ctx.strokeStyle='rgba(17,17,17,.55)';ctx.lineWidth=2.5;ctx.lineJoin='round';
  const isPad=PADS.some(d=>vis(d)&&d.x===tx&&d.y===ty);
  if(sx>m&&sx<W1-m&&sy>top&&sy<bot){/* (18.12, Ørjan) on a pad the tip sits on the pad's top edge (it hung 86 units up, over the pad above in a row) */const b=RM?0:Math.abs(Math.sin(T*5))*7,y=isPad?sy-24*zoom-18-b:sy-52*zoom-20-b;ctx.beginPath();ctx.moveTo(sx,y+16);ctx.lineTo(sx-14,y);ctx.lineTo(sx-6,y);ctx.lineTo(sx-6,y-14);ctx.lineTo(sx+6,y-14);ctx.lineTo(sx+6,y);ctx.lineTo(sx+14,y);ctx.closePath();ctx.stroke();ctx.fill()}
- else{const cx=clamp(sx,m,W1-m),cy=clamp(sy,top,bot),a=Math.atan2(sy-cssH/2,sx-W1/2),p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
+ else{const a=Math.atan2(sy-cssH/2,sx-W1/2);let cx=clamp(sx,m,W1-m),cy=clamp(sy,top,bot);/* the place is nearly in view: point at it from the side, not on top of it */if(Math.hypot(cx-sx,cy-sy)<46){cx=clamp(sx-Math.cos(a)*46,m,W1-m);cy=clamp(sy-Math.sin(a)*46,top,bot)}const p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
 /* ======================= Consteel line (era 5), top-down with a light oblique for the tall gas-cleaning plant =======================
    open charging section (oscillating pan conveyor, loaded by the magnet crane) → dynamic seal → preheating tunnel with
    post-combustion air injectors; the off-gas runs back through the tunnel and leaves at its charging end up the duct to the

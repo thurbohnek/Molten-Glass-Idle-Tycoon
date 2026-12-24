@@ -371,7 +371,7 @@ const UP=[
  {id:'hss',st:'qa',n:'Hurtigstreng',max:3,costs:[1e6,1.2e7,1.5e8]},
  {id:'insp',st:'qa',n:'Inspeksjonsbue',max:1,costs:[6e5]},
  {id:'pass',st:'endl',n:'Produktpass',max:1,costs:[3e5]},
- {id:'endless',st:'endl',n:'Endeløs linje',max:1,costs:[4e7],req:()=>era()>=4},
+ {id:'endless',st:'endl',n:'Endeløs linje',max:1,costs:[4e7],req:()=>era()>=5},
  {id:'elspd',st:'endl',n:'Linjefart',max:10/* the line is fed by one strand: past ~10 more speed gives nothing (review A3) */,base:3e6,m:1.42,req:()=>lv('endless')>0},
  {id:'loop',st:'endl',n:'Sløyfebuffer',max:4,costs:[4e6,2e7,8e7,3e8],req:()=>lv('endless')>0},
  {id:'robot',st:'rob',n:'Robotcelle',max:1,costs:[1.5e8]},

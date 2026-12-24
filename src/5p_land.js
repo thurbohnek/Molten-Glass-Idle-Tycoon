@@ -26,14 +26,14 @@ function lfWater(f,X0,Y0,X1,Y1){const t=wgTier(),W=GLW[t];if(X1<QX-140||Y1<1700)
 const glIn=(r,x,y,m)=>x>r[0]-m&&x<r[2]+m&&y>r[1]-m&&y<r[3]+m;
 const glPav=(x,y,m)=>{m=m||0;for(const r of LND.R)if(glIn(r,x,y,m))return true;return false};
 const GLRD={x0:1862,x1:1934};/* the works' road, from the public road in the north to the first despatch */
-function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zoneShown(z)?0:zoneClr(z)?3:zoneBuilt(z)||z.rj||z.mbu&&mbOn(z.mbu)?2:1),key=t+'|'+era()+'|'+WXL+'|'+WH+'|'+st.join('')+'|'+FLOW.key;if(LND.key===key)return false;LND.key=key;LND.t=t;
+function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zoneShown(z)?0:zoneClr(z)?3:zoneBuilt(z)&&!zoneBare(z)||z.rj||z.mbu&&mbOn(z.mbu)?2:1),key=t+'|'+era()+'|'+WXL+'|'+WH+'|'+st.join('')+'|'+FLOW.key;if(LND.key===key)return false;LND.key=key;LND.t=t;
  const R=LND.R=[],L=(x0,y0,x1,y1,r)=>R.push([min(x0,x1),min(y0,y1),max(x0,x1),max(y0,y1),r||16]);
  LND.Z=ZONES.filter((z,i)=>st[i]);LND.X=[];/* the workshop's plot, while it is not in ZONES (5t_bench) */try{if(!ZN.bench&&bnZoneOn()){LND.X.push(BNZ);L(BNZ.x0-26,BNZ.y0-26,BNZ.x1+34,BNZ.y1+30,18)}}catch(e){}
  ZONES.forEach((z,i)=>{if(st[i]!==2)return;const m=k=>(WGYARD[z.id]?26:30)+floor(hsh(z.x0*.13+z.y1*.7+k*3.3)*4)*9;L(max(WXL-20,z.x0-m(0)),max(-6,z.y0-m(1)),z.x1+m(2),z.id==='utlast'?QY:z.y1+m(3),22)});
  /* lanes under the way of the glass and the batch, the roads, and short links between neighbours */
  const way=(p,w)=>{for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],dx=Math.abs(a[0]-b[0]),dy=Math.abs(a[1]-b[1]);if(dx<3||dy<3)L(min(a[0],b[0])-w,min(a[1],b[1])-w,max(a[0],b[0])+w,max(a[1],b[1])+w,12);else{const n=Math.ceil(hyp(dx,dy)/40);for(let k=0;k<=n;k++){const x=lerp(a[0],b[0],k/n),y=lerp(a[1],b[1],k/n);if(!glPav(x,y,-8))L(x-w,y-w,x+w,y+w,w)}}}};
  for(const f of FLOW.paths)way(f.p,34);if(era()!==5&&era()!==6)way(TL.A,38);
- L(GLRD.x0-16,-70,GLRD.x1+16,330,8);if(st[ZONES.indexOf(ZN.salg1)]===2)L(1760,900,2040,1010,18);
+ L(GLRD.x0-16,-70,GLRD.x1+16,330,8);if(st[ZONES.indexOf(ZN.salg1)]===2)L(1776,900,2024,1112,22);/* the wagon and the lorry turn south of the bay */
  for(let i=0,n=R.length;i<n;i++)for(let j=0;j<n;j++){const a=R[i],b=R[j],g=b[0]-a[2],y0=max(a[1],b[1]),y1=min(a[3],b[3]);if(g>0&&g<90&&y1-y0>90)L(a[2]-24,y0+14,b[0]+24,y1-14,10);const h=b[1]-a[3],x0=max(a[0],b[0]),x1=min(a[2],b[2]);if(h>0&&h<90&&x1-x0>90)L(x0+14,a[3]-24,x1-14,b[1]+24,10)}
  /* the outer edge as points with their outward direction */
  const E=LND.E=[];for(const r of R){const P=(x,y,a,b)=>{let c=0;for(const q of R)if(q!==r&&glIn(q,x+a*2,y+b*2,0)){c=1;break}if(!c)E.push([x,y,a,b])},k=r[4]*.4;for(let x=r[0]+k;x<=r[2]-k;x+=15){P(x,r[1],0,-1);P(x,r[3],0,1)}for(let y=r[1]+k;y<=r[3]-k;y+=15){P(r[0],y,-1,0);P(r[2],y,1,0)}}

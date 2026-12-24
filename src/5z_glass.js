@@ -148,7 +148,7 @@ ERA[0].tt='≈16 t';
 Object.assign(EN,{'Øsekran':'Pot crane','Støpeøse':'Glass pot','Malmtog':'Sand carts','Lastebil':'Truck'});
 
 /* route choice: where the batch goes */
-RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the pot furnace and is melted into glass.'],[0,'Sale','The batch is bagged and sold.']];
+RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the furnace and is melted into glass.'],[0,'Sale','The batch is bagged and sold.']];
 
 /* temperatures: gT() in 1_core.js shows the engine's steel numbers (1250–1625 °C) about 11 % lower, as glass (≈1110–1450 °C) */
 
@@ -565,7 +565,7 @@ Object.assign(EN,{'Cowpere':'Sand washers','cowpere':'sand washers','KALDBLÅST'
  e4(IX.ring,'rjsale','Sale at the mixing room','Washed sand is sold here.');
  e4(IX.misc,'pigm','Bagging','Washed sand that the furnace hall does not need is bagged here and sold.');
  e(IX.sw,'rjsw','Switch: the batch goes to the furnace hall, or the washed sand is bagged for sale. Stand on it to flip.')}
-RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the pot furnace and is melted into glass.'],[0,'Sale','The washed sand is bagged and sold.']];
+RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the furnace and is melted into glass.'],[0,'Sale','The washed sand is bagged and sold.']];
 /* packing crates instead of straw bales (the hot-top item) */
 {const DS1=drawSack;drawSack=function(x,y,sc,kk,col){if(!G0()||col!==C.hette)return DS1(x,y,sc,kk,col);ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);bottleCrate(ctx,-11,-7,22,13);ctx.restore()}}
 

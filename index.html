@@ -815,7 +815,7 @@ const UP=[
  {id:'hss',st:'qa',n:'Hurtigstreng',max:3,costs:[1e6,1.2e7,1.5e8]},
  {id:'insp',st:'qa',n:'Inspeksjonsbue',max:1,costs:[6e5]},
  {id:'pass',st:'endl',n:'Produktpass',max:1,costs:[3e5]},
- {id:'endless',st:'endl',n:'Endeløs linje',max:1,costs:[4e7],req:()=>era()>=4},
+ {id:'endless',st:'endl',n:'Endeløs linje',max:1,costs:[4e7],req:()=>era()>=5},
  {id:'elspd',st:'endl',n:'Linjefart',max:10/* the line is fed by one strand: past ~10 more speed gives nothing (review A3) */,base:3e6,m:1.42,req:()=>lv('endless')>0},
  {id:'loop',st:'endl',n:'Sløyfebuffer',max:4,costs:[4e6,2e7,8e7,3e8],req:()=>lv('endless')>0},
  {id:'robot',st:'rob',n:'Robotcelle',max:1,costs:[1.5e8]},
@@ -3608,7 +3608,7 @@ function status0(id){const z=ZN[id];if(!z||!zoneBuilt(z))return null;const sn=x=
   if(CAST.on||c)return{lv:0,t:CAST.on&&CAST.nOn<n?t_('{0} av {1} strenger · {2} m/min',CAST.nOn,n,mpm):t_('Støper · {0} strenger · {1} m/min',n,mpm)};
   if(S.cast==='blokk')return{lv:1,t:t_('Bryteren står på Blokk')};return{lv:1,t:t_('Venter på stål')}}
  case'salg1':case'salg2':case'utlast':return{lv:0,t:''}
- case'endl':{if(!lv('endless'))return{lv:1,t:era()>=4?t_('Klar for endeløs linje'):t_('Linja kommer med UHP-ovnen')};if(!CAST.on&&EL.buf<.05&&EL.outE<.05)return{lv:1,t:t_('Venter på strengen')};
+ case'endl':{if(!lv('endless'))return{lv:1,t:era()>=5?t_('Klar for endeløs linje'):t_('Linja kommer med UHP-ovnen')};if(!CAST.on&&EL.buf<.05&&EL.outE<.05)return{lv:1,t:t_('Venter på strengen')};
   if(EL.rc>0)return{lv:1,t:t_('Valsebytte – sløyfa tar strengen')};if(elDiv()>.08)return{lv:1,t:t_('Strengen går fortere enn valsene – {0} % kappes',Math.round(elDiv()*100))};return{lv:0,t:tf(EL.outE*60)+' t/min'}}
  case'qa':{if(!B_('strang'))return{lv:0,t:''};const st=shState();if(st==='hot')return{lv:1,t:t_('For varmt i fordeleren – lavere støpefart')};if(st==='cold')return{lv:1,t:t_('For kaldt – dysene gror igjen')};
   return{lv:0,t:t_('Overheting {0} °C · {1} % feil',Math.round(CAST.sh),Math.round(P3.dq*100))}}
@@ -3929,7 +3929,7 @@ function update(dt){
  updDRI(dt);neUpd(dt);/* Phase 6 (5g): takes plates from the tank house's stacker before the plate wagons */updRJ(dt);updFurnace(dt);updParked(dt);updCar(dt);for(const L of LADLES)updLadle(L,dt);
  for(const c of CRANES)updCrane(c,dt,c===cr?ix:0,c===cr?iy:0);
  updPit(dt);updCaster(dt);updEndless(dt);updFlow(dt);updP3(dt);updRates(dt);ctTick(dt);
- updVeh(VEH.bil1,dt,520);updVeh(VEH.bil2,dt,900);updVeh(VEH.tog,dt,1200);updVeh(VEH.kai,dt,1100);updFeed(dt);if(G.mode==='play'){lifeTick(dt);routeTick(dt);boostTick(dt)}
+ updVeh(VEH.bil1,dt,250)/* to the turning place south of the bay */;updVeh(VEH.bil2,dt,900);updVeh(VEH.tog,dt,1200);updVeh(VEH.kai,dt,1100);updFeed(dt);if(G.mode==='play'){lifeTick(dt);routeTick(dt);boostTick(dt)}
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.l-=dt;if(p.l<=0){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.vx*=.985;p.vy*=.985}
  for(let i=flyers.length-1;i>=0;i--){const f=flyers[i];f.t+=dt/f.d;if(f.t>=1)flyers.splice(i,1)}
  for(let i=texts.length-1;i>=0;i--){const t=texts[i];t.a+=dt;t.y-=dt*30;if(t.a>1.2)texts.splice(i,1)}
@@ -4012,7 +4012,7 @@ function tutor(){const L=tapLadle();
  return{m:t_(F.state==='refine'?'Raffinerer … <span>{0} °C</span>':'Ovnen smelter … <span>{0} °C</span>',gT(F.temp))}}
 const PW=d=>d.kind==='build'||d.kind==='restart'?40:d.kind==='hire'?3:d.kind==='demol'?.6:1;
 /* the goal / bot never suggests tearing down a plant a later era will restart (the LD converter) */
-const keepIt=d=>d.kind==='demol'&&mbFuture(d.u);/* (a plant no later era restarts may be suggested for demolition) */
+const keepIt=d=>d.kind==='demol';/* pulling something down earns nothing: never what the ticket tells the player to buy */
 function recommend(){let best=null,bs=1e99;for(const d of PADS){if(!payable(d)||keepIt(d))continue;const left=cost(d)-(S.paid[paidKey(d)]||0);let w=PW(d);
   if(d.kind==='up'){if(padUrgent(d))w=6;else if({kran:1,operator:1,yard2:1,truck:1,ladle:1}[d.u.id])w=1.6}
   const sc=left/w;if(sc<bs){bs=sc;best={d,left}}}return best}
@@ -5111,7 +5111,7 @@ function mbSprite(u){const G2=mbGeo(u),M=MBU[u],z=G2.z,W2=z.x1-z.x0,H2=z.y1-z.y0
  q.fillStyle='rgba(0,0,0,.22)';q.beginPath();q.ellipse(cx,cy+8,150,M.kind==='sm'?110:128,0,0,TAU);q.fill();
  if(M.kind==='conv'){if(M.torp){const y=G2.torpY;q.fillStyle='#2b2620';for(let x=z.x0+18;x<z.x0+330;x+=8)q.fillRect(x,y-13,3.4,26);q.fillStyle='#5a4e44';q.fillRect(z.x0+16,y-9,316,2.6);q.fillRect(z.x0+16,y+7,316,2.6);
    SK2.torpedo(q,z.x0+92,y,130,0,0,{tilt:0});SK2.torpedo(q,z.x0+246,y,130,0,0,{tilt:0})}
-  SK2.converter(q,cx,cy,M.R,0,{tilt:0,ld:!!M.ld,blow:0,lance:0,hot:0,tapping:false})}
+  q.save();if(!M.ld)q.transform(1,-VSL,0,1,0,VSL*cx);/* the round pot furnace stands upright */SK2.converter(q,cx,cy,M.R,0,{tilt:0,ld:!!M.ld,blow:0,lance:0,hot:0,tapping:false});q.restore()}
  else if(M.kind==='sm'){q.save();q.translate(cx,cy);q.rotate(-PI/2);q.scale(.8,.8);SK.smFurnace(q,0,0,0,{heat:0,door:-1,tapping:false,fire:false,cold:true});q.restore()}
  else{const A={tap:-PI/2,door:0,car:PI/2,h4:-2.4-ROT,h5:-.9-ROT};SK.eaf(q,cx,cy,80,0,ROT,{a:A,trafo:M.e>=4?2:1,arc:0,tapping:false,slag:false,ductAng:-2.4-ROT,duct:84,smoke:false,refr:M.e===3?1:0,spout:M.e===3?1:0,h5:false,roofOff:0,bath:.2})}
  /* cold and dark: grey it, then darken only where the plant was drawn */
@@ -5596,7 +5596,7 @@ function drawPin(){G.pin=null;if(G.mode!=='play')return;const[sx,sy]=ws(P.x,P.y-
 const PADT={};function arrow(tx,ty){const[sx,sy]=ws(tx,ty),m=34,W1=cssW-HUDM.r,top=max(HUDM.it||124,HUDM.top)+10,bot=cssH-max(56,HUDM.ib+6);/* (19.12, Ørjan) see-through, so nothing under it is hidden */ctx.fillStyle=rgba(C.hazard,.6);ctx.strokeStyle='rgba(17,17,17,.55)';ctx.lineWidth=2.5;ctx.lineJoin='round';
  const isPad=PADS.some(d=>vis(d)&&d.x===tx&&d.y===ty);
  if(sx>m&&sx<W1-m&&sy>top&&sy<bot){/* (18.12, Ørjan) on a pad the tip sits on the pad's top edge (it hung 86 units up, over the pad above in a row) */const b=RM?0:Math.abs(Math.sin(T*5))*7,y=isPad?sy-24*zoom-18-b:sy-52*zoom-20-b;ctx.beginPath();ctx.moveTo(sx,y+16);ctx.lineTo(sx-14,y);ctx.lineTo(sx-6,y);ctx.lineTo(sx-6,y-14);ctx.lineTo(sx+6,y-14);ctx.lineTo(sx+6,y);ctx.lineTo(sx+14,y);ctx.closePath();ctx.stroke();ctx.fill()}
- else{const cx=clamp(sx,m,W1-m),cy=clamp(sy,top,bot),a=Math.atan2(sy-cssH/2,sx-W1/2),p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
+ else{const a=Math.atan2(sy-cssH/2,sx-W1/2);let cx=clamp(sx,m,W1-m),cy=clamp(sy,top,bot);/* the place is nearly in view: point at it from the side, not on top of it */if(Math.hypot(cx-sx,cy-sy)<46){cx=clamp(sx-Math.cos(a)*46,m,W1-m);cy=clamp(sy-Math.sin(a)*46,top,bot)}const p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
 /* ======================= Consteel line (era 5), top-down with a light oblique for the tall gas-cleaning plant =======================
    open charging section (oscillating pan conveyor, loaded by the magnet crane) → dynamic seal → preheating tunnel with
    post-combustion air injectors; the off-gas runs back through the tunnel and leaves at its charging end up the duct to the
@@ -9476,7 +9476,10 @@ const WGC=[
  {wall:'#f6fbfa',cope:'#ffffff',col:'#dbe9e7',path:'#ffffff',kerb:'#eef4f2',rail:'#b3c0be',bay:'#c3cecb',steel:'#bccbc9'}];
 /* the pendant lamps of a hall (their light lies on the floor in the light pass) */
 function wgLamps(z){const w=z.x1-z.x0,h=z.y1-z.y0,nx=max(1,Math.round(w/230)),ny=max(1,Math.round(h/230)),o=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)o.push([z.x0+(i+.5)*w/nx,z.y0+(j+.5)*h/ny]);return o}
-const wgIsHall=z=>zoneShown(z)&&zoneBuilt(z)&&!zoneClr(z)&&!WGYARD[z.id]&&!z.mbp;
+/* plots that are open to build on but empty: pegged-out grass until the first machine stands there, no empty hall */
+const BAREU={endl:['endless'],qa:['tdheat','slagdet','ems','hss','insp'],byp:['slagmill','dheat','co2'],rob:['robot']};
+const zoneBare=z=>!!BAREU[z.id]&&BAREU[z.id].every(u=>!lv(u));
+const wgIsHall=z=>zoneShown(z)&&zoneBuilt(z)&&!zoneBare(z)&&!zoneClr(z)&&!WGYARD[z.id]&&!z.mbp;
 
 /* ---------- materials ---------- */
 const LFN=768,LFT=[];
@@ -9625,7 +9628,7 @@ function lfTree(f,x,y,s,c){f.fillStyle='rgba(18,20,8,.3)';f.beginPath();f.ellips
 
 /* ---------- plots, and the fixed things on the ground ---------- */
 function lfPlots(f,t,X0,X1,Y0,Y1,s){const KO=clrKO();for(let z of ZONES){if(!zoneShown(z)||z.x1<X0-60||z.x0>X1+20||z.y1<Y0-20||z.y0>Y1+60)continue;if(zoneClr(z)){lfClear(f,z,KO,t);continue}if(z.id==='utlast')z=Object.assign({},z,{y1:QY-13,blt:1});/* the harbour plot ends at the quay */
-  if(!zoneBuilt(z.blt?ZN.utlast:z)&&!z.rj){lfPegs(f,z,t);continue}if(wgIsHall(z))lfHallBake(f,z,t,s);else lfYard(f,z,t)}}
+  if((!zoneBuilt(z.blt?ZN.utlast:z)||zoneBare(z))&&!z.rj){lfPegs(f,z,t);continue}if(wgIsHall(z))lfHallBake(f,z,t,s);else lfYard(f,z,t)}}
 /* a slab under a plant */
 function lfBed(f,t,x,y,w,h){f.fillStyle='rgba(30,26,20,.2)';lkRR(f,x+2,y+3,w,h,8);f.fill();f.fillStyle=['rgba(120,100,72,.6)','rgba(120,118,110,.55)','rgba(232,238,232,.6)','rgba(255,255,255,.62)'][t];lkRR(f,x,y,w,h,8);f.fill();f.strokeStyle='rgba(255,255,255,.35)';f.lineWidth=1.2;lkRR(f,x+.6,y+.6,w-1.2,h-1.2,8);f.stroke()}
 function lfThings(f,t){const r=seeded(7),cl=rjClosed(),gn=rjGone(),e=era(),K=WGC[t],bed=(x,y,w,h)=>lfBed(f,t,x,y,w,h);
@@ -10023,8 +10026,8 @@ function mvLiveH(s,ph,st,n){const r=s===0?13:9.5,yw=TRK_H.bw-r+2;for(let i=0;i<n
  if(s===2&&st.mv)vPuffs(TRK_H.c0-3,TRK_H.bw-6,'#b9b5ac',2,1.2,14,3,7,.22,-14)}
 LK.drawTruckH=(cx,cy,v)=>{const s=mvSt(),o=v.off;if(o<500)dpB(cx-148+o,cy-30,290,66,s===4?30:36);if(s===4)fdChargeBay(cx-146,cy-48,306,96,false);
  lkTall(cy+36,[cx-150+o,cy-64,cx+150+o,cy+38],()=>{g.save();g.beginPath();g.rect(cx-160,cy-140,WW,220);g.clip();g.translate(cx+o,cy);g.globalAlpha*=1-clamp(o/700,0,.9);lkPut(mvTrkH('h'),0,0);mvLiveH(s,o,truckState(v),mvCargo(v));g.restore()})};
-LK.drawTruckV=(cx,cy,v)=>{const s=mvSt(),o=v.off,st=truckState(v);if(o<400)dpB(cx-37,cy-106+o,74,s===0?168:212,s===0?24:34);if(s===4)fdChargeBay(cx-50,cy-116,100,268,true);
- lkTall(cy+106+o,null,()=>{g.save();g.beginPath();g.rect(cx-60,cy-140,120,WH);g.clip();g.translate(cx,cy+o);g.globalAlpha*=1-clamp(o/500,0,.9);lkPut(mvTrkV(),0,0);
+LK.drawTruckV=(cx,cy,v)=>{const s=mvSt(),o=v.off,st=truckState(v);if(o<150)dpB(cx-37,cy-106+o,74,s===0?168:212,s===0?24:34);if(s===4)fdChargeBay(cx-50,cy-116,100,268,true);
+ lkTall(cy+106+o,null,()=>{g.save();g.beginPath();g.rect(cx-60,cy-140,120,WH);g.clip();g.translate(cx,cy+o);g.globalAlpha*=1-clamp((o-110)/130,0,1);lkPut(mvTrkV(),0,0);
   const n=mvCargo(v);for(let i=0;i<n;i++)mvPutGoods(i,-32+(i%2)*33,-96+floor(i/2)*24-MVDK+17,31,15);
   const c1=TRK_V.c1,t=RM?0:T;if(s===0){mvMan('kusk',0,TRK_V.b1-26,'d','#8c342c',1.02);g.save();g.translate(0,c1+6);g.scale(1.2,1.2);mvHorseV(0,0,st.mv&&!RM?o*.13:null);g.restore();g.strokeStyle='#3a2418';g.lineWidth=1.1;for(const u of[-1,1]){g.beginPath();g.moveTo(u*3.6,TRK_V.b1-28);g.lineTo(u*5.4,c1-48);g.stroke()}g.restore();return}
   if(s===4)lkPut(mvCanopy(76,160,22),-38,TRK_V.b0-MVDK+4);
@@ -11143,7 +11146,7 @@ ERA[0].tt='≈16 t';
 Object.assign(EN,{'Øsekran':'Pot crane','Støpeøse':'Glass pot','Malmtog':'Sand carts','Lastebil':'Truck'});
 
 /* route choice: where the batch goes */
-RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the pot furnace and is melted into glass.'],[0,'Sale','The batch is bagged and sold.']];
+RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the furnace and is melted into glass.'],[0,'Sale','The batch is bagged and sold.']];
 
 /* temperatures: gT() in 1_core.js shows the engine's steel numbers (1250–1625 °C) about 11 % lower, as glass (≈1110–1450 °C) */
 
@@ -11560,7 +11563,7 @@ Object.assign(EN,{'Cowpere':'Sand washers','cowpere':'sand washers','KALDBLÅST'
  e4(IX.ring,'rjsale','Sale at the mixing room','Washed sand is sold here.');
  e4(IX.misc,'pigm','Bagging','Washed sand that the furnace hall does not need is bagged here and sold.');
  e(IX.sw,'rjsw','Switch: the batch goes to the furnace hall, or the washed sand is bagged for sale. Stand on it to flip.')}
-RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the pot furnace and is melted into glass.'],[0,'Sale','The washed sand is bagged and sold.']];
+RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the furnace and is melted into glass.'],[0,'Sale','The washed sand is bagged and sold.']];
 /* packing crates instead of straw bales (the hot-top item) */
 {const DS1=drawSack;drawSack=function(x,y,sc,kk,col){if(!G0()||col!==C.hette)return DS1(x,y,sc,kk,col);ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);bottleCrate(ctx,-11,-7,22,13);ctx.restore()}}
 
@@ -11994,7 +11997,7 @@ function oaPotTag(){const p=S.pw;if(!p.c||!inView(F.x,F.y,160))return;const s=p.
  ctx.fillStyle='rgba(8,14,14,.35)';rr(x-w/2+1,y-11,w,26,9);ctx.fill();ctx.fillStyle='#fbf8ee';rr(x-w/2,y-13,w,26,9);ctx.fill();ctx.strokeStyle=rgba('#d9701c',k);ctx.lineWidth=2;rr(x-w/2,y-13,w,26,9);ctx.stroke();txt(s,x,y+.5,11.5,'#1f3236',800);LOBS.push({x:x-w/2,y:y-13,w,h:26})}
 
 /* ===== words ===== */
-{const E=ERATXT[0]||(ERATXT[0]={en:{},ix:{}});E.en=E.en||{};Object.assign(E.en,{'blåser {0} %':'melt {0}%','Konverteren blåser luft gjennom råjernet … <span>{0} °C</span>':'The melt is fining in the pots … <span>{0} °C</span>'})}
+{const E=ERATXT[0]||(ERATXT[0]={en:{},ix:{}});E.en=E.en||{};Object.assign(E.en,{'blåser {0} %':'melt {0}%','Konverteren blåser luft gjennom råjernet … <span>{0} °C</span>':'Glass is clearing in the pots – GATHER opens soon … <span>{0} °C</span>','malmtoget':'the sand carts'})}
 Object.assign(CTAPI,{OA,OB,OBUY,obMake,obTake,obDrop,obOpen,obUI,obHtml,obLoad,obRates,obUnit,obOpenN,obBuyerName,potTick,oaCullet,oaCullK,oaMelt,oaInfo,oaHit,oaTap,oaPots});
 obLoad();
 /* ---------- Molten Glass: eras 1 and 2: regenerative tank, machine tank, early bottle machine, batch tower ----------
@@ -13479,12 +13482,12 @@ drawEndless=function(){if(!lv('endless')||!B_('strang'))return;const E=ELG,y=E.y
  ldRack(g,(E.bund0+E.bund1)/2,y+18,40,30,5,'display',{dy:1.4});if(qx)qrTag(E.bund1-10,y-16,5)};
 /* control cabinets for the sheet line, one per upgrade */
 drawQA=function(){if(!zoneBuilt(ZN.qa)||!inView(1340,2488,300))return;const ids=['tdheat','slagdet','ems','hss','insp'],cols=['#e58a3a','#6fc6e8','#e6d9bf','#5aa3a0','#b48fe0'];for(let i=0;i<5;i++){const x=QAX[i]-30,y=QAY-34,w=60,h=62,l=lv(ids[i]);if(!l){siteBox(x,y,w,h);continue}
-  ldS('qa'+i,[34,40,40,36],x+30,y+34,(q,P)=>{const c=P.f?'#eef2f5':P.k===2?'#a9b8c4':'#5a7a69';ldBx(q,P,-28,2,56,24,44,c,{r:4});q.fillStyle=cols[i];lkRR(q,-25,-38,50,4.4,2);q.fill();q.fillStyle='rgba(255,255,255,.35)';q.fillRect(-24,-38,48,1);q.fillStyle='#232d33';lkRR(q,-25,-15,50,28,3);q.fill();q.fillStyle='#0e1a20';q.fillRect(-22,-12.6,44,23);q.fillStyle='rgba(0,0,0,.25)';for(let u=0;u<5;u++)q.fillRect(-22+u*7,18,4.6,1.6),q.fillRect(-22+u*7,21,4.6,1.6);ldEnd(q,17,20,2.6,cols[i])});
+  const pap=era()<5;/* before 1962: paper charts and pointers, no screens */ldS('qa'+i+(pap?'p':''),[34,40,40,36],x+30,y+34,(q,P)=>{const c=P.f?'#eef2f5':P.k===2?'#a9b8c4':'#5a7a69';ldBx(q,P,-28,2,56,24,44,c,{r:4});q.fillStyle=cols[i];lkRR(q,-25,-38,50,4.4,2);q.fill();q.fillStyle='rgba(255,255,255,.35)';q.fillRect(-24,-38,48,1);q.fillStyle='#232d33';lkRR(q,-25,-15,50,28,3);q.fill();q.fillStyle=pap?'#efe5ca':'#0e1a20';q.fillRect(-22,-12.6,44,23);if(pap){q.fillStyle='rgba(60,110,120,.3)';for(let u=1;u<8;u++)q.fillRect(-22+u*5.5,-12.6,.5,23);for(let u=1;u<5;u++)q.fillRect(-22,-12.6+u*4.6,44,.5)}q.fillStyle='rgba(0,0,0,.25)';for(let u=0;u<5;u++)q.fillRect(-22+u*7,18,4.6,1.6),q.fillRect(-22+u*7,21,4.6,1.6);ldEnd(q,17,20,2.6,cols[i])});
   const sx=x+8,sy=y+21,sw=w-16,sh=23,cx=sx+sw/2,cy=sy+sh/2;
-  if(i===0){const k=shOn()&&CAST.tm>.1?[0,.5,.8,1][l]:0;for(let q=0;q<5;q++){g.fillStyle=k*5>q?ldC(.5+.09*q):'#2b3a42';g.fillRect(sx+4+q*8,sy+18-q*3,6,3+q*3)}}
-  else if(i===1){g.fillStyle='rgba(255,170,70,.5)';g.fillRect(cx-9,sy+2,18,sh-4);g.strokeStyle='#eafaff';g.lineWidth=1;for(let q=0;q<4;q++){const yy=sy+sh-3-((RM||!CAST.flow?q*5:T*7+q*6)%18);circ(cx-6+q*4,yy,1.6);g.stroke()}}
-  else if(i===2){const a=RM||!CAST.flow?0:T*1.4;g.strokeStyle='#f2d9a8';g.lineWidth=1.3;for(let q=0;q<3;q++){g.beginPath();g.arc(cx,cy,3+q*3,a+q,a+q+4.4);g.stroke()}}
-  else if(i===3){g.fillStyle='rgba(240,150,70,.8)';g.fillRect(sx+4,cy-5,sw-8,10);const a=RM||!CAST.flow?0:T*4;g.strokeStyle='#dff';g.lineWidth=1.1;for(const s of[-1,1]){circ(cx,cy+s*7,3);g.stroke();SK.line(g,cx,cy+s*7,cx+Math.cos(a)*3,cy+s*7+Math.sin(a)*3,'#dff',1)}}
+  if(i===0){const k=shOn()&&CAST.tm>.1?[0,.5,.8,1][l]:0;for(let q=0;q<5;q++){g.fillStyle=k*5>q?ldC(.5+.09*q):pap?'#b9ad8c':'#2b3a42';g.fillRect(sx+4+q*8,sy+18-q*3,6,3+q*3)}}
+  else if(i===1){g.fillStyle='rgba(255,170,70,.5)';g.fillRect(cx-9,sy+2,18,sh-4);g.strokeStyle=pap?'#3f5a60':'#eafaff';g.lineWidth=1;for(let q=0;q<4;q++){const yy=sy+sh-3-((RM||!CAST.flow?q*5:T*7+q*6)%18);circ(cx-6+q*4,yy,1.6);g.stroke()}}
+  else if(i===2){const a=RM||!CAST.flow?0:T*1.4;g.strokeStyle=pap?'#7a5a34':'#f2d9a8';g.lineWidth=1.3;for(let q=0;q<3;q++){g.beginPath();g.arc(cx,cy,3+q*3,a+q,a+q+4.4);g.stroke()}}
+  else if(i===3){g.fillStyle='rgba(240,150,70,.8)';g.fillRect(sx+4,cy-5,sw-8,10);const a=RM||!CAST.flow?0:T*4;g.strokeStyle=pap?'#34525a':'#dff';g.lineWidth=1.1;for(const s of[-1,1]){circ(cx,cy+s*7,3);g.stroke();SK.line(g,cx,cy+s*7,cx+Math.cos(a)*3,cy+s*7+Math.sin(a)*3,'#dff',1)}}
   else{ldPane(g,sx+4,sy+4,sw-8,sh-8,0,'sheet');const u=RM||!CAST.flow?.5:(T*.4)%1;g.fillStyle='rgba(180,140,240,.9)';g.fillRect(sx+4+(sw-9)*u,sy+3,1.4,sh-6);const nd=min(4,Math.round(P3.dq*40));for(let q=0;q<nd;q++){g.strokeStyle='#ff5a4a';g.lineWidth=1.1;circ(sx+9+q*8,cy-2+(q%2)*5,2.4);g.stroke()}}
   g.fillStyle='rgba(255,255,255,.1)';g.beginPath();g.moveTo(sx+2,sy);g.lineTo(sx+15,sy);g.lineTo(sx+5,sy+sh);g.lineTo(sx,sy+sh);g.lineTo(sx,sy+4);g.fill();laLamp(g,x+w-22,y+55,2,'#5fd38d',1)}};
 /* cover glass: racks of small panes dip in hot salt baths, are washed, checked and laid in trays */
@@ -13557,7 +13560,7 @@ Object.assign(EN,{
  'Støping':'Glass goes to','Streng':'Sheet','STRENG':'SHEET','streng':'lane','strengen':'the ribbon','strenger':'lanes','Valseprogram':'Glass mix','Valseprogram: Armering':'Mix is set to Plate','Valseprogram: Valstråd':'Mix is set to Fibre','Emner går til salg (meny)':'Sheets are being sold (menu)','Bryteren står på Streng':'The switch is set to Sheet','Auto: tar overskuddet':'Auto: takes what is left over',
  'Flaskehals: strenger':'Bottleneck: ribbon width','Støper · {0} strenger':'Running · {0} lanes','Støper · {0} strenger · {1} m/min':'Running · {0} lanes · {1} m/min','{0} av {1} strenger · {2} m/min':'{0} of {1} lanes · {2} m/min','{0} av {1} strenger i bruk':'{0} of {1} lanes in use','Støpefart {0} m/min ({1} % av maks)':'Ribbon speed {0} m/min ({1}% of top speed)','Stålnivå {0} %':'Glass level {0}%','Skjermrør på':'Pouring spout on','Skjermrør parkert':'Pouring spout parked','{0} emner på kjølesenga':'{0} panes on the tables',
  'For varmt i fordeleren – lavere støpefart':'The glass is too hot – the ribbon runs slower','For kaldt – dysene gror igjen':'Too cold – the glass flows badly','Overheting {0} °C · {1} % feil':'Glass +{0} °C · {1}% faults','Overheting':'Canal heat','Emnefeil':'Faulty panes','ΔT {0} °C':'+{0} °C','{0} slipt':'{0} trimmed','{0} % feil':'{0}% faults','Fordeler {0} °C · vindu 20–40 °C':'Canal +{0} °C · best at 20–40 °C',
- 'Venter på strengen':'Waiting for hot glass','Valsebytte – sløyfa tar strengen':'Changing the pull rollers – the vessel holds the glass','Strengen går fortere enn valsene – {0} % kappes':'Glass to spare: {0}% to sheets','Klar for endeløs linje':'Ready for the display glass line','Linja kommer med UHP-ovnen':'This line comes with a stronger furnace',
+ 'Venter på strengen':'Waiting for hot glass','Valsebytte – sløyfa tar strengen':'Changing the pull rollers – the vessel holds the glass','Strengen går fortere enn valsene – {0} % kappes':'Glass to spare: {0}% to sheets','Klar for endeløs linje':'Ready for the display glass line','Linja kommer med UHP-ovnen':'This line comes with the float furnace',
  'Den nederste strengen går nå rett inn i den endeløse linja – ingen kapping, kjøleseng eller oppvarmingsovn.':'The bottom lane is now a covered channel: hot glass runs straight to the display glass line.','Strengfart {0} · valser {1} t/min · sløyfe {2} %':'Glass in {0} · line {1} t/min · vessel {2}%','{0} % til emner':'{0}% to sheets','magnetkran':'suction lifter','på øsetårnet':'on the docking table','støper':'pouring','VARMER':'ANNEALING','gjennomvarmingsovnen':'the lehr','nettverket':'the weaving shop','klipp og bøy':'the glazing shop','Du styrer strengen fra pulten (+15 % støpefart)':'You run the ribbon from the desk (+15% speed)',
  'Emner → gjennomvarming':'Sheet glass → lehr','Armering → klipp og bøy':'Plate glass → glazing shop','Bråkjøling → klipp og bøy':'Toughened glass → glazing shop','Valstråd → nettverk':'Glass fibre → weaving shop','Endeløs armering → robotceller':'Display glass → cover glass'});
 {const O=(id,o)=>{for(const k in o){const e=RTS[id]&&(typeof RTS[id].opts==='function'?RTS[id].opts():RTS[id].opts);const r=e&&e.find(q=>String(q[0])===k);if(r){r[1]=o[k][0];r[2]=o[k][1]}}};
@@ -14792,7 +14795,7 @@ const hwEN={
  'Slagg til sement':'Cullet crusher',
  'Støp rett til armering':'Draws display glass',
  'Slaggpris ×{0}':'Spill price ×{0}',
- 'Linja kommer med UHP-ovnen':'The line comes with the electric-boosted furnace',
+ 'Linja kommer med UHP-ovnen':'The line comes with the float furnace',
  'Venter på strengen':'Waiting for the sheet line',
  'Valsebytte – sløyfa tar strengen':'Roller change – the loop takes the ribbon',
  'Strengen går fortere enn valsene – {0} % kappes':'The ribbon runs faster than the line – {0} % cut off',
@@ -15130,7 +15133,7 @@ const hwENs={
  'Dørlanse':['Door lance','Better burners'],
  'Streng':['Caster','Sheet line'],
  'Armering':['Rebar','Plate glass'],
- 'Fase {0} · ny stasjon':['Stage {0} · new station','Furnace {0} · new station'],
+ 'Fase {0} · ny stasjon':['Stage {0} · new station','Building no. {0}'],
  'Chargeringen er full':['The charging area is full','The furnace has all the cullet it can take'],
  'Chargering full':['Charging full','Cullet full'],
  'Ingen ekstern energi – oksidasjonen gir varmen':['No external energy – oxidation supplies the heat','Heated by the fire under the pots'],
@@ -15512,8 +15515,8 @@ function hwFallback(){while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=
  eraTexts()}
 hwFallback();
 /* texts written straight into the engine's code (no dictionary key) */
-{const f=(t,a,b)=>typeof t==='string'?t.split(a).join(b):t;for(const p of PK){for(const i of[1,2])p[i]=f(f(f(f(p[i],'New mill','Cold repair'),'New works','Cold repair'),'a helper','a hand'),'pads','tiles');
- if(p[1]==='Cold repair')p[2]='A golden tile with a star. READY when the furnace can be taken down and built again for a new campaign with a bonus, — when not yet.'}}
+{const f=(t,a,b)=>typeof t==='string'?t.split(a).join(b):t;for(const p of PK){for(const i of[1,2])p[i]=f(f(f(p[i],'New mill','Cold repair'),'New works','Cold repair'),'a helper','a hand');
+ if(p[1]==='Cold repair')p[2]='A golden pad with a star. READY when the furnace can be taken down and built again for a new campaign with a bonus, — when not yet.'}}
 /* the production route (4r_route.js): names and lines of the choices, only where the engine's own still stand */
 {const R={rjsw:[0,['Furnace hall','The batch goes to the furnace and becomes glass.'],['Sale','The washed sand is bagged and sold.']],
   cast:[0,['Auto','The sheet line takes all the glass it can; the rest becomes bottles.'],['Bottles','All the glass becomes bottles. The sheet line stands still.'],['Sheet','All the glass goes to the sheet line. The bottle shop stands still.']],
@@ -15537,7 +15540,8 @@ hwFallback();
 #modal .hwnote{display:block;margin-top:8px;font-size:12px;font-style:italic;font-family:var(--serif)}`;try{document.head.appendChild(st)}catch(e){}}
 
 /* ===== the furnace card and cold repair: the glass fogs over and is wiped clear =====
-   One still picture of fogged glass is painted once; the hand only rubs it away, so each frame is a few strokes. No fog with
+   One still picture of fogged glass is painted once; the hand only rubs it away, so each frame is a few strokes. It is over in 1.3 s,
+   also on a slow phone, and what the hand has not reached fades meanwhile (else pointed white pieces stayed over the picture). No fog with
    reduced motion. The picture never takes a press. */
 let hwF=null;
 function hwFog(){if(RM||typeof document.head==='undefined')return;try{let c=$('hwfog');if(!c||!c.parentNode){c=document.createElement('canvas');c.id='hwfog';$('stage').appendChild(c)}
@@ -15549,12 +15553,12 @@ function hwFog(){if(RM||typeof document.head==='undefined')return;try{let c=$('h
  c.style.display='block';c.style.opacity='0';const go=!hwF;hwF={c,q,w,h,t:0,u:0,last:performance.now()};if(go)requestAnimationFrame(hwWipe)}catch(e){hwF=null}}
 /* the hand goes to and fro down the glass */
 function hwHand(u,w,h){const n=6,k=u*n,i=Math.min(n-1,floor(k)),f=k-i,e2=.5-.5*Math.cos(f*PI);return[(i%2?1-e2:e2)*w*1.16-w*.08,(i+e2*.75+.3)*h/n]}
-function hwWipe(){const F0=hwF;if(!F0)return;const now=performance.now(),dt=min(.15,(now-F0.last)/1000);F0.last=now;F0.t+=dt;const IN=.35,HOLD=.35,WIPE=1.5,t=F0.t,q=F0.q;
- F0.c.style.opacity=''+clamp(t/IN,0,1)*(t>IN+HOLD+WIPE?clamp(1-(t-IN-HOLD-WIPE)/.3,0,1):1);
+function hwWipe(){const F0=hwF;if(!F0)return;const now=performance.now(),dt=min(.4,(now-F0.last)/1000);F0.last=now;F0.t+=dt;const IN=.2,HOLD=.1,WIPE=1,t=F0.t,q=F0.q;
+ F0.c.style.opacity=''+.82*clamp(t/IN,0,1)*clamp((IN+HOLD+WIPE-t)/(WIPE*.8),0,1);
  const u=clamp((t-IN-HOLD)/WIPE,0,1);if(u>F0.u){q.globalCompositeOperation='destination-out';q.lineCap='round';q.lineJoin='round';
   for(const[lw,a]of[[F0.h/4.2,.35],[F0.h/6,1]]){q.strokeStyle='rgba(0,0,0,'+a+')';q.lineWidth=lw;q.beginPath();for(let i=0;i<=5;i++){const p=hwHand(lerp(F0.u,u,i/5),F0.w,F0.h);i?q.lineTo(p[0],p[1]):q.moveTo(p[0],p[1])}q.stroke()}
   q.globalCompositeOperation='source-over';F0.u=u}
- if(t>IN+HOLD+WIPE+.3){F0.c.style.display='none';hwF=null;return}requestAnimationFrame(hwWipe)}
+ if(t>IN+HOLD+WIPE){F0.c.style.display='none';hwF=null;return}requestAnimationFrame(hwWipe)}
 /* the card: every new furnace gets one (the engine shows it only from the control rooms on) */
 const HWCARDQ={sm:1,ld:1,uhp:1,consteel:1};
 {const C0=eraCard;eraCard=function(b){C0();const e=era(),E=E_(),nf=e<=10;$('ecY').textContent=nf?'New furnace · No. '+(e+1):'New at the works';
@@ -15605,7 +15609,7 @@ function hwSign(q,p,w){const x=p.x,y=p.y,h=p.h,plot=p.col==='#7d8590',off=p.col=
  q.font=`800 11px ${FONT}`;q.textAlign='center';q.textBaseline='middle';q.fillStyle=plot?'#35566b':off?'#53686a':'#1f3236';q.fillText(p.t,x+w/2,y+h/2+.5)}
 drawStatus=function(){for(const z of ZONES){if(!zoneShown(z)||!inView(z.x0+120,z.y0+20,160))continue;const p=zonePlate(z),pw=plateW(p);LOBS.push({x:p.x,y:p.y,w:pw,h:p.h,chip:PLB&&p.y===PLB.y?1:0});
   up(p.x+pw/2,()=>hwSign(ctx,p,pw));/* drawn live over the baked one: clean, and bright in the dark sheds */if(!zoneBuilt(z))continue;
-  const s=statusQ(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),x=L.x,y=L.y,w=L.w;up(x+w/2,()=>{
+  const s=statusQ(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),y=L.y,w=L.w,x=y>p.y+8?p.x+(pw-w)/2:L.x;/* a lamp below the sign hangs from the middle of it: both stand upright, so any other place slides it up over the sign */up(x+w/2,()=>{
   hwTag(ctx,x,y,w,20,bad?'#b8402c':'#c98a2a',bad?'#f8ddd4':'#fdf3dc');ctx.globalAlpha=bad&&!RM?.6+.4*Math.sin(T*5):1;ctx.fillStyle=bad?'#b8402c':'#d98a1c';circ(x+9,y+10,3.6);ctx.fill();ctx.globalAlpha=1;
   txt(L.t,x+16,y+10.5,L.fs,bad?'#8c2c1c':'#5a3f10',800,'left')});LOBS.push({x,y,w,h:20,chip:1})}};
 /* the furnace card: heat, what it is doing, and how full it is (a small glass tube filled with molten glass) */
@@ -15714,6 +15718,10 @@ Object.assign(EN,{'Slagg til sement':'Cullet crusher','Fjernvarme':'Waste-heat b
  s('zone','byp','By-products: what used to be waste becomes income. Spilled glass is crushed and sold, exhaust heat warms homes, and the exhaust gas is cleaned.');
  /* before 2024 nobody caught CO₂ at a glassworks: the same plot holds a dust filter */
  for(const n of[3,4,5,6,7]){const E=ERATXT[n]||(ERATXT[n]={en:{},ix:{}});E.en=E.en||{};E.ix=E.ix||{};E.en['CO₂-fangst']='Dust filter';E.en['Digital tvilling']='Scale model of the works';E.ix.up=Object.assign(E.ix.up||{},{twin:['Scale model: the whole works in small on a table. The operators plan each day around it, so all glass sells a little better.'],co2:['Dust filter: the exhaust gas is drawn through long cloth bags. Dust stays in the bags, is shaken down and goes back into the batch. Cleaner works get a better price.']})}}
+/* the thin-glass line and its papers before there were phones and flat screens */
+for(const n of[3,4,5,6,7]){const E=ERATXT[n],X=(g,o)=>{E.ix[g]=Object.assign(E.ix[g]||{},o)};Object.assign(E.en,{'Produktpass':'Test certificate','ENDELØS LINJE':'THIN GLASS LINE','Endeløs linje':'Thin glass line','Endeløs armering':'Thin glass','endeløs armering':'thin glass','Klar for endeløs linje':'Ready for the thin glass line','Støp rett til armering':'Draws thin glass','Endeløs armering → robotceller':'Thin glass → cover glass','Den nederste strengen går nå rett inn i den endeløse linja – ingen kapping, kjøleseng eller oppvarmingsovn.':'The bottom lane is now a covered channel: hot glass runs straight to the thin glass line.'});
+ X('up',{pass:['Test certificate: every pack leaves with a signed paper that says how the glass was made and tested. Buyers pay more for it – the cleaner the works, the more.'],endless:['Thin glass: molten glass runs over both sides of a long trough and meets below it as one thin sheet. Nothing touches it while it is soft, so it needs no polishing.'],elspd:['Faster drawing on the thin glass line. The speeds must match: if the feed runs faster than the line, the rest is cut to sheet glass.'],robot:['Robots cut the thin glass and dip it in a bath of hot salt. The salt makes the surface much stronger. It covers watches, dials and instruments.']});
+ X('zone',{endl:['The thin glass line: molten glass runs over a trough and falls as one thin, perfect sheet.']});X('kind',{ebar:['Thin glass: a sheet that nothing has touched while it was soft. It needs no polishing.']})}
 delete ERATXT[7].ix.up.twin;ERATXT[7].en['Digital tvilling']='Computer model';
 eraTxt=-1;
 /* ---------- Molten Glass: stores and kept places (loaded after 5zi_byprod.js) ----------
@@ -17608,7 +17616,7 @@ function gpLaySite(u,W,H){const id=GPU.id,land=W>H*1.15||W>=700&&H<620,cw=land?M
 function gpWords(){const u=GPU.ui;if(GPU.pg==='roll'){const nd=GPL.filter(p=>gpDone(p.id)).length,sub='Works bonus <b>+'+Math.round((gpBonus()-1)*100)+' %</b> on every sale · '+nd+' of 13 built';if(GPU.ks!==sub||!GPU.sub.innerHTML){GPU.ks=sub;GPU.sub.innerHTML=sub}
   for(const r of GPU.rows){const p=r.p,id=p.id,o=gpIsOpen(id),a=gpSt(id),n=gpNeed(id),full=o&&gpFull(id),act=gpAct()===id,k=[o,a.s,Math.round(a.t/n*200),full,act,S.gps.sh,Math.round(n)].join();if(k===r.kt)continue;r.kt=k;r.e.classList.toggle('shut',!o);
    const st=p.stages[min(4,a.s)],yr='<div class="yr">'+p.yr+'</div>',pan='<div class="pn'+(r.wide?'':' v')+'" style="margin:'+(r.wide?'8px 0 6px':'10px auto 0')+'">'+gpPanes(id)+'</div>';
-   let t='<h3>'+p.n+'</h3>',bt='';if(!o)t+='<small>'+(gpReady()?'Drawn, but not begun. The site opens in '+(p.era===6?'the ':'')+p.yr+(p.era>0&&p.era<=gpEraMax()+1?', with your next furnace.':'.'):'The site opens when the works has sold its first bottles.')+'</small>';
+   let t='<h3>'+p.n+'</h3>',bt='';if(!o)t+='<small>'+(gpReady()||p.era>0?'Drawn, but not begun. The site opens in '+(p.era===6?'the ':'')+p.yr+(p.era>0&&p.era<=gpEraMax()+1?', with your next furnace.':'.'):'The site opens when the works has sold its first bottles.')+'</small>';
    else if(a.s>=5)t+='<small>Standing, five stages of five'+(a.w>0?' · '+gpTon(a.w)+' of your glass':'')+'</small>'+(id==='city'?'<button class="go" type="button" data-a="film" style="margin-top:7px;padding-left:15px">Watch the journey again</button>':'');
    else{t=(act?'<div><span class="flag">'+(S.gps.sh?Math.round(S.gps.sh*100)+' % of sales':'Deliveries paused')+'</span></div>':'')+t+'<small style="margin-bottom:4px">'+(full?'Keystone wanted: <b>'+st.kn+'</b>':'Stage '+(a.s+1)+' · '+st.n+' · <b>'+(a.t?gpTon(a.t)+'</b> of ':'</b>')+gpTon(n))+'</small>'+(full||!act&&!a.t?'':'<div class="tube"><i style="width:'+Math.round(a.t/n*100)+'%"></i></div>');
     bt=full?'<button class="go" type="button" data-a="key" data-site="'+id+'">'+gpKeySvg(st)+'Make it</button>':act?'':'<button class="go t" type="button" data-a="pick" data-site="'+id+'">Build here</button>'}
@@ -18149,7 +18157,7 @@ const BNST=[
    const away=bnReheat(dt);BN.ang+=dt*2.4;if(!away)bnCool(dt,.8);const S_=BN.O;S_[0]*=1-dt*.15;S_[1]*=1-dt*.15;
    if(BN.cutm){if(p.on&&!p.hole&&!away){/* a swipe or a tap across the end */const xt=this.end();if((p.sy-L.ay)*(p.y-L.ay)<0||Math.abs(p.y-L.ay)<26){if(Math.abs(p.x-xt)<60)bnCut(p.x)}}return}
    if(BN.done||away)return;let fx=null,fy=null;if(p.on&&!p.hole){fx=p.x;fy=p.y}else if(BN.kk.l||BN.kk.r||BN.kk.go){BN.kx=clamp(BN.kx+((BN.kk.r?1:0)-(BN.kk.l?1:0))*dt*.55,0,1);fx=L.x0+BN.kx*BN.sh.L*BN.k;const i=Math.round(BN.kx*(BNN-1));fy=L.ay+bnBy(i)+BN.Rt[i]*BN.k}
-   if(fx==null){BN.tx=null;return}const X1=BN.tx==null?fx:BN.tx,Y1=BN.tx==null?fy:BN.ty,d=hyp(fx-X1,fy-Y1),n=clamp(Math.ceil(d/3),1,60);for(let s=1;s<=n;s++)this.work(X1+(fx-X1)*s/n,Y1+(fy-Y1)*s/n,n>1?1:dt*60);BN.tx=fx;BN.ty=fy;
+   if(fx==null){BN.tx=null;/* the finger is lifted and the whole line is green: on to the cut */if(this.m()>=.97&&BN.t>.6)this.next();return}const X1=BN.tx==null?fx:BN.tx,Y1=BN.tx==null?fy:BN.ty,d=hyp(fx-X1,fy-Y1),n=clamp(Math.ceil(d/3),1,60);for(let s=1;s<=n;s++)this.work(X1+(fx-X1)*s/n,Y1+(fy-Y1)*s/n,n>1?1:dt*60);BN.tx=fx;BN.ty=fy;
    const m=this.m();if(m>BN.mt+.045){BN.mt=m;blip(880+m*700,880+m*700,.07,'sine',.03)}
    if(m>=.97&&!BN.cutm&&!p.on)this.next()},
   work(x,y,w){const L=BN.L,k=BN.k,Lp=BN.sh.L*k,u=(x-L.x0)/Lp;if(u<-.06||u>1.06){BN.grip=0;return}const i0=clamp(Math.round(u*(BNN-1)),0,BNN-1),c=L.ay+bnBy(i0),rf=Math.abs(y-c)/k;
@@ -18276,7 +18284,7 @@ function bnDrShow(q){const W=BN.W,H=BN.H,L=BN.L,bg=bnBack('show');q.drawImage(bg
  if(!RM&&r.q>.6&&BN.pt.length<14&&Math.random()<.12)BN.pt.push({x:Z.x+(Math.random()-.5)*w,y:Z.y-Math.random()*h,vx:0,vy:-8,l:.8,m:.8,c:'#fff6d0',g:0,r:2.2,st:1})}
 
 /* ===== 8. the page: top bar, hint, button, shelf, result ===== */
-const BNCSS='#bn{position:absolute;inset:0;z-index:5;display:none;background:#1d130e;color:#1f3236;font-size:14px;--serif:Georgia,"Iowan Old Style","Palatino Linotype","Noto Serif",serif;overflow:hidden;touch-action:none}#bn.on{display:block}#bn canvas.bc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}'+
+const BNCSS='#bn button{touch-action:manipulation}#bn{position:absolute;inset:0;z-index:5;display:none;background:#1d130e;color:#1f3236;font-size:14px;--serif:Georgia,"Iowan Old Style","Palatino Linotype","Noto Serif",serif;overflow:hidden;touch-action:none}#bn.on{display:block}#bn canvas.bc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}'+
 '#bn button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#bn button:focus-visible{outline:3px solid #e3a33c;outline-offset:2px}'+
 '#bn .bt{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;gap:8px;align-items:stretch;pointer-events:none}#bn .bx{pointer-events:auto;flex:none;width:46px;height:46px;border-radius:15px;border:1px solid #fff;background:linear-gradient(170deg,#fffefa,#e9eee2);box-shadow:0 4px 14px rgba(8,14,14,.4);font-size:24px;line-height:1;padding:0}'+
 '#bn .bh{flex:1;min-width:0;height:46px;box-sizing:border-box;border-radius:15px;border:1px solid #fff;background:linear-gradient(170deg,#fffefa,#e9eee2);box-shadow:0 4px 14px rgba(8,14,14,.4);padding:5px 11px 0}#bn .bh .l{display:flex;justify-content:space-between;gap:8px;align-items:baseline;white-space:nowrap;line-height:1.25}#bn .bh b{font-size:14.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis}#bn .bh i{font-family:var(--serif);font-size:12.5px;color:#53686a}'+
@@ -18571,14 +18579,14 @@ function lfWater(f,X0,Y0,X1,Y1){const t=wgTier(),W=GLW[t];if(X1<QX-140||Y1<1700)
 const glIn=(r,x,y,m)=>x>r[0]-m&&x<r[2]+m&&y>r[1]-m&&y<r[3]+m;
 const glPav=(x,y,m)=>{m=m||0;for(const r of LND.R)if(glIn(r,x,y,m))return true;return false};
 const GLRD={x0:1862,x1:1934};/* the works' road, from the public road in the north to the first despatch */
-function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zoneShown(z)?0:zoneClr(z)?3:zoneBuilt(z)||z.rj||z.mbu&&mbOn(z.mbu)?2:1),key=t+'|'+era()+'|'+WXL+'|'+WH+'|'+st.join('')+'|'+FLOW.key;if(LND.key===key)return false;LND.key=key;LND.t=t;
+function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zoneShown(z)?0:zoneClr(z)?3:zoneBuilt(z)&&!zoneBare(z)||z.rj||z.mbu&&mbOn(z.mbu)?2:1),key=t+'|'+era()+'|'+WXL+'|'+WH+'|'+st.join('')+'|'+FLOW.key;if(LND.key===key)return false;LND.key=key;LND.t=t;
  const R=LND.R=[],L=(x0,y0,x1,y1,r)=>R.push([min(x0,x1),min(y0,y1),max(x0,x1),max(y0,y1),r||16]);
  LND.Z=ZONES.filter((z,i)=>st[i]);LND.X=[];/* the workshop's plot, while it is not in ZONES (5t_bench) */try{if(!ZN.bench&&bnZoneOn()){LND.X.push(BNZ);L(BNZ.x0-26,BNZ.y0-26,BNZ.x1+34,BNZ.y1+30,18)}}catch(e){}
  ZONES.forEach((z,i)=>{if(st[i]!==2)return;const m=k=>(WGYARD[z.id]?26:30)+floor(hsh(z.x0*.13+z.y1*.7+k*3.3)*4)*9;L(max(WXL-20,z.x0-m(0)),max(-6,z.y0-m(1)),z.x1+m(2),z.id==='utlast'?QY:z.y1+m(3),22)});
  /* lanes under the way of the glass and the batch, the roads, and short links between neighbours */
  const way=(p,w)=>{for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],dx=Math.abs(a[0]-b[0]),dy=Math.abs(a[1]-b[1]);if(dx<3||dy<3)L(min(a[0],b[0])-w,min(a[1],b[1])-w,max(a[0],b[0])+w,max(a[1],b[1])+w,12);else{const n=Math.ceil(hyp(dx,dy)/40);for(let k=0;k<=n;k++){const x=lerp(a[0],b[0],k/n),y=lerp(a[1],b[1],k/n);if(!glPav(x,y,-8))L(x-w,y-w,x+w,y+w,w)}}}};
  for(const f of FLOW.paths)way(f.p,34);if(era()!==5&&era()!==6)way(TL.A,38);
- L(GLRD.x0-16,-70,GLRD.x1+16,330,8);if(st[ZONES.indexOf(ZN.salg1)]===2)L(1760,900,2040,1010,18);
+ L(GLRD.x0-16,-70,GLRD.x1+16,330,8);if(st[ZONES.indexOf(ZN.salg1)]===2)L(1776,900,2024,1112,22);/* the wagon and the lorry turn south of the bay */
  for(let i=0,n=R.length;i<n;i++)for(let j=0;j<n;j++){const a=R[i],b=R[j],g=b[0]-a[2],y0=max(a[1],b[1]),y1=min(a[3],b[3]);if(g>0&&g<90&&y1-y0>90)L(a[2]-24,y0+14,b[0]+24,y1-14,10);const h=b[1]-a[3],x0=max(a[0],b[0]),x1=min(a[2],b[2]);if(h>0&&h<90&&x1-x0>90)L(x0+14,a[3]-24,x1-14,b[1]+24,10)}
  /* the outer edge as points with their outward direction */
  const E=LND.E=[];for(const r of R){const P=(x,y,a,b)=>{let c=0;for(const q of R)if(q!==r&&glIn(q,x+a*2,y+b*2,0)){c=1;break}if(!c)E.push([x,y,a,b])},k=r[4]*.4;for(let x=r[0]+k;x<=r[2]-k;x+=15){P(x,r[1],0,-1);P(x,r[3],0,1)}for(let y=r[1]+k;y<=r[3]-k;y+=15){P(r[0],y,-1,0);P(r[2],y,1,0)}}
@@ -18764,7 +18772,7 @@ const plInk=(d,w,o,x)=>'<path d="'+d+'" fill="none" stroke="'+(x||PLI)+'" stroke
 /* the ground outline of a hall and its roof */
 function plGeo(z){const i=10,x0=z.x0+i,x1=z.x1-i,y0=z.y0+i,y1=z.y1-i,H=PLYARD[z.id]||z.mbp?0:min(74,(z.y1-z.y0)*.16),q=(x,y,h)=>[x,plY(x,y)-(h||0)];return{x0,x1,y0,y1,H,q,g:[q(x0,y0),q(x1,y0),q(x1,y1),q(x0,y1)],r:[q(x0,y0,H),q(x1,y0,H),q(x1,y1,H),q(x0,y1,H)]}}
 /* what a plot is now: built, next to be built, laid down, cleared */
-function plState(z){if(zoneClr(z))return'clr';if(z.mbp||z.mbu&&mbOn(z.mbu)||z.rj&&rjClosed())return'old';return zoneBuilt(z)&&!(z.id==='endl'&&!lv('endless'))&&!(z.id==='rob'&&!lv('robot'))?'on':'plot'}
+function plState(z){if(zoneClr(z))return'clr';if(z.mbp||z.mbu&&mbOn(z.mbu)||z.rj&&rjClosed())return'old';return zoneBuilt(z)&&!zoneBare(z)?'on':'plot'}
 /* the name in the hand of the draughtsman: "Plate works", without the plate's own prefixes */
 function plName(z){let t=(zonePlate0(z).t||'').split(' · ');const drop=[t_('TOMT'),t_('LAGT NED'),t_('NEDLAGT'),t_('RYDDET TOMT')];t=t.filter(s=>s&&drop.indexOf(s)<0);
  const s=(z.id==='ovn'||z.id==='rj'?t[t.length-1]:t[0]||t_(z.n))||'';return s.charAt(0)+s.slice(1).toLowerCase()}
