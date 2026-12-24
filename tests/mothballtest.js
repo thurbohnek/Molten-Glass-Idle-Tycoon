@@ -3,7 +3,7 @@
 const H=require('./harness6.js');const DT=1/30;let bad=0;const ok=(c,m)=>{console.log((c?'ok  ':'FAIL')+' '+m);if(!c)bad++};
 const fresh=()=>{H.store.clear();const W=H.boot();W.S.heats=99;W.S.st.slagT=999;return W};
 const inSol=(W,x,y)=>W.SOLIDS().some(s=>s.r?Math.hypot(x-s.x,y-s.y)<s.r:x>s.x&&x<s.x+s.w&&y>s.y&&y<s.y+s.h);
-{const W=fresh();ok(W.WH===1560/* the bench workshop stands on the first plot from the start */&&Object.keys(W.S.mb).length===0,'new game: no old plants, world 1560 tall for the workshop');
+{const W=fresh();ok(W.WH===W.WHM/* the bench workshop stands on the first plot from the start */&&Object.keys(W.S.mb).length===0,'new game: no old plants, the world has room for the workshop');
  W.build('sm');const m=W.S.mb.bess;ok(m&&m.st==='mb'&&m.p==='mbp4','SM built → Bessemer mothballed on the leftmost reserve plot (the row fills in time order)');ok(W.WH===W.WHM,'the world grew to '+W.WH);
  const g=W.mbGeo('bess');ok(inSol(W,g.cx,g.cy),'the mothballed converter is solid');ok(W.vis(W.PAD.dem_bess)&&W.payable(W.PAD.dem_bess),'Demolish pad shown');
  ok(W.zoneBuilt(W.ZN.mbp4),'its plot is shown');
@@ -30,7 +30,7 @@ const inSol=(W,x,y)=>W.SOLIDS().some(s=>s.r?Math.hypot(x-s.x,y-s.y)<s.r:x>s.x&&x
  ok(inSol(W2,W2.mbGeo('eaf').cx,W2.mbGeo('eaf').cy)&&!inSol(W2,W2.POS.rjF.x,W2.POS.rjF.y),'solids restored after load');
  let ex=0;for(let i=0;i<30*30;i++){try{W2.update(DT);if(i%30===0)W2.draw()}catch(e){ex++}}ok(ex===0,'runs on after load');
  /* prestige resets the old plants */
- W2.S.earned=W2.S.lvE=4.1e10;W2.doPrestige();ok(Object.keys(W2.S.mb).length===0&&W2.WH===1560,'new works: no old plants, room for the workshop')}
+ W2.S.earned=W2.S.lvE=4.1e10;W2.doPrestige();ok(Object.keys(W2.S.mb).length===0&&W2.WH===W2.WHM,'new works: no old plants, room for the workshop')}
 /* migration: a save from before Phase 2 already in the UHP era gets its old plants as if they had been kept */
 {H.store.clear();const W0=H.boot();W0.S.heats=99;W0.build('uhp');W0.save();const raw=JSON.parse(H.store.get('glass.save6'));delete raw.mb;H.store.set('glass.save6',JSON.stringify(raw));
  const W=H.boot();ok(['bess','sm','ld','rj','eaf'].every(u=>W.mbOn(u)),'old save in the UHP era: old plants created mothballed');

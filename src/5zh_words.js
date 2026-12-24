@@ -826,8 +826,8 @@ function hwFallback(){while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=
  eraTexts()}
 hwFallback();
 /* texts written straight into the engine's code (no dictionary key) */
-{const f=(t,a,b)=>typeof t==='string'?t.split(a).join(b):t;for(const p of PK){for(const i of[1,2])p[i]=f(f(f(f(p[i],'New mill','Cold repair'),'New works','Cold repair'),'a helper','a hand'),'pads','tiles');
- if(p[1]==='Cold repair')p[2]='A golden tile with a star. READY when the furnace can be taken down and built again for a new campaign with a bonus, — when not yet.'}}
+{const f=(t,a,b)=>typeof t==='string'?t.split(a).join(b):t;for(const p of PK){for(const i of[1,2])p[i]=f(f(f(p[i],'New mill','Cold repair'),'New works','Cold repair'),'a helper','a hand');
+ if(p[1]==='Cold repair')p[2]='A golden pad with a star. READY when the furnace can be taken down and built again for a new campaign with a bonus, — when not yet.'}}
 /* the production route (4r_route.js): names and lines of the choices, only where the engine's own still stand */
 {const R={rjsw:[0,['Furnace hall','The batch goes to the furnace and becomes glass.'],['Sale','The washed sand is bagged and sold.']],
   cast:[0,['Auto','The sheet line takes all the glass it can; the rest becomes bottles.'],['Bottles','All the glass becomes bottles. The sheet line stands still.'],['Sheet','All the glass goes to the sheet line. The bottle shop stands still.']],

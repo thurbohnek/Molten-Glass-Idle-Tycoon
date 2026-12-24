@@ -6531,7 +6531,7 @@ function drawPin(){G.pin=null;if(G.mode!=='play')return;const[sx,sy]=ws(P.x,P.y-
 const PADT={};function arrow(tx,ty){const[sx,sy]=ws(tx,ty),m=34,W1=cssW-HUDM.r,top=max(HUDM.it||124,HUDM.top)+10,bot=cssH-max(56,HUDM.ib+6);/* (19.12, Ørjan) see-through, so nothing under it is hidden */ctx.fillStyle=rgba(C.hazard,.6);ctx.strokeStyle='rgba(17,17,17,.55)';ctx.lineWidth=2.5;ctx.lineJoin='round';
  const isPad=PADS.some(d=>vis(d)&&d.x===tx&&d.y===ty);
  if(sx>m&&sx<W1-m&&sy>top&&sy<bot){/* (18.12, Ørjan) on a pad the tip sits on the pad's top edge (it hung 86 units up, over the pad above in a row) */const b=RM?0:Math.abs(Math.sin(T*5))*7,y=isPad?sy-24*zoom-18-b:sy-52*zoom-20-b;ctx.beginPath();ctx.moveTo(sx,y+16);ctx.lineTo(sx-14,y);ctx.lineTo(sx-6,y);ctx.lineTo(sx-6,y-14);ctx.lineTo(sx+6,y-14);ctx.lineTo(sx+6,y);ctx.lineTo(sx+14,y);ctx.closePath();ctx.stroke();ctx.fill()}
- else{const cx=clamp(sx,m,W1-m),cy=clamp(sy,top,bot),a=Math.atan2(sy-cssH/2,sx-W1/2),p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
+ else{const a=Math.atan2(sy-cssH/2,sx-W1/2);let cx=clamp(sx,m,W1-m),cy=clamp(sy,top,bot);/* the place is nearly in view: point at it from the side, not on top of it */if(Math.hypot(cx-sx,cy-sy)<46){cx=clamp(sx-Math.cos(a)*46,m,W1-m);cy=clamp(sy-Math.sin(a)*46,top,bot)}const p=RM?0:Math.sin(T*6)*3;ctx.save();ctx.translate(cx+Math.cos(a)*p,cy+Math.sin(a)*p);ctx.rotate(a);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-10,-13);ctx.lineTo(-4,0);ctx.lineTo(-10,13);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}
 /* ======================= Consteel line (era 5), top-down with a light oblique for the tall gas-cleaning plant =======================
    open charging section (oscillating pan conveyor, loaded by the magnet crane) → dynamic seal → preheating tunnel with
    post-combustion air injectors; the off-gas runs back through the tunnel and leaves at its charging end up the duct to the
@@ -12085,7 +12085,7 @@ ERA[0].tt='≈16 t';
 Object.assign(EN,{'Øsekran':'Pot crane','Støpeøse':'Glass pot','Malmtog':'Sand carts','Lastebil':'Truck'});
 
 /* route choice: where the batch goes */
-RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the pot furnace and is melted into glass.'],[0,'Sale','The batch is bagged and sold.']];
+RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the furnace and is melted into glass.'],[0,'Sale','The batch is bagged and sold.']];
 
 /* temperatures: gT() in 1_core.js shows the engine's steel numbers (1250–1625 °C) about 11 % lower, as glass (≈1110–1450 °C) */
 
@@ -12502,7 +12502,7 @@ Object.assign(EN,{'Cowpere':'Sand washers','cowpere':'sand washers','KALDBLÅST'
  e4(IX.ring,'rjsale','Sale at the mixing room','Washed sand is sold here.');
  e4(IX.misc,'pigm','Bagging','Washed sand that the furnace hall does not need is bagged here and sold.');
  e(IX.sw,'rjsw','Switch: the batch goes to the furnace hall, or the washed sand is bagged for sale. Stand on it to flip.')}
-RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the pot furnace and is melted into glass.'],[0,'Sale','The washed sand is bagged and sold.']];
+RTS.rjsw.opts=[[1,'Furnace hall','The batch goes to the furnace and is melted into glass.'],[0,'Sale','The washed sand is bagged and sold.']];
 /* packing crates instead of straw bales (the hot-top item) */
 {const DS1=drawSack;drawSack=function(x,y,sc,kk,col){if(!G0()||col!==C.hette)return DS1(x,y,sc,kk,col);ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);bottleCrate(ctx,-11,-7,22,13);ctx.restore()}}
 
@@ -16452,8 +16452,8 @@ function hwFallback(){while(eraTxtOld.length){const[o,k,v]=eraTxtOld.pop();o[k]=
  eraTexts()}
 hwFallback();
 /* texts written straight into the engine's code (no dictionary key) */
-{const f=(t,a,b)=>typeof t==='string'?t.split(a).join(b):t;for(const p of PK){for(const i of[1,2])p[i]=f(f(f(f(p[i],'New mill','Cold repair'),'New works','Cold repair'),'a helper','a hand'),'pads','tiles');
- if(p[1]==='Cold repair')p[2]='A golden tile with a star. READY when the furnace can be taken down and built again for a new campaign with a bonus, — when not yet.'}}
+{const f=(t,a,b)=>typeof t==='string'?t.split(a).join(b):t;for(const p of PK){for(const i of[1,2])p[i]=f(f(f(p[i],'New mill','Cold repair'),'New works','Cold repair'),'a helper','a hand');
+ if(p[1]==='Cold repair')p[2]='A golden pad with a star. READY when the furnace can be taken down and built again for a new campaign with a bonus, — when not yet.'}}
 /* the production route (4r_route.js): names and lines of the choices, only where the engine's own still stand */
 {const R={rjsw:[0,['Furnace hall','The batch goes to the furnace and becomes glass.'],['Sale','The washed sand is bagged and sold.']],
   cast:[0,['Auto','The sheet line takes all the glass it can; the rest becomes bottles.'],['Bottles','All the glass becomes bottles. The sheet line stands still.'],['Sheet','All the glass goes to the sheet line. The bottle shop stands still.']],
