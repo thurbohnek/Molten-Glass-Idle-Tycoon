@@ -12,13 +12,7 @@ const EN={
  'tab§Produksjon':'Production','tab§2× inntekt':'2× income','tab§Statistikk':'Stats','tab§Innstillinger':'Settings','tab§Kjøpsruter':'Pads',
  'Bærer {0}/{1}: {2}':'Carrying {0}/{1}: {2}','Fiks flaskehalsen: {0} – {1}':'Fix the bottleneck: {0} – {1}','Spar til {0}: {1} igjen':'Save up for {0}: {1} to go','Takk for at du så videoen!':'Thanks for watching!','<b>2× inntekt i 10 minutter</b> er slått på.<br>Tiden som er igjen står i menyen.':'<b>2× income for 10 minutes</b> is on.<br>The time left is shown in the menu.','Doblet!':'Doubled!','Du fikk <b>+{0}</b> ekstra.<br>Til sammen {1} mens du var borte.':'You got <b>+{0}</b> extra.<br>{1} in total while you were away.','Velkommen tilbake':'Welcome back','Mens du var borte tjente verket <b>{0}</b>.<br>Se en kort video for å doble det?':'While you were away the mill earned <b>{0}</b>.<br>Watch a short video to double it?','▶ Doble':'▶ Double it','+{0} · doblet!':'+{0} · doubled!',
  /* --- the ending --- */
- 'Verket er komplett':'The mill is complete','Hopp over':'Skip',
- 'Charger':'Heats','Stål støpt':'Steel cast','Varer solgt':'Products sold','CO₂ per tonn stål':'CO₂ per tonne of steel',
- 'Verk nr. {0}':'Mill no. {0}','Ditt stålverk':'Your steel mill','Fortsett':'Keep running','Avslutningen':'The ending','{0} t {1} min':'{0} h {1} min','{0} min':'{0} min',
- 'CO₂: {0} t per tonn stål':'CO₂: {0} t per tonne of steel',
- 'Alle ovnene du bygde står fortsatt – fra Bessemer-konverteren i 1880 til induksjonsovnen i 2050.':'Every furnace you built is still standing – from the Bessemer converter of 1880 to the induction furnace of 2050.',
- 'Start et nytt verk og få <b>+{0} ekspertise</b>: all inntekt blir ×{1}.':'Start a new mill and get <b>+{0} expertise</b>: all income becomes ×{1}.',
- 'Tjen {0} totalt for å starte et nytt verk.':'Earn {0} in total to start a new mill.',
+ '{0} t {1} min':'{0} h {1} min','{0} min':'{0} min',
  /* --- Phase 5: molten oxide electrolysis (2040), hydrogen plasma (2045), low-temperature electrowinning (2050) --- */
  'SMELTEELEKTROLYSE':'MOLTEN OXIDE ELECTROLYSIS','PLASMAREAKTOR':'PLASMA REACTOR','KALD ELEKTROLYSE':'ELECTROWINNING','HOLDEOVN':'HOLDING FURNACE','INDUKSJONSOVN':'INDUCTION FURNACE',
  'Smelteelektrolyse':'Molten oxide electrolysis','Hydrogenplasma':'Hydrogen plasma','Kald elektrolyse':'Low-temperature electrowinning','Hydrogenplasma-reaktor':'Hydrogen plasma reactor',
@@ -287,7 +281,6 @@ const EN={
  'Del anonym spillstatistikk':'Share anonymous play stats','Tilbakemelding':'Feedback','Send':'Send',
  '{0}. Du overtar et lite jernverk: en koksmasovn og en Bessemer-konverter.':'{0}. You take over a small ironworks: a coke blast furnace and a Bessemer converter.',
  'Bær malm og skrap, stå på rutene for å kjøpe oppgraderinger og ansette hjelpere.':'Carry ore and scrap, stand on the pads to buy upgrades and hire helpers.',
- 'Bygg verket ut gjennom over to hundre år med stålproduksjon – fra 1880 til Månen og asteroidene.':'Grow the works through more than two centuries of steelmaking – from 1880 all the way to the Moon and the asteroids.',
  /* map */
  'KART':'MAP','Kart':'Map','Kart over linja':'Map of the line','Kart over produksjonslinja':'Map of the production line','Kartvisning':'Map view','Produktflyt':'Product flow',
  'Pengeflyt':'Money flow','Lukk kartet':'Close the map','Lukk':'Close','Linja fra skrap til salg':'The line from scrap to sale','Tilpass kartet':'Fit the map',

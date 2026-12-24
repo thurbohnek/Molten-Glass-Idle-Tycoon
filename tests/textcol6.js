@@ -64,7 +64,7 @@ await st("W.toEra(7);for(const u of W.UP)if(W.upOpen(u))W.S.lv[u.id]=Math.min(u.
 await st("W.toEra(8);W.build('pls');for(const u of W.UP)if(W.upOpen(u))W.S.lv[u.id]=Math.min(u.max,(W.S.lv[u.id]||0)+4);W.hire('moe',2);W.rebuildSolids();W.bakeFloor()",60);await scan('era8 '+VW);
 await st("W.toEra(9);for(const u of W.UP)if(W.upOpen(u))W.S.lv[u.id]=Math.min(u.max,(W.S.lv[u.id]||0)+4);W.hire('pls',2);W.rebuildSolids();W.bakeFloor()",60);await scan('era9 '+VW);
 await st("W.toEra(10);for(const u of W.UP)if(W.upOpen(u))W.S.lv[u.id]=Math.min(u.max,(W.S.lv[u.id]||0)+4);W.hire('ew',2);W.rebuildSolids();W.bakeFloor()",60);await scan('era10 '+VW);
-/* Phase 6: strip casting (era 11, the band under the works opens), maglev (12), Moon base (13), asteroid refinery (14, then the solar mirrors) */
-for(const e of [11,12,13,14])await st(`W.toEra(${e});for(const u of W.UP)if(W.upOpen(u))W.S.lv[u.id]=Math.min(u.max,(W.S.lv[u.id]||0)+4);W.rebuildSolids();W.bakeFloor()`,60),await scan('era'+e+' '+VW);
+/* Phase 6: strip casting (era 11, the band under the works opens), maglev (12) */
+for(const e of [11,12])await st(`W.toEra(${e});for(const u of W.UP)if(W.upOpen(u))W.S.lv[u.id]=Math.min(u.max,(W.S.lv[u.id]||0)+4);W.rebuildSolids();W.bakeFloor()`,60),await scan('era'+e+' '+VW);
 console.log(VW,'errs',errs.slice(0,3));await p.close()}
 for(const v of found.values())console.log(v);console.log('unique',found.size);await b.close()})();

@@ -16,7 +16,7 @@ await p.addInitScript(()=>{window.__an={n:0,by:{}};const P=(window.AudioContext|
 await p.goto('file://'+PG);await p.waitForTimeout(800);
 try{await p.getByText('Start',{exact:true}).click({timeout:3000})}catch(e){}
 await p.waitForTimeout(300);await p.keyboard.press('KeyQ');/* a key press starts the sound (initAudio), like the first tap */await p.waitForTimeout(300);
-const setup=await p.evaluate(()=>{const W=window.__smelt;try{W.endIntro()}catch(e){}/* (23.12) cards that pause the game are closed: on a slow machine the start card came after the click above, and since 19.12 the route card */W.S.introSeen=2;W.S.rtSeen=new Proxy({},{get:()=>1});W.G.modal&&W.closeModal();W.S.moved=true;W.S.endSeen=1;W.S.mute=false;
+const setup=await p.evaluate(()=>{const W=window.__smelt;try{W.endIntro()}catch(e){}/* (23.12) cards that pause the game are closed: on a slow machine the start card came after the click above, and since 19.12 the route card */W.S.introSeen=2;W.S.rtSeen=new Proxy({},{get:()=>1});W.G.modal&&W.closeModal();W.S.moved=true;W.S.mute=false;
  W.toEra(3);W.build('vv');W.S.money=0;W.rebuildSolids&&W.rebuildSolids();W.P.x=330;W.P.y=700;W.cam.x=330;W.cam.y=700;W.G.free=false;
  /* keep the furnace melting and the mill rolling while we walk (the economy itself is not under test) */
  window.__keep=setInterval(()=>{const F=W.F;if(F.state==='melt'&&F.solid<5)F.solid=20;const n=W.NODE.vv;if(n.in.length<2)n.in.push({k:'billet',t:1.2,q:1})},200);
@@ -78,7 +78,7 @@ console.log('  gains log: '+LOG+' ('+log.length+' rows)');
 const SPOT={11:[208,3664,608,3664],12:[2300,3260,2600,3260]};
 for(const e of[0,5,8,10,11,12]){const sp=SPOT[e]||[700,760,1100,760];const cx2=await b.newContext({viewport:{width:800,height:600}});const pg=await cx2.newPage();const er=[];pg.on('pageerror',x=>er.push(x.message));await pg.goto('file://'+PG);await pg.waitForTimeout(600);
  try{await pg.getByText('Start',{exact:true}).click({timeout:3000})}catch(_){}await pg.keyboard.press('KeyQ');
- await pg.evaluate(([e,sp])=>{const W=window.__smelt;try{W.endIntro()}catch(_){}W.S.endSeen=1;if(e)W.toEra(e);W.rebuildSolids&&W.rebuildSolids();W.P.x=sp[0];W.P.y=sp[1];W.cam.x=sp[0];W.cam.y=sp[1];W.AMB.log=[];
+ await pg.evaluate(([e,sp])=>{const W=window.__smelt;try{W.endIntro()}catch(_){}if(e)W.toEra(e);W.rebuildSolids&&W.rebuildSolids();W.P.x=sp[0];W.P.y=sp[1];W.cam.x=sp[0];W.cam.y=sp[1];W.AMB.log=[];
   setInterval(()=>{const F=W.F;if(F.state==='melt'&&F.solid<5)F.solid=20},200)},[e,sp]);
  await pg.evaluate(sp=>window.__smelt.goTo(sp[2],sp[3]),sp);await pg.waitForTimeout(3500);
  const r=await pg.evaluate(()=>{const W=window.__smelt,L=W.AMB.log.filter(q=>q.t>1),K=['roar','crack','hum','rumble','hiss','whine'],m={};for(const k of K)m[k]=+Math.max(0,...L.map(q=>q[k])).toFixed(4);return{era:W.era(),cam:[Math.round(W.cam.x),Math.round(W.cam.y)],m,hum:W.AMB.v.hum.o[0].type,steps:W.AMB.v.step.t>0}});
