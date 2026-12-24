@@ -10366,7 +10366,7 @@ function irGlow(x,y,rx,ry,col,a){if(!(a>.01)||!inView(x,y,rx))return;const o=ctx
    OUTSIDE. 5p_land draws the land round the works and says what is paved. */
 const wgTier=()=>{const e=era();return e<=2?0:e<=4?1:e<=8?2:3};
 /* open-air parts of the works; all other plots are halls with a roof */
-const WGYARD={rjsup:1,rj:1,skrap:1,sup:1,salg1:1,salg2:1,utlast:1,dri:1};
+const WGYARD={rjsup:1,rj:1,skrap:1,sup:1,salg1:1,salg2:1,utlast:1,dri:1,yard2p:1};
 const WGC=[
  {wall:'#8a5442',cope:'#b98a6c',col:'#6e4f34',path:'#b7a27c',kerb:'#8b7a60',rail:'#6f675c',bay:'#5d4c37',steel:'#5b5148'},
  {wall:'#8d5340',cope:'#c2977c',col:'#4a675d',path:'#969086',kerb:'#a29b8c',rail:'#8d8a84',bay:'#5b574f',steel:'#55645f'},
@@ -10679,7 +10679,7 @@ const glPav=(x,y,m)=>{m=m||0;for(const r of LND.R)if(glIn(r,x,y,m))return true;r
 const GLRD={x0:1862,x1:1934};/* the works' road, from the public road in the north to the first despatch */
 function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zoneShown(z)?0:zoneClr(z)?3:zoneBuilt(z)||z.rj?2:1),key=t+'|'+era()+'|'+WXL+'|'+WH+'|'+st.join('')+'|'+FLOW.key;if(LND.key===key)return false;LND.key=key;LND.t=t;
  const R=LND.R=[],L=(x0,y0,x1,y1,r)=>R.push([min(x0,x1),min(y0,y1),max(x0,x1),max(y0,y1),r||16]);
- LND.Z=ZONES.filter((z,i)=>st[i]);
+ LND.Z=ZONES.filter((z,i)=>st[i]);LND.X=[];/* the workshop's plot, while it is not in ZONES (5t_bench) */try{if(!ZN.bench&&bnZoneOn()){LND.X.push(BNZ);L(BNZ.x0-26,BNZ.y0-26,BNZ.x1+34,BNZ.y1+30,18)}}catch(e){}
  ZONES.forEach((z,i)=>{if(st[i]!==2)return;const m=k=>(WGYARD[z.id]?26:30)+floor(hsh(z.x0*.13+z.y1*.7+k*3.3)*4)*9;L(max(WXL-20,z.x0-m(0)),max(-6,z.y0-m(1)),z.x1+m(2),z.id==='utlast'?QY:z.y1+m(3),22)});
  /* lanes under the way of the glass and the batch, the roads, and short links between neighbours */
  const way=(p,w)=>{for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],dx=Math.abs(a[0]-b[0]),dy=Math.abs(a[1]-b[1]);if(dx<3||dy<3)L(min(a[0],b[0])-w,min(a[1],b[1])-w,max(a[0],b[0])+w,max(a[1],b[1])+w,12);else{const n=Math.ceil(hyp(dx,dy)/40);for(let k=0;k<=n;k++){const x=lerp(a[0],b[0],k/n),y=lerp(a[1],b[1],k/n);if(!glPav(x,y,-8))L(x-w,y-w,x+w,y+w,w)}}}};
@@ -10689,10 +10689,10 @@ function glSync(){try{flowSync()}catch(e){}const t=wgTier(),st=ZONES.map(z=>!zon
  /* the outer edge as points with their outward direction */
  const E=LND.E=[];for(const r of R){const P=(x,y,a,b)=>{let c=0;for(const q of R)if(q!==r&&glIn(q,x+a*2,y+b*2,0)){c=1;break}if(!c)E.push([x,y,a,b])},k=r[4]*.4;for(let x=r[0]+k;x<=r[2]-k;x+=15){P(x,r[1],0,-1);P(x,r[3],0,1)}for(let y=r[1]+k;y<=r[3]-k;y+=15){P(r[0],y,-1,0);P(r[2],y,1,0)}}
  /* planted beds along the edge of the late yards: [x, y, along x?, kind] */
- LND.B=[];if(t>1)try{const K=clrKO();for(const e of E){const[x,y,a,b]=e,X=x-a*13,Y=y-b*13,h=b?34:7,v=b?7:34;if(hsh(x*.37+y*.61)>.5)continue;if(![[-h,-v],[h,-v],[h,v],[-h,v]].every(q=>glPav(X+q[0],Y+q[1],-1))||LND.Z.some(z=>X+h>z.x0-3&&X-h<z.x1+3&&Y+v>z.y0-3&&Y-v<z.y1+3))continue;if(X>GLRD.x0-50&&X<GLRD.x1+50&&Y<340||LND.B.some(q=>hyp(q[0]-X,q[1]-Y)<104)||!lfFree(K,X,Y,30,20))continue;LND.B.push([X,Y,b?1:0,LND.B.length])}}catch(e){LND.key=''}
+ LND.B=[];if(t>1)try{const K=clrKO();for(const e of E){const[x,y,a,b]=e,X=x-a*13,Y=y-b*13,h=b?34:7,v=b?7:34;if(hsh(x*.37+y*.61)>.5)continue;if(![[-h,-v],[h,-v],[h,v],[-h,v]].every(q=>glPav(X+q[0],Y+q[1],-1))||LND.Z.concat(LND.X).some(z=>X+h>z.x0-3&&X-h<z.x1+3&&Y+v>z.y0-3&&Y-v<z.y1+3))continue;if(X>GLRD.x0-50&&X<GLRD.x1+50&&Y<340||LND.B.some(q=>hyp(q[0]-X,q[1]-Y)<104)||!lfFree(K,X,Y,30,20))continue;LND.B.push([X,Y,b?1:0,LND.B.length])}}catch(e){LND.key=''}
  glPlan(t);return true}
 /* ---------- what stands on the land: {y, b:[x0,y0,x1,y1] on the floor picture, f(q), s:[obstacles], k:[x0,y0,x1,y1] ground nothing grows on} ---------- */
-function glFree(x0,y0,x1,y1){for(const r of LND.R)if(x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])return false;for(const z of LND.Z)if(x0<z.x1+14&&x1>z.x0-14&&y0<z.y1+14&&y1>z.y0-14)return false;for(const d of LND.D)if(d.k&&x0<d.k[2]&&x1>d.k[0]&&y0<d.k[3]&&y1>d.k[1])return false;return true}
+function glFree(x0,y0,x1,y1){for(const r of LND.R)if(x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])return false;for(const z of LND.Z.concat(LND.X||[]))if(x0<z.x1+14&&x1>z.x0-14&&y0<z.y1+14&&y1>z.y0-14)return false;for(const d of LND.D)if(d.k&&x0<d.k[2]&&x1>d.k[0]&&y0<d.k[3]&&y1>d.k[1])return false;return true}
 function glPlan(t){const D=LND.D=[],e=era(),west=WXL===WX0,H_=t<2;
  const add=(k,y,b,f,s,must)=>{if(!must&&!glFree(...k))return 0;D.push({k,y,b:b||[k[0]-30,k[1]-90,k[2]+60,k[3]+20],f,s:s||[]});return 1};
  /* a flat piece of ground first (y −1e6), then what stands on it */const flat=(k,f,s,must)=>add(k,-1e6+k[1],[k[0]-20,k[1]-30,k[2]+20,k[3]+20],f,s,must);

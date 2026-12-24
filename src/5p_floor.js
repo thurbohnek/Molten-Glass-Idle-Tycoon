@@ -9,7 +9,7 @@
    OUTSIDE. 5p_land draws the land round the works and says what is paved. */
 const wgTier=()=>{const e=era();return e<=2?0:e<=4?1:e<=8?2:3};
 /* open-air parts of the works; all other plots are halls with a roof */
-const WGYARD={rjsup:1,rj:1,skrap:1,sup:1,salg1:1,salg2:1,utlast:1,dri:1};
+const WGYARD={rjsup:1,rj:1,skrap:1,sup:1,salg1:1,salg2:1,utlast:1,dri:1,yard2p:1};
 const WGC=[
  {wall:'#8a5442',cope:'#b98a6c',col:'#6e4f34',path:'#b7a27c',kerb:'#8b7a60',rail:'#6f675c',bay:'#5d4c37',steel:'#5b5148'},
  {wall:'#8d5340',cope:'#c2977c',col:'#4a675d',path:'#969086',kerb:'#a29b8c',rail:'#8d8a84',bay:'#5b574f',steel:'#55645f'},
