@@ -93,8 +93,9 @@ const GPM=Object.fromEntries(GPL.map(p=>[p.id,p]));
 const GPC={
  min:3,           /* minutes of the works' whole sales in an average stage; at half share about twice that. Five stages ≈ 20–40 min */
  w:[.65,.82,1,1.2,1.4],/* the stages grow */
+ len:.16,
  lo:.25,hi:3,     /* the measured need stays within these shares of the table (the table = what a full works of that era sold, measured) */
- stage:.04,whole:.15,/* works bonus */
+ stage:.02,whole:.08,/* works bonus. Small on purpose: a stage also gives reputation, and reputation makes the next furnace cheaper (5s_reputation.js) */
  pay:1.3,payQ:.3, /* the builders pay the goods' value × pay, + payQ × the keystone's quality */
  shares:[0,.25,.5],minQ:.45
 };
@@ -123,7 +124,9 @@ const gpGlass=k=>k&&k!=='slag'&&k!=='pig'&&!!PR[k];
 function gpRate(){try{if(!(CT.seen>=CT_CFG.warm)&&!(S.ob&&S.ob.r&&Object.keys(S.ob.r).length))return 0;const r=obRates();let t=0;for(const k in r)if(gpGlass(k)&&isFinite(r[k]))t+=r[k];return t*60}catch(e){return 0}}
 const gpNice=v=>{if(!(v>0))return 1;const p=Math.pow(10,max(0,floor(Math.log10(v))-1)),m=v/p;return max(5,Math.round(m<20?m:Math.round(m/2)*2)*p)};
 /* tonnes a stage needs: some minutes of what the works sells now, never far from the table. Settled when its first load arrives */
-function gpNeed(id,s){const a=gpSt(id);s=s==null?a.s:s;if(s>4)return 1;if(s===a.s&&a.n)return a.n;const t=GPM[id].stages[s].t,r=gpRate();return gpNice(r>0?clamp(r*GPC.min*GPC.w[s],t*GPC.lo,t*GPC.hi):t)}
+/* the later sites take longer, so that there is about one site for each furnace all the way */
+const gpLen=id=>1+GPM[id].era*GPC.len;
+function gpNeed(id,s){const a=gpSt(id);s=s==null?a.s:s;if(s>4)return 1;if(s===a.s&&a.n)return a.n;const t=GPM[id].stages[s].t,r=gpRate(),L=gpLen(id);return gpNice(r>0?clamp(r*GPC.min*GPC.w[s]*L,t*GPC.lo,t*GPC.hi*L):t*L)}
 const gpFull=id=>!gpDone(id)&&gpSt(id).t>=gpNeed(id)-1e-6;
 /* 0…5 with the tonnes of the running stage as a fraction (never quite a whole stage before the keystone is set) */
 const gpFrac=id=>{const a=gpSt(id);return a.s>=5?5:a.s+min(.92,a.t/gpNeed(id)*.92)};

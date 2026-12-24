@@ -52,7 +52,7 @@ const bnCol=id=>{id=BN_CAL[id]||id;return BN_COLS.find(c=>c.id===id)||BN_COLS[0]
 const BNN=60,BNZ={x0:556,y0:1132,x1:1044,y1:1536},BNR={x:800,y:1446,r:42};
 const BNW_=[.12,.2,.15,.28,.1,.15];/* what each step counts */
 const BNS=['Gather','Blow','Turn','Shape','Colour','Anneal'],BNK={blow:'Blow',press:'Press',spin:'Spin',draw:'Draw'};
-const BNPAY={full:4,win:600e3,k:[1,1,1,1,.6,.4,.25],lo:22,hi:78,floor:7};/* full-pay pieces in each ten minutes, seconds of income */
+const BNPAY={full:4,win:600e3,k:[1,1,1,1,.6,.4,.25],lo:15,hi:50,floor:7};/* full-pay pieces in each ten minutes, seconds of income */
 const BNTIER=[0,0,0,1,1,2,2,2,3,3,4,4,4];
 /* what the tools of each time do: as = help towards the outline, cr = how fast the glass cools */
 const BNA=[{as:.1,cr:.082},{as:.22,cr:.075},{as:.32,cr:.07},{as:.46,cr:.062},{as:.6,cr:.055}];

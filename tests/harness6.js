@@ -1,7 +1,7 @@
 // Headless test for Molten Mill v6. Usage: node harness5.js [simMinutes] [bot|cheat|idle] [file]
 // env: PROJ=1 the bot also builds the giga projects (half of the sales, keystones of quality .8) and makes a piece at the bench every
 //      150 s (45 s of standing still each); ORD=1 it takes orders from the order book; NEWS=1 lists when everything new came; FAST=1 no layout pass and 15 steps a second (for tuning prices);
-//      SAVES=prefix writes the save after builds 5, 10, 15 …, LOAD=file goes on from one
+//      SAVES=prefix writes the save after builds 5, 10, 15 …, LOAD=file goes on from one, UNTIL=n stops at the n-th build
 // env: LAYOUT=1 (layout/label report only), PACE=1 (phase timing table), RT=1 (save round trip), V4SAVE=1
 const fs=require('fs'),path=require('path');
 const MIN=+process.argv[2]||40, MODE=process.argv[3]||'bot', FILE=process.argv[4]||'../index.html', DT=process.env.FAST?1/(+process.env.FAST>1?+process.env.FAST:15):1/30;
@@ -160,7 +160,7 @@ const CHEAT=MODE.startsWith('cheat');
 if(CHEAT){const S=W.S;S.money=1e7;S.heats=40;S.st.slagT=999;W.build('vv');for(const st in W.HIRE)W.hire(st,W.HIRE[st].costs.length);
  for(const [id,n] of Object.entries({koks:8,cowper:8,malmkran:4,torp:4,torpn:1,rjsize:6,skip:4,malmtog:6,operator:1,hcap:4,hspeed:4,furnace:6,power:6,charge:6,kran:6,yard:6,yard2:1,kokup:6,kran2:5,ladle:2,strands:7,caster:6,gjvup:6,vvup:6,kalk:8,o2:8,kanal:1,hette:1,lfq:5,lft:5,osekran:3,magkran:2,torch:1,turret:1,slagcap:2,elekkran:1}))W.setLv(id,n);W.bakeFloor()}
 const t0=process.hrtime.bigint?Number(process.hrtime.bigint()/1000000n):Date.now();let craneManT=0,frN=0,newsT=0;
-while(t<sim){try{if(MODE!=='idle')botStep();
+while(t<sim&&!(process.env.UNTIL&&W.S.ph>=+process.env.UNTIL)){try{if(MODE!=='idle')botStep();
   /* exercise manual crane override in cheat mode */
   if(CHEAT){const m=t/60;if(Math.abs(m-2)<DT/60&&!global.__crT){global.__crT=1;W.P.x=300;W.P.y=600;const ch=W.craneHere();if(process.env.DBG)console.log("crane?",ch&&ch.id,W.G.crane,W.S.lv.kran);if(ch)W.toggleCrane()}if(W.G.crane){craneManT+=DT;const c=W.CRm[W.G.crane];const j=c.job;const tg=j?(c.state==='toPick'?j.from:j.to):null;if(tg){const dx=tg.x-c.x,dy=tg.y-c.y,d=Math.hypot(dx,dy)||1;J.on=true;J.virt=true;J.ox=200;J.oy=400;J.x=200+dx/d*40;J.y=400+dy/d*40}}if(m>=3&&W.G.crane&&global.__crT===1){global.__crT=2;W.toggleCrane()}}
   W.update(DT);if(process.env.FAST?++frN%300===0:((t*30)|0)%45===0)W.draw();}catch(e){exc++;if(exc<4)console.log('EXC',e.stack)}
