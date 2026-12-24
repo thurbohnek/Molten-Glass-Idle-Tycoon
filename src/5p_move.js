@@ -174,14 +174,14 @@ function mvShunt(q,s,A){mvUnder(q,-36,9,74,12);lkBox(q,-37,-13,74,27,5,'#454a4c'
  else{for(const x of[-22,22])mvWheel(q,x,10.6,6.4,9);lkBox(q,-34,-9,40,19,19,'#3f8060',{z:15,r:8});q.fillStyle='rgba(16,40,28,.4)';for(let x=-29;x<-8;x+=4)q.fillRect(x,-6,2,7);lkCyl(q,-8,0,2.4,7,'#48545a',{z:34,open:'#111'});lkBox(q,6,-13,24,27,34,'#f1e5c2',{z:15,r:7});q.fillStyle='#3f8060';q.fillRect(6.4,-3,23,7);lkWin(q,10,-14.6,16,9,1);lkBox(q,4,-15,28,31,3,'#3f8060',{z:49,r:7})}
  mvDirt(q,-40,-56,80,74,A,'shunt',{dc:[206,186,134]})}
 const mvOreF={};
-LK.drawOreTrain=()=>{const y=POS.oreTrainY,cl=rjClosed();if(!inView(-450,y,340))return;const full=yardT(SRCm.ore)>=oreYardCap()-1,cyc=RJ.trainT%12,w=cl||full?-1:floor(cyc/4),tp=clamp((cyc%4)/3,0,1),tipK=w<0?0:Math.sin(PI*tp),s=min(1,vSty()),dm=mvOreF.t==null||T<mvOreF.t||T-mvOreF.t>1?1:(T-mvOreF.t)*2.2;mvOreF.t=T;/* only the three wagons that stand at the yard are tipped */
- for(let i=0;i<5;i++){const x=-700+i*96,tip=i===w?tipK:0,to=cl||i<w||i===w&&tp>.45?0:1;let hf=mvOreF[i]==null?to:mvOreF[i];hf+=clamp(to-hf,-dm,dm);mvOreF[i]=hf;if(!inView(x,y,80))continue;const A=vWear('orew'+i);dpB(x-36,y-10-tip*10,74,24,26);
+LK.drawOreTrain=()=>{const y=POS.oreTrainY,cl=rjClosed();if(!inView(34,y,340))return;const full=yardT(SRCm.ore)>=oreYardCap()-1,cyc=RJ.trainT%12,w=cl||full?-1:floor(cyc/4),tp=clamp((cyc%4)/3,0,1),tipK=w<0?0:Math.sin(PI*tp),s=min(1,vSty()),dm=mvOreF.t==null||T<mvOreF.t||T-mvOreF.t>1?1:(T-mvOreF.t)*2.2;mvOreF.t=T;/* only the three wagons that stand at the yard are tipped */
+ for(let i=0;i<5;i++){const x=-216+i*96,tip=i===w?tipK:0,to=cl||i<w||i===w&&tp>.45?0:1;let hf=mvOreF[i]==null?to:mvOreF[i];hf+=clamp(to-hf,-dm,dm);mvOreF[i]=hf;if(!inView(x,y,80))continue;const A=vWear('orew'+i);dpB(x-36,y-10-tip*10,74,24,26);
   g.save();g.translate(x,y-tip*14);if(tip>.01)g.transform(1,0,-tip*.06,1-tip*.08,0,0);lkPut(mvS('ow'+s+'|'+A+i,-46,-36,50,22,q=>mvOreW(q,s,A,i)),0,0);
   if(hf>.02){g.save();g.beginPath();g.rect(-37,-48,74,45.6);g.clip();lkPut(mvHeap(),0,-3+(1-hf)*24);g.restore()}g.restore();
   if(tip>.02){g.fillStyle='#9aa6aa';for(const u of[-30,30])g.fillRect(x+u-2,y+12-tip*14,4,tip*14)}
   if(tip>.2&&hf>.05){const sy=y-26;SK.parts(16,2,i*5,T,(ff,a,b)=>{g.fillStyle=rgba(MVSAND[floor(b*3.9)],1-ff*.5);SK.circ(g,x+(a-.5)*50,lerp(sy,POS.ore.y+120,ff),1.6+b*2.2+ff*1.6);g.fill()})}}
- if(inView(-193,y,60)){const A=vWear('shunt');dpB(-228,y-10,70,24,34);lkTall(y+16,[-230,y-46,-156,y+18],()=>{lkPut(mvS('sh'+s+'|'+A,-44,-66,44,24,q=>mvShunt(q,s,A)),-193,y);if(s===0)mvMan('stoker',-206,y-12,'r','#c9a35a',.9);
-  if(!cl){if(s===0)vPuffs(-185,y-44,'#e6e2d9',3,3,34,4,11,.35,6);else vPuffs(-201,y-26,'#b9b5ac',2,2.4,18,3,7,.16,4)}})}};
+ if(inView(291,y,60)){const A=vWear('shunt');dpB(256,y-10,70,24,34);lkTall(y+16,[254,y-46,328,y+18],()=>{lkPut(mvS('sh'+s+'|'+A,-44,-66,44,24,q=>mvShunt(q,s,A)),291,y);if(s===0)mvMan('stoker',278,y-12,'r','#c9a35a',.9);
+  if(!cl){if(s===0)vPuffs(299,y-44,'#e6e2d9',3,3,34,4,11,.35,6);else vPuffs(283,y-26,'#b9b5ac',2,2.4,18,3,7,.16,4)}})}};
 
 /* =================================== SHIP =================================== */
 const MVFB=16;/* the deck lies this far above the water line */

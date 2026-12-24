@@ -173,10 +173,13 @@ const TWINP={x:1180,y:1372};
    Plasma: ore-fines silo, the round reactor with its plasma torches, the steam condenser; H₂ and water pipes run up the plant fence
    (x −1600 / −1607) to the electrolyser hall. Electrowinning: dissolution tank, rectifier, the tank house (3 rows), the plate stacker.
    tap = where the plant fills the transfer car (track A, x −812). */
-const P5G={A:510,B:538,Y:2800,
- moe:{yx0:-196,yx1:-116,hx0:-106,hx1:434,hy0:2870,hy1:3088,cy0:2898,cy1:3044,pitch:45,o2:{x:467,y:2924,r:22},tapY:3080,fill:3084,tx:572,desk:{x:374,y:3146}},
- pls:{silo:{x:668,y:2954,r:36},R:{x:958,y:3009,r:84},cond:{x0:1098,y0:2884,x1:1208,y1:2964},stack:{x:1153,y:2876},tapY:3039,fill:3039,tx:1356},
+const P5G={A:510,B:538,Y:2776,
+ moe:{yx0:-196,yx1:-116,hx0:-106,hx1:434,hy0:2870,hy1:3088,cy0:2898,cy1:3044,pitch:45,o2:{x:467,y:2924,r:22},tapY:3080,fill:3084,tx:510,desk:{x:374,y:3146}},
+ pls:{silo:{x:668,y:2954,r:36},R:{x:958,y:3009,r:84},cond:{x0:1098,y0:2884,x1:1208,y1:2964},stack:{x:1153,y:2876},tapY:3039,fill:3039,tx:1300},
  ew:{leach:{x:1422,y:2934,r:40},rect:{x0:1367,y0:2994,x1:1462,y1:3084},hx0:1482,hx1:1992,hy0:2874,hy1:3110,stack:{x:2047,y:3084},fill:3084,tx:2140}};
+/* the pipes between the electrolyser and the submerged melter: hydrogen there, the water back. They follow the fence and the gangways */
+const PIPEH=[[-454,262],[-454,276],[-850,276],[-850,1120],[-276,1120],[-276,3224],[568,3224],[568,3049],[880,3049]],
+ PIPEW=[[1118,2884],[1118,2846],[560,2846],[560,3232],[-284,3232],[-284,1128],[-858,1128],[-858,284],[-846,284],[-846,240],[-816,240]];
 /* Consteel line (era 5), left → right along the spine: open charging section in the scrap yard (pan conveyor, loaded by the
    magnet crane) → dynamic seal → preheating tunnel (the off-gas leaves at its charging end, dx) → connecting car into the shell.
    The gas cleaning (drop-out box → bag filter → fan → stack) stands in the free strip above the scrap yard. */
@@ -184,8 +187,8 @@ const CSG={x0:58,xc:344,xs:382,xt:672,xf:744,y:600,w:40,hw:34,dx:404,dw:34,gy:26
 const TROBP={x:868,y:726};
 const SLAGP={x:800,y:812,w:96,h:72};/* slag pit under the slag door (Consteel) *//* temperature-measuring robot beside the slag door */
 /* scrap-yard layout per era: the Consteel line runs through the yard, so pile 1 moves up, the pads move down */
-const LAY0={y0:{x:150,y:500},drop:{x:440,y:600},post:{x:490,y:840},row:[[296,414],[374,414],[452,414],[296,506],[374,506],[452,506],[382,930]],x1:512,park:{x:300,y:440}},
- LAY5={y0:{x:150,y:450},drop:{x:212,y:672},post:{x:486,y:1046},row:[[296,746],[374,746],[452,746],[296,838],[374,838],[452,838],[382,930]],x1:330,park:{x:96,y:600}};
+const LAY0={y0:{x:150,y:500},drop:{x:440,y:600},post:{x:448,y:840},row:[[296,414],[374,414],[452,414],[296,506],[374,506],[452,506],[382,930]],x1:512,park:{x:300,y:440}},
+ LAY5={y0:{x:150,y:450},drop:{x:212,y:672},post:{x:448,y:1046},row:[[296,746],[374,746],[452,746],[296,838],[374,838],[452,838],[382,930]],x1:330,park:{x:96,y:600}};
 
 /* ---------- products (everything is sellable). Price per tonne follows the research ladder:
    masseljern ~0,75 → skrap 1,0 → emne ~1,4 → armering ~1,8 → valstråd ~1,85 → nett ~2,0 → klipp og bøy ~2,2 (× 7,5 kr) ---------- */
@@ -455,7 +458,7 @@ const UPROW={
  /* Phase 6 */strip:{s:R_(-132,3364,4,78),lw:74},mag:{s:R_(2284,2960,2,78),lw:74}};
 const HIREPOS={rj:{x:40,y:2040},skrap:{x:296,y:930},ovn:{x:600,y:930},blokk:{x:1346,y:484,lw:74},strang:{x:1354,y:690},vv:{x:1896,y:1656},tc:{x:2268,y:1646},stel:{x:1652,y:1878},nett:{x:2756,y:1390},kob:{x:2650,y:2322},dri:{x:-398,y:548},moe:{x:218,y:3172},pls:{x:1002,y:3174},ew:{x:1786,y:3174}};
 /* where an idle helper goes when automation has his route covered: a control desk in the station (and the crane cab) */
-const POSTS={rj:{x:-176,y:1668,crane:'malm'},skrap:{x:490,y:840,crane:'skrap'},ovn:{x:900,y:745},blokk:{x:1372,y:196},strang:{x:1700,y:628,crane:'mag'},
+const POSTS={rj:{x:-176,y:1668,crane:'malm'},skrap:{x:448,y:840,crane:'skrap'},ovn:{x:900,y:745},blokk:{x:1372,y:196},strang:{x:1700,y:628,crane:'mag'},
  vv:{x:1997,y:1678},tc:{x:2360,y:1540},stel:{x:1960,y:2004},nett:{x:2496,y:1440},kob:{x:2770,y:2160},dri:{x:-242,y:500},
  moe:{x:374,y:3146},pls:{x:1158,y:3148},ew:{x:1942,y:3148}};
 const TAPDESK={x:1018,y:520};
