@@ -55,7 +55,7 @@ function byCapture(P,X,y0,y1,l,run){const ym=(y0+y1)/2,by=y1-14,ax=X.x0+30,sx=X.
   for(let k=0;k<3;k++){const y=ym-27+k*30,x=X.x0+180;if(k>=l)continue;lkPipe(q,[[X.x0+158,ym-2,0],[X.x0+169,ym-2,0],[X.x0+169,y,0],[x+4,y,0]],3.2,'#c3ced7');for(const u of[12,46])laBox(q,x+u-4,y+3,9,8,6,{p:MZG,r:2});ldLie(q,x+5,x+55,y-2,10.5,'#eef2f5',{face:1,b:[[x+16,2.4,P.a],[x+44,2.4,P.a]]})}});
  for(const[x,H]of[[ax,64],[sx,52]]){g.fillStyle='rgba(255,255,255,.75)';for(let k=0;k<5;k++){const f=RM||!run?k/5:(T*.45+k/5)%1;g.fillRect(x-2,by-H+14+f*(H-28),4,1.8)}}
  ldFan(X.x0+124,ym+5,8,run?12:0);ldFan(X.x0+146,ym+5,8,run?12:0);laLamp(g,X.x0+135,ym-17,2,P.a,run);for(let k=0;k<3;k++){const y=ym-27+k*30,x=X.x0+178;if(k>=l)siteBox(x,y-10,60,20);else txt('CO₂',x+31,y-1.4,8.5,'#33505a',800,'center')}}
-drawByp=function(){if(!AUTO()||!inView(2720,1360,440))return;const B=BYPG,y0=B.y0,y1=B.y1,P=byPal(),arc=F.arc>0?F.arc:0,b=(l,X,f)=>l?f():siteBox(X.x0,y0,X.x1-X.x0,y1-y0);let l;
+drawByp=function(){if(!AUTO()||!inView(2020,2468,440))return;const B=BYPG,y0=B.y0,y1=B.y1,P=byPal(),arc=F.arc>0?F.arc:0,b=(l,X,f)=>l?f():siteBox(X.x0,y0,X.x1-X.x0,y1-y0);let l;
  l=lv('slagmill');b(l,B.slag,()=>byCrusher(P,B.slag,y0,y1,l,F.rate>0));
  l=lv('dheat');b(l,B.heat,()=>byHeat(P,B.heat,y0,y1,l,era()===7?(ESF.rate>0?.8:0):arc));
  l=lv('co2');b(l,B.co2,()=>(era()>=8?byCapture:byFilter)(P,B.co2,y0,y1,l,arc>0||F.rate>0||era()===7&&ESF.rate>0))};

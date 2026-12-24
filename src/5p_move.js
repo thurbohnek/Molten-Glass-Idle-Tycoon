@@ -148,7 +148,7 @@ function mvMag(q,lead){const E=lead?138:120;q.fillStyle='rgba(44,74,84,.3)';lkRR
  laBox(q,0,-20,lead?116:120,36,9,{r:9,ac:'#38b8ac'});mvR(q,5,-26,110,30,5,'#d7e6e6')}
 function mvGuide(){if(!zoneShown(ZN.utlast))return;const y=POS.railY,rx=ZN.utlast.x0+10,w=WW-rx;if(!inView((rx+WW)/2,y,w/2+20))return;
  lkPut(mvS('guide',0,-30,w,34,q=>{laBox(q,0,-22,w,44,8,{r:4});q.fillStyle='#8fb0b2';q.fillRect(4,-20,w-8,5);q.fillRect(4,4,w-8,5);q.fillStyle='#f4fafa';q.fillRect(4,-20.6,w-8,1.4);q.fillRect(4,3.4,w-8,1.4);mvR(q,4,-11,w-8,11,2,'#5f9a9c');q.fillStyle=mvVG(q,-10,-1,'#2f6f74','#7fcfcb');q.fillRect(4,-9.4,w-8,8);q.fillStyle='rgba(255,255,255,.4)';for(let x=60;x<w;x+=60)q.fillRect(x,-9.4,1.6,8)}),rx,y)}
-LK.drawTrain=()=>{const s=mvSt(),y=POS.railY;if(s===4)mvGuide();if(!B_('tog')||!inView(QX+300,y,700))return;const v=VEH.tog,d=v.drive,mv=d>0&&(d<1.2||d>1.8),lx=3900,ld=mvCargo(v),t=RM?0:T,off=v.off;
+LK.drawTrain=()=>{const s=mvSt(),y=POS.railY;if(s===4)mvGuide();if(!B_('tog')||!inView(QX+300,y,700))return;const v=VEH.tog,d=v.drive,mv=d>0&&(d<1.2||d>1.8),lx=3200,ld=mvCargo(v),t=RM?0:T,off=v.off;
  if(off<900){dpB(lx-396+off,y-16,388,38,s===4?20:28);dpB(lx+off,y-16,s===4?4:106,38,s===4?20:40)}
  const al=()=>{g.beginPath();g.rect(0,y-120,WW,220);g.clip();g.translate(off,0);g.globalAlpha*=1-clamp(off/1400,0,.6)};
  lkTall(y+22,null,()=>{g.save();al();for(let w=2;w>=0;w--){const wx=lx-132-w*132;if(wx+off>VX1||wx+140+off<VX0)continue;const n=clamp(ld-w*8,0,8),open=s===4||n<8;
