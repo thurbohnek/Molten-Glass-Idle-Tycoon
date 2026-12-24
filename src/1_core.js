@@ -155,7 +155,7 @@ const CRN={
  skrap:{x0:56,x1:512,y0:330,y1:1100,park:{x:300,y:440}},
  ose:{x0:930,x1:1770,y0:40,y1:1100,park:{x:1240,y:470}},
  /* the sheet hoist: from the end of the cooling bed over the aisle down to the lehr's infeed (gjvIn) */
- mag:{x0:1336,x1:1764,y0:1012,y1:1660,park:{x:1601,y:1124}},malm:CRNX.malm};
+ mag:{x0:1336,x1:1764,y0:1012,y1:1632,park:{x:1601,y:1124}},malm:CRNX.malm};
 /* Phase 3 geometry: the endless line (along y), casting-tech cabinets, by-product plants, robot cells, scrap sorting line */
 const ELG={y:2148,bend:1090,loop0:1106,loop1:1170,heat0:1184,heat1:1258,st0:1300,stN:8,stD:36,q0:1600,q1:1730,gauge:1752,shear:1778,bund0:2000,bund1:2064,end:2070};
 const QAX=[1136,1214,1292,1370,1448],QAY=2458;

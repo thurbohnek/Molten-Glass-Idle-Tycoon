@@ -17,7 +17,7 @@ const stand=(W,d,s)=>{const P=W.P;W.G.padsArmed=true;d.lock=false;W.G.go=null;fo
  maxAll(W);W.hire('dri',3);for(const st in W.HIRE)W.hire(st,W.HIRE[st].costs.length);{const W3=W;for(const u of['bess','sm','rj','eaf','uhp'])if(W3.mbOn(u))W3.demolish(u)}maxAll(W);ok(W.recommend().d===r,'with the plant built out (old plants torn down), the restart is the recommended buy');const plot=W.S.mb.ld.p;stand(W,r,12);
  ok(W.era()===7&&W.S.mb.ld.st==='run'&&W.ET()==='conv','standing on Restart starts era 7 – the LD converter runs again');
  ok(W.S.mb.cs&&W.S.mb.cs.st==='mb','the conveyor-fed furnace is mothballed on a reserve plot ('+(W.S.mb.cs&&W.S.mb.cs.p)+', the LD left '+plot+')');
- ok(W.POS.torpX0===W.ESFG.tapX&&W.TORPS.length===W.nTorp(),'torpedo cars fill at the ESF taphole ('+W.TORPS.length+' cars)');
+ ok(W.POS.torpX0===0&&W.TL.A[0][0]===W.ESFG.tapX&&W.TORPS.length===W.nTorp(),'torpedo cars fill at the ESF taphole ('+W.TORPS.length+' cars)');
  ok(!W.CS()&&W.POS.drop.x===440,'the Consteel line is gone, the scrap yard is laid out for the converter');
  maxAll(W);const h0=W.S.heats;run(W,240);
  ok(W.rate('f:esf>ovn')>0&&W.rate('esfmelt')>0,'green hot metal flows ESF → torpedo → converter ('+W.rate('f:esf>ovn').toFixed(0)+' t/min)');
@@ -26,7 +26,7 @@ const stand=(W,d,s)=>{const P=W.P;W.G.padsArmed=true;d.lock=false;W.G.go=null;fo
  ok(W.p4K()===1.2&&W.co2t()<.1,'premium ×1.2, CO₂ '+W.co2t().toFixed(2));
  /* pellet grade */const pr=W.pelRate(),dp=W.esfDriPer();W.flipSw('pgrade');ok(W.S.pgrade==='dr'&&W.pelRate()<pr&&W.esfDriPer()<dp,'DR-grade pellets: fewer per contract, less DRI per t iron');W.flipSw('pgrade');
  /* save / load in era 7 */
- run(W,20);W.save();const W2=H.boot();ok(W2.era()===7&&W2.S.mb.ld.st==='run'&&W2.S.mb.cs.st==='mb'&&W2.POS.torpX0===W2.ESFG.tapX,'save/load keeps era 7, the running LD and the torpedo line');
+ run(W,20);W.save();const W2=H.boot();ok(W2.era()===7&&W2.S.mb.ld.st==='run'&&W2.S.mb.cs.st==='mb'&&W2.TL.A[0][0]===W2.ESFG.tapX,'save/load keeps era 7, the running LD and the torpedo line');
  let ex=0;const h1=W2.S.heats;for(let i=0;i<30*90;i++){try{W2.update(DT);if(i%30===0)W2.draw()}catch(e){ex++;if(ex<2)console.log(e.stack)}}ok(ex===0&&W2.S.heats>h1,'runs on after the reload ('+(W2.S.heats-h1)+' heats)')}
 /* bottlenecks in era 7 */
 for(const[tag,lvs,want]of[['ESF power',{esfmw:0},/Bottleneck: heat plates/],['torpedo cars',{etorp:0,etorpn:0,torp:0},/Bottleneck: batch wagons/]]){const W=fresh();W.toEra(7);maxAll(W);for(const k in lvs)W.setLv(k,lvs[k]);run(W,180);

@@ -35,7 +35,7 @@ const O=await p.evaluate(()=>{const W=window.__smelt,P=W.POS,S=W.S,L=W.LADLES[0]
 let prevKey=null;
 for(let [lab,type,wx,wy,px,py] of O){let[x,y]=await aim(wx,wy,px,py);
  /* torpedo cars move: re-read the first car's position right before the tap */
- if(type==='torp'){[wx,wy,x,y]=await p.evaluate(()=>{const W=window.__smelt,P=W.POS,T=W.TORPS[0],c=document.getElementById('c').getBoundingClientRect();const y=[P.torpA,P.torpB].find(y=>{const h=W.hitInfo(T.x,y);return h&&h.type==='torp'})||P.torpA;W.G.free=true;W.cam.x=T.x;W.cam.y=y;const s=W.ws(T.x,y);return[T.x,y,c.left+s[0],c.top+s[1]]})}
+ if(type==='torp'){[wx,wy,x,y]=await p.evaluate(()=>{const W=window.__smelt,P=W.POS,T=W.TORPS[0],c=document.getElementById('c').getBoundingClientRect();const[x,y]=[W.tlPt(T.x,true),W.tlPt(T.x,false)].find(q=>{const h=W.hitInfo(q[0],q[1]);return h&&h.type==='torp'})||W.tlPt(T.x,true);W.G.free=true;W.cam.x=x;W.cam.y=y;const s=W.ws(x,y);return[x,y,c.left+s[0],c.top+s[1]]})}
  const ex=await expect(wx,wy);
  await lp(x,y);await p.waitForTimeout(120);const B=await bubble();
  ok(ex&&ex.type===type,LANG+' '+lab+': hit '+(ex&&ex.type)+' ('+(ex&&ex.key)+')');
