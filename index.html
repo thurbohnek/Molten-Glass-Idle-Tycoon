@@ -16658,8 +16658,8 @@ siteBox=function(x,y,w,h){const t=wgTier(),c=t>1?'#2f8f83':'#f0dfae';g.save();g.
  g.strokeStyle=rgba(c,.5);g.lineWidth=1.4;g.setLineDash([7,6]);g.strokeRect(x,y,w,h);g.setLineDash([]);const k=min(14,w/4,h/4);g.strokeStyle=rgba(t>1?'#d99a2b':c,.85);g.lineWidth=3;g.beginPath();for(const[X,Y,a,b]of[[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){g.moveTo(X+a*k,Y);g.lineTo(X,Y);g.lineTo(X,Y+b*k)}g.stroke()};
 {const f0=drawEndless;drawEndless=function(){if(!lv('endless')&&zoneBuilt(ZN.endl)&&inView(1768,2204,760)){const E=ELG,y=E.y;siteBox(ELF.x-34,ELF.y-34,68,68);siteBox(E.loop0,y-40,E.heat1-E.loop0,80);siteBox(E.st0-14,y-40,E.stN*E.stD-8,80);siteBox(E.q0,y-30,E.shear+12-E.q0,60);siteBox(1800,y-22,E.bund0-1812,44);siteBox(E.bund0,y-34,E.end-E.bund0,68)}return f0()}}
 
-/* the late cullet yard: four silos with sorted glass on the second heap's place, and three skips by the lane */
-const STSI=[[-40,-50,1],[40,-50,2],[-40,50,0],[40,50,2]],STSK=[[268,700,2],[344,700,0],[420,700,1]];
+/* the late cullet yard: four silos with sorted glass on the second heap's place, and three skips beside them */
+const STSI=[[-40,-50,1],[40,-50,2],[-40,50,0],[40,50,2]],STSK=[[240,985,2],[316,985,0],[392,985,1]];
 function stSilos(){const p=POS.y1;for(const[dx,dy,c]of STSI){const x=p.x+dx,y=p.y+dy,r=27,H=54,yt=leTop(y,r,H),k=Math.round((.35+.6*hsh(dx+dy*3+lv('sort')))*8)/8;
   if(inView(x,y,110))up(x,()=>{ldS('stsi'+c+k,[34,H+50,34,34],x,y,q=>{const yt=leTop(0,r,H);q.fillStyle='rgba(30,44,50,.2)';q.beginPath();q.ellipse(8,15,32,13,0,0,TAU);q.fill();leCan(q,0,0,r,H,'#e6ebec',{bands:[[4,6,LEG[c],.6],[66,5,LEG[c],.8]]});leMouth(q,0,yt,r-3,k,[c]);leGauge(q,0,yt+16,30)});leLevel(x,yt+16,30,k,LEG[c])})}
  for(const[x,y,c]of STSK)if(inView(x+30,y,90))ldB('stsk'+c,x-6,y-44,x+72,y+34,(q,P)=>{q.fillStyle='rgba(30,44,50,.2)';lkRR(q,x+4,y+4,62,34,4);q.fill();ldBx(q,P,x,y,62,30,18,P.b,{r:3,ac:LEG[c]});q.fillStyle='#29343a';lkRR(q,x+5,y-14,52,22,3);q.fill();leMound(q,x+31,y-1,25,9,15,46,[c])})}
@@ -16667,20 +16667,20 @@ function stSilos(){const p=POS.y1;for(const[dx,dy,c]of STSI){const x=p.x+dx,y=p.
 function stRoll(q,P,x,y,l,r,c){q.fillStyle='rgba(24,44,48,.22)';q.beginPath();q.ellipse(x+l/2+5,y+7,l*.56,9,0,0,TAU);q.fill();for(const a of[8,l-16])ldBx(q,P,x+a,y-4,8,12,9,P.r,{r:1.5});
  const Y=y-r-3;ldLie(q,x-7,x+l+7,Y,4,'#8b98a0',{face:1});ldLie(q,x,x+l,Y,r,c);q.fillStyle='rgba(255,255,255,.5)';q.fillRect(x+3,Y-r*.62,l-6,2.2);q.fillStyle='rgba(255,255,255,.2)';q.fillRect(x+3,Y+r*.2,l-6,1.6);
  q.fillStyle=lkL(c,.35);q.beginPath();q.ellipse(x+l,Y,r*.3,r,0,0,TAU);q.fill();q.strokeStyle=lkL(c,-.3);q.lineWidth=.8;for(let i=1;i<5;i++){q.beginPath();q.ellipse(x+l,Y,r*.06*i,r*.2*i,0,0,TAU);q.stroke()}q.fillStyle='#64737b';q.beginPath();q.ellipse(x+l,Y,r*.09,r*.26,0,0,TAU);q.fill()}
-const STRR=[3392,3500,3608],STRX=340,STRN=5,STRD=110,STPL=[[-150,3560],[-30,3560],[90,3560]],STCR=[[1330,3400],[1430,3400],[1330,3520],[1430,3520]],
+const STRR=[3392,3500,3608],STRX=340,STRD=110,stRN=()=>B_('eroll')?5:2/* the build pad of the thinning rolls needs the rest of the floor until then */,STPL=[[-150,3560],[-30,3560],[90,3560]],STCR=[[1330,3400],[1430,3400],[1330,3520],[1430,3520]],
  STFR=[[2600,2990],[2690,2990],[2600,3100],[2690,3100],[2600,3210],[2690,3210],[2260,3100],[2350,3100],[2260,3210],[2350,3210]];
 /* a pallet of crates with a glass sign on it; n = how many layers */
 function stCrate(x,y,n,k){if(!inView(x+36,y,90))return;ldS('stcr'+n+k,[6,74,84,40],x,y,(q,P)=>{q.fillStyle='rgba(24,44,48,.22)';lkRR(q,4,8,74,30,4);q.fill();ldBx(q,P,0,0,72,30,5,P.d,{r:1});for(let j=0;j<n;j++){const Y=-5-j*24;for(let i=0;i<2;i++){const X=1+i*35,c=(i+j+k)&1?'#ecdfc4':'#dfe9ea';lkBox(q,X,Y,34,28,23/OK,c,{r:1.5,front:lkL(c,.12)});q.fillStyle='rgba(31,122,114,.85)';q.fillRect(X+1,Y+28-15,32,3);
   /* the sign: a stemmed glass */q.strokeStyle='#2c4c50';q.lineWidth=1.1;q.beginPath();q.moveTo(X+13,Y+8);q.quadraticCurveTo(X+13,Y+12,X+17,Y+12);q.quadraticCurveTo(X+21,Y+12,X+21,Y+8);q.stroke()}}})}
 {const f0=neDraw;neDraw=function(){if(NE_ON&&bandOn()){
-  if(B_('strip')){STRR.forEach((y,j)=>{for(let i=0;i<STRN;i++){const x=STRX+i*STRD,s=hsh(i*3.1+j*7.7),c=s<.5?'#8fd0c8':s<.8?'#a7d8e4':'#b9e0c6';if(inView(x+40,y,90)){const r=s<.3?15:19;ldS('stro'+r+c,[16,52,106,20],x,y,(q,P)=>stRoll(q,P,0,0,82,r,c))}}});
+  if(B_('strip')){STRR.forEach((y,j)=>{for(let i=0;i<stRN();i++){const x=STRX+i*STRD,s=hsh(i*3.1+j*7.7),c=s<.5?'#8fd0c8':s<.8?'#a7d8e4':'#b9e0c6';if(inView(x+40,y,90)){const r=s<.3?15:19;ldS('stro'+r+c,[16,52,106,20],x,y,(q,P)=>stRoll(q,P,0,0,82,r,c))}}});
    for(const[x,y]of STPL)if(inView(x+45,y,90))ldS('stpl',[8,64,104,24],x,y,(q,P)=>{q.fillStyle='rgba(24,44,48,.22)';lkRR(q,6,2,92,18,4);q.fill();ldBx(q,P,0,0,92,16,6,P.d,{r:1.5});for(let i=0;i<9;i++){const X=6+i*7,g0=q.createLinearGradient(X,-56,X+26,0);g0.addColorStop(0,'rgba(228,250,246,.8)');g0.addColorStop(.5,'rgba(150,214,206,.42)');g0.addColorStop(1,'rgba(90,168,164,.6)');q.fillStyle=g0;q.beginPath();q.moveTo(X,4);q.lineTo(X+24,10);q.lineTo(X+24,-42);q.lineTo(X,-50);q.closePath();q.fill();q.strokeStyle='rgba(240,255,252,.95)';q.lineWidth=1;q.stroke()}ldBx(q,P,0,6,5,6,50,P.r,{r:1});ldBx(q,P,87,6,5,6,50,P.r,{r:1})});
    STCR.forEach((a,i)=>stCrate(a[0],a[1],1+(i%2),i&1))}
   if(B_('mag'))STFR.forEach((a,i)=>stCrate(a[0],a[1],1+(i*7%3>0?1:0),i&1))}
  return f0()}}
 /* the solids of all that; walking lanes of 60 and more stay free between the rows */
 function stSolids(){const o=[];if(FUT()){const p=POS.y1;for(const[dx,dy]of STSI)o.push({x:p.x+dx,y:p.y+dy+6,r:25});for(const[x,y]of STSK)o.push({x,y:y+2,w:62,h:28})}
- if(NE_ON&&B_('strip')){for(const y of STRR)o.push({x:STRX-6,y:y-12,w:(STRN-1)*STRD+100,h:24});o.push({x:-150,y:3560,w:332,h:18});for(const[x,y]of STCR)o.push({x,y,w:72,h:30})}
+ if(NE_ON&&B_('strip')){for(const y of STRR)o.push({x:STRX-6,y:y-12,w:(stRN()-1)*STRD+100,h:24});o.push({x:-150,y:3560,w:332,h:18});for(const[x,y]of STCR)o.push({x,y,w:72,h:30})}
  if(NE_ON&&B_('mag'))for(const[x,y]of STFR)o.push({x,y,w:72,h:30});return o}
 {const f0=neSolids;neSolids=function(){return f0().concat(stSolids())}}
 /* 1991 and later: the live model on a round table, a small works of light above it */
@@ -16691,7 +16691,7 @@ function stSolids(){const o=[];if(FUT()){const p=POS.y1;for(const[dx,dy]of STSI)
   bx(-17,-7,11,10);bx(-2,-3,15,6);if(l>1)bx(3,-13,9,5);g.fillStyle=F.arc>0||F.rate>0?'#ffb45a':'#8a6a4a';g.fillRect(-14,-12,5,4);
   for(let k=0;k<3;k++){const u=(t*.35+k/3)%1;g.fillStyle=`rgba(255,214,150,${1-u})`;g.fillRect(-1+u*13,-8,2,1.6)}g.strokeStyle='rgba(127,224,255,.45)';g.beginPath();g.ellipse(0,-22-3*Math.sin(t*.8),24,8,0,0,TAU);g.stroke()}finally{upB()}}}
 /* their shadows (5o_depth) */
-DPG.push(A=>{if(FUT()){const p=POS.y1;for(const[dx,dy]of STSI)A(dpCyl(p.x+dx,p.y+dy+8,24,70))}if(!NE_ON)return;if(B_('strip'))for(const y of STRR)A(dpBox(STRX,y-8,(STRN-1)*STRD+82,16,46));if(B_('mag'))for(const[x,y]of STFR)A(dpBox(x,y,72,30,52))});
+DPG.push(A=>{if(FUT()){const p=POS.y1;for(const[dx,dy]of STSI)A(dpCyl(p.x+dx,p.y+dy+8,24,70))}if(!NE_ON)return;if(B_('strip'))for(const y of STRR)A(dpBox(STRX,y-8,(stRN()-1)*STRD+82,16,46));if(B_('mag'))for(const[x,y]of STFR)A(dpBox(x,y,72,30,52))});
 /* ======================= 5v_art_2 – painted pictures of three great projects: tower (1955), hall (1962), cable (1977) =======================
    GA.<id>(q,w,h,st,t): the whole scene on q in w×h CSS px. st 0…5 = whole stages done, the fraction grows; t = seconds (a constant: a still).
    Everything that stands still is baked in layers (lay), keyed by size, time of day and growth in small steps; only people, machines, water
@@ -18618,6 +18618,8 @@ function gpFilmDraw(t){const F=GPU.film;if(!F)return gpPage('roll');if(F.rd<F.sh
  const c=F.card?99:el<GPF.in?-1:i;if(c!==F.cap){F.cap=c;if(c===99)GPU.ov.classList.remove('on');else if(c<0)GPU.ov.innerHTML=gpFilmTitle(F);
   else{const p=GPM[F.sh[c]],a=gpSt(p.id);GPU.ov.innerHTML='<small>'+p.yr+'</small><b class="h">'+p.n+'</b><p>'+(a.w>0?gpTon(a.w)+' of your glass':a.s>=5?'Five stages of five':'Stage '+a.s+' of 5')+(a.s<5&&a.w>0?' · stage '+a.s+' of 5':'')+'</p><span class="pn" style="margin-top:6px">'+F.sh.map((s,j)=>'<i class="'+(j<=c?'d':'')+'" style="width:'+(n>9?13:18)+'px;height:13px"></i>').join('')+'</span>'}}
  if(!F.card&&el>F.end+GPF.out-3)gpFilmCard()}
+/* hours and minutes, for the last card */
+function durTxt(s){const h=floor(s/3600),m=floor(s%3600/60);return h?h+' h '+m+' min':m+' min'}
 function gpFilmCard(){const F=GPU.film;if(!F||F.card)return;F.card=1;F.cap=-3;const st=S.st,sum=GPL.reduce((a,p)=>a+gpSt(p.id).w,0),ks=GPL.reduce((a,p)=>a+gpSt(p.id).s,0),qs=GPL.reduce((a,p)=>a+gpSt(p.id).q,0),all=GPL.every(p=>gpDone(p.id)),d=(a,b)=>'<dt>'+a+'</dt><dd>'+b+'</dd>';
  let h='<div class="yr">1885 – '+GPM[F.sh[F.sh.length-1]].yr+'</div><h3>The works lives on in the glass</h3><p>'+(all?'Thirteen buildings, and not one of them would stand without your furnace.':'From a yard with one pot furnace to a sky of glass. Some sites are still waiting for you.')+'</p><dl>'+d('Projects finished',GPL.filter(p=>gpDone(p.id)).length+' of 13')+d('Glass sent to the sites',gpTon(sum))+d('Keystones from the bench',ks+(ks&&qs?' · '+Math.round(qs/ks*100)+' % fine':''))+d('Melts worked',fmt(st.heats||S.heats||0))+d('Goods sold',fmt(st.sold||0))+d('Earned in all',kr(S.life||0))+d('Time at the works',durTxt(st.play||0));if(S.pres&&S.pres.n)h+=d('Cold repairs',S.pres.n);
  GPU.fin.innerHTML=h+'</dl><p class="cr">Molten Glass · a game by Studio.grane<br>Thank you for keeping the fire lit</p><button class="go" type="button" data-a="fend" style="padding:5px 22px">Back to the works</button>';GPU.fin.classList.add('on');GPU.ov.classList.remove('on');const s=GPU.ui.querySelector('.skip');if(s)s.hidden=true;try{sfx('mile')}catch(e){}}

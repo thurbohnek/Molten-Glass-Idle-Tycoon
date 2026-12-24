@@ -45,4 +45,6 @@ const sell=(W,k,t)=>{const m=W.S.money;W.sell(W.P,{k,t,q:1},W.TGm.bil1);return W
 /* 6: the bench, and a long run */
 {const[W,g]=ready();g.gpSet('palm',0,1);const job=g.gpJob('palm');ok(job&&job.shape==='rondel'&&typeof job.done==='function','the bench gets the job: '+(job&&job.title));job.done(.9);ok(W.S.gp.palm.s===1,'a delivered keystone raises the stage');job.done(.9);ok(W.S.gp.palm.s===1,'only once');delete global.bnOpen;
  for(const k in W.HIRE)if(W.stOn(k))W.hire(k,W.HIRE[k].costs.length);for(const id of['kran','malmkran','operator','osekran','ladle'])W.setLv(id,1);g.gpPick('palm');g.gpShare(.5);const a=W.S.gp.palm.w;run(W,600);ok(W.S.gp.palm.w>a&&isFinite(W.S.money)&&W.S.gp.palm.t<=W.S.gp.palm.n,'the hands deliver by themselves: '+(W.S.gp.palm.w-a).toFixed(1)+' t in ten minutes');ok(H.errorsRef()===0,'no errors')}
+/* 7: the film's last card (it once failed on a missing function, and the film never ended) */
+{const[W,g]=ready();g.gpSet('all',5);let e='';try{const U=g.GPU,el=()=>({innerHTML:'',classList:{add(){},remove(){}},querySelector:()=>null});U.film={sh:['palm','city'],t0:0,d:4,end:8,rd:0,L:{}};U.fin=el();U.ov=el();U.ui=el();g.gpFilmEnd()}catch(x){e=x.message}ok(!e&&/Time at the works/.test(g.GPU.fin.innerHTML),'the film ends with its card '+e)}
 console.log(bad?'FAIL '+bad:'PASS');process.exitCode=bad?1:0;
