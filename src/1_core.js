@@ -249,7 +249,7 @@ const BUILDS=[
     before the float furnace. after: waits for the era it needs. Tuned with the bot of tests/harness6.js, with and without the projects */
  {id:'sm',sn:'SM-ovn',n:'Siemens-Martin-ovn',z:'ovn',cost:430,mk:1.05,x:990,y:1040,era:1,d:'Råjern og skrap i kasser – større charger, men trenger kalk.'},
  {id:'lf',sn:'Øseovn',n:'Øseovn',z:'lf',cost:1050,mk:1.06,x:1180,y:600,d:'Legeringer og temperatur i øsa gir bedre kvalitet og høyere pris.'},
- {id:'ld',sn:'LD-konverter',n:'LD-konverter',z:'ovn',cost:1900,mk:1.18,rep:3,x:990,y:1040,era:2,d:'Rent oksygen gjennom en lanse ovenfra. Mye råjern, litt skrap.'},
+ {id:'ld',sn:'LD-konverter',n:'LD-konverter',z:'ovn',cost:1700,mk:1.18,rep:3,x:990,y:1040,era:2,d:'Rent oksygen gjennom en lanse ovenfra. Mye råjern, litt skrap.'},
  {id:'elrj',sn:'El-råjernsovn',n:'Elektrisk råjernsovn',z:'rj',cost:2300,mk:1.1,x:-156,y:1548,rjEra:1,d:'Tre Søderberg-elektroder og lukket topp. Koksen er bare reduksjonsmiddel – energien er strøm.'},
  {id:'strang',sn:'Strang',n:'Stranggjuting',z:'strang',cost:4600,mk:1.14,x:1545,y:840,d:'Samme pris, men 97 % utbytte i stedet for ca. 85 %.'},
  {id:'tog',sn:'Jernbane',n:'Jernbane',z:'utlast',cost:1.6e4,mk:1.08,x:3000,y:1700,d:'Toget betaler mer per tonn enn lastebilen.'},
