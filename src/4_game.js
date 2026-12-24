@@ -13,7 +13,10 @@ function noLadleToast(){const rd=t_('Klar for tapping! Gå på TAPP'),nd=t_('Tre
  const e=$('toast');if(tOn>0&&e.textContent===rd)e.textContent=nd}
 function moneyTarget(){const a=$('mv').getBoundingClientRect(),b=cv.getBoundingClientRect();return[a.left-b.left-12,a.top-b.top+a.height/2]}
 function bumpMoney(){const e=$('money');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
-function ws(x,y){return[(x-cam.x)*zoom+cssW/2+shx,(y-cam.y)*zoom+cssH/2+shy]}
+function ws(x,y){return[(x-cam.x)*zoom+cssW/2+shx,(y-cam.y+VSL*(x-cam.x))*zoom+cssH/2+shy]}
+function s2w(sx,sy){const dx=(sx-cssW/2)/zoom;return[cam.x+dx,cam.y+(sy-cssH/2)/zoom-VSL*dx]}
+function vTf(c){c.translate(cssW/2,cssH/2);c.scale(zoom,zoom);c.transform(1,VSL,0,1,0,0);c.translate(-cam.x,-cam.y)}
+function up(x,fn){if(!VSH)return fn();ctx.save();ctx.transform(1,-VSL,0,1,0,VSL*x);VSH=0;try{return fn()}finally{VSH=1;ctx.restore()}}
 
 /* ---------- main update ---------- */
 const J={on:false,id:0,ox:0,oy:0,x:0,y:0,lx:0,ly:0,drag:false,lp:false};const JR=48;const keys={};

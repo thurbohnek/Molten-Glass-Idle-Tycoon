@@ -624,7 +624,7 @@ function drawGauge(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))ret
    Safety net only (the static layout is overlap-free): keep plates inside the screen horizontally and,
    if two still intersect, push the later one up above it. Greedy in a fixed order, so it never jitters. ---- */
 const LBL=[],LOFF={},LOBS=[];
-function drawLabels(){const vx0=cam.x-cssW/2/zoom,vx1=cam.x+cssW/2/zoom,m=6/zoom,G2=3,done=LOBS.slice();
+function drawLabels(){if(VSH){/* labels lie side by side on the screen: their boxes are moved to upright coordinates */for(const L of LBL)L.y+=VSL*(L.x+L.w/2-cam.x);for(const o of LOBS)if(!o.up)o.y+=VSL*(o.x+o.w/2-cam.x);ctx.save();ctx.transform(1,-VSL,0,1,0,VSL*cam.x);VSH=0;try{drawLabels()}finally{VSH=1;ctx.restore()}return}const vx0=cam.x-cssW/2/zoom,vx1=cam.x+cssW/2/zoom,m=6/zoom,G2=3,done=LOBS.slice();
  const vy0=cam.y-cssH/2/zoom,vy1=cam.y+cssH/2/zoom;if(HUDM.top>0)done.push({x:vx0-400,y:vy0-4000,w:vx1-vx0+800,h:4000+HUDM.top/zoom,hud:1});if(HUDM.bot>0)done.push({x:vx0-400,y:vy1-HUDM.bot/zoom,w:vx1-vx0+800,h:4000,hud:1});{const cr=ctLabelRect();if(cr)done.push(cr)}/* contract card beside the goal bar */
  for(const L of LBL)L.e=L.ax!=null&&(L.ax<vx0||L.ax>vx1)?1:0;
  LBL.sort((a,b)=>a.e-b.e||b.pr-a.pr||a.y-b.y||a.x-b.x);
@@ -827,7 +827,7 @@ function gbPut(im,ver,dev,sm,sx,sy,sw,sh,dx,dy,dw,dh,col){if(sw>0&&sh>0||!im)GB.
 /* D: what was handed over, H: only this box (device pixels) */
 function gbRun(q,L,t,D,H){let dev=0,d=0;const sm=q.imageSmoothingEnabled,W=()=>{q.setTransform(t.a,t.b,t.c,t.d,t.e,t.f);dev=0};W();
  for(let i=0;i<=L.length;i++){if(D)while(d<D.length&&D[d].m<=i){W();q.imageSmoothingEnabled=sm;D[d++].f()}if(i===L.length)break;const a=L[i];
-  if(H){const k=a[2]?1:t.a,X=a[2]?a[8]:a[8]*k+t.e,Y=a[2]?a[9]:a[9]*k+t.f;if(X>H[2]||Y>H[3]||X+a[10]*k<H[0]||Y+a[11]*k<H[1])continue}
+  if(H){const k=a[2]?1:t.a,b=a[2]?0:t.b,X=a[2]?a[8]:a[8]*k+t.e,Y=a[2]?a[9]:a[9]*k+t.f+a[8]*b;if(X>H[2]||Y>H[3]||X+a[10]*k<H[0]||Y+a[11]*k+a[10]*b<H[1])continue}
   if(a[2]!==dev){if(a[2]){q.setTransform(1,0,0,1,0,0);dev=1}else W()}
   if(!a[0]){q.fillStyle=a[12];q.fillRect(a[8],a[9],a[10],a[11]);continue}q.imageSmoothingEnabled=!!a[3];if(a[12]!=null)q.globalAlpha=a[12];/* (a picture's last value: how strong) */try{q.drawImage(a[0],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11])}catch(e){}if(a[12]!=null)q.globalAlpha=1}
  q.imageSmoothingEnabled=sm;W()}
@@ -838,7 +838,7 @@ function gbFlush(){const L=GB.L;if(!L)return;GB.L=null;const D=GB.D.length?GB.D.
  let same=!GB.off&&!!p&&p.length===L.length&&o.op===op&&o.a===t.a&&r(o.e)===r(t.e)&&r(o.f)===r(t.f)&&o.w===W&&o.h===Hh;
  for(let i=0;same&&i<L.length;i++){const a=L[i],b=p[i];for(let k=0;k<13;k++)if(a[k]!==b[k]){same=false;break}}
  if(!same){GB.P=L;GB.tr={a:t.a,e:t.e,f:t.f,op,w:W,h:Hh};GB.k=GB.ok=0;GB.miss++;gbRun(ctx,L,t,D);return}
- /* the boxes to paint anew; many or big ones: then rather everything */let B=[],ar=0;if(D){for(const e of D){let q=e.H.map(h=>[max(0,floor(h[0]*t.a+t.e)),max(0,floor(h[1]*t.a+t.f)),min(W,Math.ceil(h[2]*t.a+t.e)),min(Hh,Math.ceil(h[3]*t.a+t.f))]).filter(h=>h[2]>h[0]&&h[3]>h[1]);
+ /* the boxes to paint anew; many or big ones: then rather everything */let B=[],ar=0;if(D){for(const e of D){let q=e.H.map(h=>[max(0,floor(h[0]*t.a+t.e)),max(0,floor(h[1]*t.a+h[0]*t.b+t.f)),min(W,Math.ceil(h[2]*t.a+t.e)),min(Hh,Math.ceil(h[3]*t.a+h[2]*t.b+t.f))]).filter(h=>h[2]>h[0]&&h[3]>h[1]);
    if(q.length>8)q=[q.reduce((a,b)=>[min(a[0],b[0]),min(a[1],b[1]),max(a[2],b[2]),max(a[3],b[3])])];B=B.concat(q)}for(const b of B)ar+=(b[2]-b[0])*(b[3]-b[1]);if(ar>W*Hh*.35){gbRun(ctx,L,t,D);return}}
  if(!GB.ok){if(++GB.k<2){gbRun(ctx,L,t,D);return}
   if(!GB.cv||GB.cv.width!==W||GB.cv.height!==Hh||GB.cop!==op){if(GB.cv)GB.cv.width=GB.cv.height=1;const c=GB.cv=document.createElement('canvas');c.width=W;c.height=Hh;GB.cop=op;GB.q=c.getContext('2d',{alpha:!op})}
@@ -851,9 +851,9 @@ try{window.__ground=GB}catch(e){}/* test hook: .off = 1 draws the layers one by 
 function gbFloor(x0,y0,x1,y1){if(!FLJ.ready||!LFT[lfMat()]&&FLC.size===0)return false;const C1=flCells().filter(a=>a[1]<x1&&a[1]+a[3]>x0&&a[2]<y1&&a[2]+a[4]>y0);for(const a of C1)if(!FLC.get(a[0]))return false;
  for(const a of C1){const c=FLC.get(a[0]),w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;gbPut(c.cv,c.gen,0,1,0,0,w,h,a[1],a[2],w,h)}return true}
 function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4);else if(MR_.tr&&!MR_.tr.to)flPump(12);if(zoom!==ZC.z){ZC.z=zoom;ZC.t=performance.now()}if(G.mars){if(GB.cv)gbFree();mrDraw();return}
- VX0=cam.x-cssW/2/zoom-20;VX1=cam.x+cssW/2/zoom+20;VY0=cam.y-cssH/2/zoom-60;VY1=cam.y+cssH/2/zoom+60;
+ VX0=cam.x-cssW/2/zoom-20;VX1=cam.x+cssW/2/zoom+20;{const s=VSL*(cssW/2/zoom+20);VY0=cam.y-cssH/2/zoom-60-s;VY1=cam.y+cssH/2/zoom+60+s}
  ctx.setTransform(dpr,0,0,dpr,0,0);/* the background only where the floor does not cover the whole screen */if(!LOOK){ctx.fillStyle=C.frame;ctx.fillRect(0,0,cssW,cssH)}
- ctx.save();ctx.translate(cssW/2+shx,cssH/2+shy);ctx.scale(zoom,zoom);ctx.translate(-cam.x,-cam.y);DIRT_W=1;/* 5k: world pass */
+ ctx.save();ctx.translate(shx,shy);vTf(ctx);VSH=1;DIRT_W=1;/* 5k: world pass */
  const sx0=clamp(VX0,WX0,WW),sy0=clamp(VY0,0,WH),sx1=clamp(VX1,WX0,WW),sy1=clamp(VY1,0,WH);
  {const ya=min(sy1,WHM);if(LOOK){const on=sx1>sx0&&sy1>sy0;GB.L=null;if(on&&(!FUT()||VY1<WHM)){/* (the future eras too, where the band below the works is out of sight) */gbStart(1);lfOut();if(!gbFloor(sx0,sy0,sx1,sy1))GB.L=null}
    if(!GB.L){lfOut();if(on)flDraw(sx0,sy0,sx1,sy1)}}else if(sx1>sx0&&ya>sy0){if(FT.length){for(const t of FT){const tx0=WX0+t.x0/FS,tx1=tx0+t.width/FS,a=max(sx0,tx0),b=min(sx1,tx1);if(b>a)ctx.drawImage(t,(a-tx0)*FS,sy0*FS,(b-a)*FS,(ya-sy0)*FS,a,sy0,b-a,ya-sy0)}}else ctx.drawImage(fc,(sx0-WX0)*FS,sy0*FS,(sx1-sx0)*FS,(ya-sy0)*FS,sx0,sy0,sx1-sx0,ya-sy0)}
@@ -895,11 +895,11 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
  for(const L of LADLES)if(L.state==='carried')drawLadle(L);
  for(const c of CRANES)drawCraneBridge(c);
  for(const h of helpers)if(!FUT()&&inCab(h)){/* (no cab on the future gantry robots) – the crane driver in the cab under the bridge end (5m) */crnDriver(postCrane(h.r),ROUTES[h.r].col)}
- if(wm){VX0+=wm;VX1-=wm;VY0+=wm;VY1-=wm}ctx.restore();
+ if(wm){VX0+=wm;VX1-=wm;VY0+=wm;VY1-=wm}VSH=0;ctx.restore();
  try{darkPass()}catch(e){}/* (glass, 5z) dark works in the early eras, lit step by step */
  /* glow pass */
  /* (23.12) where the banner is, is read from the page five times a second, not every frame (each read makes the browser lay the page out) */PLB=null;try{const n0=performance.now();if(!(n0-PLR.t<200)){PLR.t=n0;PLR.r=null;const gb=$('goal'),r=gb&&gb.offsetParent?gb.getBoundingClientRect():null;if(r&&r.height>0){const cs=getComputedStyle(gb);if(cs.visibility!=='hidden'&&+cs.opacity>.1){PLR.r=r;PLR.c=cv.getBoundingClientRect()}}}const r=PLR.r,c=PLR.c;if(r)PLB={y:cam.y+(r.bottom-c.top+6-cssH/2)/zoom,y0:cam.y+(r.top-c.top-cssH/2)/zoom,x0:cam.x+(r.left-c.left-cssW/2)/zoom,x1:cam.x+(r.right-c.left-cssW/2)/zoom}}catch(e){}
- DIRT_W=0;/* 5k: no dirt on the overlay pass */ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();ctx.translate(cssW/2,cssH/2);/* overlay text (labels, pads, gauges, status) does not shake with the scene */ctx.scale(zoom,zoom);ctx.translate(-cam.x,-cam.y);
+ DIRT_W=0;/* 5k: no dirt on the overlay pass */ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();vTf(ctx);VSH=1;/* overlay text (labels, pads, gauges, status) does not shake with the scene */
  smBegin();drawEmissions();smEnd();drawDrones();
  ctx.globalCompositeOperation='lighter';drawLifeGlow();
  {const heatK=F.state==='melt'?.15+.6*min(1,F.bath/fcap()):1,av=arcVis(),fk=ET()==='conv'?(convBlow()?F.flick:1):isEAF()?(av>0?F.flick:1):F.flick;glowC(F.x,F.y,170*fk,C.molten,.22*heatK);
@@ -919,7 +919,7 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
  for(const f of flyers){let ex,ey;if(f.tg.stack){ex=f.tg.x;ey=f.tg.y-40-f.i*stackSp(f.tg.stack.length)}else{ex=f.tg.x;ey=f.tg.y}const t=ease(min(1,f.t)),x=lerp(f.x0,ex,t),y=lerp(f.y0,ey,t)-Math.sin(PI*t)*40;
   if(!inView(x,y,30))continue;if(f.it)drawItem(f.it,x,y,1);else{ctx.fillStyle=C.coin;circ(x,y,5);ctx.fill();ctx.fillStyle='#c98a00';circ(x,y,2.5);ctx.fill()}}
  for(const t of texts){ctx.globalAlpha=clamp(1.2-t.a,0,1);txt(t.t,t.x,t.y,15,t.c,800,'center',4);ctx.globalAlpha=1}
- ctx.restore();
+ VSH=0;ctx.restore();
  /* screen space */
  ctx.setTransform(dpr,0,0,dpr,0,0);
  if(gCache.x!=null&&!G.crane&&!END.on)arrow(gCache.x,gCache.y);
@@ -1355,15 +1355,15 @@ const SMOKES={};function smokeSpr(col,v){const key=col+'|'+v;let c=SMOKES[key];i
    drawn in a canvas of a quarter (zoomed out: half) of the screen's resolution, with the haze under them, and laid over the picture once. */
 const SM={on:0,L:[],hz:null,cv:null,q:null};try{window.__smoke=SM}catch(e){}
 function smBegin(){SM.on=LOOK&&!SM.off?1:0;SM.L.length=0;SM.hz=null}
-function smEnd(){if(!SM.on)return;SM.on=0;const L=SM.L,z=SM.hz,W=cv.width,H=cv.height,k=zoom*dpr,X=x=>(x-cam.x)*k+cssW/2*dpr,Y=y=>(y-cam.y)*k+cssH/2*dpr;
- const haze=()=>{if(z){ctx.fillStyle=z;ctx.fillRect(WXL,0,WW-WXL,WH)}},full=z&&X(WXL)<=0&&X(WW)>=W&&Y(0)<=0&&Y(WH)>=H;
- let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ar=0;for(const p of L){const a=X(p[1]),b=Y(p[2]),r=p[3]*k*1.42;if(a+r<0||a-r>W||b+r<0||b-r>H){p[3]=0;continue}ar+=4*p[3]*p[3]*k*k;x0=min(x0,a-r);x1=max(x1,a+r);y0=min(y0,b-r);y1=max(y1,b+r)}
- const one=(q,o)=>{for(const p of L){if(!p[3])continue;const r=p[3];q.globalAlpha=p[5];q.save();q.translate(p[1],p[2]);q.rotate(p[4]);q.drawImage(p[0],-r,-r,r*2,r*2);q.restore()}q.globalAlpha=1};
+function smEnd(){if(!SM.on)return;SM.on=0;const L=SM.L,z=SM.hz,W=cv.width,H=cv.height,k=zoom*dpr,X=x=>(x-cam.x)*k+cssW/2*dpr,Y=y=>(y-cam.y)*k+cssH/2*dpr,Ys=(x,y)=>Y(y)+VSL*(x-cam.x)*k;
+ const haze=()=>{if(z){ctx.fillStyle=z;ctx.fillRect(WXL,0,WW-WXL,WH)}},full=z&&X(WXL)<=0&&X(WW)>=W&&Ys(VX1,0)<=0&&Ys(VX0,WH)>=H;
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ar=0;for(const p of L){const a=X(p[1]),b=Ys(p[1],p[2]),r=p[3]*k*1.42;if(a+r<0||a-r>W||b+r<0||b-r>H){p[3]=0;continue}ar+=4*p[3]*p[3]*k*k;x0=min(x0,a-r);x1=max(x1,a+r);y0=min(y0,b-r);y1=max(y1,b+r)}
+ const one=(q,o)=>{for(const p of L){if(!p[3])continue;const r=p[3];q.globalAlpha=p[5];q.save();q.translate(p[1],p[2]);q.transform(1,-VSL,0,1,0,0);q.rotate(p[4]);q.drawImage(p[0],-r,-r,r*2,r*2);q.restore()}q.globalAlpha=1};
  if(full){x0=y0=0;x1=W;y1=H}else{haze();x0=max(0,floor(x0));y0=max(0,floor(y0));x1=min(W,Math.ceil(x1));y1=min(H,Math.ceil(y1))}
  /* few or small puffs: straight on the screen */if(!ar||ar<(x1-x0)*(y1-y0)*.8){if(full)haze();one(ctx);return}
  const s=k>=1.2?.25:.5,bw=Math.ceil((x1-x0)*s)+2,bh=Math.ceil((y1-y0)*s)+2,cw=Math.ceil(W*s)+4,ch=Math.ceil(H*s)+4;
  if(!SM.cv||SM.cv.width!==cw||SM.cv.height!==ch){const c=SM.cv||(SM.cv=document.createElement('canvas'));c.width=cw;c.height=ch;SM.q=c.getContext('2d')}const q=SM.q;if(!q){if(full)haze();one(ctx);return}
- q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,cw,ch);if(full){q.fillStyle=z;q.fillRect(0,0,bw,bh)}q.setTransform(k*s,0,0,k*s,(X(0)-x0)*s+1,(Y(0)-y0)*s+1);one(q);
+ q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,cw,ch);if(full){q.fillStyle=z;q.fillRect(0,0,bw,bh)}q.setTransform(k*s,VSL*k*s,0,k*s,(X(0)-x0)*s+1,(Ys(0,0)-y0)*s+1);one(q);
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=true;ctx.drawImage(SM.cv,0,0,bw,bh,x0-1/s,y0-1/s,bw/s,bh/s);ctx.restore()}
 function plume(x,y,col,amt,h,n,life,wind){if(amt<.02||!inView(x,y-h/2,h))return;const ga=ctx.globalAlpha,t=RM?0:T,N=Math.round(n*2*QL.puff);if(QL.puff<1)amt=min(1,amt*(1+(1-QL.puff)*.6));
  for(let k=0;k<N;k++){const hk=hsh(x*3.1+k*7.7),hk2=hsh(y+k*13.3),lf=life*(.75+.5*hk),ph=(t/lf+hk2)%1,

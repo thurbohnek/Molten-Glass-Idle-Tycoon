@@ -52,7 +52,7 @@ function circ(x,y,r,c){c=c||ctx;c.beginPath();c.arc(x,y,r,0,TAU)}
 function ell(x,y,a,b,c){c=c||ctx;c.beginPath();c.ellipse(x,y,a,b,0,0,TAU)}
 function shadow(x,y,a,b,al){ctx.fillStyle=`rgba(0,0,0,${(al||.3)*(DPK?dpCt(a):1)})`;ell(x,y,a,b);ctx.fill()}
 function block(x,y,w,h,d,top,side,r){r=r==null?6:r;ctx.fillStyle='rgba(0,0,0,.3)';rr(x+5,y+7,w,h,r);ctx.fill();ctx.fillStyle=side;rr(x,y,w,h,r);ctx.fill();ctx.fillStyle=top;rr(x,y-d,w,h,r);ctx.fill()}
-function txt(t,x,y,s,c,w,al,stroke){ctx.font=`${w||800} ${s}px ${FONT}`;ctx.textAlign=al||'center';ctx.textBaseline='middle';if(stroke){ctx.lineWidth=stroke;ctx.strokeStyle='rgba(10,12,16,.85)';ctx.lineJoin='round';ctx.strokeText(t,x,y)}ctx.fillStyle=c;ctx.fillText(t,x,y)}
+function txt(t,x,y,s,c,w,al,stroke){if(VSH){up(x,()=>txt(t,x,y,s,c,w,al,stroke));return}ctx.font=`${w||800} ${s}px ${FONT}`;ctx.textAlign=al||'center';ctx.textBaseline='middle';if(stroke){ctx.lineWidth=stroke;ctx.strokeStyle='rgba(10,12,16,.85)';ctx.lineJoin='round';ctx.strokeText(t,x,y)}ctx.fillStyle=c;ctx.fillText(t,x,y)}
 function hazPat(c){const h=document.createElement('canvas');h.width=h.height=16;const g=h.getContext('2d');g.fillStyle=C.hazard;g.fillRect(0,0,16,16);g.fillStyle=C.ink;g.beginPath();g.moveTo(0,0);g.lineTo(8,0);g.lineTo(0,8);g.fill();g.beginPath();g.moveTo(16,0);g.lineTo(16,8);g.lineTo(8,16);g.lineTo(0,16);g.fill();return c.createPattern(h,'repeat')}
 const HZ=hazPat(ctx);
 const SHAPES=[];for(let k=0;k<8;k++){const r=seeded(k*977+13),n=6+(k%3),pts=[];for(let i=0;i<n;i++){const a=i/n*TAU+r()*.5,d=.6+r()*.5;pts.push([Math.cos(a)*d*1.25,Math.sin(a)*d*.75])}SHAPES.push(pts)}
@@ -117,7 +117,7 @@ function circ(g,x,y,r){g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU)}
 function ell(g,x,y,rx,ry,a){g.beginPath();g.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),a||0,0,TAU)}
 function shadow(g,x,y,rx,ry,a){g.fillStyle=`rgba(0,0,0,${(a==null?.3:a)*(DPK?dpCt(rx):1)})`;ell(g,x,y,rx,ry);g.fill()}
 function box(g,x,y,w,h,fill,edge,r){g.fillStyle=fill;rr(g,x,y,w,h,r==null?2:r);g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=1;rr(g,x+.5,y+.5,w-1,h-1,r==null?2:r);g.stroke()}if(DIRT_ON&&g===ctx)dirtBox(g,x,y,w,h,r==null?2:r,fill)/* 5k: dirt on machines */;if(DPK&&edge&&fill[0]==='#'&&(g!==ctx||DIRT_W))dpEdge(g,x,y,w,h,r==null?2:r,FUT())/* 5o: lit and shaded edges */}
-function txt(g,s,x,y,size,col,w,al){g.font=F(w||700,size);g.textAlign=al||'center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y)}
+function txt(g,s,x,y,size,col,w,al){if(VSH&&g===ctx){up(x,()=>txt(g,s,x,y,size,col,w,al));return}g.font=F(w||700,size);g.textAlign=al||'center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y)}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
 function hazardBar(g,x,y,w,h){if(!FUT()&&era()===0){/* (glass, 1880) no safety striping yet: a plain iron band */g.fillStyle='#2c2f35';rr(g,x,y,w,h,1.5);g.fill();return}g.save();rr(g,x,y,w,h,2);g.clip();g.fillStyle='#15171c';g.fillRect(x,y,w,h);g.fillStyle='#f5c518';for(let s=-h;s<w+h;s+=10){g.beginPath();g.moveTo(x+s,y+h);g.lineTo(x+s+5,y+h);g.lineTo(x+s+5+h,y);g.lineTo(x+s+h,y);g.closePath();g.fill()}g.restore()}
 /* stateless particles: fn(f 0..1 life, a, b, i) */

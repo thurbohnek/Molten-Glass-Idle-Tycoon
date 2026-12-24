@@ -256,7 +256,7 @@ function lfStrip(k,t){if(LFO[k])return LFO[k];const W=1200,H=300,c=LFO[k]=docume
 /* called first of all in the frame (5_draw), in the ground's list or straight on the screen */
 const lfSea=y=>mix(C.water2,C.water,clamp((y-QY)/(WHM-QY),0,1));/* the sea's colour at the works' lower edge */
 function lfOut(){const t=wgTier();if(LFO.t!==t){for(const k of['land','n','s'])if(LFO[k]){LFO[k].width=1;LFO[k]=null}LFO.t=t}
- const m=12/zoom,x0=cam.x-cssW/2/zoom-m,x1=cam.x+cssW/2/zoom+m,y0=cam.y-cssH/2/zoom-m,y1=cam.y+cssH/2/zoom+m,sp=spaceOn(),bd=bandOn(),yb=sp?WHS:bd?WHMAX:WH,cut=!bd&&WH>WHM;
+ const m=12/zoom,x0=cam.x-cssW/2/zoom-m,x1=cam.x+cssW/2/zoom+m,y0=cam.y-cssH/2/zoom-m-VSL*(cssW/2/zoom+m),y1=cam.y+cssH/2/zoom+m+VSL*(cssW/2/zoom+m),sp=spaceOn(),bd=bandOn(),yb=sp?WHS:bd?WHMAX:WH,cut=!bd&&WH>WHM;
  const I=(c,a,b,w,h,x,y)=>GB.L?gbPut(c,1,0,1,a,b,w,h,x,y,w,h):ctx.drawImage(c,a,b,w,h,x,y,w,h),F_=(c,a,b,A,B)=>{a=max(a,x0);b=max(b,y0);A=min(A,x1);B=min(B,y1);if(A<=a||B<=b)return;if(GB.L)gbPut(null,0,0,1,0,0,0,0,a,b,A-a,B-b,c);else{ctx.fillStyle=c;ctx.fillRect(a,b,A-a,B-b)}},
   tile=(c,W,H,ox,oy,a,b,A,B)=>{a=max(a,x0);b=max(b,y0);A=min(A,x1);B=min(B,y1);if(A<=a||B<=b)return;for(let j=floor((b-oy)/H);oy+j*H<B;j++)for(let i=floor((a-ox)/W);ox+i*W<A;i++){const X=ox+i*W,Y=oy+j*H,p=max(X,a),q=max(Y,b),w=min(X+W,A)-p,h=min(Y+H,B)-q;if(w>0&&h>0)I(c,p-X,q-Y,w,h,p,q)}},
   land=(a,b,A,B)=>{const c=lfLand(t);F_(LFG[t][0],a,b,A,B);tile(c,512,512,0,0,a,b,A,B)};

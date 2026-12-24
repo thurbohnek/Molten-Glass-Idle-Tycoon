@@ -25,11 +25,11 @@ function endIntro(){if(G.mode!=='intro')return;G.mode='play';stage.classList.rem
 
 /* ---------- input ---------- */
 const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.addEventListener('pointerdown',e=>{initAudio();if(G.mapOn)return;if(menu.classList.contains('on'))openMenu(false);if(G.mode==='intro'){endIntro();return}if(J.on||G.modal)return;const[x,y]=rel(e);J.on=true;J.virt=false;J.id=e.pointerId;J.ox=J.x=J.lx=x;J.oy=J.y=J.ly=y;J.drag=false;J.lp=false;J.closed=!!INFO.closedKey;J.t0=performance.now();/* a finger on a gliding camera catches it; its speed is kept so a new swipe the same way adds to it */J.fv=G.fling?{x:G.fling.vx,y:G.fling.vy}:null;J.stop=!!G.fling&&Math.hypot(G.fling.vx,G.fling.vy)*zoom>60;G.fling=null;J.vs=[[x,y,J.t0]];/* what is under the finger now (a moving car may have left when the press turns long) */J.hit=G.mode==='play'?hitInfo(cam.x+(x-cssW/2)/zoom,cam.y+(y-cssH/2)/zoom):null;try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+cv.addEventListener('pointerdown',e=>{initAudio();if(G.mapOn)return;if(menu.classList.contains('on'))openMenu(false);if(G.mode==='intro'){endIntro();return}if(J.on||G.modal)return;const[x,y]=rel(e);J.on=true;J.virt=false;J.id=e.pointerId;J.ox=J.x=J.lx=x;J.oy=J.y=J.ly=y;J.drag=false;J.lp=false;J.closed=!!INFO.closedKey;J.t0=performance.now();/* a finger on a gliding camera catches it; its speed is kept so a new swipe the same way adds to it */J.fv=G.fling?{x:G.fling.vx,y:G.fling.vy}:null;J.stop=!!G.fling&&Math.hypot(G.fling.vx,G.fling.vy)*zoom>60;G.fling=null;J.vs=[[x,y,J.t0]];/* what is under the finger now (a moving car may have left when the press turns long) */J.hit=G.mode==='play'?hitInfo(...s2w(x,y)):null;try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 /* swipe = move the world (look around); the player keeps walking where you sent him */
 cv.addEventListener('pointermove',e=>{if(!J.on||e.pointerId!==J.id)return;const[x,y]=rel(e);J.x=x;J.y=y;
  if(!J.drag&&!J.lp&&Math.hypot(x-J.ox,y-J.oy)>10){J.drag=true;J.lx=J.ox;J.ly=J.oy}
- if(J.drag&&!G.crane){cam.x-=(x-J.lx)/zoom;cam.y-=(y-J.ly)/zoom;G.free=true;const n=performance.now();J.vs.push([x,y,n]);while(J.vs.length>2&&n-J.vs[0][2]>110)J.vs.shift()}J.lx=x;J.ly=y});
+ if(J.drag&&!G.crane){{const dx=(x-J.lx)/zoom;cam.x-=dx;cam.y-=(y-J.ly)/zoom-VSL*dx}G.free=true;const n=performance.now();J.vs.push([x,y,n]);while(J.vs.length>2&&n-J.vs[0][2]>110)J.vs.shift()}J.lx=x;J.ly=y});
 /* fling: let go of a swipe and the camera glides on and slows down slowly; swipe again the same way to go faster.
    One fling glides at most FLING_SCR screen widths (whatever the zoom; FLING_SCR2 when it adds to a fling that was still
    gliding), and when zoomed far out at most FLING_W world units (FLING_W2): a faster fling starts just as fast but slows
@@ -37,13 +37,13 @@ cv.addEventListener('pointermove',e=>{if(!J.on||e.pointerId!==J.id)return;const[
    at the smallest zoom lost the worker that way). At normal zoom the screen-width limit is the one that counts. */
 const FLING_MAX=9000,FLING_K=1.5,FLING_SCR=.7,FLING_SCR2=1.5,FLING_W=600,FLING_W2=1300;
 function flingFrom(){const s=J.vs,n=performance.now();if(!s||s.length<2)return;const a=s[0],b=s[s.length-1];if(n-b[2]>90)return;const dt=(b[2]-a[2])/1000;if(dt<.008)return;
- let vx=-(b[0]-a[0])/dt/zoom,vy=-(b[1]-a[1])/dt/zoom;if(Math.hypot(vx,vy)*zoom<250)return;
+ let vx=-(b[0]-a[0])/dt/zoom,vy=-(b[1]-a[1])/dt/zoom-VSL*vx;if(Math.hypot(vx,vy)*zoom<250)return;
  let far=min(FLING_SCR*cssW,FLING_W*zoom);if(J.fv&&J.fv.x*vx+J.fv.y*vy>0&&n-J.t0<450){vx+=J.fv.x*.85;vy+=J.fv.y*.85;far=min(FLING_SCR2*cssW,FLING_W2*zoom)}
  const m=Math.hypot(vx,vy)*zoom;if(m>FLING_MAX){vx*=FLING_MAX/m;vy*=FLING_MAX/m}
  const sm=min(m,FLING_MAX);G.fling={vx,vy,k:sm/FLING_K>far?sm/far:FLING_K};G.free=true}
 /* tap = walk there (a dotted line shows the way); a tap on a waiting pad next to you buys the next level;
    a tap that only closes an explanation bubble does nothing else */
-const pUp=e=>{if(e.pointerId!==J.id)return;if(J.on&&e.type==='pointerup'&&J.drag&&!G.crane)flingFrom();if(J.on&&e.type==='pointerup'&&!J.drag&&!J.lp&&!J.stop){const wx=cam.x+(J.ox-cssW/2)/zoom,wy=cam.y+(J.oy-cssH/2)/zoom;
+const pUp=e=>{if(e.pointerId!==J.id)return;if(J.on&&e.type==='pointerup'&&J.drag&&!G.crane)flingFrom();if(J.on&&e.type==='pointerup'&&!J.drag&&!J.lp&&!J.stop){const[wx,wy]=s2w(J.ox,J.oy);
   const pin=G.pin;if(pin&&Math.hypot(J.ox-pin.x,J.oy-pin.y)<pin.r){G.free=false;buzz(6)}else if(G.mars){if(!MR_.tr&&!J.closed)mrTap(wx,wy)}else if(!J.closed&&!padUnlock(wx,wy)&&!deskTap(wx,wy))goTo(wx,wy)}J.on=false;J.drag=false};cv.addEventListener('pointerup',pUp);cv.addEventListener('pointercancel',pUp);cv.addEventListener('lostpointercapture',pUp);
 const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
 addEventListener('keydown',e=>{const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.isContentEditable))return;/* typing in a text field (restore code, feedback) never moves the worker */initAudio();if(G.mode==='intro'&&(e.key===' '||e.key==='Enter'||KM[e.code])){endIntro()}
@@ -109,8 +109,8 @@ function setUZ(v){UZ=clamp(v,uzMin(),2.6);/* (19.12, Ørjan) a little closer: 1.
 /* (18.12, Ørjan) pinch and wheel zoom around the fingers / the mouse: the spot of the works under them stays under them (and two
    fingers moving together pan). The camera then stays where the player put it, as after a swipe; the worker's edge bubble brings it back. */
 {let pin=null;const D=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),M=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
- const at=(cx,cy)=>{const r=cv.getBoundingClientRect();return[(cx-r.left-cssW/2)/zoom+cam.x,(cy-r.top-cssH/2)/zoom+cam.y]};
- const keep=(w,cx,cy)=>{const r=cv.getBoundingClientRect();cam.x=w[0]-(cx-r.left-cssW/2)/zoom;cam.y=w[1]-(cy-r.top-cssH/2)/zoom;G.free=true;G.fling=null};
+ const at=(cx,cy)=>{const r=cv.getBoundingClientRect();return s2w(cx-r.left,cy-r.top)};
+ const keep=(w,cx,cy)=>{const r=cv.getBoundingClientRect();{const dx=(cx-r.left-cssW/2)/zoom;cam.x=w[0]-dx;cam.y=w[1]-(cy-r.top-cssH/2)/zoom+VSL*dx}G.free=true;G.fling=null};
  cv.addEventListener('touchstart',e=>{if(e.touches.length===2&&!G.mapOn&&!END.on){const m=M(e.touches);pin={d:D(e.touches),z:UZ,w:at(m[0],m[1])};J.on=false;G.fling=null;e.preventDefault()}},{passive:false});
  cv.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();setUZ(pin.z*D(e.touches)/max(1,pin.d));const m=M(e.touches);keep(pin.w,m[0],m[1])}},{passive:false});
  const end=e=>{if(e.touches.length<2)pin=null};cv.addEventListener('touchend',end);cv.addEventListener('touchcancel',end);

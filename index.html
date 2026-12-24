@@ -474,6 +474,12 @@ const WX0=-1620,WXL0=-760,WW=4300,WH0=1140,WHM=1560,WHMAX=2400,CY=600,QX=3560,QY
 const WHS=3400;
 /* Phase 5: the world grows down to 2400 in a column under the Phase 4 plots only (x < OUTX); the rest stays 1560 tall */
 const OUTX=-744;
+/* ---------- THE SLANTED VIEW ----------
+   The works is seen from an angle: the ground's east–west lines run down to the right, everything that stands up stays upright.
+   World coordinates (walking, plots, distances) are square as before; only the picture is slanted: screen y = y + VSL·(x − cam.x).
+   VSH = 1 while ctx draws in the slanted world. up(x,fn) draws upright, not slanted, round the world column x (people, text, pads).
+   vTf(c) lays the world transform on a canvas; s2w turns a point on the screen into a point in the world. */
+const VSL=Math.tan(23*Math.PI/180);let VSH=0;
 let WXL=WXL0;
 /* the world grows downward when the first old plant is mothballed: a strip of reserve plots + the control room (y 1132–1536) */
 let WH=WH0;
@@ -1803,7 +1809,7 @@ function circ(x,y,r,c){c=c||ctx;c.beginPath();c.arc(x,y,r,0,TAU)}
 function ell(x,y,a,b,c){c=c||ctx;c.beginPath();c.ellipse(x,y,a,b,0,0,TAU)}
 function shadow(x,y,a,b,al){ctx.fillStyle=`rgba(0,0,0,${(al||.3)*(DPK?dpCt(a):1)})`;ell(x,y,a,b);ctx.fill()}
 function block(x,y,w,h,d,top,side,r){r=r==null?6:r;ctx.fillStyle='rgba(0,0,0,.3)';rr(x+5,y+7,w,h,r);ctx.fill();ctx.fillStyle=side;rr(x,y,w,h,r);ctx.fill();ctx.fillStyle=top;rr(x,y-d,w,h,r);ctx.fill()}
-function txt(t,x,y,s,c,w,al,stroke){ctx.font=`${w||800} ${s}px ${FONT}`;ctx.textAlign=al||'center';ctx.textBaseline='middle';if(stroke){ctx.lineWidth=stroke;ctx.strokeStyle='rgba(10,12,16,.85)';ctx.lineJoin='round';ctx.strokeText(t,x,y)}ctx.fillStyle=c;ctx.fillText(t,x,y)}
+function txt(t,x,y,s,c,w,al,stroke){if(VSH){up(x,()=>txt(t,x,y,s,c,w,al,stroke));return}ctx.font=`${w||800} ${s}px ${FONT}`;ctx.textAlign=al||'center';ctx.textBaseline='middle';if(stroke){ctx.lineWidth=stroke;ctx.strokeStyle='rgba(10,12,16,.85)';ctx.lineJoin='round';ctx.strokeText(t,x,y)}ctx.fillStyle=c;ctx.fillText(t,x,y)}
 function hazPat(c){const h=document.createElement('canvas');h.width=h.height=16;const g=h.getContext('2d');g.fillStyle=C.hazard;g.fillRect(0,0,16,16);g.fillStyle=C.ink;g.beginPath();g.moveTo(0,0);g.lineTo(8,0);g.lineTo(0,8);g.fill();g.beginPath();g.moveTo(16,0);g.lineTo(16,8);g.lineTo(8,16);g.lineTo(0,16);g.fill();return c.createPattern(h,'repeat')}
 const HZ=hazPat(ctx);
 const SHAPES=[];for(let k=0;k<8;k++){const r=seeded(k*977+13),n=6+(k%3),pts=[];for(let i=0;i<n;i++){const a=i/n*TAU+r()*.5,d=.6+r()*.5;pts.push([Math.cos(a)*d*1.25,Math.sin(a)*d*.75])}SHAPES.push(pts)}
@@ -1868,7 +1874,7 @@ function circ(g,x,y,r){g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU)}
 function ell(g,x,y,rx,ry,a){g.beginPath();g.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),a||0,0,TAU)}
 function shadow(g,x,y,rx,ry,a){g.fillStyle=`rgba(0,0,0,${(a==null?.3:a)*(DPK?dpCt(rx):1)})`;ell(g,x,y,rx,ry);g.fill()}
 function box(g,x,y,w,h,fill,edge,r){g.fillStyle=fill;rr(g,x,y,w,h,r==null?2:r);g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=1;rr(g,x+.5,y+.5,w-1,h-1,r==null?2:r);g.stroke()}if(DIRT_ON&&g===ctx)dirtBox(g,x,y,w,h,r==null?2:r,fill)/* 5k: dirt on machines */;if(DPK&&edge&&fill[0]==='#'&&(g!==ctx||DIRT_W))dpEdge(g,x,y,w,h,r==null?2:r,FUT())/* 5o: lit and shaded edges */}
-function txt(g,s,x,y,size,col,w,al){g.font=F(w||700,size);g.textAlign=al||'center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y)}
+function txt(g,s,x,y,size,col,w,al){if(VSH&&g===ctx){up(x,()=>txt(g,s,x,y,size,col,w,al));return}g.font=F(w||700,size);g.textAlign=al||'center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y)}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
 function hazardBar(g,x,y,w,h){if(!FUT()&&era()===0){/* (glass, 1880) no safety striping yet: a plain iron band */g.fillStyle='#2c2f35';rr(g,x,y,w,h,1.5);g.fill();return}g.save();rr(g,x,y,w,h,2);g.clip();g.fillStyle='#15171c';g.fillRect(x,y,w,h);g.fillStyle='#f5c518';for(let s=-h;s<w+h;s+=10){g.beginPath();g.moveTo(x+s,y+h);g.lineTo(x+s+5,y+h);g.lineTo(x+s+5+h,y);g.lineTo(x+s+h,y);g.closePath();g.fill()}g.restore()}
 /* stateless particles: fn(f 0..1 life, a, b, i) */
@@ -3850,7 +3856,10 @@ function noLadleToast(){const rd=t_('Klar for tapping! Gå på TAPP'),nd=t_('Tre
  const e=$('toast');if(tOn>0&&e.textContent===rd)e.textContent=nd}
 function moneyTarget(){const a=$('mv').getBoundingClientRect(),b=cv.getBoundingClientRect();return[a.left-b.left-12,a.top-b.top+a.height/2]}
 function bumpMoney(){const e=$('money');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
-function ws(x,y){return[(x-cam.x)*zoom+cssW/2+shx,(y-cam.y)*zoom+cssH/2+shy]}
+function ws(x,y){return[(x-cam.x)*zoom+cssW/2+shx,(y-cam.y+VSL*(x-cam.x))*zoom+cssH/2+shy]}
+function s2w(sx,sy){const dx=(sx-cssW/2)/zoom;return[cam.x+dx,cam.y+(sy-cssH/2)/zoom-VSL*dx]}
+function vTf(c){c.translate(cssW/2,cssH/2);c.scale(zoom,zoom);c.transform(1,VSL,0,1,0,0);c.translate(-cam.x,-cam.y)}
+function up(x,fn){if(!VSH)return fn();ctx.save();ctx.transform(1,-VSL,0,1,0,VSL*x);VSH=0;try{return fn()}finally{VSH=1;ctx.restore()}}
 
 /* ---------- main update ---------- */
 const J={on:false,id:0,ox:0,oy:0,x:0,y:0,lx:0,ly:0,drag:false,lp:false};const JR=48;const keys={};
@@ -5367,7 +5376,7 @@ function drawGauge(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))ret
    Safety net only (the static layout is overlap-free): keep plates inside the screen horizontally and,
    if two still intersect, push the later one up above it. Greedy in a fixed order, so it never jitters. ---- */
 const LBL=[],LOFF={},LOBS=[];
-function drawLabels(){const vx0=cam.x-cssW/2/zoom,vx1=cam.x+cssW/2/zoom,m=6/zoom,G2=3,done=LOBS.slice();
+function drawLabels(){if(VSH){/* labels lie side by side on the screen: their boxes are moved to upright coordinates */for(const L of LBL)L.y+=VSL*(L.x+L.w/2-cam.x);for(const o of LOBS)if(!o.up)o.y+=VSL*(o.x+o.w/2-cam.x);ctx.save();ctx.transform(1,-VSL,0,1,0,VSL*cam.x);VSH=0;try{drawLabels()}finally{VSH=1;ctx.restore()}return}const vx0=cam.x-cssW/2/zoom,vx1=cam.x+cssW/2/zoom,m=6/zoom,G2=3,done=LOBS.slice();
  const vy0=cam.y-cssH/2/zoom,vy1=cam.y+cssH/2/zoom;if(HUDM.top>0)done.push({x:vx0-400,y:vy0-4000,w:vx1-vx0+800,h:4000+HUDM.top/zoom,hud:1});if(HUDM.bot>0)done.push({x:vx0-400,y:vy1-HUDM.bot/zoom,w:vx1-vx0+800,h:4000,hud:1});{const cr=ctLabelRect();if(cr)done.push(cr)}/* contract card beside the goal bar */
  for(const L of LBL)L.e=L.ax!=null&&(L.ax<vx0||L.ax>vx1)?1:0;
  LBL.sort((a,b)=>a.e-b.e||b.pr-a.pr||a.y-b.y||a.x-b.x);
@@ -5570,7 +5579,7 @@ function gbPut(im,ver,dev,sm,sx,sy,sw,sh,dx,dy,dw,dh,col){if(sw>0&&sh>0||!im)GB.
 /* D: what was handed over, H: only this box (device pixels) */
 function gbRun(q,L,t,D,H){let dev=0,d=0;const sm=q.imageSmoothingEnabled,W=()=>{q.setTransform(t.a,t.b,t.c,t.d,t.e,t.f);dev=0};W();
  for(let i=0;i<=L.length;i++){if(D)while(d<D.length&&D[d].m<=i){W();q.imageSmoothingEnabled=sm;D[d++].f()}if(i===L.length)break;const a=L[i];
-  if(H){const k=a[2]?1:t.a,X=a[2]?a[8]:a[8]*k+t.e,Y=a[2]?a[9]:a[9]*k+t.f;if(X>H[2]||Y>H[3]||X+a[10]*k<H[0]||Y+a[11]*k<H[1])continue}
+  if(H){const k=a[2]?1:t.a,b=a[2]?0:t.b,X=a[2]?a[8]:a[8]*k+t.e,Y=a[2]?a[9]:a[9]*k+t.f+a[8]*b;if(X>H[2]||Y>H[3]||X+a[10]*k<H[0]||Y+a[11]*k+a[10]*b<H[1])continue}
   if(a[2]!==dev){if(a[2]){q.setTransform(1,0,0,1,0,0);dev=1}else W()}
   if(!a[0]){q.fillStyle=a[12];q.fillRect(a[8],a[9],a[10],a[11]);continue}q.imageSmoothingEnabled=!!a[3];if(a[12]!=null)q.globalAlpha=a[12];/* (a picture's last value: how strong) */try{q.drawImage(a[0],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11])}catch(e){}if(a[12]!=null)q.globalAlpha=1}
  q.imageSmoothingEnabled=sm;W()}
@@ -5581,7 +5590,7 @@ function gbFlush(){const L=GB.L;if(!L)return;GB.L=null;const D=GB.D.length?GB.D.
  let same=!GB.off&&!!p&&p.length===L.length&&o.op===op&&o.a===t.a&&r(o.e)===r(t.e)&&r(o.f)===r(t.f)&&o.w===W&&o.h===Hh;
  for(let i=0;same&&i<L.length;i++){const a=L[i],b=p[i];for(let k=0;k<13;k++)if(a[k]!==b[k]){same=false;break}}
  if(!same){GB.P=L;GB.tr={a:t.a,e:t.e,f:t.f,op,w:W,h:Hh};GB.k=GB.ok=0;GB.miss++;gbRun(ctx,L,t,D);return}
- /* the boxes to paint anew; many or big ones: then rather everything */let B=[],ar=0;if(D){for(const e of D){let q=e.H.map(h=>[max(0,floor(h[0]*t.a+t.e)),max(0,floor(h[1]*t.a+t.f)),min(W,Math.ceil(h[2]*t.a+t.e)),min(Hh,Math.ceil(h[3]*t.a+t.f))]).filter(h=>h[2]>h[0]&&h[3]>h[1]);
+ /* the boxes to paint anew; many or big ones: then rather everything */let B=[],ar=0;if(D){for(const e of D){let q=e.H.map(h=>[max(0,floor(h[0]*t.a+t.e)),max(0,floor(h[1]*t.a+h[0]*t.b+t.f)),min(W,Math.ceil(h[2]*t.a+t.e)),min(Hh,Math.ceil(h[3]*t.a+h[2]*t.b+t.f))]).filter(h=>h[2]>h[0]&&h[3]>h[1]);
    if(q.length>8)q=[q.reduce((a,b)=>[min(a[0],b[0]),min(a[1],b[1]),max(a[2],b[2]),max(a[3],b[3])])];B=B.concat(q)}for(const b of B)ar+=(b[2]-b[0])*(b[3]-b[1]);if(ar>W*Hh*.35){gbRun(ctx,L,t,D);return}}
  if(!GB.ok){if(++GB.k<2){gbRun(ctx,L,t,D);return}
   if(!GB.cv||GB.cv.width!==W||GB.cv.height!==Hh||GB.cop!==op){if(GB.cv)GB.cv.width=GB.cv.height=1;const c=GB.cv=document.createElement('canvas');c.width=W;c.height=Hh;GB.cop=op;GB.q=c.getContext('2d',{alpha:!op})}
@@ -5594,9 +5603,9 @@ try{window.__ground=GB}catch(e){}/* test hook: .off = 1 draws the layers one by 
 function gbFloor(x0,y0,x1,y1){if(!FLJ.ready||!LFT[lfMat()]&&FLC.size===0)return false;const C1=flCells().filter(a=>a[1]<x1&&a[1]+a[3]>x0&&a[2]<y1&&a[2]+a[4]>y0);for(const a of C1)if(!FLC.get(a[0]))return false;
  for(const a of C1){const c=FLC.get(a[0]),w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;gbPut(c.cv,c.gen,0,1,0,0,w,h,a[1],a[2],w,h)}return true}
 function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4);else if(MR_.tr&&!MR_.tr.to)flPump(12);if(zoom!==ZC.z){ZC.z=zoom;ZC.t=performance.now()}if(G.mars){if(GB.cv)gbFree();mrDraw();return}
- VX0=cam.x-cssW/2/zoom-20;VX1=cam.x+cssW/2/zoom+20;VY0=cam.y-cssH/2/zoom-60;VY1=cam.y+cssH/2/zoom+60;
+ VX0=cam.x-cssW/2/zoom-20;VX1=cam.x+cssW/2/zoom+20;{const s=VSL*(cssW/2/zoom+20);VY0=cam.y-cssH/2/zoom-60-s;VY1=cam.y+cssH/2/zoom+60+s}
  ctx.setTransform(dpr,0,0,dpr,0,0);/* the background only where the floor does not cover the whole screen */if(!LOOK){ctx.fillStyle=C.frame;ctx.fillRect(0,0,cssW,cssH)}
- ctx.save();ctx.translate(cssW/2+shx,cssH/2+shy);ctx.scale(zoom,zoom);ctx.translate(-cam.x,-cam.y);DIRT_W=1;/* 5k: world pass */
+ ctx.save();ctx.translate(shx,shy);vTf(ctx);VSH=1;DIRT_W=1;/* 5k: world pass */
  const sx0=clamp(VX0,WX0,WW),sy0=clamp(VY0,0,WH),sx1=clamp(VX1,WX0,WW),sy1=clamp(VY1,0,WH);
  {const ya=min(sy1,WHM);if(LOOK){const on=sx1>sx0&&sy1>sy0;GB.L=null;if(on&&(!FUT()||VY1<WHM)){/* (the future eras too, where the band below the works is out of sight) */gbStart(1);lfOut();if(!gbFloor(sx0,sy0,sx1,sy1))GB.L=null}
    if(!GB.L){lfOut();if(on)flDraw(sx0,sy0,sx1,sy1)}}else if(sx1>sx0&&ya>sy0){if(FT.length){for(const t of FT){const tx0=WX0+t.x0/FS,tx1=tx0+t.width/FS,a=max(sx0,tx0),b=min(sx1,tx1);if(b>a)ctx.drawImage(t,(a-tx0)*FS,sy0*FS,(b-a)*FS,(ya-sy0)*FS,a,sy0,b-a,ya-sy0)}}else ctx.drawImage(fc,(sx0-WX0)*FS,sy0*FS,(sx1-sx0)*FS,(ya-sy0)*FS,sx0,sy0,sx1-sx0,ya-sy0)}
@@ -5638,11 +5647,11 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
  for(const L of LADLES)if(L.state==='carried')drawLadle(L);
  for(const c of CRANES)drawCraneBridge(c);
  for(const h of helpers)if(!FUT()&&inCab(h)){/* (no cab on the future gantry robots) – the crane driver in the cab under the bridge end (5m) */crnDriver(postCrane(h.r),ROUTES[h.r].col)}
- if(wm){VX0+=wm;VX1-=wm;VY0+=wm;VY1-=wm}ctx.restore();
+ if(wm){VX0+=wm;VX1-=wm;VY0+=wm;VY1-=wm}VSH=0;ctx.restore();
  try{darkPass()}catch(e){}/* (glass, 5z) dark works in the early eras, lit step by step */
  /* glow pass */
  /* (23.12) where the banner is, is read from the page five times a second, not every frame (each read makes the browser lay the page out) */PLB=null;try{const n0=performance.now();if(!(n0-PLR.t<200)){PLR.t=n0;PLR.r=null;const gb=$('goal'),r=gb&&gb.offsetParent?gb.getBoundingClientRect():null;if(r&&r.height>0){const cs=getComputedStyle(gb);if(cs.visibility!=='hidden'&&+cs.opacity>.1){PLR.r=r;PLR.c=cv.getBoundingClientRect()}}}const r=PLR.r,c=PLR.c;if(r)PLB={y:cam.y+(r.bottom-c.top+6-cssH/2)/zoom,y0:cam.y+(r.top-c.top-cssH/2)/zoom,x0:cam.x+(r.left-c.left-cssW/2)/zoom,x1:cam.x+(r.right-c.left-cssW/2)/zoom}}catch(e){}
- DIRT_W=0;/* 5k: no dirt on the overlay pass */ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();ctx.translate(cssW/2,cssH/2);/* overlay text (labels, pads, gauges, status) does not shake with the scene */ctx.scale(zoom,zoom);ctx.translate(-cam.x,-cam.y);
+ DIRT_W=0;/* 5k: no dirt on the overlay pass */ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();vTf(ctx);VSH=1;/* overlay text (labels, pads, gauges, status) does not shake with the scene */
  smBegin();drawEmissions();smEnd();drawDrones();
  ctx.globalCompositeOperation='lighter';drawLifeGlow();
  {const heatK=F.state==='melt'?.15+.6*min(1,F.bath/fcap()):1,av=arcVis(),fk=ET()==='conv'?(convBlow()?F.flick:1):isEAF()?(av>0?F.flick:1):F.flick;glowC(F.x,F.y,170*fk,C.molten,.22*heatK);
@@ -5662,7 +5671,7 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
  for(const f of flyers){let ex,ey;if(f.tg.stack){ex=f.tg.x;ey=f.tg.y-40-f.i*stackSp(f.tg.stack.length)}else{ex=f.tg.x;ey=f.tg.y}const t=ease(min(1,f.t)),x=lerp(f.x0,ex,t),y=lerp(f.y0,ey,t)-Math.sin(PI*t)*40;
   if(!inView(x,y,30))continue;if(f.it)drawItem(f.it,x,y,1);else{ctx.fillStyle=C.coin;circ(x,y,5);ctx.fill();ctx.fillStyle='#c98a00';circ(x,y,2.5);ctx.fill()}}
  for(const t of texts){ctx.globalAlpha=clamp(1.2-t.a,0,1);txt(t.t,t.x,t.y,15,t.c,800,'center',4);ctx.globalAlpha=1}
- ctx.restore();
+ VSH=0;ctx.restore();
  /* screen space */
  ctx.setTransform(dpr,0,0,dpr,0,0);
  if(gCache.x!=null&&!G.crane&&!END.on)arrow(gCache.x,gCache.y);
@@ -6098,15 +6107,15 @@ const SMOKES={};function smokeSpr(col,v){const key=col+'|'+v;let c=SMOKES[key];i
    drawn in a canvas of a quarter (zoomed out: half) of the screen's resolution, with the haze under them, and laid over the picture once. */
 const SM={on:0,L:[],hz:null,cv:null,q:null};try{window.__smoke=SM}catch(e){}
 function smBegin(){SM.on=LOOK&&!SM.off?1:0;SM.L.length=0;SM.hz=null}
-function smEnd(){if(!SM.on)return;SM.on=0;const L=SM.L,z=SM.hz,W=cv.width,H=cv.height,k=zoom*dpr,X=x=>(x-cam.x)*k+cssW/2*dpr,Y=y=>(y-cam.y)*k+cssH/2*dpr;
- const haze=()=>{if(z){ctx.fillStyle=z;ctx.fillRect(WXL,0,WW-WXL,WH)}},full=z&&X(WXL)<=0&&X(WW)>=W&&Y(0)<=0&&Y(WH)>=H;
- let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ar=0;for(const p of L){const a=X(p[1]),b=Y(p[2]),r=p[3]*k*1.42;if(a+r<0||a-r>W||b+r<0||b-r>H){p[3]=0;continue}ar+=4*p[3]*p[3]*k*k;x0=min(x0,a-r);x1=max(x1,a+r);y0=min(y0,b-r);y1=max(y1,b+r)}
- const one=(q,o)=>{for(const p of L){if(!p[3])continue;const r=p[3];q.globalAlpha=p[5];q.save();q.translate(p[1],p[2]);q.rotate(p[4]);q.drawImage(p[0],-r,-r,r*2,r*2);q.restore()}q.globalAlpha=1};
+function smEnd(){if(!SM.on)return;SM.on=0;const L=SM.L,z=SM.hz,W=cv.width,H=cv.height,k=zoom*dpr,X=x=>(x-cam.x)*k+cssW/2*dpr,Y=y=>(y-cam.y)*k+cssH/2*dpr,Ys=(x,y)=>Y(y)+VSL*(x-cam.x)*k;
+ const haze=()=>{if(z){ctx.fillStyle=z;ctx.fillRect(WXL,0,WW-WXL,WH)}},full=z&&X(WXL)<=0&&X(WW)>=W&&Ys(VX1,0)<=0&&Ys(VX0,WH)>=H;
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ar=0;for(const p of L){const a=X(p[1]),b=Ys(p[1],p[2]),r=p[3]*k*1.42;if(a+r<0||a-r>W||b+r<0||b-r>H){p[3]=0;continue}ar+=4*p[3]*p[3]*k*k;x0=min(x0,a-r);x1=max(x1,a+r);y0=min(y0,b-r);y1=max(y1,b+r)}
+ const one=(q,o)=>{for(const p of L){if(!p[3])continue;const r=p[3];q.globalAlpha=p[5];q.save();q.translate(p[1],p[2]);q.transform(1,-VSL,0,1,0,0);q.rotate(p[4]);q.drawImage(p[0],-r,-r,r*2,r*2);q.restore()}q.globalAlpha=1};
  if(full){x0=y0=0;x1=W;y1=H}else{haze();x0=max(0,floor(x0));y0=max(0,floor(y0));x1=min(W,Math.ceil(x1));y1=min(H,Math.ceil(y1))}
  /* few or small puffs: straight on the screen */if(!ar||ar<(x1-x0)*(y1-y0)*.8){if(full)haze();one(ctx);return}
  const s=k>=1.2?.25:.5,bw=Math.ceil((x1-x0)*s)+2,bh=Math.ceil((y1-y0)*s)+2,cw=Math.ceil(W*s)+4,ch=Math.ceil(H*s)+4;
  if(!SM.cv||SM.cv.width!==cw||SM.cv.height!==ch){const c=SM.cv||(SM.cv=document.createElement('canvas'));c.width=cw;c.height=ch;SM.q=c.getContext('2d')}const q=SM.q;if(!q){if(full)haze();one(ctx);return}
- q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,cw,ch);if(full){q.fillStyle=z;q.fillRect(0,0,bw,bh)}q.setTransform(k*s,0,0,k*s,(X(0)-x0)*s+1,(Y(0)-y0)*s+1);one(q);
+ q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,cw,ch);if(full){q.fillStyle=z;q.fillRect(0,0,bw,bh)}q.setTransform(k*s,VSL*k*s,0,k*s,(X(0)-x0)*s+1,(Ys(0,0)-y0)*s+1);one(q);
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=true;ctx.drawImage(SM.cv,0,0,bw,bh,x0-1/s,y0-1/s,bw/s,bh/s);ctx.restore()}
 function plume(x,y,col,amt,h,n,life,wind){if(amt<.02||!inView(x,y-h/2,h))return;const ga=ctx.globalAlpha,t=RM?0:T,N=Math.round(n*2*QL.puff);if(QL.puff<1)amt=min(1,amt*(1+(1-QL.puff)*.6));
  for(let k=0;k<N;k++){const hk=hsh(x*3.1+k*7.7),hk2=hsh(y+k*13.3),lf=life*(.75+.5*hk),ph=(t/lf+hk2)%1,
@@ -6592,7 +6601,8 @@ function dfDraw(){const sd=dirtSeed();if(sd!==DF.seed){DF.seed=sd;DF.atl=null;df
  /* draw at whole device pixels: neighbouring chunks share their edges exactly (no seams) */
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=typeof wgDirtA==='function'?wgDirtA():1/* glass hook (g) */;ctx.imageSmoothingEnabled=true;
  for(const e of vis){const wx=GX0+e.ci*CW,wy=e.cj*CW,X0=Math.round(tr.a*wx+tr.e),Y0=Math.round(tr.d*wy+tr.f),X1=Math.round(tr.a*(wx+CW)+tr.e),Y1=Math.round(tr.d*(wy+CW)+tr.f);
-  if(X1>X0&&Y1>Y0){if(GB.L)gbPut(e.cv,e.id,1,1,0,0,e.cv.width,e.cv.height,X0,Y0,X1-X0,Y1-Y0,ctx.globalAlpha);else ctx.drawImage(e.cv,X0,Y0,X1-X0,Y1-Y0)}}
+  if(tr.b){/* slanted: laid with the world transform, a hair over each other */const o=.5/(zoom*dpr);if(GB.L)gbPut(e.cv,e.id,0,1,0,0,e.cv.width,e.cv.height,wx,wy,CW+o,CW+o,ctx.globalAlpha);else{ctx.setTransform(tr);ctx.drawImage(e.cv,wx,wy,CW+o,CW+o)}}
+  else if(X1>X0&&Y1>Y0){if(GB.L)gbPut(e.cv,e.id,1,1,0,0,e.cv.width,e.cv.height,X0,Y0,X1-X0,Y1-Y0,ctx.globalAlpha);else ctx.drawImage(e.cv,X0,Y0,X1-X0,Y1-Y0)}}
  ctx.restore()}
 /* the sweeper washes the floor: the dust under it is gone (5c), the spot is damp for a while and shows brush swirls */
 CLEANCB.push((x,y,R)=>{for(let yy=y-R;yy<=y+R;yy+=GC)for(let xx=x-R;xx<=x+R;xx+=GC){if(hyp(xx-x,yy-y)>R)continue;const c=gcell(xx,yy);if(c>=0)DF.damp[c]=T}
@@ -6828,7 +6838,7 @@ function* dbBakeK(o){const W=o.w,H=o.h,s=o.s,cw=Math.ceil(W*s),ch=Math.ceil(H*s)
 function dbPipe(g,p,w,col){if(w<3||!p||p.length<2)return;const cl=dbCls(col);if(!cl)return;if(DB.ok===null&&!dbInit())return;if(!DB.ok)return;
  const dn=G.drawN|0;if(dn!==DB.dn){DB.dn=dn;dbFrame()}
  const key=p[0][0].toFixed(0)+','+p[0][1].toFixed(0)+','+p[p.length-1][0].toFixed(0)+','+p.length+','+w;let q=DB.pipes.get(key);
- if(!q){if(DB.pipes.size>500)DB.pipes.clear();const m=g.getTransform();if(!m||m.a==null)return;const mi=p[p.length>>1],wx=((m.a*mi[0]+m.c*mi[1]+m.e)/dpr-cssW/2-shx)/zoom+cam.x,wy=((m.b*mi[0]+m.d*mi[1]+m.f)/dpr-cssH/2-shy)/zoom+cam.y,
+ if(!q){if(DB.pipes.size>500)DB.pipes.clear();const m=g.getTransform();if(!m||m.a==null)return;const mi=p[p.length>>1],wx=((m.a*mi[0]+m.c*mi[1]+m.e)/dpr-cssW/2-shx)/zoom+cam.x,wy=((m.b*mi[0]+m.d*mi[1]+m.f)/dpr-cssH/2-shy)/zoom+cam.y-VSL*(wx-cam.x),
    sd=(drand('pipe'+key+'@'+Math.round(wx/8)+','+Math.round(wy/8))*4294967296)|0,R=dbRng(sd),dash=[];for(let i=0;i<6;i++)dash.push(2+R()*14,1+R()*9);
    q={wx,wy,w:w*2,h:w*2,seed:sd,dash,off:R()*40,av:Math.pow(R(),.85)*1.15+.3,dv:.55+R()*.9,nu:0};DB.pipes.set(key,q)}
  if(DB.f>=q.nu){q.nu=DB.f+90+(q.seed&31);dbSample(q)}if(q.D<.04&&q.A<.08)return;const R=dbRng(q.seed),D=q.D,A=q.A,dc=q.dc;
@@ -6848,7 +6858,7 @@ function dbBox(g,x,y,w,h,r,fill){const cl=dbCls(fill);if(cl)dbObj(g,x,y,w,h,r,cl
 /* one object: find its record (same kind and size, nearest to where it was last frame), keep its amounts fresh, bake, draw */
 function dbObj(g,x,y,w,h,r,cl,kind,p){if(DB.ok===null&&!dbInit())return;if(!DB.ok)return;
  const dn=G.drawN|0;if(dn!==DB.dn){DB.dn=dn;dbFrame()}
- const m=g.getTransform&&g.getTransform();if(!m||m.a==null)return;const ls=Math.hypot(m.a,m.b)/(dpr*zoom),ww=w*ls,wh=h*ls;if(ww<10||wh<8||ww*wh>260000)return;
+ const m=g.getTransform&&g.getTransform();if(!m||m.a==null)return;const ls=Math.abs(m.a)/(dpr*zoom),ww=w*ls,wh=h*ls;if(ww<10||wh<8||ww*wh>260000)return;
  const cx=x+w/2,cy=y+h/2;let wx=((m.a*cx+m.c*cy+m.e)/dpr-cssW/2-shx)/zoom+cam.x,wy=((m.b*cx+m.d*cy+m.f)/dpr-cssH/2-shy)/zoom+cam.y;
  /* (19.12, Ørjan: "the converter loses its dirt when it tips") a machine that tips, swings or turns keeps ITS dirt: the record is
     no longer keyed by the current orientation (that made a new, unbaked record the moment something turned past ~11°), the
@@ -9502,12 +9512,12 @@ function dpTGet(l,i,j){const k=l*1e6+(j+200)*1000+i+200;let t=DPM.get(k);if(!t){
 function dpFree(cap){if(DPM.size<=cap)return;const L=[...DPM.values()].sort((a,b)=>a.u-b.u);for(const t of L){if(DPM.size<=cap||t.u>=DPS.fr-2)break;if(t.cv)t.cv.width=t.cv.height=1;DPM.delete(t.k)}}
 function dpTiles(vw,vh){const fr=DPS.fr=(DPS.fr|0)+1,want=clamp(zoom*dpr*.55,.18,1)*QL.sh;let l=DPL.length-1;while(l>0&&DPL[l]<want*.9)l--;
  /* while a pinch is going on the level that is there stays, unless it is far too coarse */if(DPS.lv!=null&&DPS.lv!==l&&!zoomCalm()&&DPL[DPS.lv]>=want*.6&&DPL[DPS.lv]<=want*1.7)l=DPS.lv;DPS.lv=l;
- const w=DPT/DPL[l],bx=Math.max(cam.x-vw/2-4,WXL),ex=Math.min(cam.x+vw/2+4,WW),by=Math.max(cam.y-vh/2-4,0),ey=Math.min(cam.y+vh/2+4,WH);if(ex<=bx||ey<=by)return;
+ const w=DPT/DPL[l],bx=Math.max(cam.x-vw/2-4,WXL),ex=Math.min(cam.x+vw/2+4,WW),by=Math.max(cam.y-vh/2-4-VSL*vw/2,0),ey=Math.min(cam.y+vh/2+4+VSL*vw/2,WH);if(ex<=bx||ey<=by)return;
  const i0=floor(bx/w),i1=floor((ex-.01)/w),j0=floor(by/w),j1=floor((ey-.01)/w),tr=ctx.getTransform&&ctx.getTransform();
  const chk=t=>{if(t.n2!==DPS.n2){t.n2=DPS.n2;t.nh=dpTHash(t)}return t.h==null||t.nh!==t.h};let late=2,n=0;
- const sm=ctx.imageSmoothingEnabled;ctx.save();ctx.imageSmoothingEnabled=true;if(tr)ctx.setTransform(1,0,0,1,0,0);
+ const sm=ctx.imageSmoothingEnabled;ctx.save();ctx.imageSmoothingEnabled=true;const vs=tr&&tr.b;if(tr&&!vs)ctx.setTransform(1,0,0,1,0,0);/* slanted: the tiles are laid with the world transform, half a pixel over each other */const ov=vs?.6/(zoom*dpr):0;
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const t=dpTGet(l,i,j);t.u=fr;n++;if(chk(t)&&(t.h==null||late-->0))dpTRender(t,t.nh);if(!t.any)continue;
-  if(tr){/* whole device pixels: neighbouring tiles share their edge exactly */const X0=Math.round(tr.a*t.x+tr.e),Y0=Math.round(tr.d*t.y+tr.f),X1=Math.round(tr.a*(t.x+w)+tr.e),Y1=Math.round(tr.d*(t.y+w)+tr.f);if(GB.L)gbPut(t.cv,t.h,1,1,0,0,DPT,DPT,X0,Y0,X1-X0,Y1-Y0);else ctx.drawImage(t.cv,X0,Y0,X1-X0,Y1-Y0)}else ctx.drawImage(t.cv,t.x,t.y,w,w)}
+  if(vs){if(GB.L)gbPut(t.cv,t.h,0,1,0,0,DPT,DPT,t.x,t.y,w,w);else ctx.drawImage(t.cv,t.x,t.y,w,w)}else if(tr){/* whole device pixels: neighbouring tiles share their edge exactly */const X0=Math.round(tr.a*t.x+tr.e),Y0=Math.round(tr.d*t.y+tr.f),X1=Math.round(tr.a*(t.x+w)+tr.e),Y1=Math.round(tr.d*(t.y+w)+tr.f);if(GB.L)gbPut(t.cv,t.h,1,1,0,0,DPT,DPT,X0,Y0,X1-X0,Y1-Y0);else ctx.drawImage(t.cv,X0,Y0,X1-X0,Y1-Y0)}else ctx.drawImage(t.cv,t.x,t.y,w,w)}
  ctx.restore();ctx.imageSmoothingEnabled=sm;
  /* one tile a frame just outside the view, so that a swipe finds them ready */
  if(late===2&&zoomCalm()){const g=60/DPL[l]*.5,a0=floor(max(bx-g,WXL)/w),a1=floor((min(ex+g,WW)-.01)/w),b0=floor(max(by-g,0)/w),b1=floor((min(ey+g,WH)-.01)/w);out:for(let j=b0;j<=b1;j++)for(let i=a0;i<=a1;i++){if(i>=i0&&i<=i1&&j>=j0&&j<=j1)continue;const t=dpTGet(l,i,j);t.u=fr-1;if(t.h==null){chk(t);dpTRender(t,t.nh);break out}}}
@@ -12587,7 +12597,7 @@ function lfStrip(k,t){if(LFO[k])return LFO[k];const W=1200,H=300,c=LFO[k]=docume
 /* called first of all in the frame (5_draw), in the ground's list or straight on the screen */
 const lfSea=y=>mix(C.water2,C.water,clamp((y-QY)/(WHM-QY),0,1));/* the sea's colour at the works' lower edge */
 function lfOut(){const t=wgTier();if(LFO.t!==t){for(const k of['land','n','s'])if(LFO[k]){LFO[k].width=1;LFO[k]=null}LFO.t=t}
- const m=12/zoom,x0=cam.x-cssW/2/zoom-m,x1=cam.x+cssW/2/zoom+m,y0=cam.y-cssH/2/zoom-m,y1=cam.y+cssH/2/zoom+m,sp=spaceOn(),bd=bandOn(),yb=sp?WHS:bd?WHMAX:WH,cut=!bd&&WH>WHM;
+ const m=12/zoom,x0=cam.x-cssW/2/zoom-m,x1=cam.x+cssW/2/zoom+m,y0=cam.y-cssH/2/zoom-m-VSL*(cssW/2/zoom+m),y1=cam.y+cssH/2/zoom+m+VSL*(cssW/2/zoom+m),sp=spaceOn(),bd=bandOn(),yb=sp?WHS:bd?WHMAX:WH,cut=!bd&&WH>WHM;
  const I=(c,a,b,w,h,x,y)=>GB.L?gbPut(c,1,0,1,a,b,w,h,x,y,w,h):ctx.drawImage(c,a,b,w,h,x,y,w,h),F_=(c,a,b,A,B)=>{a=max(a,x0);b=max(b,y0);A=min(A,x1);B=min(B,y1);if(A<=a||B<=b)return;if(GB.L)gbPut(null,0,0,1,0,0,0,0,a,b,A-a,B-b,c);else{ctx.fillStyle=c;ctx.fillRect(a,b,A-a,B-b)}},
   tile=(c,W,H,ox,oy,a,b,A,B)=>{a=max(a,x0);b=max(b,y0);A=min(A,x1);B=min(B,y1);if(A<=a||B<=b)return;for(let j=floor((b-oy)/H);oy+j*H<B;j++)for(let i=floor((a-ox)/W);ox+i*W<A;i++){const X=ox+i*W,Y=oy+j*H,p=max(X,a),q=max(Y,b),w=min(X+W,A)-p,h=min(Y+H,B)-q;if(w>0&&h>0)I(c,p-X,q-Y,w,h,p,q)}},
   land=(a,b,A,B)=>{const c=lfLand(t);F_(LFG[t][0],a,b,A,B);tile(c,512,512,0,0,a,b,A,B)};
@@ -14571,15 +14581,15 @@ drawRowLab=function(L,lx,ly,urg,maks){ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly
 /* the price as large as the tile holds, about 9.5 px on the screen at the usual zoom */
 const pfit=(t,f,w)=>{ctx.font=`800 ${f}px ${FONT}`;const m=ctx.measureText(t).width;return m>w?f*w/m:f};
 drawUpPads=function(){layoutPads();for(const d of PADS){const maks=padMaks(d);if(!maks&&!vis(d)||!inView(d.x,d.y,90))continue;const pres=d.kind==='prestige',bld=d.kind==='build',row=d.kind==='up'||d.kind==='hire',L=padLab(d);
- if(maks){ctx.save();ctx.translate(d.x,d.y);glassMax(ctx,16);ctx.restore();LOBS.push({x:d.x-16,y:d.y-16,w:32,h:32});LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:1,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,false,true)});continue}
+ if(maks){upA(d.x,d.y);glassMax(ctx,16);upB();LOBS.push({x:d.x-16,y:d.y-16,w:32,h:32});LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:1,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,false,true)});continue}
  const c=cost(d),paid=S.paid[paidKey(d)]||0,pr=pres?0:paid/max(1,c),lockR=d.kind==='restart'&&!restartOK(d.u),aff=pres?presGain()>0:lockR?false:S.money+paid>=c,urg=padUrgent(d),s=bld?34:row?24:30;
- ctx.save();ctx.translate(d.x,d.y);
+ upA(d.x,d.y);
  /* a tile you can buy: a soft amber halo and a glint of light that crosses the glass; everything else stands still */
  const gp=(T*.45+hsh(d.x+d.y))%1.8;glassTile(ctx,{s,rd:row?8:11,urg,bld,pres,aff,paid:pr,pl:aff?RM?.5:.5+.5*Math.sin(T*4):-1,gl:aff&&!RM&&gp<1?gp:-1});
  if(d.lock&&aff){ctx.globalAlpha=RM?1:.8+.2*Math.sin(T*6);txt(t_('NESTE'),0,row?-7:-8,row?10:11,'#2b7d55',800);ctx.globalAlpha=1}
  else if(row){ctx.save();ctx.translate(0,-7);ctx.scale(.8,.8);icon(d,0,0);ctx.restore()}else icon(d,0,-8);
  const ct=lockR?t_('LÅST'):kr(Math.ceil(c-paid)),cl=ct.length-(NO_()?3:0);
- txt(pres?(aff?t_('KLAR'):'—'):ct,0,row?12:16,pfit(ct,row?clamp(9.5/zoom,10,13.5):clamp(10.5/zoom,12,16),2*s-5),aff&&pr<.3?AMBR:INK,800);ctx.restore();
+ txt(pres?(aff?t_('KLAR'):'—'):ct,0,row?12:16,pfit(ct,row?clamp(9.5/zoom,10,13.5):clamp(10.5/zoom,12,16),2*s-5),aff&&pr<.3?AMBR:INK,800);upB();
  LOBS.push({x:d.x-s,y:d.y-s,w:2*s,h:2*s});
  if(row)LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,urg,false)});
  else LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:d.x,f:(lx,ly)=>{ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly+2,L.w,28,5);ctx.fill();ctx.fillStyle=bld?'#e6f0f8':'#f8f3e4';rr(lx,ly,L.w,28,5);ctx.fill();ctx.strokeStyle='rgba(31,50,54,.28)';ctx.lineWidth=.8;rr(lx+.5,ly+.5,L.w-1,27,5);ctx.stroke();txt(L.nm,lx+L.w/2,ly+9,11,INK,800);txt(L.sub,lx+L.w/2,ly+21,9,bld?'#2f5f94':INKD,600)}})}};
@@ -14587,9 +14597,9 @@ drawUpPads=function(){layoutPads();for(const d of PADS){const maks=padMaks(d);if
 drawPadDots=function(){const Z=15/zoom,pu=RM?1:.93+.07*Math.sin(T*3),L=[];
  for(const d of PADS){if(d.x<-9000||!vis(d)||!payable(d))continue;let c;try{c=cost(d)}catch(e){continue}const paid=S.paid[paidKey(d)]||0;if(!(c<=S.money+paid+.01)||!inView(d.x,d.y,Z*3))continue;
   let m=null;for(const o of L)if(Math.abs(o.x-d.x)<Z*2.1&&Math.abs(o.y-d.y)<Z*2.1){m=o;break}if(m){m.n++;if(c<m.c){m.c=c;m.k=d.kind}}else L.push({x:d.x,y:d.y,c,k:d.kind,n:1})}
- for(const o of L){ctx.save();ctx.translate(o.x,o.y);ctx.scale(Z*pu/24,Z*pu/24);glassTile(ctx,{s:24,rd:8,bld:o.k==='build',aff:1,paid:0,pl:-1,gl:-1});ctx.save();ctx.translate(0,-7);
+ for(const o of L){upA(o.x,o.y);ctx.scale(Z*pu/24,Z*pu/24);glassTile(ctx,{s:24,rd:8,bld:o.k==='build',aff:1,paid:0,pl:-1,gl:-1});ctx.save();ctx.translate(0,-7);
   if(o.k==='build')buildIcon(ctx);else if(o.k==='hire')handsIcon(ctx,1,1,TEAL);else{ctx.strokeStyle=TEAL;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8,4);ctx.lineTo(0,-5);ctx.lineTo(8,4);ctx.stroke();ctx.lineCap='butt'}ctx.restore();
-  txt(kr(o.c),0,12,10,AMBR,800);if(o.n>1){ctx.fillStyle=TEAL;circ(21,-21,10);ctx.fill();txt('+'+(o.n-1),21,-20.5,11,'#fff',800)}ctx.restore()}
+  txt(kr(o.c),0,12,10,AMBR,800);if(o.n>1){ctx.fillStyle=TEAL;circ(21,-21,10);ctx.fill();txt('+'+(o.n-1),21,-20.5,11,'#fff',800)}upB()}
  G.padDots=L.length;if(L.length&&!G.zoHint&&G.mode==='play'){G.zoHint=1;toast(t_('Zoom inn for å se og kjøpe oppgraderinger'))}};
 /* the pad guide in the menu, with the new looks */
 pkDraw=function(cv,o){const dpr=min(2,window.devicePixelRatio||1),W=64;cv.width=W*dpr;cv.height=W*dpr;const q=cv.getContext('2d');q.scale(dpr,dpr);q.translate(W/2,W/2);
@@ -17650,13 +17660,13 @@ var darkPass;
 {let HS=null,DC=null,GS=null,KEY='';const holeSpr=()=>{if(HS)return HS;HS=document.createElement('canvas');HS.width=HS.height=128;const q=HS.getContext('2d');if(q){const gr=q.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,128,128)}return HS};
  const KD=[.6,.52,.44,.3,.17];
  darkPass=function(){if(FUT()||END.on)return;const e=era(),k=KD[e];if(!k)return;const W=cssW,H=cssH,R=e<=2?.5:.34;if(!DC)DC=document.createElement('canvas');const pw=Math.ceil(W*R),ph=Math.ceil(H*R);if(DC.width!==pw||DC.height!==ph){DC.width=pw;DC.height=ph;KEY=''}
-  const sx=x=>((x-cam.x)*zoom+W/2)*R,sy=y=>((y-cam.y)*zoom+H/2)*R,sr=r=>r*zoom*R,on=!F.stop,fl=RM||!on?1:Math.round((.92+.08*Math.sin(T*7.3)*Math.sin(T*3.1))*50)/50;
+  const sx=x=>((x-cam.x)*zoom+W/2)*R,sy=(y,x)=>((y-cam.y+VSL*(x-cam.x))*zoom+H/2)*R,sr=r=>r*zoom*R,on=!F.stop,fl=RM||!on?1:Math.round((.92+.08*Math.sin(T*7.3)*Math.sin(T*3.1))*50)/50;
   const key=[e,cam.x*4|0,cam.y*4|0,zoom*1e4|0,fl,on,P.x*.5|0,P.y*.5|0,S.ph,slagOn(),B_('lf'),rjClosed(),TGm.rjsale.open(),flowKey()].join();
   if(key!==KEY){KEY=key;const q=DC.getContext('2d'),hs=holeSpr();q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,pw,ph);
    q.fillStyle=`rgba(18,14,8,${(k*.2).toFixed(3)})`;q.fillRect(0,0,pw,ph);const lamps=[];
    /* halls are darker than the yard */
-   q.fillStyle=`rgba(14,9,6,${(k*.78).toFixed(3)})`;for(const z of ZONES){if(z.ne||!wgIsHall(z))continue;const X=sx(z.x0),Y=sy(z.y0),w=sr(z.x1-z.x0),h=sr(z.y1-z.y0);if(X>pw||Y>ph||X+w<0||Y+h<0)continue;q.fillRect(X,Y,w,h);for(const l of wgLamps(z))lamps.push(l)}
-   q.globalCompositeOperation='destination-out';const hole=(x,y,r,a)=>{const X=sx(x),Y=sy(y),r1=sr(r);if(!(a>0)||X<-r1||Y<-r1||X>pw+r1||Y>ph+r1)return;q.globalAlpha=min(1,a);q.drawImage(hs,X-r1,Y-r1,2*r1,2*r1)};
+   q.fillStyle=`rgba(14,9,6,${(k*.78).toFixed(3)})`;for(const z of ZONES){if(z.ne||!wgIsHall(z))continue;const X=sx(z.x0),Y=sy(z.y0,z.x0),w=sr(z.x1-z.x0),h=sr(z.y1-z.y0);const sl=w*VSL;if(X>pw||Y>ph||X+w<0||Y+h+sl<0)continue;q.beginPath();q.moveTo(X,Y);q.lineTo(X+w,Y+sl);q.lineTo(X+w,Y+sl+h);q.lineTo(X,Y+h);q.fill();for(const l of wgLamps(z))lamps.push(l)}
+   q.globalCompositeOperation='destination-out';const hole=(x,y,r,a)=>{const X=sx(x),Y=sy(y,x),r1=sr(r);if(!(a>0)||X<-r1||Y<-r1||X>pw+r1||Y>ph+r1)return;q.globalAlpha=min(1,a);q.drawImage(hs,X-r1,Y-r1,2*r1,2*r1)};
    if(on){hole(F.x,F.y,e<=2?330:300,.95*fl);hole(F.x+150,F.y-20,150,.7*fl)}
    if(e<=2){hole(F.x-232,F.y,150,.55);hole(F.x+232,F.y+40,130,.5)}
    if(B_('lf'))hole(POS.lf.x,POS.lf.y,140,.6*fl);
@@ -17667,7 +17677,7 @@ var darkPass;
    const ring=[POS.tapPad,POS.plate,POS.drop,POS.bil1];if(!rjClosed())ring.push(POS.skip);if(TGm.rjsale.open())ring.push(POS.rjsale);if(slagOn())ring.push(POS.slagp);for(const r of ring)if(r)hole(r.x,r.y,92,1);
    hole(P.x,P.y,e<=2?85:110,.7);q.globalAlpha=1}
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.imageSmoothingEnabled=true;ctx.drawImage(DC,0,0,pw,ph,0,0,W*dpr,H*dpr);
-  if(e<=2&&on){const X=sx(F.x)/R*dpr,Y=sy(F.y)/R*dpr,r=330*zoom*dpr;if(X>-r&&Y>-r&&X<W*dpr+r&&Y<H*dpr+r){ctx.globalCompositeOperation='soft-light';if(!GS){GS=document.createElement('canvas');GS.width=GS.height=256;const k=GS.getContext('2d'),gr=k.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');k.fillStyle=gr;k.fillRect(0,0,256,256)}ctx.drawImage(GS,X-r,Y-r,r*2,r*2)}}
+  if(e<=2&&on){const X=sx(F.x)/R*dpr,Y=sy(F.y,F.x)/R*dpr,r=330*zoom*dpr;if(X>-r&&Y>-r&&X<W*dpr+r&&Y<H*dpr+r){ctx.globalCompositeOperation='soft-light';if(!GS){GS=document.createElement('canvas');GS.width=GS.height=256;const k=GS.getContext('2d'),gr=k.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,150,60,.32)');gr.addColorStop(1,'rgba(255,150,60,0)');k.fillStyle=gr;k.fillRect(0,0,256,256)}ctx.drawImage(GS,X-r,Y-r,r*2,r*2)}}
   ctx.restore()}}
 
 /* ======================= words ======================= */
@@ -18707,10 +18717,10 @@ function hwSign(q,p,w){const x=p.x,y=p.y,h=p.h,plot=p.col==='#7d8590',off=p.col=
   q.fillStyle='rgba(255,255,255,.75)';q.fillRect(x+5,y+3,w-10,1.4);q.fillStyle=rim;SK.circ(q,x+5,y+h/2,1.1);q.fill();SK.circ(q,x+w-5,y+h/2,1.1);q.fill()}
  q.font=`800 11px ${FONT}`;q.textAlign='center';q.textBaseline='middle';q.fillStyle=plot?'#35566b':off?'#53686a':'#1f3236';q.fillText(p.t,x+w/2,y+h/2+.5)}
 drawStatus=function(){for(const z of ZONES){if(!zoneShown(z)||!inView(z.x0+120,z.y0+20,160))continue;const p=zonePlate(z),pw=plateW(p);LOBS.push({x:p.x,y:p.y,w:pw,h:p.h,chip:PLB&&p.y===PLB.y?1:0});
-  hwSign(ctx,p,pw);/* drawn live over the baked one: clean, and bright in the dark sheds */if(!zoneBuilt(z))continue;
-  const s=statusQ(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),x=L.x,y=L.y,w=L.w;
+  up(p.x+pw/2,()=>hwSign(ctx,p,pw));/* drawn live over the baked one: clean, and bright in the dark sheds */if(!zoneBuilt(z))continue;
+  const s=statusQ(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),x=L.x,y=L.y,w=L.w;up(x+w/2,()=>{
   hwTag(ctx,x,y,w,20,bad?'#b8402c':'#c98a2a',bad?'#f8ddd4':'#fdf3dc');ctx.globalAlpha=bad&&!RM?.6+.4*Math.sin(T*5):1;ctx.fillStyle=bad?'#b8402c':'#d98a1c';circ(x+9,y+10,3.6);ctx.fill();ctx.globalAlpha=1;
-  txt(L.t,x+16,y+10.5,L.fs,bad?'#8c2c1c':'#5a3f10',800,'left');LOBS.push({x,y,w,h:20,chip:1})}};
+  txt(L.t,x+16,y+10.5,L.fs,bad?'#8c2c1c':'#5a3f10',800,'left')});LOBS.push({x,y,w,h:20,chip:1})}};
 /* the furnace card: heat, what it is doing, and how full it is (a small glass tube filled with molten glass) */
 oaGauge0=function(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))return;LOBS.push({x:x-60,y:y-22,w:120,h:48});
  ctx.fillStyle='rgba(0,0,0,.32)';rr(x-58,y-19,120,48,6);ctx.fill();ctx.fillStyle='#1f5a56';rr(x-60,y-22,120,48,6);ctx.fill();ctx.fillStyle='#fbf8ec';rr(x-57.5,y-19.5,115,43,4.5);ctx.fill();
@@ -18720,10 +18730,10 @@ oaGauge0=function(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))retu
  ctx.strokeStyle='rgba(31,50,54,.45)';ctx.lineWidth=.8;rr(x-50,y+11,100,8,4);ctx.stroke()};
 /* the switches: a cream enamel plate with a green rim */
 drawSwitches=function(){for(const s of SW){if(!s.on()||!inView(s.x,s.y,60))continue;LOBS.push({x:s.x-38,y:s.y-24,w:76,h:44});const t=s.id==='drimix'?Math.round(S.drimix*100)+' %':t_(s.id==='pgrade'?(S.pgrade==='bf'?'sw§Masovn':'sw§DR-grad'):s.id==='cast'?CASTN[S.cast]:s.id==='rjsw'?(S.tg.rj?'Stålverk':'Salg'):MIXN[S.mix]);
- ctx.fillStyle='rgba(0,0,0,.35)';rr(s.x-36,s.y-20,76,44,8);ctx.fill();ctx.fillStyle='#1f7a72';rr(s.x-38,s.y-24,76,44,8);ctx.fill();ctx.fillStyle='#fbf8ec';rr(s.x-35,s.y-21,70,38,6);ctx.fill();
+ up(s.x,()=>{ctx.fillStyle='rgba(0,0,0,.35)';rr(s.x-36,s.y-20,76,44,8);ctx.fill();ctx.fillStyle='#1f7a72';rr(s.x-38,s.y-24,76,44,8);ctx.fill();ctx.fillStyle='#fbf8ec';rr(s.x-35,s.y-21,70,38,6);ctx.fill();
  const fit=(q,f,m)=>{ctx.font=`800 ${f}px ${FONT}`;const w=ctx.measureText(q).width;return w>m?Math.max(6.5,f*m/w):f},lb=t_(s.lab).toUpperCase();
  txt(lb,s.x,s.y-12,fit(lb,9.5,66),INKD,800);txt(t,s.x,s.y+5,fit(t,13,64),TEAL,800);
- if(S.rtNew&&S.rtNew[s.id]){const k=RM?.3:(T*1.6)%1;ctx.strokeStyle='rgba(227,163,60,'+(1-k)+')';ctx.lineWidth=3;rr(s.x-38-k*14,s.y-24-k*14,76+k*28,44+k*28,10+k*8);ctx.stroke();ctx.fillStyle='#e3a33c';rr(s.x+18,s.y-34,30,15,6);ctx.fill();txt('NEW',s.x+33,s.y-26.5,9,'#2a1c06',800)}}};
+ if(S.rtNew&&S.rtNew[s.id]){const k=RM?.3:(T*1.6)%1;ctx.strokeStyle='rgba(227,163,60,'+(1-k)+')';ctx.lineWidth=3;rr(s.x-38-k*14,s.y-24-k*14,76+k*28,44+k*28,10+k*8);ctx.stroke();ctx.fillStyle='#e3a33c';rr(s.x+18,s.y-34,30,15,6);ctx.fill();txt('NEW',s.x+33,s.y-26.5,9,'#2a1c06',800)}})}};
 
 /* ===== sound: glass instead of metal (the machine layer itself is in 2s_sound.js) ===== */
 {const S0=sfx;sfx=function(n,k){if(G.mrMute)return;/* the works on Earth is not heard on Mars */switch(n){
@@ -18819,6 +18829,16 @@ Object.assign(EN,{'Slagg til sement':'Cullet crusher','Fjernvarme':'Waste-heat b
  for(const n of[3,4,5,6,7]){const E=ERATXT[n]||(ERATXT[n]={en:{},ix:{}});E.en=E.en||{};E.ix=E.ix||{};E.en['CO₂-fangst']='Dust filter';E.en['Digital tvilling']='Scale model of the works';E.ix.up=Object.assign(E.ix.up||{},{twin:['Scale model: the whole works in small on a table. The operators plan each day around it, so all glass sells a little better.'],co2:['Dust filter: the exhaust gas is drawn through long cloth bags. Dust stays in the bags, is shaken down and goes back into the batch. Cleaner works get a better price.']})}}
 delete ERATXT[7].ix.up.twin;ERATXT[7].en['Digital tvilling']='Computer model';
 eraTxt=-1;
+/* ---------- THE SLANTED VIEW, last part (loaded after every drawing file) ----------
+   The world transform (vTf in 4_game.js) lays the ground on the slant. Machines and walls slant with it, their vertical edges stay
+   vertical. What must be read or stands on two legs is drawn upright here, round its own spot: people, carts, pads, plates, gauges.
+   upA(x,y) … upB(): from here the origin is (x,y), upright. up(x,fn) (4_game.js): world coordinates, upright round the column x. */
+function upA(x,y){ctx.save();ctx.translate(x,y);if(VSH)ctx.transform(1,-VSL,0,1,0,0);UPS.push(VSH);VSH=0}
+const UPS=[];function upB(){VSH=UPS.pop();ctx.restore()}
+{const xy=f=>function(x,y,...r){return VSH?up(x,()=>f(x,y,...r)):f(x,y,...r)},ob=f=>function(a,...r){return VSH?up(a.x,()=>f(a,...r)):f(a,...r)};
+ drawWorker=ob(drawWorker);drawSeated=ob(drawSeated);drawAGV=ob(drawAGV);padRing=xy(padRing);oaPanel=oaPanel;
+ const dg=drawGauge;drawGauge=function(){return VSH?up(GAUGE.x,dg):dg()};
+ const di=drawItem;drawItem=function(it,x,y,...r){return VSH&&!it.flat?up(x,()=>di(it,x,y,...r)):di(it,x,y,...r)}}
 
 /* ---------- rewarded video + "Double income forever" (studio kit: runtime/40-ads.js, 45-iap.js) ----------
    Everything here stays hidden until the server switches are on (studio_flags ads_ios/ads_android, store_ios/
@@ -18943,11 +18963,11 @@ function endIntro(){if(G.mode!=='intro')return;G.mode='play';stage.classList.rem
 
 /* ---------- input ---------- */
 const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.addEventListener('pointerdown',e=>{initAudio();if(G.mapOn)return;if(menu.classList.contains('on'))openMenu(false);if(G.mode==='intro'){endIntro();return}if(J.on||G.modal)return;const[x,y]=rel(e);J.on=true;J.virt=false;J.id=e.pointerId;J.ox=J.x=J.lx=x;J.oy=J.y=J.ly=y;J.drag=false;J.lp=false;J.closed=!!INFO.closedKey;J.t0=performance.now();/* a finger on a gliding camera catches it; its speed is kept so a new swipe the same way adds to it */J.fv=G.fling?{x:G.fling.vx,y:G.fling.vy}:null;J.stop=!!G.fling&&Math.hypot(G.fling.vx,G.fling.vy)*zoom>60;G.fling=null;J.vs=[[x,y,J.t0]];/* what is under the finger now (a moving car may have left when the press turns long) */J.hit=G.mode==='play'?hitInfo(cam.x+(x-cssW/2)/zoom,cam.y+(y-cssH/2)/zoom):null;try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+cv.addEventListener('pointerdown',e=>{initAudio();if(G.mapOn)return;if(menu.classList.contains('on'))openMenu(false);if(G.mode==='intro'){endIntro();return}if(J.on||G.modal)return;const[x,y]=rel(e);J.on=true;J.virt=false;J.id=e.pointerId;J.ox=J.x=J.lx=x;J.oy=J.y=J.ly=y;J.drag=false;J.lp=false;J.closed=!!INFO.closedKey;J.t0=performance.now();/* a finger on a gliding camera catches it; its speed is kept so a new swipe the same way adds to it */J.fv=G.fling?{x:G.fling.vx,y:G.fling.vy}:null;J.stop=!!G.fling&&Math.hypot(G.fling.vx,G.fling.vy)*zoom>60;G.fling=null;J.vs=[[x,y,J.t0]];/* what is under the finger now (a moving car may have left when the press turns long) */J.hit=G.mode==='play'?hitInfo(...s2w(x,y)):null;try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 /* swipe = move the world (look around); the player keeps walking where you sent him */
 cv.addEventListener('pointermove',e=>{if(!J.on||e.pointerId!==J.id)return;const[x,y]=rel(e);J.x=x;J.y=y;
  if(!J.drag&&!J.lp&&Math.hypot(x-J.ox,y-J.oy)>10){J.drag=true;J.lx=J.ox;J.ly=J.oy}
- if(J.drag&&!G.crane){cam.x-=(x-J.lx)/zoom;cam.y-=(y-J.ly)/zoom;G.free=true;const n=performance.now();J.vs.push([x,y,n]);while(J.vs.length>2&&n-J.vs[0][2]>110)J.vs.shift()}J.lx=x;J.ly=y});
+ if(J.drag&&!G.crane){{const dx=(x-J.lx)/zoom;cam.x-=dx;cam.y-=(y-J.ly)/zoom-VSL*dx}G.free=true;const n=performance.now();J.vs.push([x,y,n]);while(J.vs.length>2&&n-J.vs[0][2]>110)J.vs.shift()}J.lx=x;J.ly=y});
 /* fling: let go of a swipe and the camera glides on and slows down slowly; swipe again the same way to go faster.
    One fling glides at most FLING_SCR screen widths (whatever the zoom; FLING_SCR2 when it adds to a fling that was still
    gliding), and when zoomed far out at most FLING_W world units (FLING_W2): a faster fling starts just as fast but slows
@@ -18955,13 +18975,13 @@ cv.addEventListener('pointermove',e=>{if(!J.on||e.pointerId!==J.id)return;const[
    at the smallest zoom lost the worker that way). At normal zoom the screen-width limit is the one that counts. */
 const FLING_MAX=9000,FLING_K=1.5,FLING_SCR=.7,FLING_SCR2=1.5,FLING_W=600,FLING_W2=1300;
 function flingFrom(){const s=J.vs,n=performance.now();if(!s||s.length<2)return;const a=s[0],b=s[s.length-1];if(n-b[2]>90)return;const dt=(b[2]-a[2])/1000;if(dt<.008)return;
- let vx=-(b[0]-a[0])/dt/zoom,vy=-(b[1]-a[1])/dt/zoom;if(Math.hypot(vx,vy)*zoom<250)return;
+ let vx=-(b[0]-a[0])/dt/zoom,vy=-(b[1]-a[1])/dt/zoom-VSL*vx;if(Math.hypot(vx,vy)*zoom<250)return;
  let far=min(FLING_SCR*cssW,FLING_W*zoom);if(J.fv&&J.fv.x*vx+J.fv.y*vy>0&&n-J.t0<450){vx+=J.fv.x*.85;vy+=J.fv.y*.85;far=min(FLING_SCR2*cssW,FLING_W2*zoom)}
  const m=Math.hypot(vx,vy)*zoom;if(m>FLING_MAX){vx*=FLING_MAX/m;vy*=FLING_MAX/m}
  const sm=min(m,FLING_MAX);G.fling={vx,vy,k:sm/FLING_K>far?sm/far:FLING_K};G.free=true}
 /* tap = walk there (a dotted line shows the way); a tap on a waiting pad next to you buys the next level;
    a tap that only closes an explanation bubble does nothing else */
-const pUp=e=>{if(e.pointerId!==J.id)return;if(J.on&&e.type==='pointerup'&&J.drag&&!G.crane)flingFrom();if(J.on&&e.type==='pointerup'&&!J.drag&&!J.lp&&!J.stop){const wx=cam.x+(J.ox-cssW/2)/zoom,wy=cam.y+(J.oy-cssH/2)/zoom;
+const pUp=e=>{if(e.pointerId!==J.id)return;if(J.on&&e.type==='pointerup'&&J.drag&&!G.crane)flingFrom();if(J.on&&e.type==='pointerup'&&!J.drag&&!J.lp&&!J.stop){const[wx,wy]=s2w(J.ox,J.oy);
   const pin=G.pin;if(pin&&Math.hypot(J.ox-pin.x,J.oy-pin.y)<pin.r){G.free=false;buzz(6)}else if(G.mars){if(!MR_.tr&&!J.closed)mrTap(wx,wy)}else if(!J.closed&&!padUnlock(wx,wy)&&!deskTap(wx,wy))goTo(wx,wy)}J.on=false;J.drag=false};cv.addEventListener('pointerup',pUp);cv.addEventListener('pointercancel',pUp);cv.addEventListener('lostpointercapture',pUp);
 const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
 addEventListener('keydown',e=>{const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.isContentEditable))return;/* typing in a text field (restore code, feedback) never moves the worker */initAudio();if(G.mode==='intro'&&(e.key===' '||e.key==='Enter'||KM[e.code])){endIntro()}
@@ -19027,8 +19047,8 @@ function setUZ(v){UZ=clamp(v,uzMin(),2.6);/* (19.12, Ørjan) a little closer: 1.
 /* (18.12, Ørjan) pinch and wheel zoom around the fingers / the mouse: the spot of the works under them stays under them (and two
    fingers moving together pan). The camera then stays where the player put it, as after a swipe; the worker's edge bubble brings it back. */
 {let pin=null;const D=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),M=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
- const at=(cx,cy)=>{const r=cv.getBoundingClientRect();return[(cx-r.left-cssW/2)/zoom+cam.x,(cy-r.top-cssH/2)/zoom+cam.y]};
- const keep=(w,cx,cy)=>{const r=cv.getBoundingClientRect();cam.x=w[0]-(cx-r.left-cssW/2)/zoom;cam.y=w[1]-(cy-r.top-cssH/2)/zoom;G.free=true;G.fling=null};
+ const at=(cx,cy)=>{const r=cv.getBoundingClientRect();return s2w(cx-r.left,cy-r.top)};
+ const keep=(w,cx,cy)=>{const r=cv.getBoundingClientRect();{const dx=(cx-r.left-cssW/2)/zoom;cam.x=w[0]-dx;cam.y=w[1]-(cy-r.top-cssH/2)/zoom+VSL*dx}G.free=true;G.fling=null};
  cv.addEventListener('touchstart',e=>{if(e.touches.length===2&&!G.mapOn&&!END.on){const m=M(e.touches);pin={d:D(e.touches),z:UZ,w:at(m[0],m[1])};J.on=false;G.fling=null;e.preventDefault()}},{passive:false});
  cv.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();setUZ(pin.z*D(e.touches)/max(1,pin.d));const m=M(e.touches);keep(pin.w,m[0],m[1])}},{passive:false});
  const end=e=>{if(e.touches.length<2)pin=null};cv.addEventListener('touchend',end);cv.addEventListener('touchcancel',end);

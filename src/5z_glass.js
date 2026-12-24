@@ -740,15 +740,15 @@ drawRowLab=function(L,lx,ly,urg,maks){ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly
 /* the price as large as the tile holds, about 9.5 px on the screen at the usual zoom */
 const pfit=(t,f,w)=>{ctx.font=`800 ${f}px ${FONT}`;const m=ctx.measureText(t).width;return m>w?f*w/m:f};
 drawUpPads=function(){layoutPads();for(const d of PADS){const maks=padMaks(d);if(!maks&&!vis(d)||!inView(d.x,d.y,90))continue;const pres=d.kind==='prestige',bld=d.kind==='build',row=d.kind==='up'||d.kind==='hire',L=padLab(d);
- if(maks){ctx.save();ctx.translate(d.x,d.y);glassMax(ctx,16);ctx.restore();LOBS.push({x:d.x-16,y:d.y-16,w:32,h:32});LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:1,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,false,true)});continue}
+ if(maks){upA(d.x,d.y);glassMax(ctx,16);upB();LOBS.push({x:d.x-16,y:d.y-16,w:32,h:32});LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:1,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,false,true)});continue}
  const c=cost(d),paid=S.paid[paidKey(d)]||0,pr=pres?0:paid/max(1,c),lockR=d.kind==='restart'&&!restartOK(d.u),aff=pres?presGain()>0:lockR?false:S.money+paid>=c,urg=padUrgent(d),s=bld?34:row?24:30;
- ctx.save();ctx.translate(d.x,d.y);
+ upA(d.x,d.y);
  /* a tile you can buy: a soft amber halo and a glint of light that crosses the glass; everything else stands still */
  const gp=(T*.45+hsh(d.x+d.y))%1.8;glassTile(ctx,{s,rd:row?8:11,urg,bld,pres,aff,paid:pr,pl:aff?RM?.5:.5+.5*Math.sin(T*4):-1,gl:aff&&!RM&&gp<1?gp:-1});
  if(d.lock&&aff){ctx.globalAlpha=RM?1:.8+.2*Math.sin(T*6);txt(t_('NESTE'),0,row?-7:-8,row?10:11,'#2b7d55',800);ctx.globalAlpha=1}
  else if(row){ctx.save();ctx.translate(0,-7);ctx.scale(.8,.8);icon(d,0,0);ctx.restore()}else icon(d,0,-8);
  const ct=lockR?t_('LÅST'):kr(Math.ceil(c-paid)),cl=ct.length-(NO_()?3:0);
- txt(pres?(aff?t_('KLAR'):'—'):ct,0,row?12:16,pfit(ct,row?clamp(9.5/zoom,10,13.5):clamp(10.5/zoom,12,16),2*s-5),aff&&pr<.3?AMBR:INK,800);ctx.restore();
+ txt(pres?(aff?t_('KLAR'):'—'):ct,0,row?12:16,pfit(ct,row?clamp(9.5/zoom,10,13.5):clamp(10.5/zoom,12,16),2*s-5),aff&&pr<.3?AMBR:INK,800);upB();
  LOBS.push({x:d.x-s,y:d.y-s,w:2*s,h:2*s});
  if(row)LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:null,fix:1,f:(lx,ly)=>drawRowLab(L,lx,ly,urg,false)});
  else LBL.push({k:d.id,x:L.x,y:L.y,w:L.w,h:L.h,pr:2,ax:d.x,f:(lx,ly)=>{ctx.fillStyle='rgba(0,0,0,.28)';rr(lx+1,ly+2,L.w,28,5);ctx.fill();ctx.fillStyle=bld?'#e6f0f8':'#f8f3e4';rr(lx,ly,L.w,28,5);ctx.fill();ctx.strokeStyle='rgba(31,50,54,.28)';ctx.lineWidth=.8;rr(lx+.5,ly+.5,L.w-1,27,5);ctx.stroke();txt(L.nm,lx+L.w/2,ly+9,11,INK,800);txt(L.sub,lx+L.w/2,ly+21,9,bld?'#2f5f94':INKD,600)}})}};
@@ -756,9 +756,9 @@ drawUpPads=function(){layoutPads();for(const d of PADS){const maks=padMaks(d);if
 drawPadDots=function(){const Z=15/zoom,pu=RM?1:.93+.07*Math.sin(T*3),L=[];
  for(const d of PADS){if(d.x<-9000||!vis(d)||!payable(d))continue;let c;try{c=cost(d)}catch(e){continue}const paid=S.paid[paidKey(d)]||0;if(!(c<=S.money+paid+.01)||!inView(d.x,d.y,Z*3))continue;
   let m=null;for(const o of L)if(Math.abs(o.x-d.x)<Z*2.1&&Math.abs(o.y-d.y)<Z*2.1){m=o;break}if(m){m.n++;if(c<m.c){m.c=c;m.k=d.kind}}else L.push({x:d.x,y:d.y,c,k:d.kind,n:1})}
- for(const o of L){ctx.save();ctx.translate(o.x,o.y);ctx.scale(Z*pu/24,Z*pu/24);glassTile(ctx,{s:24,rd:8,bld:o.k==='build',aff:1,paid:0,pl:-1,gl:-1});ctx.save();ctx.translate(0,-7);
+ for(const o of L){upA(o.x,o.y);ctx.scale(Z*pu/24,Z*pu/24);glassTile(ctx,{s:24,rd:8,bld:o.k==='build',aff:1,paid:0,pl:-1,gl:-1});ctx.save();ctx.translate(0,-7);
   if(o.k==='build')buildIcon(ctx);else if(o.k==='hire')handsIcon(ctx,1,1,TEAL);else{ctx.strokeStyle=TEAL;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8,4);ctx.lineTo(0,-5);ctx.lineTo(8,4);ctx.stroke();ctx.lineCap='butt'}ctx.restore();
-  txt(kr(o.c),0,12,10,AMBR,800);if(o.n>1){ctx.fillStyle=TEAL;circ(21,-21,10);ctx.fill();txt('+'+(o.n-1),21,-20.5,11,'#fff',800)}ctx.restore()}
+  txt(kr(o.c),0,12,10,AMBR,800);if(o.n>1){ctx.fillStyle=TEAL;circ(21,-21,10);ctx.fill();txt('+'+(o.n-1),21,-20.5,11,'#fff',800)}upB()}
  G.padDots=L.length;if(L.length&&!G.zoHint&&G.mode==='play'){G.zoHint=1;toast(t_('Zoom inn for å se og kjøpe oppgraderinger'))}};
 /* the pad guide in the menu, with the new looks */
 pkDraw=function(cv,o){const dpr=min(2,window.devicePixelRatio||1),W=64;cv.width=W*dpr;cv.height=W*dpr;const q=cv.getContext('2d');q.scale(dpr,dpr);q.translate(W/2,W/2);

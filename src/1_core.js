@@ -75,6 +75,12 @@ const WX0=-1620,WXL0=-760,WW=4300,WH0=1140,WHM=1560,WHMAX=2400,CY=600,QX=3560,QY
 const WHS=3400;
 /* Phase 5: the world grows down to 2400 in a column under the Phase 4 plots only (x < OUTX); the rest stays 1560 tall */
 const OUTX=-744;
+/* ---------- THE SLANTED VIEW ----------
+   The works is seen from an angle: the ground's east–west lines run down to the right, everything that stands up stays upright.
+   World coordinates (walking, plots, distances) are square as before; only the picture is slanted: screen y = y + VSL·(x − cam.x).
+   VSH = 1 while ctx draws in the slanted world. up(x,fn) draws upright, not slanted, round the world column x (people, text, pads).
+   vTf(c) lays the world transform on a canvas; s2w turns a point on the screen into a point in the world. */
+const VSL=Math.tan(23*Math.PI/180);let VSH=0;
 let WXL=WXL0;
 /* the world grows downward when the first old plant is mothballed: a strip of reserve plots + the control room (y 1132–1536) */
 let WH=WH0;

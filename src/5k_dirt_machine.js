@@ -216,7 +216,7 @@ function* dbBakeK(o){const W=o.w,H=o.h,s=o.s,cw=Math.ceil(W*s),ch=Math.ceil(H*s)
 function dbPipe(g,p,w,col){if(w<3||!p||p.length<2)return;const cl=dbCls(col);if(!cl)return;if(DB.ok===null&&!dbInit())return;if(!DB.ok)return;
  const dn=G.drawN|0;if(dn!==DB.dn){DB.dn=dn;dbFrame()}
  const key=p[0][0].toFixed(0)+','+p[0][1].toFixed(0)+','+p[p.length-1][0].toFixed(0)+','+p.length+','+w;let q=DB.pipes.get(key);
- if(!q){if(DB.pipes.size>500)DB.pipes.clear();const m=g.getTransform();if(!m||m.a==null)return;const mi=p[p.length>>1],wx=((m.a*mi[0]+m.c*mi[1]+m.e)/dpr-cssW/2-shx)/zoom+cam.x,wy=((m.b*mi[0]+m.d*mi[1]+m.f)/dpr-cssH/2-shy)/zoom+cam.y,
+ if(!q){if(DB.pipes.size>500)DB.pipes.clear();const m=g.getTransform();if(!m||m.a==null)return;const mi=p[p.length>>1],wx=((m.a*mi[0]+m.c*mi[1]+m.e)/dpr-cssW/2-shx)/zoom+cam.x,wy=((m.b*mi[0]+m.d*mi[1]+m.f)/dpr-cssH/2-shy)/zoom+cam.y-VSL*(wx-cam.x),
    sd=(drand('pipe'+key+'@'+Math.round(wx/8)+','+Math.round(wy/8))*4294967296)|0,R=dbRng(sd),dash=[];for(let i=0;i<6;i++)dash.push(2+R()*14,1+R()*9);
    q={wx,wy,w:w*2,h:w*2,seed:sd,dash,off:R()*40,av:Math.pow(R(),.85)*1.15+.3,dv:.55+R()*.9,nu:0};DB.pipes.set(key,q)}
  if(DB.f>=q.nu){q.nu=DB.f+90+(q.seed&31);dbSample(q)}if(q.D<.04&&q.A<.08)return;const R=dbRng(q.seed),D=q.D,A=q.A,dc=q.dc;
@@ -236,7 +236,7 @@ function dbBox(g,x,y,w,h,r,fill){const cl=dbCls(fill);if(cl)dbObj(g,x,y,w,h,r,cl
 /* one object: find its record (same kind and size, nearest to where it was last frame), keep its amounts fresh, bake, draw */
 function dbObj(g,x,y,w,h,r,cl,kind,p){if(DB.ok===null&&!dbInit())return;if(!DB.ok)return;
  const dn=G.drawN|0;if(dn!==DB.dn){DB.dn=dn;dbFrame()}
- const m=g.getTransform&&g.getTransform();if(!m||m.a==null)return;const ls=Math.hypot(m.a,m.b)/(dpr*zoom),ww=w*ls,wh=h*ls;if(ww<10||wh<8||ww*wh>260000)return;
+ const m=g.getTransform&&g.getTransform();if(!m||m.a==null)return;const ls=Math.abs(m.a)/(dpr*zoom),ww=w*ls,wh=h*ls;if(ww<10||wh<8||ww*wh>260000)return;
  const cx=x+w/2,cy=y+h/2;let wx=((m.a*cx+m.c*cy+m.e)/dpr-cssW/2-shx)/zoom+cam.x,wy=((m.b*cx+m.d*cy+m.f)/dpr-cssH/2-shy)/zoom+cam.y;
  /* (19.12, Ørjan: "the converter loses its dirt when it tips") a machine that tips, swings or turns keeps ITS dirt: the record is
     no longer keyed by the current orientation (that made a new, unbaked record the moment something turned past ~11°), the

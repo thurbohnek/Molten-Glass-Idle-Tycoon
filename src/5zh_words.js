@@ -992,10 +992,10 @@ function hwSign(q,p,w){const x=p.x,y=p.y,h=p.h,plot=p.col==='#7d8590',off=p.col=
   q.fillStyle='rgba(255,255,255,.75)';q.fillRect(x+5,y+3,w-10,1.4);q.fillStyle=rim;SK.circ(q,x+5,y+h/2,1.1);q.fill();SK.circ(q,x+w-5,y+h/2,1.1);q.fill()}
  q.font=`800 11px ${FONT}`;q.textAlign='center';q.textBaseline='middle';q.fillStyle=plot?'#35566b':off?'#53686a':'#1f3236';q.fillText(p.t,x+w/2,y+h/2+.5)}
 drawStatus=function(){for(const z of ZONES){if(!zoneShown(z)||!inView(z.x0+120,z.y0+20,160))continue;const p=zonePlate(z),pw=plateW(p);LOBS.push({x:p.x,y:p.y,w:pw,h:p.h,chip:PLB&&p.y===PLB.y?1:0});
-  hwSign(ctx,p,pw);/* drawn live over the baked one: clean, and bright in the dark sheds */if(!zoneBuilt(z))continue;
-  const s=statusQ(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),x=L.x,y=L.y,w=L.w;
+  up(p.x+pw/2,()=>hwSign(ctx,p,pw));/* drawn live over the baked one: clean, and bright in the dark sheds */if(!zoneBuilt(z))continue;
+  const s=statusQ(z.id);if(!s||!s.lv||!s.t)continue;const bad=s.lv===2,L=chipLayout(z,s.t),x=L.x,y=L.y,w=L.w;up(x+w/2,()=>{
   hwTag(ctx,x,y,w,20,bad?'#b8402c':'#c98a2a',bad?'#f8ddd4':'#fdf3dc');ctx.globalAlpha=bad&&!RM?.6+.4*Math.sin(T*5):1;ctx.fillStyle=bad?'#b8402c':'#d98a1c';circ(x+9,y+10,3.6);ctx.fill();ctx.globalAlpha=1;
-  txt(L.t,x+16,y+10.5,L.fs,bad?'#8c2c1c':'#5a3f10',800,'left');LOBS.push({x,y,w,h:20,chip:1})}};
+  txt(L.t,x+16,y+10.5,L.fs,bad?'#8c2c1c':'#5a3f10',800,'left')});LOBS.push({x,y,w,h:20,chip:1})}};
 /* the furnace card: heat, what it is doing, and how full it is (a small glass tube filled with molten glass) */
 oaGauge0=function(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))return;LOBS.push({x:x-60,y:y-22,w:120,h:48});
  ctx.fillStyle='rgba(0,0,0,.32)';rr(x-58,y-19,120,48,6);ctx.fill();ctx.fillStyle='#1f5a56';rr(x-60,y-22,120,48,6);ctx.fill();ctx.fillStyle='#fbf8ec';rr(x-57.5,y-19.5,115,43,4.5);ctx.fill();
@@ -1005,10 +1005,10 @@ oaGauge0=function(){const x=GAUGE.x,y=GAUGE.y,cap=fcap();if(!inView(x,y,80))retu
  ctx.strokeStyle='rgba(31,50,54,.45)';ctx.lineWidth=.8;rr(x-50,y+11,100,8,4);ctx.stroke()};
 /* the switches: a cream enamel plate with a green rim */
 drawSwitches=function(){for(const s of SW){if(!s.on()||!inView(s.x,s.y,60))continue;LOBS.push({x:s.x-38,y:s.y-24,w:76,h:44});const t=s.id==='drimix'?Math.round(S.drimix*100)+' %':t_(s.id==='pgrade'?(S.pgrade==='bf'?'sw§Masovn':'sw§DR-grad'):s.id==='cast'?CASTN[S.cast]:s.id==='rjsw'?(S.tg.rj?'Stålverk':'Salg'):MIXN[S.mix]);
- ctx.fillStyle='rgba(0,0,0,.35)';rr(s.x-36,s.y-20,76,44,8);ctx.fill();ctx.fillStyle='#1f7a72';rr(s.x-38,s.y-24,76,44,8);ctx.fill();ctx.fillStyle='#fbf8ec';rr(s.x-35,s.y-21,70,38,6);ctx.fill();
+ up(s.x,()=>{ctx.fillStyle='rgba(0,0,0,.35)';rr(s.x-36,s.y-20,76,44,8);ctx.fill();ctx.fillStyle='#1f7a72';rr(s.x-38,s.y-24,76,44,8);ctx.fill();ctx.fillStyle='#fbf8ec';rr(s.x-35,s.y-21,70,38,6);ctx.fill();
  const fit=(q,f,m)=>{ctx.font=`800 ${f}px ${FONT}`;const w=ctx.measureText(q).width;return w>m?Math.max(6.5,f*m/w):f},lb=t_(s.lab).toUpperCase();
  txt(lb,s.x,s.y-12,fit(lb,9.5,66),INKD,800);txt(t,s.x,s.y+5,fit(t,13,64),TEAL,800);
- if(S.rtNew&&S.rtNew[s.id]){const k=RM?.3:(T*1.6)%1;ctx.strokeStyle='rgba(227,163,60,'+(1-k)+')';ctx.lineWidth=3;rr(s.x-38-k*14,s.y-24-k*14,76+k*28,44+k*28,10+k*8);ctx.stroke();ctx.fillStyle='#e3a33c';rr(s.x+18,s.y-34,30,15,6);ctx.fill();txt('NEW',s.x+33,s.y-26.5,9,'#2a1c06',800)}}};
+ if(S.rtNew&&S.rtNew[s.id]){const k=RM?.3:(T*1.6)%1;ctx.strokeStyle='rgba(227,163,60,'+(1-k)+')';ctx.lineWidth=3;rr(s.x-38-k*14,s.y-24-k*14,76+k*28,44+k*28,10+k*8);ctx.stroke();ctx.fillStyle='#e3a33c';rr(s.x+18,s.y-34,30,15,6);ctx.fill();txt('NEW',s.x+33,s.y-26.5,9,'#2a1c06',800)}})}};
 
 /* ===== sound: glass instead of metal (the machine layer itself is in 2s_sound.js) ===== */
 {const S0=sfx;sfx=function(n,k){if(G.mrMute)return;/* the works on Earth is not heard on Mars */switch(n){

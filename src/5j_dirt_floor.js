@@ -258,7 +258,8 @@ function dfDraw(){const sd=dirtSeed();if(sd!==DF.seed){DF.seed=sd;DF.atl=null;df
  /* draw at whole device pixels: neighbouring chunks share their edges exactly (no seams) */
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=typeof wgDirtA==='function'?wgDirtA():1/* glass hook (g) */;ctx.imageSmoothingEnabled=true;
  for(const e of vis){const wx=GX0+e.ci*CW,wy=e.cj*CW,X0=Math.round(tr.a*wx+tr.e),Y0=Math.round(tr.d*wy+tr.f),X1=Math.round(tr.a*(wx+CW)+tr.e),Y1=Math.round(tr.d*(wy+CW)+tr.f);
-  if(X1>X0&&Y1>Y0){if(GB.L)gbPut(e.cv,e.id,1,1,0,0,e.cv.width,e.cv.height,X0,Y0,X1-X0,Y1-Y0,ctx.globalAlpha);else ctx.drawImage(e.cv,X0,Y0,X1-X0,Y1-Y0)}}
+  if(tr.b){/* slanted: laid with the world transform, a hair over each other */const o=.5/(zoom*dpr);if(GB.L)gbPut(e.cv,e.id,0,1,0,0,e.cv.width,e.cv.height,wx,wy,CW+o,CW+o,ctx.globalAlpha);else{ctx.setTransform(tr);ctx.drawImage(e.cv,wx,wy,CW+o,CW+o)}}
+  else if(X1>X0&&Y1>Y0){if(GB.L)gbPut(e.cv,e.id,1,1,0,0,e.cv.width,e.cv.height,X0,Y0,X1-X0,Y1-Y0,ctx.globalAlpha);else ctx.drawImage(e.cv,X0,Y0,X1-X0,Y1-Y0)}}
  ctx.restore()}
 /* the sweeper washes the floor: the dust under it is gone (5c), the spot is damp for a while and shows brush swirls */
 CLEANCB.push((x,y,R)=>{for(let yy=y-R;yy<=y+R;yy+=GC)for(let xx=x-R;xx<=x+R;xx+=GC){if(hyp(xx-x,yy-y)>R)continue;const c=gcell(xx,yy);if(c>=0)DF.damp[c]=T}
