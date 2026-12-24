@@ -85,12 +85,11 @@ const DPT=256,DPL=[1,.7,.5,.35,.25,.18],DPM=new Map();
 function dpTHash(t){let h=DPS.gh;const A=t.x-5,B=t.y-5,C1=t.x+t.w+5,D1=t.y+t.w+5;for(const o of DPS.list)if(o.x1>A&&o.x0<C1&&o.y1>B&&o.y0<D1)h=Math.imul(h^o.h,16777619);return h}
 function dpTRender(t,h){const s=t.s,v=DPS.v={x:t.x,y:t.y,w:t.w,h:t.w};if(!t.cv){t.cv=document.createElement('canvas');t.cv.width=t.cv.height=DPT}t.h=h;t.n2=DPS.n2;
  const q=t.cv.getContext('2d');if(!q)return;q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,DPT,DPT);q.setTransform(s,0,0,s,-v.x*s,-v.y*s);
- const K=dpLook(),x0=WXL,x1=WW,L=DPS.list.filter(o=>o.x1>t.x-5&&o.x0<t.x+t.w+5&&o.y1>t.y-5&&o.y0<t.y+t.w+5);t.any=!!(K.lit||L.length);if(!t.any)return;
- /* only on the works' own floor */
- q.save();q.beginPath();q.rect(x0,-60,x1-x0,WH+90);q.clip();
+ const K=dpLook(),L=DPS.list.filter(o=>o.x1>t.x-5&&o.x0<t.x+t.w+5&&o.y1>t.y-5&&o.y0<t.y+t.w+5);t.any=!!(K.lit||L.length);if(!t.any)return;
+ q.save();
  let pa=null;if(L.length&&typeof Path2D==='function'){pa=new Path2D();dpHPath(pa,L)}
  const pt=how=>{if(!L.length)return;if(pa)q[how](pa);else{q.beginPath();dpHPath(q,L);q[how]()}};
- if(K.lit){q.fillStyle=K.lit;q.fillRect(v.x,v.y,v.w,v.h);dpWin(q,K.win);q.globalCompositeOperation='destination-out';q.fillStyle='#000';pt('fill');q.globalCompositeOperation='source-over'}
+ if(K.lit){q.fillStyle=K.lit;for(const z of ZONES)if(wgIsHall(z)&&z.x1>v.x&&z.x0<v.x+v.w&&z.y1>v.y&&z.y0<v.y+v.h)q.fillRect(z.x0,z.y0,z.x1-z.x0,z.y1-z.y0);dpWin(q,K.win);q.globalCompositeOperation='destination-out';q.fillStyle='#000';pt('fill');q.globalCompositeOperation='source-over'}
  q.lineJoin='round';q.strokeStyle=K.pen;q.lineWidth=4.5;pt('stroke');q.globalCompositeOperation='destination-out';q.fillStyle='rgba(0,0,0,1)';pt('fill');q.globalCompositeOperation='source-over';q.fillStyle=K.sh;pt('fill');
  if(DPS.cut.length){q.globalCompositeOperation='destination-out';q.strokeStyle='#000';q.lineWidth=5;for(const c of DPS.cut){if(c[2]<t.x-5||c[0]>t.x+t.w+5||c[3]<t.y-5||c[1]>t.y+t.w+5)continue;SK.rr(q,c[0]+2,c[1]+2,c[2]-c[0]-4,c[3]-c[1]-4,15);q.stroke()}q.globalCompositeOperation='source-over'}
  q.restore();DPS.n++}
