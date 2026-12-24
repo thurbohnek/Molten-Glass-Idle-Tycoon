@@ -341,7 +341,7 @@ const MN={
 const PCOL={o2:'#bfe3ff',plate:'#aab2bc',pellet:'#9a5a46',h2:'#9fd8ff',dri:'#8c939c',malm:'#a0604a',rajern:'#ffb030',pig:'#9a8f86',skrap:'#c0804f',stal:'#ff7a1a',ingot:'#e8b04a',billet:'#ff5d5d',rebar:'#b9c1cb',tcore:'#6fb7ff',coil:'#c39bff',mesh:'#9bd35f',bent:'#4dd0c8',slag:'#8b8780',ebar:'#ffb36b',cage:'#f0a0ff'};
 const PNAME={o2:'Oksygen',plate:'Jernplater',pellet:'Pellets',h2:'Hydrogen',dri:'DRI (jernsvamp)',malm:'Malm',rajern:'Råjern (flytende)',pig:'Masseljern',skrap:'Skrap',stal:'Flytende stål',ingot:'Støpeblokk',billet:'Emne',rebar:'Armeringsstål',tcore:'Bråkjølt armering',coil:'Valstråd',mesh:'Armeringsnett',bent:'Bøyd armering',slag:'Slagg',ebar:'Endeløs armering',cage:'Armeringskurv'};
 /* value per tonne used for kr/min on the map: scrap 1,0 · liquid steel ~1,27 · products by the price ladder */
-const VALT=p=>({o2:o2Val(),plate:7,pellet:1.2,h2:20,dri:4,malm:1.5,rajern:6,skrap:7.5,stal:9.5,slag:PR.slag.p}[p]||PR[p].p)*BASEP()*gm();
+const VALT=p=>({o2:o2Val(),plate:7,pellet:1.2,h2:20,dri:3.6,malm:1.2,rajern:4.4,skrap:5,stal:7.8,slag:PR.slag.p}[p]||PR[p].p)*BASEP()*gm();
 const MEDG=[['malm','rj','malm'],['rj','ovn','rajern'],['rj','salg','pig'],['skrap','ovn','skrap'],['ovn','lf','stal'],['ovn','blokk','stal'],['ovn','strang','stal'],['lf','blokk','stal'],['lf','strang','stal'],['strang','gjv','billet'],['gjv','vv','billet'],['vv','tc','rebar'],['vv','stel','rebar'],['vv','kob','rebar'],['tc','kob','tcore'],['stel','nett','coil'],
  ['pel','dri','pellet'],['h2','dri','h2'],['dri','ovn','dri'],['dri','esf','dri'],['esf','ovn','rajern'],['esf','salg','slag'],
  ['moe','ovn','stal'],['moe','salg','o2'],['h2','pls','h2'],['pls','ovn','stal'],['ew','ovn','plate'],

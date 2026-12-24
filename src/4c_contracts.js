@@ -23,7 +23,7 @@ var CT_CFG={
  minTpm:.5,minShare:.08,/* a product needs at least minTpm t/min and minShare of the tonnes sold to be offered */
  kinds:{std:{w:.6,min:[5,6,8],mult:[1.3,1.9]},rush:{w:.25,min:[3],mult:[1.25,1.5]},sea:{w:.15,min:[6,8],mult:[1.3,1.8]}},
  K:[200,320],        /* reward = S.rate × K seconds of income */
- rep:.01,repSoft:25,repTail:12,/* +1 % sale price per reputation point; past repSoft points each point gives less */
+ rep:.005,repSoft:30,repTail:10,/* +0.5 % sale price per reputation point; past repSoft points each point gives less */
  stars:4,            /* stars from book orders per reputation point */
  done:6              /* the reward card closes by itself after done s */
 };
@@ -31,7 +31,7 @@ var CT_CFG={
    (hoisted) because BASEP() in 1_core.js calls it */
 function repEff(r){r=+r||0;if(r<=0)return 0;const c=CT_CFG||{repSoft:20,repTail:10};return r<=c.repSoft?r:c.repSoft+c.repTail*Math.log(1+(r-c.repSoft)/c.repTail)}
 function repK(){if(!CT_CFG||!S)return 1;return 1+CT_CFG.rep*repEff(S.rep)}
-const repPct=r=>Math.round(CT_CFG.rep*repEff(r==null?S.rep:r)*100);
+const repPct=r=>Math.round(CT_CFG.rep*repEff(r==null?S.rep:r)*1000)/10;
 /* runtime state (not saved): sales buckets, the offer on screen, the idle clock */
 const CT={extra:0,b:[{}],bt:0,seen:0,idle:1e9/* inactive until the first real touch */,inp:0,offer:null,card:null,ui:null,uiT:0,doneT:0};
 /* sanitize the saved fields (the save loaded in 1_core.js before this file runs) */

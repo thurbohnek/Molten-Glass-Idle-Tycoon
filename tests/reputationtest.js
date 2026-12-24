@@ -16,11 +16,11 @@ const strip=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
 
 /* 2: stages and buildings give reputation; the furnace gets cheaper, never locked */
 {const W=fresh(),A=W.ct,g=A.gp;W.build('lf');const b=W.nextBuild(),full=b.cost,pad=W.PADS.find(d=>d.kind==='build');
- ok(b.id==='ld'&&b.rep===3&&!A.rpHas(b),'the machine furnace asks for 3 reputation');ok(/30 % off at 3 reputation \(now 0\)/.test(W.padSub(pad)),'the pad says it: '+W.padSub(pad));
+ ok(b.id==='ld'&&b.rep===3&&!A.rpHas(b),'the machine furnace asks for 3 reputation');ok(/30\s% off at 3 reputation \(now 0\)/.test(W.padSub(pad)),'the pad says it: '+W.padSub(pad));
  ok(/reputation/.test(W.infoFor({type:'pad',d:pad,x:0,y:0}).d),'and so does its card');W.S.money=0;ok(/3 reputation/.test(strip(W.phaseGoal().m)),'and the goal: '+strip(W.phaseGoal().m));
  ok(W.payable(pad),'without it the furnace can still be paid for');
  g.gpPick('palm');for(let i=0;i<3;i++){g.gpDeliver(1e6,'ingot',1);const r=g.gpRaise('palm',.8);ok(r.rep===1&&W.S.rep===i+1,'stage '+(i+1)+': reputation '+W.S.rep)}
- ok(Math.abs(b.cost/full-.7)<.02,'the furnace now costs '+b.cost+' instead of '+full);ok(/Your good name: 30 % off/.test(W.padSub(pad)),W.padSub(pad));
+ ok(Math.abs(b.cost/full-.7)<.02,'the furnace now costs '+b.cost+' instead of '+full);ok(/Your good name: 30\s% off/.test(W.padSub(pad)),W.padSub(pad));
  for(let i=0;i<2;i++){g.gpDeliver(1e6,'ingot',1);g.gpRaise('palm',.8)}ok(W.S.rep===7,'a whole building gives 2 more: '+W.S.rep);
  const V=fresh();V.build('lf');V.S.money=1e5;V.buy(V.PADS.find(d=>d.kind==='build'),true);const c0=V.S.b.ld;V.build('ld');ok(c0||V.S.b.ld,'built with no reputation at all')}
 /* part of the price is paid when the name is reached: what is too much comes back */

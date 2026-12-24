@@ -13,7 +13,7 @@ var RP={off:.3,stage:1,whole:2,grand:6,site:.12,pSite:.4,pHand:.4,heats:8,minQ:.
 const rpHave=()=>S.rep|0,rpHas=b=>!b.rep||rpHave()>=b.rep;
 /* the price factor of a build: called by the cost getter in 1_core.js, also while the files still load */
 function rpK(b){try{return b.rep&&RP&&(S.rep|0)>=b.rep?1-RP.off:1}catch(e){return 1}}
-const rpPct=()=>Math.round(RP.off*100)+' %';
+const rpPct=()=>Math.round(RP.off*100)+'\u00a0%';
 /* the next furnace that asks for a name, as [build, has it] */
 const rpNext=()=>{const b=nextBuild();return b&&b.rep?b:null};
 const rpGain=whole=>RP.stage+(whole?RP.whole:0);

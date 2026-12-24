@@ -11,12 +11,12 @@
 /* ===== 1. order book: data ===== */
 const OA={
  sizes:[/* m: order size as a share of what the works sells in the time; p: extra pay as a share of the goods' value */
-  {n:'Small order',dur:150,m:[.45,.65],p:.16,st:1},
-  {n:'Standard order',dur:300,m:[.75,1],p:.25,st:2},
-  {n:'Large order',dur:540,m:[1.15,1.4],p:.38,st:4},
-  {n:'Grand order',dur:720,m:[1.35,1.6],p:.55,st:5}],/* opens with a good name (5s_reputation.js) */
+  {n:'Small order',dur:150,m:[.35,.5],p:.12,st:1},
+  {n:'Standard order',dur:300,m:[.55,.75],p:.18,st:2},
+  {n:'Large order',dur:540,m:[.75,.95],p:.26,st:4},
+  {n:'Grand order',dur:720,m:[.9,1.1],p:.35,st:5}],/* opens with a good name (5s_reputation.js) */
  ttl:[200,360],      /* an open order is replaced by a new one after this many seconds of play */
- floor:[12,40,130,240],   /* the least extra pay, in seconds of the works' whole income */
+ floor:[8,25,70,130],   /* the least extra pay, in seconds of the works' whole income */
  refill:20,          /* the place of a taken order is filled again after this many seconds */
  start:.35,          /* before any sale is measured: tonnes a minute per tonne of furnace size */
  stand:1.2,again:120,/* standing still at despatch with empty hands opens the book: after s seconds, at most every s seconds */

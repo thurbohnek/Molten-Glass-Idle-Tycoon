@@ -1,6 +1,6 @@
 // Headless test for Molten Mill v6. Usage: node harness5.js [simMinutes] [bot|cheat|idle] [file]
 // env: PROJ=1 the bot also builds the giga projects (half of the sales, keystones of quality .8) and makes a piece at the bench every
-//      150 s (45 s of standing still each); ORD=1 it takes orders from the order book; NEWS=1 lists when everything new came; FAST=1 no layout pass and 15 steps a second (for tuning prices);
+//      150 s (45 s of standing still each; PIECE=seconds and SHARE=.25 make a calmer player); ORD=1 it takes orders from the order book; NEWS=1 lists when everything new came; FAST=1 no layout pass and 15 steps a second (for tuning prices);
 //      SAVES=prefix writes the save after builds 5, 10, 15 …, LOAD=file goes on from one, UNTIL=n stops at the n-th build
 // env: LAYOUT=1 (layout/label report only), PACE=1 (phase timing table), RT=1 (save round trip), V4SAVE=1
 const fs=require('fs'),path=require('path');
@@ -138,10 +138,10 @@ const PROJ=!!process.env.PROJ,ORD=!!process.env.ORD,PJ={next:240,busy:0,n:0,keys
 if(PROJ){const D0=Date.now();global.__realNow=Date.now;Date.now=()=>D0+simT*1000}
 /* a finished piece without the drawing: the same pay, sales bonus and shelf as bnFinish() */
 function piece(job){const B=W.ct.bn,S=W.S,b=B.bnS(),q=PJ.q,w=!job&&b.w,sh=B.bnShape(job?job.shape:w||'bottle'),pay=B.bnPay(q,sh,!!w);S.money+=pay;S.earned+=pay;S.life+=pay;S.lvE+=pay/W.DEF();b.e.push(Date.now());b.n++;
- b.m.v=Math.min(.5,(b.m.t>0?b.m.v:0)*.75+.05+.2*q*q);b.m.t=Math.min(600,b.m.t*.5+120+120*q);const c=b.c[sh.id]||(b.c[sh.id]={});c.clear=Math.max(c.clear||0,q);if(w){b.w0=b.w;b.w=null}PJ.n++;if(job)job.done(q)}
-function projStep(){const S=W.S,g=W.ct.gp;if(PROJ&&S.gps){if(!S.gps.a){const p=g.GPL.filter(o=>g.gpIsOpen(o.id)&&!(S.gp[o.id]&&S.gp[o.id].s>=5))[0];if(p){g.gpPick(p.id);g.gpShare(.5)}}
+ b.m.v=Math.min(B.BNPAY.mCap,(b.m.t>0?b.m.v:0)*.75+B.BNPAY.m0+B.BNPAY.m1*q*q);b.m.t=Math.min(600,b.m.t*.5+120+120*q);const c=b.c[sh.id]||(b.c[sh.id]={});c.clear=Math.max(c.clear||0,q);if(w){b.w0=b.w;b.w=null}PJ.n++;if(job)job.done(q)}
+function projStep(){const S=W.S,g=W.ct.gp;if(PROJ&&S.gps){if(!S.gps.a){const p=g.GPL.filter(o=>g.gpIsOpen(o.id)&&!(S.gp[o.id]&&S.gp[o.id].s>=5))[0];if(p){g.gpPick(p.id);g.gpShare(+process.env.SHARE||.5)}}
   if(PJ.busy>0){PJ.busy-=DT;if(PJ.busy<=0){piece(PJ.job);PJ.job=null}}
-  else if(simT>=PJ.next&&W.S.heats>=3){PJ.next=simT+150;PJ.busy=45;const id=S.gps.a,o=W.ct.rpJob&&S.rpk;PJ.job=id&&g.gpFull(id)?{shape:g.gpJob(id).shape,done:q=>{g.gpRaise(id,q);PJ.keys++}}:o?W.ct.rpJob():null}}
+  else if(simT>=PJ.next&&W.S.heats>=3){PJ.next=simT+(+process.env.PIECE||150);PJ.busy=45;const id=S.gps.a,o=W.ct.rpJob&&S.rpk;PJ.job=id&&g.gpFull(id)?{shape:g.gpJob(id).shape,done:q=>{g.gpRaise(id,q);PJ.keys++}}:o?W.ct.rpJob():null}}
  if(ORD&&S.ob&&!S.ct){const L=S.ob.o.map((q,i)=>[q.k?q.cash:0,i]).sort((a,b)=>b[0]-a[0]);if(L[0]&&L[0][0]>0){W.ct.obTake(L[0][1]);PJ.ord++}}
  return PJ.busy>0}
 function botStep(){simT+=DT;if((PROJ||ORD)&&projStep()){J.on=false;return}

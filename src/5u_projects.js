@@ -95,8 +95,8 @@ const GPC={
  w:[.65,.82,1,1.2,1.4],/* the stages grow */
  len:.16,
  lo:.25,hi:3,     /* the measured need stays within these shares of the table (the table = what a full works of that era sold, measured) */
- stage:.02,whole:.08,/* works bonus. Small on purpose: a stage also gives reputation, and reputation makes the next furnace cheaper (5s_reputation.js) */
- pay:1.3,payQ:.3, /* the builders pay the goods' value × pay, + payQ × the keystone's quality */
+ stage:.01,whole:.02,/* works bonus. Small on purpose: a stage also gives reputation, and reputation makes the next furnace cheaper (5s_reputation.js) */
+ pay:1.05,payQ:.1, /* the builders pay the goods' value × pay, + payQ × the keystone's quality */
  shares:[0,.25,.5],minQ:.45
 };
 /* the look of the paper scroll at each site: sky wash, land wash, ink */
