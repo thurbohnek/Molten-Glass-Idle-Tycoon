@@ -485,7 +485,7 @@ function txt2(q,s,x,y,z,c){q.fillStyle=c;q.font=`800 ${z}px ${FONT}`;q.textAlign
 
 /* the arrows in the floor follow the glass: yard, sorter, bunkers, washer, silo */
 {const F0=flowPaths;flowPaths=function(){const o=F0(),e=era();if(e!==6&&e!==7)return o;const P_=P4G,b=[P_.bin.x,P_.bin.y],i=o.findIndex(q=>q.p[0][0]===P_.pile.x);
-  if(i>=0){const tail=e===6?P_.gal:[];o[i].p=[[P_.pile.x,P_.pile.y],[-1289,404],[-1289,268],[-1239,268],[-1239,196],[-1130,196],[P_.shaft.x,P_.shaft.y],b].concat(tail)}return o}}
+  if(i>=0){const tail=e===6?P_.gal:[];o[i].p=[[P_.pile.x,P_.pile.y],[-521,404],[-521,268],[-471,268],[-471,196],[-362,196],[P_.shaft.x,P_.shaft.y],b].concat(tail)}return o}}
 
 /* ===== era 8: the all-electric melting hall ===== */
 const LEM={x:null},LEMF=26;/* the service robot's place; the height of a melter's front */

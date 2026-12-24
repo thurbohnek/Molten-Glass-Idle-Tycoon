@@ -134,6 +134,7 @@ function drawCleanRing(){if(!inView(CLEANP.x,CLEANP.y,60))return;padRing(CLEANP.
  txt(t_('VASK'),CLEANP.x,CLEANP.y-7,10.5,C.ui,800);txt(kr(cleanCost()),CLEANP.x,CLEANP.y+9,9,C.hazard,800)}
 /* ---------- life: walkers on the gangways in the manned eras, inspection drones in the automated ones, beacons, heat shimmer ---------- */
 /* two rounds: along the aisles of the hot halls, and (once the plate works stands) of the halls south of them */
+const GWX=[548,1052,1308,1788,2008],GWY=[308,1124];/* the aisles of the hot halls */
 const GWR=[{x:[1052,1308,1788,2008],y:[308,1124]},{x:[1308,2208,2448],y:[1124,1764]}];
 const WALK=[];
 function walkTick(dt){const n=era()>=7?0:4;while(WALK.length<n)WALK.push({x:GWR[0].x[floor(Math.random()*4)],y:GWR[0].y[0],tx:0,ty:0,leg:[],stack:[],moving:true,boss:1,col:['#2c3442','#3b3f48','#3a332c','#28313a'][WALK.length%4]});/* (14.12, Ørjan) the walkers are the bosses doing their round */WALK.length=n;

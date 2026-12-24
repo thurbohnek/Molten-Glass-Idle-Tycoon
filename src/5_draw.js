@@ -876,6 +876,7 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();if(!G.mars)flPump(G.fling||J.drag?2:4
  if(B_('nett'))padRing(POS.nettIn.x,POS.nettIn.y,36,t_('KVEILER'),0,1-nodeRoom('nett')/NODE.nett.cap,'#3a6ea8');
  if(B_('kob'))padRing(POS.kobIn.x,POS.kobIn.y,36,t_('STENGER'),0,1-nodeRoom('kob')/NODE.kob.cap,'#3a6ea8');
  drawMovers();
+ if(typeof bnDrawZone==='function')bnDrawZone();if(typeof gpDrawYard==='function')gpDrawYard();/* the blowing workshop and the project yard */
  for(const s of SRC){if(s.yard)drawYard(s);else if(s.store)drawStore(s)}
  drawRJ();drawDRI();drawESF();drawMOE();drawPLS();drawEW();if(FUT())futPlantsTop();neDraw();drawTorps();drawMB();drawCR();drawTwin();
  mrPort();drawKok();for(const k of PRK)drawPileK(k);
