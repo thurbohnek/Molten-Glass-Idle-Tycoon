@@ -43,7 +43,7 @@ function clrKO(){const L=[],P=[];const e=era();
  tlSet();if(e<3||e>=7)L.push([TL.A,46],[TL.B,46]);
  if(e===6||e===7)L.push([P4G.gal,34],[P4G.feed,34]);
  if(e>=5&&e<8)L.push([[[20,CSG.y],[CSG.xf,CSG.y]],50]);
- if(B_('pls')&&mbSt('pls')!=='gone')try{L.push([PIPEH,22],[PIPEW,22])}catch(x){}/* the hydrogen pipe and the water back (1_core) */
+ if(B_('pls')&&(!mbSt('pls')||mbSt('pls')==='run'))try{L.push([PIPEH,22],[PIPEW,22])}catch(x){}/* the hydrogen pipe and the water back (1_core) */
  for(const f of FLOW.paths)L.push([f.p,30]);
  for(const d of PADS)if(d.kind!=='up'&&vis(d))P.push([d.x,d.y,80]);for(const d of PADS)if(d.kind==='up'&&d.slot>=0)P.push([d.x,d.y,70]);
  for(const q of SW)if(q.on())P.push([q.x,q.y,60]);return{L,P}}

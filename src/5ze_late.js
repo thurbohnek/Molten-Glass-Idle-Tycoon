@@ -345,7 +345,7 @@ function leRecycle(){if(!B_('h2')||mbSt('dri')==='gone')return;const P_=P4G,D=S.
  if(e===9)leWaterPipes();
  if(mb){const h=P_.hall;mbVeil(h.x0-10,h.y0-14,-22,P_.yard.y1+8,-412,330)}}
 /* hydrogen down to the melter and its water back */
-function leWaterPipes(){if(!B_('pls')||mbSt('pls')==='gone')return;const f=era()===9&&PLS.rate>.01;SK.pipe(g,PIPEH,5,'#cfd8e3',T,{flow:f?'#4fd8ff':null,speed:26});SK.pipe(g,PIPEW,4,'#8fc0ea',T,{flow:f?'#ffffff':null,speed:22})}
+function leWaterPipes(){if(!B_('pls')||mbSt('pls')&&mbSt('pls')!=='run')return;/* taken down when the melter closes */ const f=era()===9&&PLS.rate>.01;SK.pipe(g,PIPEH,5,'#cfd8e3',T,{flow:f?'#4fd8ff':null,speed:26});SK.pipe(g,PIPEW,4,'#8fc0ea',T,{flow:f?'#ffffff':null,speed:22})}
 
 /* ===== era 9 on: the same plot rebuilt as an electrolyser ===== */
 const LEW={wall:'#eef2f4',top:'#ffffff',floor:'#d3dde2',grid:'rgba(90,120,140,.14)'};/* the white halls of 2024 and later */

@@ -237,10 +237,7 @@ function futYard(s){if(LOOK&&LK.futYard&&!LKX.futYard)return LK.futYard(s);if(LI
   for(const sx of[x-26,x+26]){FK.dome(q,sx,y0+LIB.dG-5,4.2,null);q.fillStyle=FPAL.t;q.fillRect(sx-6,y0+LIB.dG+7,12,2)}
   /* the bunker holds a little clean scrap */
   for(let i=0;i<26;i++)SK.chunk(q,x-34+hsh(i*3.3)*68,p.y-100+hsh(i*7.1)*20,2.6+hsh(i)*2,hsh(i*1.9),SK.SCRAPC[i%5])}));
- const p2=POS.y1;fBlit(fSpr('libS'+p2.x+'_'+p2.y,p2.x-100,p2.y-126,200,252,q=>{
-  const gl=[['cu',-40,-50],['al',40,-50],['st',-40,50],['st',40,50]];for(const[k,dx,dy]of gl){const sx=p2.x+dx,sy=p2.y+dy;q.fillStyle='rgba(40,55,70,.18)';SK.circ(q,sx+3,sy+6,32);q.fill();
-   const gr=q.createRadialGradient(sx-10,sy-12,4,sx,sy,32);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d3dbe2');q.fillStyle=gr;SK.circ(q,sx,sy,32);q.fill();q.strokeStyle='rgba(120,138,156,.7)';q.lineWidth=1.2;SK.circ(q,sx,sy,32);q.stroke();
-   FK.dome(q,sx,sy,9,null);q.strokeStyle=rgba(LIBC[k],.9);q.lineWidth=2.5;SK.circ(q,sx,sy,24);q.stroke()}}));
+ stSilos();/* the sorted grades: 5zj_stores.js */
  /* the belt's moving pieces, picked ones gone */
  const nMax=floor(u/LIB.sp),nMin=Math.ceil((u-LIB.L)/LIB.sp);let flash=null;
  g.save();g.beginPath();g.rect(x-11,y0,22,LIB.L);g.clip();g.fillStyle='rgba(255,255,255,.08)';for(let k=0;k<LIB.L;k+=8)g.fillRect(x-11,y0+((k+u)%LIB.L),22,1);
@@ -261,7 +258,6 @@ function futYard(s){if(LOOK&&LK.futYard&&!LKX.futYard)return LK.futYard(s);if(LI
   futArm(bx,by,tx,ty,hold,LIBC[kd])}
  /* bin and silo lights */
  const lk=fpul(2,2);for(const[bx,by,k]of[[x-80,p.y+30,'cu'],[x-80,p.y+94,'cu'],[x+80,p.y+30,'al'],[x+80,p.y+94,'al']]){g.fillStyle=rgba(LIBC[k],.5+.4*lk);g.fillRect(bx-10,by+13,20,2)}
- for(const[k,dx,dy]of[['cu',-40,-50],['al',40,-50],['st',-40,50],['st',40,50]]){const f=.35+.45*hsh(dx+dy*3+lv('sort'));g.strokeStyle=rgba(LIBC[k],.85);g.lineWidth=3;g.beginPath();g.arc(p2.x+dx,p2.y+dy,28,-PI/2,-PI/2+TAU*f);g.stroke()}
  /* the yard's tonnes, above the bunker */
  const t=tf(yardT(SRCm.y0||s))+' t';txt(t,x,p.y-118,10,C.ui,800,'center',3);LOBS.push({x:x-26,y:p.y-125,w:52,h:14});return true}
 

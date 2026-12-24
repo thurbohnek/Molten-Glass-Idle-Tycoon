@@ -210,7 +210,7 @@ function* dfBakeG(cv,lod,ci,cj){const CW=DF.CW,CC=DF.CC,M=DF.M,s=lod,g=cv.getCon
  dfWorld();g.globalCompositeOperation='destination-out';g.fillStyle='#000';for(const[x,y,w,h]of DF.clear||[])if(x<wx1&&x+w>wx0&&y<wy1&&y+h>wy0){SK.rr(g,x,y,w,h,8);g.fill()}g.globalCompositeOperation='source-over';
  g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}
 /* tyre lines of a lane along axis k: a lattice of lines 13 px apart across the lane, each seeded by (axis, line) only */
-function dfTracks(g,x,y,k,fn){const d=DFAX[k],l=hyp(d[0],d[1]),ca=d[0]/l,sa=d[1]/l,a=ca*x+sa*y,p=-sa*x+ca*y,h=k&1?17.2:12.2,n0=Math.ceil((p-13)/13),n1=floor((p+13)/13);
+function dfTracks(g,x,y,k,fn){if(GLOK&&LND.R.length&&!glPav(x,y,4))return;/* no wheel marks across lawns and parks */ const d=DFAX[k],l=hyp(d[0],d[1]),ca=d[0]/l,sa=d[1]/l,a=ca*x+sa*y,p=-sa*x+ca*y,h=k&1?17.2:12.2,n0=Math.ceil((p-13)/13),n1=floor((p+13)/13);
  for(let n=n0;n<=n1;n++){const r=dfRng(k,n,151),u=r(),pl=n*13+(r()-.5)*5;if(Math.abs(pl-p)>12.5)continue;const t={u,n:n&0xffff,wd:1.1+r()*1.5,dk:.45+r()*.55};
   fn(ca*(a-h)-sa*pl,sa*(a-h)+ca*pl,ca*(a+h)-sa*pl,sa*(a+h)+ca*pl,t)}}
 function dfPick(w,t,u){let a=u*t;for(let n=0;n<4;n++){a-=w[n];if(a<0)return n}return 0}
