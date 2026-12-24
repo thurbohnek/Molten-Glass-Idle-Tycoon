@@ -316,7 +316,7 @@ function leRecycle(){if(!B_('h2')||mbSt('dri')==='gone')return;const P_=P4G,D=S.
  /* bunkers and covered bays for the sorted glass */
  const fk=clamp(D.h2/max(1e-6,h2Cap()),0,1),kb=Math.ceil(fk*10)/10,nt=nTank();
  if(inView(-402,180,150)){leBelts([[-482,120],[-428,120]],11,sort>0?.7:0,0);if(nt>1)leBelts([[-482,204],[-428,204]],11,sort>0?.7:0,2);
-  P_.tank.slice(0,nt).forEach((t,i)=>{const H=34,yt=leTop(t.y,t.r,H);lkPut(laS('rb'+i+kb,t.x-34,yt-34,t.x+34,t.y+32,q=>{leCan(q,t.x,t.y,t.r,H,'#aab5b2',{bands:[[4,5,LEG[i?2:0],.6],[44,5,'#d9e0dd',1]]});leMouth(q,t.x,yt,t.r-3,kb,[i?2:0]);leGauge(q,t.x,yt+15,26)}),0,0);leLevel(t.x,yt+15,26,fk,i?'#d3ebe8':'#6fc795')});
+  P_.tank.slice(0,nt).forEach((t,i)=>{const H=34,yt=leTop(t.y,t.r,H);up(t.x,()=>{lkPut(laS('rb'+i+kb,t.x-34,yt-34,t.x+34,t.y+32,q=>{leCan(q,t.x,t.y,t.r,H,'#aab5b2',{bands:[[4,5,LEG[i?2:0],.6],[44,5,'#d9e0dd',1]]});leMouth(q,t.x,yt,t.r-3,kb,[i?2:0]);leGauge(q,t.x,yt+15,26)}),0,0);leLevel(t.x,yt+15,26,fk,i?'#d3ebe8':'#6fc795')})});
   if(lv('h2st')>=3){const c=P_.cav;lkPut(laS('rc'+kb,c.x-6,c.y-26,c.x+c.w+8,c.y+c.h+6,q=>{const y1=c.y+c.h;q.fillStyle='#59625f';q.fillRect(c.x,c.y-2,c.w,c.h);for(let i=0;i<3;i++){const x=c.x+3+i*36.5;q.fillStyle='#3a4245';q.fillRect(x,c.y,33,c.h-3);if(kb>.02)leMound(q,x+16.5,y1-11,7+8.5*kb,4+4*kb,5+14*kb,floor(20+44*kb),[i])}
     for(let i=0;i<4;i++){const x=c.x-2+i*36.8;q.fillStyle='#8d9490';q.fillRect(x,c.y-6,5,c.h+6);q.fillStyle='#d5d9d3';q.fillRect(x,c.y-6,5,c.h-6)}
     /* the green roof over the back half */const k=q.createLinearGradient(0,c.y-22,0,c.y+2);k.addColorStop(0,'#7cc7a0');k.addColorStop(1,'#3f8f6a');q.fillStyle=k;q.fillRect(c.x-5,c.y-22,c.w+10,23);q.fillStyle='rgba(255,255,255,.25)';for(let x=c.x;x<c.x+c.w;x+=8)q.fillRect(x,c.y-22,1.2,23);q.fillStyle='rgba(0,0,0,.3)';q.fillRect(c.x-5,c.y+1,c.w+10,2.4)}),0,0)}}
@@ -337,11 +337,11 @@ function leRecycle(){if(!B_('h2')||mbSt('dri')==='gone')return;const P_=P4G,D=S.
     for(let i=0;i<8;i++){const f=RM?.5:(T*.6+i/8)%1;leShard(g,s.x-40+f*80,s.y+3+2*Math.sin(f*20+i),2.8,i+T,LEG[2],1)}}})}
  /* water cleaner: a slim blue-and-white column */
  const st=P_.stack;SK.pipe(g,[[s.x+58,s.y+32],[st.x-30,s.y+32],[st.x-30,st.y+12],[st.x-6,st.y+12]],5,'#5f9fc4',T,{flow:on?'#d9f2fb':null,speed:22});
- if(inView(st.x,st.y-30,90))lkTall(st.y+14,[st.x-18,st.y-74,st.x+18,st.y+12],()=>lkPut(laS('rs',st.x-24,st.y-88,st.x+24,st.y+20,q=>{leCan(q,st.x,st.y,16,62,'#dfeaf0',{bands:[[10,7,'#3f86b0',.8],[44,7,'#3f86b0',.8],[78,7,'#3f86b0',.8]],dome:18});leGauge(q,st.x,st.y-42,30);q.fillStyle='#8fd0ea';rr(st.x-2.2,st.y-34,4.4,22,2,q);q.fill()}),0,0));
+ if(inView(st.x,st.y-30,90))lkUp(st.x,st.y+14,[st.x-18,st.y-74,st.x+18,st.y+12],()=>lkPut(laS('rs',st.x-24,st.y-88,st.x+24,st.y+20,q=>{leCan(q,st.x,st.y,16,62,'#dfeaf0',{bands:[[10,7,'#3f86b0',.8],[44,7,'#3f86b0',.8],[78,7,'#3f86b0',.8]],dome:18});leGauge(q,st.x,st.y-42,30);q.fillStyle='#8fd0ea';rr(st.x-2.2,st.y-34,4.4,22,2,q);q.fill()}),0,0));
  /* clean cullet silo and the belts to the furnace */
  const b=P_.bin,bk=clamp(D.bin/binCap(),0,1),bq=Math.ceil(bk*10)/10;
  if(e===6)leBelts(P_.gal,12,clamp(DRI.beltOut/max(.01,driBelt()),0,1),2);else if(B_('esf'))leBelts(P_.feed,12,e===7?clamp(ESF.rate/max(.01,esfRate()),0,1):0,2);
- if(inView(b.x,b.y,120)){const H=44,yt=leTop(b.y,b.r,H);lkTall(b.y+12,[b.x-30,yt-14,b.x+30,b.y+14],()=>{lkPut(laS('rn'+bq,b.x-34,yt-34,b.x+34,b.y+30,q=>{leCan(q,b.x,b.y,b.r,H,'#b4c6ba',{bands:[[4,6,'#3f8f6a',.6],[60,5,'#dfe9e2',1]]});leMouth(q,b.x,yt,b.r-3,bq,[2,2,0]);leGauge(q,b.x,yt+15,34)}),0,0);leLevel(b.x,yt+15,34,bk,'#d3ebe8')})}
+ if(inView(b.x,b.y,120)){const H=44,yt=leTop(b.y,b.r,H);lkUp(b.x,b.y+12,[b.x-30,yt-14,b.x+30,b.y+14],()=>{lkPut(laS('rn'+bq,b.x-34,yt-34,b.x+34,b.y+30,q=>{leCan(q,b.x,b.y,b.r,H,'#b4c6ba',{bands:[[4,6,'#3f8f6a',.6],[60,5,'#dfe9e2',1]]});leMouth(q,b.x,yt,b.r-3,bq,[2,2,0]);leGauge(q,b.x,yt+15,34)}),0,0);leLevel(b.x,yt+15,34,bk,'#d3ebe8')})}
  if(e===9)leWaterPipes();
  if(mb){const h=P_.hall;mbVeil(h.x0-10,h.y0-14,-22,P_.yard.y1+8,-412,330)}}
 /* hydrogen down to the melter and its water back */
@@ -362,10 +362,10 @@ function leElectro(){const P_=P4G,D=S.dri,h=P_.hall,n=min(27,4+lv('elyz')),mb=mb
  /* water in, hydrogen out: tanks, compressor, underground store */
  SK.pipe(g,[[s.x-s.R+4,s.y+20],[-232,s.y+20],[-232,278],[-472,278],[-472,238],[h.x1,238]],4,'#8fc0ea',T,{flow:on?'#ffffff':null,speed:20});
  SK.pipe(g,[[h.x1,140],[-440,140],[-440,262]],5,'#cfd8e3',T,{flow:on?'#4fd8ff':null,speed:24});
- if(inView(-402,170,140)){const fk=clamp(D.h2/max(1e-6,h2Cap()),0,1);P_.tank.slice(0,nTank()).forEach((t,i)=>{/* a ball tank on four legs */lkPut(laS('et'+i,t.x-36,t.y-50,t.x+36,t.y+34,q=>{q.fillStyle='rgba(44,58,74,.28)';q.beginPath();q.ellipse(t.x,t.y+20,27,9,0,0,TAU);q.fill();for(const a of[-20,-8,8,20]){q.fillStyle='#8d99a6';q.fillRect(t.x+a-1.8,t.y-2,3.6,24+(Math.abs(a)<10?3:-1))}mzBall(q,t.x,t.y-12,28,MZW);q.save();circ(t.x,t.y-12,28,q);q.clip();q.fillStyle=rgba(FPAL.c,.85);q.beginPath();q.ellipse(t.x,t.y-12,29,9,0,0,PI);q.ellipse(t.x,t.y-15.5,29,9,0,PI,0,true);q.fill();q.restore();q.font=`800 11px ${FONT}`;q.textAlign='center';q.fillStyle='#3b5064';q.fillText('H₂',t.x,t.y-18);leGauge(q,t.x,t.y+1.5,11);lkStairs(q,t.x+19,t.y+22,7,34,6)}),0,0);leLevel(t.x,t.y+1.5,11,fk,FPAL.c)});
+ if(inView(-402,170,140)){const fk=clamp(D.h2/max(1e-6,h2Cap()),0,1);P_.tank.slice(0,nTank()).forEach((t,i)=>{/* a ball tank on four legs */up(t.x,()=>{lkPut(laS('et'+i,t.x-36,t.y-50,t.x+36,t.y+34,q=>{q.fillStyle='rgba(44,58,74,.28)';q.beginPath();q.ellipse(t.x,t.y+20,27,9,0,0,TAU);q.fill();for(const a of[-20,-8,8,20]){q.fillStyle='#8d99a6';q.fillRect(t.x+a-1.8,t.y-2,3.6,24+(Math.abs(a)<10?3:-1))}mzBall(q,t.x,t.y-12,28,MZW);q.save();circ(t.x,t.y-12,28,q);q.clip();q.fillStyle=rgba(FPAL.c,.85);q.beginPath();q.ellipse(t.x,t.y-12,29,9,0,0,PI);q.ellipse(t.x,t.y-15.5,29,9,0,PI,0,true);q.fill();q.restore();q.font=`800 11px ${FONT}`;q.textAlign='center';q.fillStyle='#3b5064';q.fillText('H₂',t.x,t.y-18);leGauge(q,t.x,t.y+1.5,11);lkStairs(q,t.x+19,t.y+22,7,34,6)}),0,0);leLevel(t.x,t.y+1.5,11,fk,FPAL.c)})});
   if(lv('h2st')>=3){const c=P_.cav;lkPut(laS('ec',c.x-4,c.y-14,c.x+c.w+6,c.y+c.h+6,q=>{/* the hatch over the underground store */laBox(q,c.x,c.y+2,c.w,c.h-2,9,{r:7,ac:FPAL.c});q.fillStyle='#5b6b79';rr(c.x+8,c.y+2,c.w-40,14,6,q);q.fill();q.fillStyle='#1f2d37';rr(c.x+10,c.y+4,c.w-44,10,5,q);q.fill();mzCyl(q,c.x+c.w-16,c.y+18,10,8,MZW,.42);mzDome(q,c.x+c.w-16,c.y+10,9,8,MZW,1)}),0,0);g.fillStyle=FPAL.c;rr(c.x+11.5,c.y+5.5,max(5,(c.w-47)*fk),7,3.5);if(fk>.01)g.fill()}}
  /* pure-water tank with a big window */
- if(inView(s.x,s.y,140))lkTall(s.y+40,[s.x-50,s.y-66,s.x+50,s.y+44],()=>{lkPut(laS('ew',s.x-60,s.y-84,s.x+60,s.y+56,q=>{leCan(q,s.x,s.y,50,62,'#eef2f5',{bands:[[5,7,'#4fa9d8',.8],[88,6,'#4fa9d8',.8]],dome:26,top:'#ffffff'});q.fillStyle='#cfd8e0';rr(s.x-5,s.y-66,10,6,2,q);q.fill();laGl(q,s.x-25,s.y-10,50,32,9,LEWA,.86);lkStairs(q,s.x+36,s.y+34,9,84,11)}),0,0);if(on)laBub(s.x-20,s.y+20,40,24,6,.35,5,'#ffffff')});
+ if(inView(s.x,s.y,140))lkUp(s.x,s.y+40,[s.x-50,s.y-66,s.x+50,s.y+44],()=>{lkPut(laS('ew',s.x-60,s.y-84,s.x+60,s.y+56,q=>{leCan(q,s.x,s.y,50,62,'#eef2f5',{bands:[[5,7,'#4fa9d8',.8],[88,6,'#4fa9d8',.8]],dome:26,top:'#ffffff'});q.fillStyle='#cfd8e0';rr(s.x-5,s.y-66,10,6,2,q);q.fill();laGl(q,s.x-25,s.y-10,50,32,9,LEWA,.86);lkStairs(q,s.x+36,s.y+34,9,84,11)}),0,0);if(on)laBub(s.x-20,s.y+20,40,24,6,.35,5,'#ffffff')});
  /* cooler and compressor */
  const fan=(k,x,y,w)=>{lkPut(laS('ef'+k,x-w/2-4,y-52,x+w/2+4,y+28,q=>{laBox(q,x-w/2,y-22,w,46,36,{r:7,ac:'#4fa9d8'});laFanP(q,x-(k?10:0),y+1,14);if(k){lkCyl(q,x+18,y+12,7,34,'#dfe6ec',{dome:9});q.fillStyle=FPAL.c;q.fillRect(x+11,y+2,14,2.4)}}),0,0);laFan(x-(k?10:0),y+1,14,on?8:0)};
  fan(0,st.x,st.y,46);SK.pipe(g,[[-454,262],[-454,300],[b.x,300],[b.x,b.y-26]],4,'#cfd8e3',T,{flow:on?'#4fd8ff':null,speed:22});fan(1,b.x,b.y,60);
@@ -397,7 +397,7 @@ const LEFX=i=>ESFG.trafo.x0+20+i*((ESFG.trafo.x1-ESFG.trafo.x0-40)/2);
 function lePreheat(){if(!B_('esf')||mbSt('esf')==='gone')return;const E=ESFG,e7=era()===7,mb=mbOn('esf'),run=e7?ESF.heat:0,on=e7&&ESF.rate>.01,cx=(E.x0+E.x1)/2;if(!inView(cx-60,E.cy,340))return;
  const np=4+min(5,floor(lv('esfmw')/3)),k=clamp(S.dri.bin/binCap(),0,1),kb=Math.ceil(k*5)/5,H=50;
  /* hoppers behind the housing: batch in the middle, clean cullet on both sides */
- E.bins.forEach((x,j)=>{const b=j===1?1:kb;lkPut(laS('pb'+(j===1?'b':'')+b,-28,-78,28,24,q=>{leCan(q,0,0,21,H,'#c4ccc9',{bands:[[4,4,'#b5603c',.6]]});leMouth(q,0,leTop(0,21,H),18,b,j===1?null:[2,2,0])}),x,E.binY)});
+ E.bins.forEach((x,j)=>{const b=j===1?1:kb;up(x,()=>lkPut(laS('pb'+(j===1?'b':'')+b,-28,-78,28,24,q=>{leCan(q,0,0,21,H,'#c4ccc9',{bands:[[4,4,'#b5603c',.6]]});leMouth(q,0,leTop(0,21,H),18,b,j===1?null:[2,2,0])}),x,E.binY))});
  lkTall(E.y1+4,[E.slag.x-24,E.y0-64,E.x1+30,E.y1+4],()=>{laHC('ph'+np,E.slag.x-34,E.y0-76,E.x1+36,E.y1+10,run,(q,h)=>lePreArt(q,np,h));
   if(on&&!RM){for(let i=0;i<6;i++){const x0=LEPX(i)-25,w=50/np;for(let c=0;c<np;c++){const x=x0+c*w;if(c%2){const f=(T*.9+hsh(i*3+c))%1;g.fillStyle=`rgba(255,226,170,${.5*Math.sin(f*PI)})`;g.fillRect(x+1.4,LEPY+(LEPD-9)*(1-f),w-2.8,9)}else for(let j=0;j<3;j++){const f=(j/3+hsh(i+c*2)+T*.09)%1;leShard(g,x+w*(.3+.4*hsh(j+c)),LEPY+3+f*(LEPD-6),2.3,j,j%3?BATCH:LEGL[2])}}}
    const s=E.slag;g.fillStyle='rgba(240,232,212,.85)';for(let i=0;i<3;i++){circ(s.x+(hsh(i)-.5)*8,s.y+10+((T*1.3+i/3)%1)*12,1.7);g.fill()}}});
@@ -456,7 +456,7 @@ function leOxyArt(q,nb,hot){const x=F.x,y=F.y,B=LEOB,yb=y+84,H=42;
  for(let i=0;i<8;i++){const up=i%2===0,bx=x-56+i*16,by=up?y-90:yb-22;if(i>=nb){q.fillStyle='rgba(70,44,28,.55)';circ(bx,by,3.2,q);q.fill();continue}
   if(up){laBox(q,bx-6,y-94,12,10,9,{r:2.5});lkPipe(q,[[bx-3,y-100],[bx-3,y-112]],3,'#4f9ee0');lkPipe(q,[[bx+3,y-100],[bx+3,y-108]],2.6,'#e8c23a')}else{q.fillStyle='#39454a';circ(bx,by,8,q);q.fill();q.fillStyle='#e6ecee';circ(bx-.6,by-.8,6.4,q);q.fill();q.fillStyle=hot?'#fff2c4':'#59656a';circ(bx,by,2.8,q);q.fill();lkPipe(q,[[bx-4,by+4],[bx-4,yb-6]],3,'#4f9ee0');lkPipe(q,[[bx+4,by+4],[bx+4,yb-10]],2.6,'#e8c23a')}}
  lkPipe(q,[[x-66,y-112],[x+110,y-112],[x+110,y-26]],5,'#4f9ee0');lkPipe(q,[[x-70,yb-5],[x+116,yb-5],[x+116,y+30]],5,'#4f9ee0')}
-function leOxyStack(q){const x=F.x,y=F.y;/* one small insulated flue: far less gas than before */lkCyl(q,x+14,y-104,13,92,'#d5dad8',{k:.42,open:'#23292c',bands:[[6,6,'#b5603c',.8],[78,5,'#8f999b',.8]]});lkPipe(q,[[x-32,y-90],[x-32,y-122],[x+2,y-122]],11,'#c9cfcd')}
+function leOxyStack(q){const x=F.x,y=F.y;upQ(q,x+14,()=>{/* one small insulated flue: far less gas than before */lkCyl(q,x+14,y-104,13,92,'#d5dad8',{k:.42,open:'#23292c',bands:[[6,6,'#b5603c',.8],[78,5,'#8f999b',.8]]});lkPipe(q,[[x-32,y-90],[x-32,y-122],[x+2,y-122]],11,'#c9cfcd')})}
 function leOxy(){const x=F.x,y=F.y,B=LEOB,nb=3+min(5,floor(lv('power')/3)),k=clamp((F.bath+F.solid)/fcap(),0,1),bk=clamp(F.bath/fcap(),0,1),blow=convBlow(),tap=F.state==='tapping'&&F.tapT>.6,hot=clamp(.35+bk+(blow?.4:0),0,1);
  laLit(x+10,y+90,150,40,'#ffa03c',.3*hot);
  lkTall(y+86,[x-104,y-168,x+104,y+86],()=>{lkPut(laS('os',x-46,y-176,x+34,y-84,leOxyStack),0,0);laHC('ox'+nb,x-122,y-124,x+136,y+92,hot,(q,h)=>leOxyArt(q,nb,h));
@@ -527,7 +527,7 @@ function leMelters(){if(!B_('moe')||mbSt('moe')==='gone')return;const m=P5G.moe;
   if(busy&&!RM){g.fillStyle='rgba(248,240,220,.85)';for(let i=0;i<10;i++){const f=(T*1.8+i/10)%1;circ(ax+(hsh(i)-.5)*26*f,yy+22+f*16,1.8);g.fill()}}}
  /* heat recovery: warm cooling water, a heat pump with its fan, the hot-water tank, a pipe to the buyer */
  const o=m.o2;SK.pipe(g,[[m.hx1-10,m.hy0+16],[o.x,m.hy0+16],[o.x,o.y-o.r]],5,'#f0b9a4',T,{flow:flow?'#ff8a5a':null,speed:24});SK.pipe(g,[[o.x+12,o.y-30],[o.x+12,ZN.moe.y0+12]],5,'#f0b9a4',T,{flow:flow?'#ff8a5a':null,speed:24});
- lkPut(laS('mw',o.x-32,o.y-62,o.x+32,o.y+28,q=>{leCan(q,o.x,o.y,o.r,42,'#f0f3f5',{bands:[[5,5,'#ff8a5a',.6],[56,5,'#ff8a5a',.6]],dome:14});laGl(q,o.x-8,o.y-19,16,20,6,['#ffe1cf','#ffad85','#e8703c'],.8)}),0,0);
+ up(o.x,()=>lkPut(laS('mw',o.x-32,o.y-62,o.x+32,o.y+28,q=>{leCan(q,o.x,o.y,o.r,42,'#f0f3f5',{bands:[[5,5,'#ff8a5a',.6],[56,5,'#ff8a5a',.6]],dome:14});laGl(q,o.x-8,o.y-19,16,20,6,['#ffe1cf','#ffad85','#e8703c'],.8)}),0,0));
  lkPut(laS('mf',438,2932,496,3006,q=>{laBox(q,444,2960,46,40,26,{r:7,ac:'#ff8a5a'});laFanP(q,467,2986,10)}),0,0);laFan(467,2986,10,flow?8:0);
  if(mb)mbVeil(m.yx0-10,m.hy0-10,m.hx1+60,m.hy1+12,(m.hx0+m.hx1)/2,(m.hy0+m.hy1)/2)}
 drawMOE=leMelters;
@@ -628,8 +628,8 @@ function leSub(){if(!B_('pls')||mbSt('pls')==='gone')return;const q=P5G.pls;if(!
  const tpy=q.tapY,hc=on&&RJ.tapping,ox=R.x+R.r-10;lkPut(laS('so',ox-4,tpy-20,q.tx-4,tpy+24,c=>{for(const X of[ox+70,ox+160,ox+250]){c.fillStyle='#8d99a6';c.fillRect(X,tpy+4,6,14)}laBox(c,ox,tpy-7,q.tx-8-ox,17,5,{r:5});c.fillStyle='#7d5d4b';c.fillRect(ox+6,tpy-8,q.tx-20-ox,7)}),0,0);if(hc){g.fillStyle=LEH;g.fillRect(ox+6,tpy-7.4,q.tx-20-ox,6);g.fillStyle=LEHI;g.fillRect(ox+6,tpy-5.6,q.tx-20-ox,2.4)}
  /* sand and batch silo, and a screw in a tube up to the melter's rim */
  const s=q.silo,ff=clamp(S.p5.fines/finesCap(),0,1),fb=Math.ceil(ff*8)/8,HS=66;
- lkTall(s.y+16,[s.x-38,s.y-64,s.x+38,s.y+18],()=>{lkPut(laS('ss'+fb,s.x-42,s.y-92,s.x+42,s.y+38,q=>{leCan(q,s.x,s.y,s.r,HS,'#eef2f5',{bands:[[5,6,'#f0a45a',.6],[94,6,'#f0a45a',.6]]});leMouth(q,s.x,leTop(s.y,s.r,HS),s.r-3,fb,null);leGauge(q,s.x,s.y-16,40)}),0,0);leLevel(s.x,s.y-16,40,ff,BATCH)});
- lkTall(R.y+B.y+R.r*B.k,[R.x-R.r,ty-44,R.x+R.r,yb+40],()=>{
+ lkUp(s.x,s.y+16,[s.x-38,s.y-64,s.x+38,s.y+18],()=>{lkPut(laS('ss'+fb,s.x-42,s.y-92,s.x+42,s.y+38,q=>{leCan(q,s.x,s.y,s.r,HS,'#eef2f5',{bands:[[5,6,'#f0a45a',.6],[94,6,'#f0a45a',.6]]});leMouth(q,s.x,leTop(s.y,s.r,HS),s.r-3,fb,null);leGauge(q,s.x,s.y-16,40)}),0,0);leLevel(s.x,s.y-16,40,ff,BATCH)});
+ lkUp(R.x,R.y+B.y+R.r*B.k,[R.x-R.r,ty-44,R.x+R.r,yb+40],()=>{
  laHC('su'+nt,R.x-R.r-14,ty-R.r*B.k-6,R.x+R.r+14,yb+R.r*B.k+14,live,(c,h)=>leSubArt(c,nt,h));
  /* the melt: it boils */
  g.save();g.beginPath();g.ellipse(R.x,ty,ri,ri*B.k,0,0,TAU);g.clip();
@@ -641,12 +641,12 @@ function leSub(){if(!B_('pls')||mbSt('pls')==='gone')return;const q=P5G.pls;if(!
     else{g.strokeStyle=`rgba(255,248,205,${(1-f)*3.6})`;g.lineWidth=2;g.beginPath();g.ellipse(px,py,r,r*.55,0,0,TAU);g.stroke();for(let k=0;k<3;k++){const q2=hsh(k+i+c)*TAU;g.fillStyle=`rgba(255,226,140,${(1-f)*3.6})`;circ(px+Math.cos(q2)*r*1.4,py+Math.sin(q2)*r*.7-7*Math.sin((f-.75)*4*PI),1.8);g.fill()}}}}
  g.restore();
  /* the feed screw */
- const X0=s.x+s.r-4,Y0=s.y-34,X1=R.x-ri+4,Y1=ty-14,L=hyp(X1-X0,Y1-Y0),an=Math.atan2(Y1-Y0,X1-X0);lkPut(laS('sf',X0-14,min(Y0,Y1)-22,X1+18,s.y+34,q=>{for(const u of[.3,.66]){const X=lerp(X0,X1,u),Y=lerp(Y0,Y1,u);q.fillStyle='#8d99a6';q.fillRect(X-3,Y,6,s.y+28-Y)}lkPipe(q,[[X0,Y0],[X1,Y1],[X1+8,Y1+12]],17,'#e6ebf0');q.save();q.translate(X0,Y0);q.rotate(an);q.fillStyle='#49545f';rr(14,-5.5,L-34,8.5,4,q);q.fill();q.fillStyle='#a9cbd8';rr(15,-4.6,L-36,6.6,3,q);q.fill();q.restore()}),0,0);
+ const du=VSL*(s.x-R.x),X0=s.x+s.r-4,Y0=s.y-34+du,X1=R.x-ri+4,Y1=ty-14,L=hyp(X1-X0,Y1-Y0),an=Math.atan2(Y1-Y0,X1-X0);lkPut(laS('sf',X0-14,min(Y0,Y1)-22,X1+18,s.y+34,q=>{for(const u of[.3,.66]){const X=lerp(X0,X1,u),Y=lerp(Y0,Y1,u);q.fillStyle='#8d99a6';q.fillRect(X-3,Y,6,s.y+28+VSL*(X-R.x)-Y)}lkPipe(q,[[X0,Y0],[X1,Y1],[X1+8,Y1+12]],17,'#e6ebf0');q.save();q.translate(X0,Y0);q.rotate(an);q.fillStyle='#49545f';rr(14,-5.5,L-34,8.5,4,q);q.fill();q.fillStyle='#a9cbd8';rr(15,-4.6,L-36,6.6,3,q);q.fill();q.restore()}),0,0);
  g.save();g.translate(X0,Y0);g.rotate(an);rr(16,-4.4,L-38,6.2,3);g.clip();leItems(on?1:.3,'b',0,['sub',on])(g,L,9,T);g.restore();
  if(on&&!RM)laLit(R.x,ty,R.r+30,(R.r+30)*.6,'#ffb04a',.28)});
  /* steam to the condenser */
- const c=q.cond;SK.pipe(g,[[R.x+R.r-6,R.y-32],[c.x0+50,R.y-32],[c.x0+50,c.y1-4]],8,'#d5dde4',T,{flow:on?'rgba(255,255,255,.9)':null,speed:30});
- const st=q.stack;lkTall(c.y1,[c.x0,c.y0-100,c.x1,c.y1],()=>{lkPut(laS('sc',c.x0-6,c.y0-122,c.x1+8,c.y1+6,q=>{leCan(q,st.x,st.y+8,13,96,'#f1f5f7',{bands:[[60,8,'#8fc0ea',.6],[142,7,'#8fc0ea',.6]],open:'#39454f'});laBox(q,c.x0,c.y0,c.x1-c.x0,c.y1-c.y0,38,{r:9,ac:'#8fc0ea',seam:4});for(const d of[30,78])laFanP(q,c.x0+d,c.y1-19,14)}),0,0);for(const d of[30,78])laFan(c.x0+d,c.y1-19,14,on?9:0);if(on&&!RM)mzSmoke(st.x,st.y-86,5,56,13,.3,.3+.4*hk,3)});
+ const c=q.cond;SK.pipe(g,[[R.x+R.r-6,R.y-32-VSL*R.r],[c.x0+50,R.y-32-VSL*R.r],[c.x0+50,c.y1-4]],8,'#d5dde4',T,{flow:on?'rgba(255,255,255,.9)':null,speed:30});
+ const st=q.stack;lkTall(c.y1,[c.x0,c.y0-100,c.x1,c.y1],()=>{lkPut(laS('sc',c.x0-6,c.y0-122,c.x1+8,c.y1+6,q=>{upQ(q,st.x,()=>leCan(q,st.x,st.y+8,13,96,'#f1f5f7',{bands:[[60,8,'#8fc0ea',.6],[142,7,'#8fc0ea',.6]],open:'#39454f'}));laBox(q,c.x0,c.y0,c.x1-c.x0,c.y1-c.y0,38,{r:9,ac:'#8fc0ea',seam:4});for(const d of[30,78])laFanP(q,c.x0+d,c.y1-19,14)}),0,0);for(const d of[30,78])laFan(c.x0+d,c.y1-19,14,on?9:0);if(on&&!RM)mzSmoke(st.x,st.y-86,5,56,13,.3,.3+.4*hk,3)});
  if(mb)mbVeil(s.x-s.r-14,c.y0-24,c.x1+14,R.y+R.r+14,R.x,R.y+R.r+2)}
 drawPLS=leSub;
 /* the plants stand in halls of their own now: no frame is laid round them */
@@ -669,7 +669,7 @@ function leGel(){if(!B_('ew'))return;const w=P5G.ew;if(!inView(1732,3004,460))re
   leHallF(q,w.hx0,w.hy1,w.hx1,8,{wall:'#eef2f4',ac:'#5cc8e8'})}),0,0);
  laLamps(r.x0+14,r.y1-37,6,12,2,FPAL.g,mk&&live>.1);
  /* the solution tank: a clear, slowly stirred bath */
- lkTall(l.y+18,[l.x-40,l.y-54,l.x+40,l.y+20],()=>{const HT=46,yt=leTop(l.y,l.r-2,HT);lkPut(laS('gl',l.x-44,yt-24,l.x+44,l.y+38,q=>{leCan(q,l.x,l.y,l.r-2,HT,'#eef3f6',{bands:[[5,6,'#5cc8e8',.6]]});laGl(q,l.x-22,l.y-10,44,26,8,LEWA,.9);q.fillStyle='#ffffff';q.beginPath();q.ellipse(l.x,yt,l.r-2,(l.r-2)*.44,0,0,TAU);q.fill();const k=q.createLinearGradient(l.x-30,0,l.x+30,0);k.addColorStop(0,'#f2fdff');k.addColorStop(1,'#8fd0e2');q.fillStyle=k;q.beginPath();q.ellipse(l.x,yt+1,l.r-6,(l.r-6)*.42,0,0,TAU);q.fill()}),0,0);
+ lkUp(l.x,l.y+18,[l.x-40,l.y-54,l.x+40,l.y+20],()=>{const HT=46,yt=leTop(l.y,l.r-2,HT);lkPut(laS('gl',l.x-44,yt-24,l.x+44,l.y+38,q=>{leCan(q,l.x,l.y,l.r-2,HT,'#eef3f6',{bands:[[5,6,'#5cc8e8',.6]]});laGl(q,l.x-22,l.y-10,44,26,8,LEWA,.9);q.fillStyle='#ffffff';q.beginPath();q.ellipse(l.x,yt,l.r-2,(l.r-2)*.44,0,0,TAU);q.fill();const k=q.createLinearGradient(l.x-30,0,l.x+30,0);k.addColorStop(0,'#f2fdff');k.addColorStop(1,'#8fd0e2');q.fillStyle=k;q.beginPath();q.ellipse(l.x,yt+1,l.r-6,(l.r-6)*.42,0,0,TAU);q.fill()}),0,0);
   const a=RM?.4:lePhase('gelst',mk&&live>.1)*1.2;g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=4;g.beginPath();g.moveTo(l.x-Math.cos(a)*26,yt-Math.sin(a)*10);g.lineTo(l.x+Math.cos(a)*26,yt+Math.sin(a)*10);g.stroke();lkPut(laS('gm',-10,-30,10,6,q=>{q.fillStyle='#8d99a6';q.fillRect(-2,-16,4,16);mzCyl(q,0,-10,8,12,MZW,.42);mzDome(q,0,-22,7,5,MZW,1)}),l.x,yt)});
  for(let i=0;i<n;i++){const[x0,y0]=at(i),row=floor(i/4),lifted=hvOn&&hv.row===row&&hv.t<.6;
   /* plates standing in the bath, a little bigger the longer they have grown; each leans a little, so its clear face shows */

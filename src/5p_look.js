@@ -32,7 +32,13 @@ const lkPut=(c,x,y,g2)=>(g2||ctx).drawImage(c.e,x-c.ax,y-c.ay,c.w,c.h);
 /* tall parts, collected while the machines are drawn, shown among the people */
 const LKT=[];let LKPY=0;
 function lkFrame(){LKT.length=0}
-function lkTall(y,box,fn){if(box&&(box[2]<VX0||box[0]>VX1||box[3]<VY0||box[1]>VY1))return;const p=P,hid=box&&p.y<y-2&&p.x>box[0]+6&&p.x<box[2]-6&&p.y>box[1]+14&&p.y-44<box[3];LKT.push({y,fn:()=>{if(hid){ctx.save();ctx.globalAlpha=.42;fn();ctx.restore()}else fn()}})}
+/* round machines stand upright in the slanted world. upAll: fn and everything tall it queues, upright round the column x.
+   lkUp: one tall thing, upright. upQ: a round part inside a picture that is itself drawn slanted. */
+let LKUX=null;
+function upAll(x,fn){const o=LKUX;LKUX=x;try{return up(x,fn)}finally{LKUX=o}}
+function lkUp(x,y,box,fn){lkTall(y,box,()=>up(x,fn))}
+function upQ(q,x,fn){q.save();q.transform(1,-VSL,0,1,0,VSL*x);fn();q.restore()}
+function lkTall(y,box,fn){if(box&&(box[2]<VX0||box[0]>VX1||box[3]<VY0||box[1]>VY1))return;const p=P,hid=box&&p.y<y-2&&p.x>box[0]+6&&p.x<box[2]-6&&p.y>box[1]+14&&p.y-44<box[3];if(LKUX!=null){const u=LKUX,f=fn;fn=()=>up(u,f)}LKT.push({y,fn:()=>{if(hid){ctx.save();ctx.globalAlpha=.42;fn();ctx.restore()}else fn()}})}
 function lkTallIn(ents){for(const t of LKT)ents.push([t,0,0,0,3])}
 function lkRR(q,x,y,w,h,r){r=max(0,min(r,w/2,h/2));q.beginPath();q.moveTo(x+r,y);q.arcTo(x+w,y,x+w,y+h,r);q.arcTo(x+w,y+h,x,y+h,r);q.arcTo(x,y+h,x,y,r);q.arcTo(x,y,x+w,y,r);q.closePath()}
 function lkBox(q,x,y,w,d,h,col,o){o=o||{};const z=o.z||0,r=o.r==null?4:o.r,H=h*OK,yt=y-z*OK-H,yf=y+d-z*OK-H;

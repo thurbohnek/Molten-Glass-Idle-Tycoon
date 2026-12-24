@@ -290,9 +290,9 @@ function potFurnace(g,cx,cy,R,t,o){o=o||{};const hot=o.hot||0,run=o.blow||0,cold
   for(const s of[-1,1])irGlow(cx+s*r,cy+gkPF-potZ(R)*OK,22,19,'#ffab4a',(s>0&&tp?1:.55)*h*gkFl(s*3+4,.22));irGlow(cx,cy+gkPF+r*gkPK-4,22,13,'#ff8a2e',.7*gkFl(9,.3));
   if(run>0&&!RM)for(let i=0;i<4;i++){const f=(T*.32+i/4)%1;g2.fillStyle=`rgba(255,${190+30*i},130,${.16*(1-f)*min(1,f*6)})`;g2.beginPath();g2.arc(cx+Math.sin(i*2.3+T)*4,cy-96-f*44,5+f*10,0,TAU);g2.fill()}})}
 /* where the batch goes in (tilt < 0: the west working hole) and where the glass comes out (tilt > 0: the east glory hole) */
-function potPt(cx,cy,R,tl){const P=POTZ(R),top=[cx,cy-94],k=clamp(Math.abs(tl)/1.2,0,1),sx=cx+(tl<0?-1:1)*P.rad*1.02,sy=cy-P.wall*.58*OK;return[lerp(top[0],sx,k),lerp(top[1],sy,k)]}
+function potPt(cx,cy,R,tl){const P=POTZ(R),top=[cx,cy-94],k=clamp(Math.abs(tl)/1.2,0,1),sx=cx+(tl<0?-1:1)*P.rad*1.02,sy=cy-P.wall*.58*OK;const X=lerp(top[0],sx,k);return[X,lerp(top[1],sy,k)+VSL*(cx-X)]}/* the furnace stands upright */
 {const C0=SK2.converter,P0=SK2.convPt;
- SK2.converter=function(g,cx,cy,R,t,o){if(FUT()||o&&o.ld)return C0(g,cx,cy,R,t,o);const mb=!(cx===F.x&&cy===F.y);potFurnace(g,cx,cy,R,t,Object.assign({},o,{cold:mb}))};
+ SK2.converter=function(g,cx,cy,R,t,o){if(FUT()||o&&o.ld)return C0(g,cx,cy,R,t,o);const mb=!(cx===F.x&&cy===F.y),f=()=>potFurnace(g,cx,cy,R,t,Object.assign({},o,{cold:mb}));if(!mb&&g===ctx)upAll(cx,f);else f()};
  SK2.convPt=function(cx,cy,R,tl,s){if(era()===0&&cx===F.x&&cy===F.y&&s>1)return potPt(cx,cy,R,tl);return P0(cx,cy,R,tl,s)}}
 
 /* ===== the mixing room (era 0, the ironworks plot) =====
@@ -340,7 +340,7 @@ function gkChute(q,p,w,z){const L=(dx,dy,c,lw)=>{q.strokeStyle=c;q.lineWidth=lw;
 function gkFlow(p,w){const S_=(c,lw)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.stroke()};S_(BATCH2,w);g.setLineDash([4,5]);g.lineDashOffset=RM?0:-T*26;S_('#fbf7ec',w*.6);g.setLineDash([])}
 /* the ironworks plot as a whole in era 0: no dust catcher, no gas mains, no glowing runners, no pig-casting machine */
 {const RJ0=drawRJ;drawRJ=function(){if(!gBar())return RJ0();if(rjGone()||!inView(116,1678,560))return;const cl=rjClosed(),run=rjRun();
- drawOreTrain();drawCoke();drawCowpers();gkTower();
+ drawOreTrain();drawCoke();drawCowpers();upAll(334,gkTower);
  /* the weigh beam: every barrow of sand is weighed, then wheeled in at the west door of the mixing room (PSM 1889) */
  weighBeam(g,POS.skip.x,POS.skip.y-66,S.rj.ore/max(1,skipCap()));
  {const wd=[RJX-BH.w/2-6,RJY+BH.d/2-12],sc=[POS.skip.x+30,POS.skip.y-56];plankWay(g,sc,wd);
@@ -442,7 +442,7 @@ function bottleShop(){if(!G0()||F.stop||!inView(F.x+130,F.y,190))return;const R=
   if(hang){const sw=RM?0:Math.sin(t*3.2)*.22,a=1.12+sw,x1=bx+4+Math.cos(a)*25,y1=by-34+Math.sin(a)*25;gkPipe(ctx,bx+4,by-34,x1,y1);gkGob(ctx,x1+Math.cos(a)*(5+4*u),y1+Math.sin(a)*(5+4*u),4+2.4*u,6+6*u,a,1-.25*u)}});
  lkTall(my+7,null,()=>{const op=work&&k>=.86;gkB('bmould'+(op?1:0),mx,my,[17,28,17,10],q=>{q.fillStyle='rgba(0,0,0,.34)';q.beginPath();q.ellipse(3,2,13,5,0,0,TAU);q.fill();if(op)for(const s of[-1,1])lkCyl(q,s*8.4,0,5,22,GKC.iron,{});else{lkCyl(q,0,0,8,24,GKC.iron,{bands:[[4,3,GKC.iron2],[17,3,GKC.iron2]],open:'#17181b'});q.strokeStyle='rgba(0,0,0,.6)';q.lineWidth=1;q.beginPath();q.moveTo(0,2.6);q.lineTo(0,-12);q.stroke()}});
   if(blow){const f=clamp((k-.5)/.3,0,1);irGlow(mx,my-15,13,9,'#ffae4a',.9*(1-.4*f));gkPipe(ctx,bx+3,by-36,mx,my-16)}if(op)gkBotS(ctx,mx,my+1,.86,.85,GKBC[0])})}
-{const C1=SK2.converter;SK2.converter=function(g,cx,cy,R,t,o){C1(g,cx,cy,R,t,o);if(cx===F.x&&cy===F.y&&G0()&&!(o&&o.ld))bottleShop()}}
+{const C1=SK2.converter;SK2.converter=function(g,cx,cy,R,t,o){C1(g,cx,cy,R,t,o);if(cx===F.x&&cy===F.y&&G0()&&!(o&&o.ld))upAll(F.x,bottleShop)}}
 
 /* the glass cone: the furnace stands in the middle of a tall brick cone that is its chimney and the workshop round it. The cone is cut
    away near the ground: its foot is a ring of thick brick wall with openings east (to the lehr) and west (charging), flagstones inside.
@@ -681,7 +681,7 @@ Object.assign(EN,{'Fase {0} · Nivå {1}':'Furnace {0} · Campaign {1}','Fase {0
 /* ===== heaps: sand and cullet lie in a real heap that rises, baked again only when it has grown a step (eras 0–7) ===== */
 const gkYQ=s=>{const t=yardT(s);return t<=.05?0:Math.max(1,Math.round(16*Math.sqrt(min(1,t/90))))};
 {const DY0=drawYard;drawYard=function(s){if(FUT())return DY0(s);if(!s.open()||!inView(s.x,s.y,170))return;const ore=s.kind==='ore',t=yardT(s),q=gkYQ(s);
- if(q){const k=q/16,rx=28+60*k,ry=20+44*k,h=22+62*k,fy=s.y+26+(1-k)*10;const put=()=>gkB('yard'+(ore?'o':'c')+q+'|'+(s.x%7),s.x,fy,[104,h*OK+16,104,ry+12],f=>{f.fillStyle='rgba(0,0,0,.25)';f.beginPath();f.ellipse(4,5,rx*1.03,ry*1.02,0,0,TAU);f.fill();if(ore)gkHeap(f,0,0,rx,ry,h,'#d3bd87',s.x%7,900*k+150);else gkCullet(f,0,0,rx,ry,h,3+(s.x%5),4.6)});
+ if(q){const k=q/16,rx=28+60*k,ry=20+44*k,h=22+62*k,fy=s.y+26+(1-k)*10;const put=()=>up(s.x,()=>gkB('yard'+(ore?'o':'c')+q+'|'+(s.x%7),s.x,fy,[104,h*OK+16,104,ry+12],f=>{f.fillStyle='rgba(0,0,0,.25)';f.beginPath();f.ellipse(4,5,rx*1.03,ry*1.02,0,0,TAU);f.fill();if(ore)gkHeap(f,0,0,rx,ry,h,'#d3bd87',s.x%7,900*k+150);else gkCullet(f,0,0,rx,ry,h,3+(s.x%5),4.6)}));
   if(k>.5)lkTall(fy-8,[s.x-rx*.8,fy-h*OK,s.x+rx*.8,fy-6],put);else put()}
  txt(tf(t)+' t',s.x,s.y+112,10,C.ui,800,'center',3);LOBS.push({x:s.x-26,y:s.y+105,w:52,h:14})}}
 /* the water tower behind the mixing room (it stands on the engine's dust-catcher plot) and the casks stacked beside it */
