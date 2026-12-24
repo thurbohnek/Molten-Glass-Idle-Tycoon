@@ -61,7 +61,7 @@ function update(dt){
  updDRI(dt);neUpd(dt);/* Phase 6 (5g): takes plates from the tank house's stacker before the plate wagons */updRJ(dt);updFurnace(dt);updParked(dt);updCar(dt);for(const L of LADLES)updLadle(L,dt);
  for(const c of CRANES)updCrane(c,dt,c===cr?ix:0,c===cr?iy:0);
  updPit(dt);updCaster(dt);updEndless(dt);updFlow(dt);updP3(dt);updRates(dt);ctTick(dt);
- updVeh(VEH.bil1,dt,520);updVeh(VEH.bil2,dt,900);updVeh(VEH.tog,dt,1200);updVeh(VEH.kai,dt,1100);updFeed(dt);if(G.mode==='play'){lifeTick(dt);routeTick(dt);boostTick(dt)}
+ updVeh(VEH.bil1,dt,250)/* to the turning place south of the bay */;updVeh(VEH.bil2,dt,900);updVeh(VEH.tog,dt,1200);updVeh(VEH.kai,dt,1100);updFeed(dt);if(G.mode==='play'){lifeTick(dt);routeTick(dt);boostTick(dt)}
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.l-=dt;if(p.l<=0){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.vx*=.985;p.vy*=.985}
  for(let i=flyers.length-1;i>=0;i--){const f=flyers[i];f.t+=dt/f.d;if(f.t>=1)flyers.splice(i,1)}
  for(let i=texts.length-1;i>=0;i--){const t=texts[i];t.a+=dt;t.y-=dt*30;if(t.a>1.2)texts.splice(i,1)}
@@ -144,7 +144,7 @@ function tutor(){const L=tapLadle();
  return{m:t_(F.state==='refine'?'Raffinerer … <span>{0} °C</span>':'Ovnen smelter … <span>{0} °C</span>',gT(F.temp))}}
 const PW=d=>d.kind==='build'||d.kind==='restart'?40:d.kind==='hire'?3:d.kind==='demol'?.6:1;
 /* the goal / bot never suggests tearing down a plant a later era will restart (the LD converter) */
-const keepIt=d=>d.kind==='demol'&&mbFuture(d.u);/* (a plant no later era restarts may be suggested for demolition) */
+const keepIt=d=>d.kind==='demol';/* pulling something down earns nothing: never what the ticket tells the player to buy */
 function recommend(){let best=null,bs=1e99;for(const d of PADS){if(!payable(d)||keepIt(d))continue;const left=cost(d)-(S.paid[paidKey(d)]||0);let w=PW(d);
   if(d.kind==='up'){if(padUrgent(d))w=6;else if({kran:1,operator:1,yard2:1,truck:1,ladle:1}[d.u.id])w=1.6}
   const sc=left/w;if(sc<bs){bs=sc;best={d,left}}}return best}

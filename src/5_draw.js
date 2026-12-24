@@ -468,7 +468,7 @@ function mbSprite(u){const G2=mbGeo(u),M=MBU[u],z=G2.z,W2=z.x1-z.x0,H2=z.y1-z.y0
  q.fillStyle='rgba(0,0,0,.22)';q.beginPath();q.ellipse(cx,cy+8,150,M.kind==='sm'?110:128,0,0,TAU);q.fill();
  if(M.kind==='conv'){if(M.torp){const y=G2.torpY;q.fillStyle='#2b2620';for(let x=z.x0+18;x<z.x0+330;x+=8)q.fillRect(x,y-13,3.4,26);q.fillStyle='#5a4e44';q.fillRect(z.x0+16,y-9,316,2.6);q.fillRect(z.x0+16,y+7,316,2.6);
    SK2.torpedo(q,z.x0+92,y,130,0,0,{tilt:0});SK2.torpedo(q,z.x0+246,y,130,0,0,{tilt:0})}
-  SK2.converter(q,cx,cy,M.R,0,{tilt:0,ld:!!M.ld,blow:0,lance:0,hot:0,tapping:false})}
+  q.save();if(!M.ld)q.transform(1,-VSL,0,1,0,VSL*cx);/* the round pot furnace stands upright */SK2.converter(q,cx,cy,M.R,0,{tilt:0,ld:!!M.ld,blow:0,lance:0,hot:0,tapping:false});q.restore()}
  else if(M.kind==='sm'){q.save();q.translate(cx,cy);q.rotate(-PI/2);q.scale(.8,.8);SK.smFurnace(q,0,0,0,{heat:0,door:-1,tapping:false,fire:false,cold:true});q.restore()}
  else{const A={tap:-PI/2,door:0,car:PI/2,h4:-2.4-ROT,h5:-.9-ROT};SK.eaf(q,cx,cy,80,0,ROT,{a:A,trafo:M.e>=4?2:1,arc:0,tapping:false,slag:false,ductAng:-2.4-ROT,duct:84,smoke:false,refr:M.e===3?1:0,spout:M.e===3?1:0,h5:false,roofOff:0,bath:.2})}
  /* cold and dark: grey it, then darken only where the plant was drawn */

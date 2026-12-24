@@ -207,6 +207,6 @@ function oaPotTag(){const p=S.pw;if(!p.c||!inView(F.x,F.y,160))return;const s=p.
  ctx.fillStyle='rgba(8,14,14,.35)';rr(x-w/2+1,y-11,w,26,9);ctx.fill();ctx.fillStyle='#fbf8ee';rr(x-w/2,y-13,w,26,9);ctx.fill();ctx.strokeStyle=rgba('#d9701c',k);ctx.lineWidth=2;rr(x-w/2,y-13,w,26,9);ctx.stroke();txt(s,x,y+.5,11.5,'#1f3236',800);LOBS.push({x:x-w/2,y:y-13,w,h:26})}
 
 /* ===== words ===== */
-{const E=ERATXT[0]||(ERATXT[0]={en:{},ix:{}});E.en=E.en||{};Object.assign(E.en,{'blåser {0} %':'melt {0}%','Konverteren blåser luft gjennom råjernet … <span>{0} °C</span>':'The melt is fining in the pots … <span>{0} °C</span>'})}
+{const E=ERATXT[0]||(ERATXT[0]={en:{},ix:{}});E.en=E.en||{};Object.assign(E.en,{'blåser {0} %':'melt {0}%','Konverteren blåser luft gjennom råjernet … <span>{0} °C</span>':'Glass is clearing in the pots – GATHER opens soon … <span>{0} °C</span>','malmtoget':'the sand carts'})}
 Object.assign(CTAPI,{OA,OB,OBUY,obMake,obTake,obDrop,obOpen,obUI,obHtml,obLoad,obRates,obUnit,obOpenN,obBuyerName,potTick,oaCullet,oaCullK,oaMelt,oaInfo,oaHit,oaTap,oaPots});
 obLoad();

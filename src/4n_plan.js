@@ -22,7 +22,7 @@ const plInk=(d,w,o,x)=>'<path d="'+d+'" fill="none" stroke="'+(x||PLI)+'" stroke
 /* the ground outline of a hall and its roof */
 function plGeo(z){const i=10,x0=z.x0+i,x1=z.x1-i,y0=z.y0+i,y1=z.y1-i,H=PLYARD[z.id]||z.mbp?0:min(74,(z.y1-z.y0)*.16),q=(x,y,h)=>[x,plY(x,y)-(h||0)];return{x0,x1,y0,y1,H,q,g:[q(x0,y0),q(x1,y0),q(x1,y1),q(x0,y1)],r:[q(x0,y0,H),q(x1,y0,H),q(x1,y1,H),q(x0,y1,H)]}}
 /* what a plot is now: built, next to be built, laid down, cleared */
-function plState(z){if(zoneClr(z))return'clr';if(z.mbp||z.mbu&&mbOn(z.mbu)||z.rj&&rjClosed())return'old';return zoneBuilt(z)&&!(z.id==='endl'&&!lv('endless'))&&!(z.id==='rob'&&!lv('robot'))?'on':'plot'}
+function plState(z){if(zoneClr(z))return'clr';if(z.mbp||z.mbu&&mbOn(z.mbu)||z.rj&&rjClosed())return'old';return zoneBuilt(z)&&!zoneBare(z)?'on':'plot'}
 /* the name in the hand of the draughtsman: "Plate works", without the plate's own prefixes */
 function plName(z){let t=(zonePlate0(z).t||'').split(' · ');const drop=[t_('TOMT'),t_('LAGT NED'),t_('NEDLAGT'),t_('RYDDET TOMT')];t=t.filter(s=>s&&drop.indexOf(s)<0);
  const s=(z.id==='ovn'||z.id==='rj'?t[t.length-1]:t[0]||t_(z.n))||'';return s.charAt(0)+s.slice(1).toLowerCase()}

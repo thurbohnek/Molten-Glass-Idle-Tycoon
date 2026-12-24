@@ -17,7 +17,10 @@ const WGC=[
  {wall:'#f6fbfa',cope:'#ffffff',col:'#dbe9e7',path:'#ffffff',kerb:'#eef4f2',rail:'#b3c0be',bay:'#c3cecb',steel:'#bccbc9'}];
 /* the pendant lamps of a hall (their light lies on the floor in the light pass) */
 function wgLamps(z){const w=z.x1-z.x0,h=z.y1-z.y0,nx=max(1,Math.round(w/230)),ny=max(1,Math.round(h/230)),o=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)o.push([z.x0+(i+.5)*w/nx,z.y0+(j+.5)*h/ny]);return o}
-const wgIsHall=z=>zoneShown(z)&&zoneBuilt(z)&&!zoneClr(z)&&!WGYARD[z.id]&&!z.mbp;
+/* plots that are open to build on but empty: pegged-out grass until the first machine stands there, no empty hall */
+const BAREU={endl:['endless'],qa:['tdheat','slagdet','ems','hss','insp'],byp:['slagmill','dheat','co2'],rob:['robot']};
+const zoneBare=z=>!!BAREU[z.id]&&BAREU[z.id].every(u=>!lv(u));
+const wgIsHall=z=>zoneShown(z)&&zoneBuilt(z)&&!zoneBare(z)&&!zoneClr(z)&&!WGYARD[z.id]&&!z.mbp;
 
 /* ---------- materials ---------- */
 const LFN=768,LFT=[];
@@ -166,7 +169,7 @@ function lfTree(f,x,y,s,c){f.fillStyle='rgba(18,20,8,.3)';f.beginPath();f.ellips
 
 /* ---------- plots, and the fixed things on the ground ---------- */
 function lfPlots(f,t,X0,X1,Y0,Y1,s){const KO=clrKO();for(let z of ZONES){if(!zoneShown(z)||z.x1<X0-60||z.x0>X1+20||z.y1<Y0-20||z.y0>Y1+60)continue;if(zoneClr(z)){lfClear(f,z,KO,t);continue}if(z.id==='utlast')z=Object.assign({},z,{y1:QY-13,blt:1});/* the harbour plot ends at the quay */
-  if(!zoneBuilt(z.blt?ZN.utlast:z)&&!z.rj){lfPegs(f,z,t);continue}if(wgIsHall(z))lfHallBake(f,z,t,s);else lfYard(f,z,t)}}
+  if((!zoneBuilt(z.blt?ZN.utlast:z)||zoneBare(z))&&!z.rj){lfPegs(f,z,t);continue}if(wgIsHall(z))lfHallBake(f,z,t,s);else lfYard(f,z,t)}}
 /* a slab under a plant */
 function lfBed(f,t,x,y,w,h){f.fillStyle='rgba(30,26,20,.2)';lkRR(f,x+2,y+3,w,h,8);f.fill();f.fillStyle=['rgba(120,100,72,.6)','rgba(120,118,110,.55)','rgba(232,238,232,.6)','rgba(255,255,255,.62)'][t];lkRR(f,x,y,w,h,8);f.fill();f.strokeStyle='rgba(255,255,255,.35)';f.lineWidth=1.2;lkRR(f,x+.6,y+.6,w-1.2,h-1.2,8);f.stroke()}
 function lfThings(f,t){const r=seeded(7),cl=rjClosed(),gn=rjGone(),e=era(),K=WGC[t],bed=(x,y,w,h)=>lfBed(f,t,x,y,w,h);

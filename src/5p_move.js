@@ -108,8 +108,8 @@ function mvLiveH(s,ph,st,n){const r=s===0?13:9.5,yw=TRK_H.bw-r+2;for(let i=0;i<n
  if(s===2&&st.mv)vPuffs(TRK_H.c0-3,TRK_H.bw-6,'#b9b5ac',2,1.2,14,3,7,.22,-14)}
 LK.drawTruckH=(cx,cy,v)=>{const s=mvSt(),o=v.off;if(o<500)dpB(cx-148+o,cy-30,290,66,s===4?30:36);if(s===4)fdChargeBay(cx-146,cy-48,306,96,false);
  lkTall(cy+36,[cx-150+o,cy-64,cx+150+o,cy+38],()=>{g.save();g.beginPath();g.rect(cx-160,cy-140,WW,220);g.clip();g.translate(cx+o,cy);g.globalAlpha*=1-clamp(o/700,0,.9);lkPut(mvTrkH('h'),0,0);mvLiveH(s,o,truckState(v),mvCargo(v));g.restore()})};
-LK.drawTruckV=(cx,cy,v)=>{const s=mvSt(),o=v.off,st=truckState(v);if(o<400)dpB(cx-37,cy-106+o,74,s===0?168:212,s===0?24:34);if(s===4)fdChargeBay(cx-50,cy-116,100,268,true);
- lkTall(cy+106+o,null,()=>{g.save();g.beginPath();g.rect(cx-60,cy-140,120,WH);g.clip();g.translate(cx,cy+o);g.globalAlpha*=1-clamp(o/500,0,.9);lkPut(mvTrkV(),0,0);
+LK.drawTruckV=(cx,cy,v)=>{const s=mvSt(),o=v.off,st=truckState(v);if(o<150)dpB(cx-37,cy-106+o,74,s===0?168:212,s===0?24:34);if(s===4)fdChargeBay(cx-50,cy-116,100,268,true);
+ lkTall(cy+106+o,null,()=>{g.save();g.beginPath();g.rect(cx-60,cy-140,120,WH);g.clip();g.translate(cx,cy+o);g.globalAlpha*=1-clamp((o-110)/130,0,1);lkPut(mvTrkV(),0,0);
   const n=mvCargo(v);for(let i=0;i<n;i++)mvPutGoods(i,-32+(i%2)*33,-96+floor(i/2)*24-MVDK+17,31,15);
   const c1=TRK_V.c1,t=RM?0:T;if(s===0){mvMan('kusk',0,TRK_V.b1-26,'d','#8c342c',1.02);g.save();g.translate(0,c1+6);g.scale(1.2,1.2);mvHorseV(0,0,st.mv&&!RM?o*.13:null);g.restore();g.strokeStyle='#3a2418';g.lineWidth=1.1;for(const u of[-1,1]){g.beginPath();g.moveTo(u*3.6,TRK_V.b1-28);g.lineTo(u*5.4,c1-48);g.stroke()}g.restore();return}
   if(s===4)lkPut(mvCanopy(76,160,22),-38,TRK_V.b0-MVDK+4);

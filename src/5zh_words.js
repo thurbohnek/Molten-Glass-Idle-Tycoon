@@ -106,7 +106,7 @@ const hwEN={
  'Slagg til sement':'Cullet crusher',
  'Støp rett til armering':'Draws display glass',
  'Slaggpris ×{0}':'Spill price ×{0}',
- 'Linja kommer med UHP-ovnen':'The line comes with the electric-boosted furnace',
+ 'Linja kommer med UHP-ovnen':'The line comes with the float furnace',
  'Venter på strengen':'Waiting for the sheet line',
  'Valsebytte – sløyfa tar strengen':'Roller change – the loop takes the ribbon',
  'Strengen går fortere enn valsene – {0} % kappes':'The ribbon runs faster than the line – {0} % cut off',
@@ -444,7 +444,7 @@ const hwENs={
  'Dørlanse':['Door lance','Better burners'],
  'Streng':['Caster','Sheet line'],
  'Armering':['Rebar','Plate glass'],
- 'Fase {0} · ny stasjon':['Stage {0} · new station','Furnace {0} · new station'],
+ 'Fase {0} · ny stasjon':['Stage {0} · new station','Building no. {0}'],
  'Chargeringen er full':['The charging area is full','The furnace has all the cullet it can take'],
  'Chargering full':['Charging full','Cullet full'],
  'Ingen ekstern energi – oksidasjonen gir varmen':['No external energy – oxidation supplies the heat','Heated by the fire under the pots'],
@@ -851,7 +851,8 @@ hwFallback();
 #modal .hwnote{display:block;margin-top:8px;font-size:12px;font-style:italic;font-family:var(--serif)}`;try{document.head.appendChild(st)}catch(e){}}
 
 /* ===== the furnace card and cold repair: the glass fogs over and is wiped clear =====
-   One still picture of fogged glass is painted once; the hand only rubs it away, so each frame is a few strokes. No fog with
+   One still picture of fogged glass is painted once; the hand only rubs it away, so each frame is a few strokes. It is over in 1.3 s,
+   also on a slow phone, and what the hand has not reached fades meanwhile (else pointed white pieces stayed over the picture). No fog with
    reduced motion. The picture never takes a press. */
 let hwF=null;
 function hwFog(){if(RM||typeof document.head==='undefined')return;try{let c=$('hwfog');if(!c||!c.parentNode){c=document.createElement('canvas');c.id='hwfog';$('stage').appendChild(c)}
@@ -863,12 +864,12 @@ function hwFog(){if(RM||typeof document.head==='undefined')return;try{let c=$('h
  c.style.display='block';c.style.opacity='0';const go=!hwF;hwF={c,q,w,h,t:0,u:0,last:performance.now()};if(go)requestAnimationFrame(hwWipe)}catch(e){hwF=null}}
 /* the hand goes to and fro down the glass */
 function hwHand(u,w,h){const n=6,k=u*n,i=Math.min(n-1,floor(k)),f=k-i,e2=.5-.5*Math.cos(f*PI);return[(i%2?1-e2:e2)*w*1.16-w*.08,(i+e2*.75+.3)*h/n]}
-function hwWipe(){const F0=hwF;if(!F0)return;const now=performance.now(),dt=min(.15,(now-F0.last)/1000);F0.last=now;F0.t+=dt;const IN=.35,HOLD=.35,WIPE=1.5,t=F0.t,q=F0.q;
- F0.c.style.opacity=''+clamp(t/IN,0,1)*(t>IN+HOLD+WIPE?clamp(1-(t-IN-HOLD-WIPE)/.3,0,1):1);
+function hwWipe(){const F0=hwF;if(!F0)return;const now=performance.now(),dt=min(.4,(now-F0.last)/1000);F0.last=now;F0.t+=dt;const IN=.2,HOLD=.1,WIPE=1,t=F0.t,q=F0.q;
+ F0.c.style.opacity=''+.82*clamp(t/IN,0,1)*clamp((IN+HOLD+WIPE-t)/(WIPE*.8),0,1);
  const u=clamp((t-IN-HOLD)/WIPE,0,1);if(u>F0.u){q.globalCompositeOperation='destination-out';q.lineCap='round';q.lineJoin='round';
   for(const[lw,a]of[[F0.h/4.2,.35],[F0.h/6,1]]){q.strokeStyle='rgba(0,0,0,'+a+')';q.lineWidth=lw;q.beginPath();for(let i=0;i<=5;i++){const p=hwHand(lerp(F0.u,u,i/5),F0.w,F0.h);i?q.lineTo(p[0],p[1]):q.moveTo(p[0],p[1])}q.stroke()}
   q.globalCompositeOperation='source-over';F0.u=u}
- if(t>IN+HOLD+WIPE+.3){F0.c.style.display='none';hwF=null;return}requestAnimationFrame(hwWipe)}
+ if(t>IN+HOLD+WIPE){F0.c.style.display='none';hwF=null;return}requestAnimationFrame(hwWipe)}
 /* the card: every new furnace gets one (the engine shows it only from the control rooms on) */
 const HWCARDQ={sm:1,ld:1,uhp:1,consteel:1};
 {const C0=eraCard;eraCard=function(b){C0();const e=era(),E=E_(),nf=e<=10;$('ecY').textContent=nf?'New furnace · No. '+(e+1):'New at the works';
