@@ -854,7 +854,7 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();flPump(G.fling||J.drag?2:4);if(zoom!=
  ctx.setTransform(dpr,0,0,dpr,0,0);/* the background only where the floor does not cover the whole screen */if(!LOOK){ctx.fillStyle=C.frame;ctx.fillRect(0,0,cssW,cssH)}
  ctx.save();ctx.translate(shx,shy);vTf(ctx);VSH=1;DIRT_W=1;/* 5k: world pass */
  const sx0=clamp(VX0,WX0,WW),sy0=clamp(VY0,0,WH),sx1=clamp(VX1,WX0,WW),sy1=clamp(VY1,0,WH);
- {const ya=min(sy1,WHM);if(LOOK){const on=sx1>sx0&&sy1>sy0;GB.L=null;if(on&&(!FUT()||VY1<WHM)){/* (the future eras too, where the band below the works is out of sight) */gbStart(1);lfOut();if(!gbFloor(sx0,sy0,sx1,sy1))GB.L=null}
+ {const ya=min(sy1,WHM);if(LOOK){const on=sx1>sx0&&sy1>sy0;GB.L=null;if(on&&(!(FUT()||bandOn())||VY1<WHM)){/* (the future eras too, where the band below the works is out of sight) */gbStart(1);lfOut();if(!gbFloor(sx0,sy0,sx1,sy1))GB.L=null}
    if(!GB.L){lfOut();if(on)flDraw(sx0,sy0,sx1,sy1)}}else if(sx1>sx0&&ya>sy0){if(FT.length){for(const t of FT){const tx0=WX0+t.x0/FS,tx1=tx0+t.width/FS,a=max(sx0,tx0),b=min(sx1,tx1);if(b>a)ctx.drawImage(t,(a-tx0)*FS,sy0*FS,(b-a)*FS,(ya-sy0)*FS,a,sy0,b-a,ya-sy0)}}else ctx.drawImage(fc,(sx0-WX0)*FS,sy0*FS,(sx1-sx0)*FS,(ya-sy0)*FS,sx0,sy0,sx1-sx0,ya-sy0)}
   /* Phase 5: the plot column below 1560 */const xb=min(sx1,OUTX),yb=max(sy0,WHM);if(!LOOK&&WH>WHM&&xb>sx0&&sy1>yb)ctx.drawImage(fc2,(sx0-WX0)*FS,(yb-WHM)*FS,(xb-sx0)*FS,(sy1-yb)*FS,sx0,yb,xb-sx0,sy1-yb)}
  ctx.lineCap='butt';ctx.lineJoin='miter';if(LOOK)lkFrame();

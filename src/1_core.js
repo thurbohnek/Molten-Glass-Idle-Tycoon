@@ -283,7 +283,9 @@ const PRES_NEED=1.1e10,PRES_E=.42,PRES_K=.4;/* design dollars (S.lvE): the first
 /* Nytt verk is offered from the quay on (the end of the game before Phase 4); the Phase 4 eras extend the run beyond it */
 const PRES_PH=BUILDS.findIndex(b=>b.id==='kai')+1,P4_PH=BUILDS.findIndex(b=>b.id==='h2'),P5_PH=BUILDS.findIndex(b=>b.id==='pls'),P5R_PH=BUILDS.findIndex(b=>b.id==='moe');
 /* Phase 6: the Earth band under the works opens once strip casting is the next build */
-const P6_PH=BUILDS.findIndex(b=>b.id==='strip'),bandOn=()=>S.ph>=P6_PH;
+/* (24.12) the ground below opens with the electric hall already: since the halls were moved its row lies there from edge to edge, and
+   the player could not walk to the build pad, so the campaign stopped at that hall */
+const P6_PH=BUILDS.findIndex(b=>b.id==='strip'),bandOn=()=>S.ph>=P5R_PH;
 
 /* ---------- upgrades: every upgrade has its own pad in its station's upgrade row; the player picks the order.
    req = only real progress gates (furnace era, building, the plant it needs); intro:1 = shown during the first two heats too ---------- */
