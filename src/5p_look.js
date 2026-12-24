@@ -1,4 +1,4 @@
-/* ======================= 5p_look – the look of the Moon and Mars, for the whole works: the shared drawing kit =======================
+/* ======================= 5p_look – one look for the whole works: the shared drawing kit =======================
    STYLE (one light, one view, everywhere):
    · VIEW: from the front, slightly above. A thing stands on its footprint (same x, y, size as before) and rises UP the screen: a point
      at height z is drawn at y − z·OK (OK=.62). You always see the FRONT face (towards the viewer) and the TOP, never only a roof.

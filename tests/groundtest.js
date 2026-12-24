@@ -9,10 +9,9 @@ const SHIM=()=>{let vt=0,sd=1;const rn=performance.now.bind(performance),Q=[];le
  window.__step=(n,ms)=>{ms=ms||1000/60;for(let i=0;i<n;i++){vt+=ms;if(window.__pan)window.__smelt.cam.x+=1.3*Math.sin(vt/900);for(let g=0;g<500;g++){let b=null;for(const q of Q)if(q.t<=vt&&(!b||q.t<b.t))b=q;if(!b)break;if(b.ev)b.t+=b.ev;else Q.splice(Q.indexOf(b),1);try{typeof b.f==='function'&&b.f(...b.a)}catch(e){console.error(e)}}
   const r=raf;raf=[];for(const a of r)a[1](vt)}}};
 const SETUP=e=>{const W=window.__smelt,S=W.S;S.moved=true;S.infoHint=1;S.introSeen=2;S.wn='x';if(W.G.mode==='intro')W.endIntro();S.rtSeen=new Proxy({},{get:()=>1,ownKeys:()=>[]});
- const mars=e==='m';if(mars&&!W.mrOpen)return false;W.toEra(mars?14:+e);S.money=1e30;S.endSeen=1;
+ W.toEra(+e);S.money=1e30;
  for(let i=0;i<3;i++){S.money=1e30;W.devMax()}W.G.modal&&W.closeModal();
- if(!mars){for(let i=0;i<30*90;i++){if(i%30===0){S.money=1e6;S.dust=S.dust}W.update(1/30)}W.G.modal&&W.closeModal()}
- else{for(let i=0;i<9&&!W.mrOpen();i++){S.money=1e30;W.devBuild();W.G.modal&&W.closeModal()}W.mrTravel(true);__step(400);const m=W.mrS();m.b=11;m.bank=5e4;m.rare=20;m.lv={mine:12,furn:14,pow:10,dome:12,drill:5,wat:6,green:8,gas:6,ln_ore:2,ln_fe:5,ln_ice:3};m.pop=240;m.ex={cliff:1};W.MR_.P.x=1250;W.MR_.P.y=1330}
+ for(let i=0;i<30*90;i++){if(i%30===0){S.money=1e6;S.dust=S.dust}W.update(1/30)}W.G.modal&&W.closeModal();
  S.money=1e6;return true};
 const PAIR=()=>{const W=window.__smelt,G1=window.__ground,S1=window.__smoke,c=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0],x=c.getContext('2d'),
  shot=(g,s)=>{G1.off=g;S1.off=s;for(let i=0;i<3;i++){__seed(77);W.draw()}return x.getImageData(0,0,c.width,c.height).data},cmp=(A,B)=>{let m=0,n=0,s=0;for(let i=0;i<A.length;i++){const d=Math.abs(A[i]-B[i]);if(d>m)m=d;if(d>12)n++;s+=d}return[m,n,+(s/A.length).toFixed(3)]};

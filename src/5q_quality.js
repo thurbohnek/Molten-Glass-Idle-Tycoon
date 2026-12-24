@@ -2,7 +2,7 @@
    Visual only; nothing here touches positions, economy or the save.
    1. FLOOR JOB. bakeFloor() used to paint the whole works at once (up to 1–3 s when an era changed). Now it only asks for a new floor;
       flPump() paints it in cells of FLW×FLH, nearest the camera first, one or two per frame. The old floor stays until its cell is new.
-   2. MEMORY. Caches have a cap in MB; the works' pictures are given back while the player is on Mars, and Mars' while he is on Earth.
+   2. MEMORY. Caches have a cap in MB.
    3. QUALITY. QL.rs lowers the canvas resolution (the graphics chip is the bottleneck), QL.fx the effects (the processor is). Decided
       from real frame times over several seconds, remembered on the device (localStorage 'glass.q'), never in the save.
    Owner's meter: ?fps or #fps in the address (or localStorage glass.fps = 1) – only file:, localhost or Studio.dev(true). */
@@ -26,19 +26,14 @@ LK.bakeFloor=()=>{FLJ.want=1};
 /* the floor in view. A cell that is not there yet (start, a jump to the other end) is painted now */
 function flDraw(x0,y0,x1,y1){while(!FLJ.ready||!LFT[lfMat()]&&FLC.size===0){if(!FLJ.g&&!FLJ.want)FLJ.want=1;flPump(50)}
  for(const a of flCells()){if(a[1]>=x1||a[1]+a[3]<=x0||a[2]>=y1||a[2]+a[4]<=y0)continue;let c=FLC.get(a[0]);if(!c)c=flCell(a);/* the extra pixel only where a neighbour covers it */const w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;ctx.drawImage(c.cv,0,0,w,h,a[1],a[2],w,h)}}
-function flFree(){for(const c of FLC.values())c.cv.width=c.cv.height=1;FLC.clear();FLJ.g=null;FLJ.want=1;FLJ.ready=0}
 /* the big canvases of the old bake are not used any more */
 fc.width=fc.height=fc2.width=fc2.height=1;for(const t of FT)t.width=t.height=1;FT.length=0;FLREADY=1;
 
 /* ---------------- 2. memory ---------------- */
 const cvMB=c=>c&&c.width?c.width*c.height*4/1048576:0;
 /* what the caches hold, in MB (the meter shows the sum) */
-function qMem(){const o={screen:cvMB(cv),floor:0,tile:0,shadow:0,dirt:DF.mem/1048576,debris:0,machines:LKC.mb||0,people:0,vehicles:0,mars:0};for(const c of FLC.values())o.floor+=cvMB(c.cv);for(const t of LFT)o.tile+=cvMB(t);for(const t of DPM.values())o.shadow+=cvMB(t.cv);
- for(const t of DBX.tiles.values())o.debris+=cvMB(t.cv);for(const c of PPC.values())o.people+=cvMB(c.e);for(const c of VCC.values())o.vehicles+=cvMB(c);for(const s of MZS.values())o.mars+=cvMB(s.c);o.mars+=cvMB(MR_.bg)+cvMB(MR_.wLo)+cvMB(MR_.wOld)+cvMB(MR_.wOldLo)+(mzCS?cvMB(mzCS.bd):0);o.planet=avpMem();;o.screen+=cvMB(GB.cv)+cvMB(SM.cv);let t=0;for(const k in o)t+=o[k];o.sum=t;return o}
-/* the works is out of sight on Mars: its pictures go (they come back during the flight home) – and the other way round */
-function qLeaveEarth(){flFree();for(let i=0;i<8;i++)if(LFT[i]){LFT[i].width=1;LFT[i]=LFP[i]=null}NE_PAT=null;for(const t of DPM.values())if(t.cv)t.cv.width=1;DPM.clear();dfFlush(true);for(const t of DBX.tiles.values())dbFree(t);lkTrim(0);for(const k in CRV){const V=CRV[k];V.key=null;V.B=V.Tr=null}}
-function qLeaveMars(){for(const s of MZS.values())s.c.width=1;MZS.clear();mzPx=0;if(mzCS){mzCS.bd.width=1;mzCS=null}}
-{const s0=mrSwap;mrSwap=function(to){s0(to);try{if(to)qLeaveEarth();else qLeaveMars()}catch(e){console.error('mem',e)}}}
+function qMem(){const o={screen:cvMB(cv),floor:0,tile:0,shadow:0,dirt:DF.mem/1048576,debris:0,machines:LKC.mb||0,people:0,vehicles:0};for(const c of FLC.values())o.floor+=cvMB(c.cv);for(const t of LFT)o.tile+=cvMB(t);for(const t of DPM.values())o.shadow+=cvMB(t.cv);
+ for(const t of DBX.tiles.values())o.debris+=cvMB(t.cv);for(const c of PPC.values())o.people+=cvMB(c.e);for(const c of VCC.values())o.vehicles+=cvMB(c);o.screen+=cvMB(GB.cv)+cvMB(SM.cv);let t=0;for(const k in o)t+=o[k];o.sum=t;return o}
 /* a new era: the machines of the last one are not drawn any more */
 let qEra=-1;function qEraTick(){const e=era();if(e!==qEra){if(qEra>=0)LKC.old=T+4;qEra=e}if(LKC.old&&T>LKC.old){LKC.old=0;lkTrim(-1)}}
 
