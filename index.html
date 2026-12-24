@@ -619,20 +619,20 @@ const ERA=[
  {n:'Bessemer-konverter',k:'BESSEMER',yr:1885,type:'conv',cap:10,blow:9,ref:1,ch:'conv',req:[],fb:.7,elek:0,slag:0,heel:0,tap:'mouth',pu:'s blåsing',tt:'≈20 min',hm:[.9,1]},
  {n:'Siemens-Martin-ovn',k:'SM-OVN',yr:1895,type:'sm',cap:16,P:34,E:1000,ref:4,ch:'box',req:['kalk'],fb:.7,elek:0,slag:0,heel:0,tap:'hole',pu:'MW gass',tt:'≈8 t',hm:[.35,.6]},
  {n:'LD-konverter',k:'LD-KONVERTER',yr:1905,type:'conv',cap:30,blow:9,ref:1,ch:'conv',req:['kalk','o2'],fb:.6,elek:0,slag:7,heel:0,tap:'mouth',pu:'s blåsing',tt:'≈40 min',hm:[.75,.85]},
- {n:'Lysbueovn',k:'LYSBUEOVN',yr:1927,type:'eaf',cap:40,P:52,E:600,ref:3,ch:'bucket',cd:3,req:['kalk','o2'],fb:.6,elek:22,slag:6,heel:0,tap:'spout',pu:'MVA',tt:'≈2 t',hm:[484,1108]},
- {n:'UHP-lysbueovn',k:'UHP-LYSBUEOVN',yr:1955,cap:60,type:'eaf',P:85,E:420,ref:2.5,ch:'bucket',cd:1.6,req:['kalk','o2','kull'],fb:.45,elek:45,slag:12,heel:.08,tap:'ebt',pu:'MVA',tt:'<60 min',hm:[484,1108]},
- {n:'Båndchargert ovn',k:'BÅNDOVN',yr:1962,cap:90,type:'eaf',P:120,E:340,ref:1,ch:'belt',req:['kalk','o2','kull'],fb:.45,elek:75,slag:22,heel:.45,tap:'ebt',pu:'MVA',tt:'≈40 min',hm:[484,1108]},
+ {n:'Lysbueovn',k:'LYSBUEOVN',yr:1927,type:'eaf',cap:40,P:52,E:600,ref:3,ch:'bucket',cd:3,req:['kalk','o2'],fb:.6,elek:22,slag:6,heel:0,tap:'spout',pu:'MVA',tt:'≈2 t',hm:[0,0]},
+ {n:'UHP-lysbueovn',k:'UHP-LYSBUEOVN',yr:1955,cap:60,type:'eaf',P:85,E:420,ref:2.5,ch:'bucket',cd:1.6,req:['kalk','o2','kull'],fb:.45,elek:45,slag:12,heel:.08,tap:'ebt',pu:'MVA',tt:'<60 min',hm:[0,0]},
+ {n:'Båndchargert ovn',k:'BÅNDOVN',yr:1962,cap:90,type:'eaf',P:120,E:340,ref:1,ch:'belt',req:['kalk','o2','kull'],fb:.45,elek:75,slag:22,heel:.45,tap:'ebt',pu:'MVA',tt:'≈40 min',hm:[0,0]},
  /* Phase 4: the same conveyor-fed arc furnace, now also fed hot direct-reduced iron (DRI) from the hydrogen shaft furnace */
- {n:'Hydrogen-DRI',k:'DRI-BÅNDOVN',yr:1977,cap:90,type:'eaf',P:140,E:340,ref:1,ch:'belt',req:['kalk','o2','kull'],fb:.45,elek:75,slag:22,heel:.45,tap:'ebt',pu:'MVA',tt:'≈40 min',hm:[484,1108],gate:'h2'},
+ {n:'Hydrogen-DRI',k:'DRI-BÅNDOVN',yr:1977,cap:90,type:'eaf',P:140,E:340,ref:1,ch:'belt',req:['kalk','o2','kull'],fb:.45,elek:75,slag:22,heel:.45,tap:'ebt',pu:'MVA',tt:'≈40 min',hm:[0,0],gate:'h2'},
  /* the electric smelting furnace melts DRI to green hot metal; the restarted LD converter refines it with some scrap */
  {n:'Elektrisk smelteovn',k:'LD-KONVERTER',yr:1991,type:'conv',cap:48,blow:12,ref:1,ch:'conv',req:['kalk','o2'],fb:.6,elek:0,slag:22,heel:0,tap:'mouth',pu:'s blåsing',tt:'≈40 min',hm:[.6,.85],needs:['ld'],gate:'esf'},
  /* Phase 5: liquid steel comes from the new plant by transfer car and is poured into an induction holding furnace in the melt
     shop, which taps it into the casting ladles (eras 8–9). In era 10 the same furnace melts the iron plates from the tank house. */
- {n:'Smelteelektrolyse',k:'HOLDEOVN',yr:2024,type:'hold',cap:48,P:0,E:0,ref:.6,ch:'none',req:[],fb:.6,elek:0,slag:0,heel:0,tap:'ind',pu:'MW',tt:'≈6 s',hm:[484,1108],gate:'hold'},
- {n:'Hydrogenplasma',k:'HOLDEOVN',yr:2035,type:'hold',cap:48,P:0,E:0,ref:.6,ch:'none',req:[],fb:.6,elek:0,slag:0,heel:0,tap:'ind',pu:'MW',tt:'≈6 s',hm:[484,1108],needs:['dri'],gate:'pls'},
- {n:'Kald elektrolyse',k:'INDUKSJONSOVN',yr:2050,type:'ind',cap:90,P:320,E:550,ref:1,ch:'plate',req:[],fb:.45,elek:0,slag:0,heel:.45,tap:'ind',pu:'MW',tt:'≈40 min',hm:[484,1108],gate:'ind'},
+ {n:'Smelteelektrolyse',k:'HOLDEOVN',yr:2024,type:'hold',cap:48,P:0,E:0,ref:.6,ch:'none',req:[],fb:.6,elek:0,slag:0,heel:0,tap:'ind',pu:'MW',tt:'≈6 s',hm:[0,0],gate:'hold'},
+ {n:'Hydrogenplasma',k:'HOLDEOVN',yr:2035,type:'hold',cap:48,P:0,E:0,ref:.6,ch:'none',req:[],fb:.6,elek:0,slag:0,heel:0,tap:'ind',pu:'MW',tt:'≈6 s',hm:[0,0],needs:['dri'],gate:'pls'},
+ {n:'Kald elektrolyse',k:'INDUKSJONSOVN',yr:2050,type:'ind',cap:90,P:320,E:550,ref:1,ch:'plate',req:[],fb:.45,elek:0,slag:0,heel:.45,tap:'ind',pu:'MW',tt:'≈40 min',hm:[0,0],gate:'ind'},
  /* Phase 6 (5g_new_eras.js): the melt shop keeps the induction furnace; each era adds a new line or outlet beside it */
- ...[['Båndstøping',2060,'strip'],['Maglev-frakt',2070,'mag'],['Månebase',2085,'moon'],['Asteroideraffineri',2100,'ast']].map(([n,yr,gate])=>({n,k:'INDUKSJONSOVN',yr,type:'ind',cap:90,P:320,E:550,ref:1,ch:'plate',req:[],fb:.45,elek:0,slag:0,heel:.45,tap:'ind',pu:'MW',tt:'≈40 min',hm:[484,1108],gate}))];
+ ...[['Båndstøping',2060,'strip'],['Maglev-frakt',2070,'mag'],['Månebase',2085,'moon'],['Asteroideraffineri',2100,'ast']].map(([n,yr,gate])=>({n,k:'INDUKSJONSOVN',yr,type:'ind',cap:90,P:320,E:550,ref:1,ch:'plate',req:[],fb:.45,elek:0,slag:0,heel:.45,tap:'ind',pu:'MW',tt:'≈40 min',hm:[0,0],gate}))];
 ERA.forEach(e=>{e.needs=e.needs||[]});
 const SUPC={kalk:.7,o2:1.4,kull:5},SUPN={kalk:'kalk/dolo',o2:'oksygen',kull:'kull',koks:'koks',cowper:'cowpere'};
 /* råjernsovn on its own plot: coke blast furnace → electric pig-iron furnace (Søderberg electrodes, closed top) */
@@ -919,7 +919,7 @@ const MBU={
  moe:{n:'Smelteelektrolyse',yr:2024,from:'pls',when:()=>era()>=9,own:'moe',dem:8e9,up:4e5,scrap:450},
  pls:{n:'Hydrogenplasma-reaktor',yr:2035,from:'ind',own:'pls',dem:2e10,up:8e5,scrap:500}};
 /* Demolish / Restart pads of the plants laid down on their own plots */
-const OWNP={esf:{dem:{x:-1478,y:1056}},dri:{rst:{x:-1478,y:548},dem:{x:-1322,y:548}},moe:{dem:{x:-1478,y:1488}},pls:{dem:{x:-1478,y:1910}}};
+const OWNP={esf:{dem:{x:-710,y:1056}},dri:{rst:{x:-710,y:548},dem:{x:-554,y:548}},moe:{dem:{x:-94,y:3172}},pls:{dem:{x:690,y:3174}}};
 const MBK=Object.keys(MBU);
 const MBPLOTS=['mbp0','mbp1','mbp2','mbp3','mbp4'];
 const mbSt=u=>(S.mb&&S.mb[u]&&S.mb[u].st)||'';
@@ -3387,7 +3387,7 @@ for(const st in HIRE){const hp=HIREPOS[st];PADS.push({id:'hire_'+st,kind:'hire',
 PADS.push({id:'build',kind:'build',x:0,y:0},{id:'prestige',kind:'prestige',x:PRESPAD.x,y:PRESPAD.y});
 for(const u of MBK){PADS.push({id:'dem_'+u,kind:'demol',u,x:-9999,y:-9999,st:'rj'});if(MBU[u].re)PADS.push({id:'rst_'+u,kind:'restart',u,x:-9999,y:-9999,st:'rj'})}
 /* pad position of a mothballed plant's Demolish / Restart pad */
-function mbPadPos(d){if(d.u==='rj'){d.x=-366;d.y=940;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
+function mbPadPos(d){if(d.u==='rj'){d.x=118;d.y=2048;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
 /* a pad the player can pay into now (a locked Restart pad is shown but takes no money) */
 const payable=d=>d.kind!=='prestige'&&vis(d)&&!(d.kind==='restart'&&!restartOK(d.u));
 const PAD=Object.fromEntries(PADS.map(d=>[d.id,d]));
