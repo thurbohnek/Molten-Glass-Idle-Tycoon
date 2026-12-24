@@ -305,22 +305,22 @@ function leHall(sort){const h=P4G.hall,n=min(27,4+lv('elyz')),W2=h.x1-h.x0,L0=h.
 function leRecycle(){if(!B_('h2')||mbSt('dri')==='gone')return;const P_=P4G,D=S.dri,e=era(),mb=mbOn('dri'),on=!mb&&DRI.rate>.01,sort=mb?0:clamp(+DRI.h2run||0,0,1),wk=on?clamp(DRI.rate/max(.01,shaftCap()),.15,1):0;
  leHall(sort);
  /* yard: the pile, the lorry, the bottle banks and the feeder belt */
- if(inView(-1430,390,250)){const k=clamp(D.pel/pelCap(),0,1),kl=k<.01?0:Math.ceil(k*12)/12,p=P_.pile;
-  lkPut(laS('ry'+kl,-1590,330,-1256,500,q=>{leIgloo(q,-1330,470,LEG[0]);leIgloo(q,-1302,474,LEG[1]);leIgloo(q,-1274,470,'#e8efee');if(kl)leMound(q,p.x-22,p.y+12,34+78*Math.sqrt(kl),20+34*Math.sqrt(kl),6+26*kl,floor(120+620*kl),[0,1,2],1)}),0,0);
-  const full=D.pel>=pelCap()-1,c=mb||RM?0:DRI.trainT%10,X0=-1462,W0=WX0-90;let x=X0,tip=0,load=1;
+ if(inView(-662,390,250)){const k=clamp(D.pel/pelCap(),0,1),kl=k<.01?0:Math.ceil(k*12)/12,p=P_.pile;
+  lkPut(laS('ry'+kl,-822,330,-488,500,q=>{leIgloo(q,-562,470,LEG[0]);leIgloo(q,-534,474,LEG[1]);leIgloo(q,-506,470,'#e8efee');if(kl)leMound(q,p.x-22,p.y+12,34+78*Math.sqrt(kl),20+34*Math.sqrt(kl),6+26*kl,floor(120+620*kl),[0,1,2],1)}),0,0);
+  const full=D.pel>=pelCap()-1,c=mb||RM?0:DRI.trainT%10,X0=-694,W0=WX0-90;let x=X0,tip=0,load=1;
   if(!mb){if(full||RM){load=1}else if(c<2.2){x=lerp(W0,X0,ease(c/2.2))}else if(c<7){tip=ease(clamp((c-2.2)/1.4,0,1))*(1-ease(clamp((c-6)/1,0,1)));load=1-clamp((c-3)/2.6,0,1)}else{load=0;x=lerp(X0,W0,ease(clamp((c-7.2)/2.4,0,1)))}
    g.save();g.beginPath();g.rect(WX0+6,P_.rail-80,420,120);g.clip();leLorry(x,P_.rail,tip,load);g.restore();
    if(tip>.6&&load>.03&&load<1)for(let i=0;i<16;i++){const f=(T*1.7+i/16)%1,c2=i%3,px=x+60+f*12+(hsh(i)-.5)*18,py=lerp(P_.rail,p.y-16,f*f);g.save();g.translate(px,py);g.rotate(i+T*5);g.fillStyle=LEGD[c2];rr(-4.5,-2,7,4,1.4);g.fill();g.fillStyle=LEGL[c2];g.fillRect(-4,-1.5,8,1.4);g.restore()}}
-  leBelt([-1289,392],[-1289,250],13,leItems(sort>0?.8:.2,-1,0,['bank',sort>0]));
-  lkPut(laS('rhp'+(k>.02?1:0),-1312,366,-1266,424,q=>{laBox(q,-1307,386,36,34,16,{r:3,p:['#aab4b6','#7e8a8d','#3a4346']});q.fillStyle='#20262a';rr(-1303,373,28,26,2,q);q.fill();if(k>.02)leMound(q,-1289,390,12,7,7,24,[0,1,2])}),0,0)}
+  leBelt([-521,392],[-521,250],13,leItems(sort>0?.8:.2,-1,0,['bank',sort>0]));
+  lkPut(laS('rhp'+(k>.02?1:0),-544,366,-498,424,q=>{laBox(q,-539,386,36,34,16,{r:3,p:['#aab4b6','#7e8a8d','#3a4346']});q.fillStyle='#20262a';rr(-535,373,28,26,2,q);q.fill();if(k>.02)leMound(q,-521,390,12,7,7,24,[0,1,2])}),0,0)}
  /* bunkers and covered bays for the sorted glass */
  const fk=clamp(D.h2/max(1e-6,h2Cap()),0,1),kb=Math.ceil(fk*10)/10,nt=nTank();
- if(inView(-1170,180,150)){leBelts([[-1250,120],[-1196,120]],11,sort>0?.7:0,0);if(nt>1)leBelts([[-1250,204],[-1196,204]],11,sort>0?.7:0,2);
-  P_.tank.slice(0,nt).forEach((t,i)=>{const H=34,yt=leTop(t.y,t.r,H);lkPut(laS('rb'+i+kb,t.x-34,yt-34,t.x+34,t.y+32,q=>{leCan(q,t.x,t.y,t.r,H,'#aab5b2',{bands:[[4,5,LEG[i?2:0],.6],[44,5,'#d9e0dd',1]]});leMouth(q,t.x,yt,t.r-3,kb,[i?2:0]);leGauge(q,t.x,yt+15,26)}),0,0);leLevel(t.x,yt+15,26,fk,i?'#d3ebe8':'#6fc795')});
+ if(inView(-402,180,150)){leBelts([[-482,120],[-428,120]],11,sort>0?.7:0,0);if(nt>1)leBelts([[-482,204],[-428,204]],11,sort>0?.7:0,2);
+  P_.tank.slice(0,nt).forEach((t,i)=>{const H=34,yt=leTop(t.y,t.r,H);up(t.x,()=>{lkPut(laS('rb'+i+kb,t.x-34,yt-34,t.x+34,t.y+32,q=>{leCan(q,t.x,t.y,t.r,H,'#aab5b2',{bands:[[4,5,LEG[i?2:0],.6],[44,5,'#d9e0dd',1]]});leMouth(q,t.x,yt,t.r-3,kb,[i?2:0]);leGauge(q,t.x,yt+15,26)}),0,0);leLevel(t.x,yt+15,26,fk,i?'#d3ebe8':'#6fc795')})});
   if(lv('h2st')>=3){const c=P_.cav;lkPut(laS('rc'+kb,c.x-6,c.y-26,c.x+c.w+8,c.y+c.h+6,q=>{const y1=c.y+c.h;q.fillStyle='#59625f';q.fillRect(c.x,c.y-2,c.w,c.h);for(let i=0;i<3;i++){const x=c.x+3+i*36.5;q.fillStyle='#3a4245';q.fillRect(x,c.y,33,c.h-3);if(kb>.02)leMound(q,x+16.5,y1-11,7+8.5*kb,4+4*kb,5+14*kb,floor(20+44*kb),[i])}
     for(let i=0;i<4;i++){const x=c.x-2+i*36.8;q.fillStyle='#8d9490';q.fillRect(x,c.y-6,5,c.h+6);q.fillStyle='#d5d9d3';q.fillRect(x,c.y-6,5,c.h-6)}
     /* the green roof over the back half */const k=q.createLinearGradient(0,c.y-22,0,c.y+2);k.addColorStop(0,'#7cc7a0');k.addColorStop(1,'#3f8f6a');q.fillStyle=k;q.fillRect(c.x-5,c.y-22,c.w+10,23);q.fillStyle='rgba(255,255,255,.25)';for(let x=c.x;x<c.x+c.w;x+=8)q.fillRect(x,c.y-22,1.2,23);q.fillStyle='rgba(0,0,0,.3)';q.fillRect(c.x-5,c.y+1,c.w+10,2.4)}),0,0)}}
- leBelts([[-1138,nt>1?194:120],[-974,nt>1?204:190]],12,wk,-1);
+ leBelts([[-370,nt>1?194:120],[-206,nt>1?204:190]],12,wk,-1);
  /* crusher and washer: glass drops between two rollers, then tumbles through a turning wash drum over a water trough */
  const s=P_.shaft;if(inView(s.x,s.y,140)){const dy=s.y-22;leBelts([[s.x-26,s.y+40],[P_.bin.x+12,P_.bin.y-14]],11,wk,2);
   lkTall(s.y+46,[s.x-62,s.y-78,s.x+62,s.y+50],()=>{lkPut(laS('rw',s.x-66,s.y-84,s.x+70,s.y+54,q=>{
@@ -337,15 +337,15 @@ function leRecycle(){if(!B_('h2')||mbSt('dri')==='gone')return;const P_=P4G,D=S.
     for(let i=0;i<8;i++){const f=RM?.5:(T*.6+i/8)%1;leShard(g,s.x-40+f*80,s.y+3+2*Math.sin(f*20+i),2.8,i+T,LEG[2],1)}}})}
  /* water cleaner: a slim blue-and-white column */
  const st=P_.stack;SK.pipe(g,[[s.x+58,s.y+32],[st.x-30,s.y+32],[st.x-30,st.y+12],[st.x-6,st.y+12]],5,'#5f9fc4',T,{flow:on?'#d9f2fb':null,speed:22});
- if(inView(st.x,st.y-30,90))lkTall(st.y+14,[st.x-18,st.y-74,st.x+18,st.y+12],()=>lkPut(laS('rs',st.x-24,st.y-88,st.x+24,st.y+20,q=>{leCan(q,st.x,st.y,16,62,'#dfeaf0',{bands:[[10,7,'#3f86b0',.8],[44,7,'#3f86b0',.8],[78,7,'#3f86b0',.8]],dome:18});leGauge(q,st.x,st.y-42,30);q.fillStyle='#8fd0ea';rr(st.x-2.2,st.y-34,4.4,22,2,q);q.fill()}),0,0));
+ if(inView(st.x,st.y-30,90))lkUp(st.x,st.y+14,[st.x-18,st.y-74,st.x+18,st.y+12],()=>lkPut(laS('rs',st.x-24,st.y-88,st.x+24,st.y+20,q=>{leCan(q,st.x,st.y,16,62,'#dfeaf0',{bands:[[10,7,'#3f86b0',.8],[44,7,'#3f86b0',.8],[78,7,'#3f86b0',.8]],dome:18});leGauge(q,st.x,st.y-42,30);q.fillStyle='#8fd0ea';rr(st.x-2.2,st.y-34,4.4,22,2,q);q.fill()}),0,0));
  /* clean cullet silo and the belts to the furnace */
  const b=P_.bin,bk=clamp(D.bin/binCap(),0,1),bq=Math.ceil(bk*10)/10;
  if(e===6)leBelts(P_.gal,12,clamp(DRI.beltOut/max(.01,driBelt()),0,1),2);else if(B_('esf'))leBelts(P_.feed,12,e===7?clamp(ESF.rate/max(.01,esfRate()),0,1):0,2);
- if(inView(b.x,b.y,120)){const H=44,yt=leTop(b.y,b.r,H);lkTall(b.y+12,[b.x-30,yt-14,b.x+30,b.y+14],()=>{lkPut(laS('rn'+bq,b.x-34,yt-34,b.x+34,b.y+30,q=>{leCan(q,b.x,b.y,b.r,H,'#b4c6ba',{bands:[[4,6,'#3f8f6a',.6],[60,5,'#dfe9e2',1]]});leMouth(q,b.x,yt,b.r-3,bq,[2,2,0]);leGauge(q,b.x,yt+15,34)}),0,0);leLevel(b.x,yt+15,34,bk,'#d3ebe8')})}
+ if(inView(b.x,b.y,120)){const H=44,yt=leTop(b.y,b.r,H);lkUp(b.x,b.y+12,[b.x-30,yt-14,b.x+30,b.y+14],()=>{lkPut(laS('rn'+bq,b.x-34,yt-34,b.x+34,b.y+30,q=>{leCan(q,b.x,b.y,b.r,H,'#b4c6ba',{bands:[[4,6,'#3f8f6a',.6],[60,5,'#dfe9e2',1]]});leMouth(q,b.x,yt,b.r-3,bq,[2,2,0]);leGauge(q,b.x,yt+15,34)}),0,0);leLevel(b.x,yt+15,34,bk,'#d3ebe8')})}
  if(e===9)leWaterPipes();
- if(mb){const h=P_.hall;mbVeil(h.x0-10,h.y0-14,-790,P_.yard.y1+8,-1180,330)}}
+ if(mb){const h=P_.hall;mbVeil(h.x0-10,h.y0-14,-22,P_.yard.y1+8,-412,330)}}
 /* hydrogen down to the melter and its water back */
-function leWaterPipes(){if(!B_('pls')||mbSt('pls')==='gone')return;const h=P4G.hall,f=era()===9&&PLS.rate>.01;SK.pipe(g,[[-1222,262],[-1222,276],[-1600,276],[-1600,1604]],5,'#cfd8e3',T,{flow:f?'#4fd8ff':null,speed:26});SK.pipe(g,[[-1607,1580],[-1607,284],[-1596,284],[-1596,240],[h.x0,240]],4,'#8fc0ea',T,{flow:f?'#ffffff':null,speed:22})}
+function leWaterPipes(){if(!B_('pls')||mbSt('pls')==='gone')return;const f=era()===9&&PLS.rate>.01;SK.pipe(g,PIPEH,5,'#cfd8e3',T,{flow:f?'#4fd8ff':null,speed:26});SK.pipe(g,PIPEW,4,'#8fc0ea',T,{flow:f?'#ffffff':null,speed:22})}
 
 /* ===== era 9 on: the same plot rebuilt as an electrolyser ===== */
 const LEW={wall:'#eef2f4',top:'#ffffff',floor:'#d3dde2',grid:'rgba(90,120,140,.14)'};/* the white halls of 2024 and later */
@@ -360,18 +360,18 @@ function leElectro(){const P_=P4G,D=S.dri,h=P_.hall,n=min(27,4+lv('elyz')),mb=mb
    leHallF(q,h.x0,h.y1,h.x1,9,{wall:'#eef2f4',ac:FPAL.c})});
   if(on&&!RM){g.fillStyle='rgba(225,250,255,.9)';g.beginPath();for(let i=0;i<n;i++){const[x,y]=at(i),f=(T*.8+hsh(i))%1,X=x+5+16*hsh(i*3+floor(T*.8+hsh(i)));g.moveTo(X+1.3,y+19-f*11);g.arc(X,y+19-f*11,1.3,0,TAU)}g.fill()}}
  /* water in, hydrogen out: tanks, compressor, underground store */
- SK.pipe(g,[[s.x-s.R+4,s.y+20],[-1000,s.y+20],[-1000,278],[-1240,278],[-1240,238],[h.x1,238]],4,'#8fc0ea',T,{flow:on?'#ffffff':null,speed:20});
- SK.pipe(g,[[h.x1,140],[-1208,140],[-1208,262]],5,'#cfd8e3',T,{flow:on?'#4fd8ff':null,speed:24});
- if(inView(-1170,170,140)){const fk=clamp(D.h2/max(1e-6,h2Cap()),0,1);P_.tank.slice(0,nTank()).forEach((t,i)=>{/* a ball tank on four legs */lkPut(laS('et'+i,t.x-36,t.y-50,t.x+36,t.y+34,q=>{q.fillStyle='rgba(44,58,74,.28)';q.beginPath();q.ellipse(t.x,t.y+20,27,9,0,0,TAU);q.fill();for(const a of[-20,-8,8,20]){q.fillStyle='#8d99a6';q.fillRect(t.x+a-1.8,t.y-2,3.6,24+(Math.abs(a)<10?3:-1))}mzBall(q,t.x,t.y-12,28,MZW);q.save();circ(t.x,t.y-12,28,q);q.clip();q.fillStyle=rgba(FPAL.c,.85);q.beginPath();q.ellipse(t.x,t.y-12,29,9,0,0,PI);q.ellipse(t.x,t.y-15.5,29,9,0,PI,0,true);q.fill();q.restore();q.font=`800 11px ${FONT}`;q.textAlign='center';q.fillStyle='#3b5064';q.fillText('H₂',t.x,t.y-18);leGauge(q,t.x,t.y+1.5,11);lkStairs(q,t.x+19,t.y+22,7,34,6)}),0,0);leLevel(t.x,t.y+1.5,11,fk,FPAL.c)});
+ SK.pipe(g,[[s.x-s.R+4,s.y+20],[-232,s.y+20],[-232,278],[-472,278],[-472,238],[h.x1,238]],4,'#8fc0ea',T,{flow:on?'#ffffff':null,speed:20});
+ SK.pipe(g,[[h.x1,140],[-440,140],[-440,262]],5,'#cfd8e3',T,{flow:on?'#4fd8ff':null,speed:24});
+ if(inView(-402,170,140)){const fk=clamp(D.h2/max(1e-6,h2Cap()),0,1);P_.tank.slice(0,nTank()).forEach((t,i)=>{/* a ball tank on four legs */up(t.x,()=>{lkPut(laS('et'+i,t.x-36,t.y-50,t.x+36,t.y+34,q=>{q.fillStyle='rgba(44,58,74,.28)';q.beginPath();q.ellipse(t.x,t.y+20,27,9,0,0,TAU);q.fill();for(const a of[-20,-8,8,20]){q.fillStyle='#8d99a6';q.fillRect(t.x+a-1.8,t.y-2,3.6,24+(Math.abs(a)<10?3:-1))}mzBall(q,t.x,t.y-12,28,MZW);q.save();circ(t.x,t.y-12,28,q);q.clip();q.fillStyle=rgba(FPAL.c,.85);q.beginPath();q.ellipse(t.x,t.y-12,29,9,0,0,PI);q.ellipse(t.x,t.y-15.5,29,9,0,PI,0,true);q.fill();q.restore();q.font=`800 11px ${FONT}`;q.textAlign='center';q.fillStyle='#3b5064';q.fillText('H₂',t.x,t.y-18);leGauge(q,t.x,t.y+1.5,11);lkStairs(q,t.x+19,t.y+22,7,34,6)}),0,0);leLevel(t.x,t.y+1.5,11,fk,FPAL.c)})});
   if(lv('h2st')>=3){const c=P_.cav;lkPut(laS('ec',c.x-4,c.y-14,c.x+c.w+6,c.y+c.h+6,q=>{/* the hatch over the underground store */laBox(q,c.x,c.y+2,c.w,c.h-2,9,{r:7,ac:FPAL.c});q.fillStyle='#5b6b79';rr(c.x+8,c.y+2,c.w-40,14,6,q);q.fill();q.fillStyle='#1f2d37';rr(c.x+10,c.y+4,c.w-44,10,5,q);q.fill();mzCyl(q,c.x+c.w-16,c.y+18,10,8,MZW,.42);mzDome(q,c.x+c.w-16,c.y+10,9,8,MZW,1)}),0,0);g.fillStyle=FPAL.c;rr(c.x+11.5,c.y+5.5,max(5,(c.w-47)*fk),7,3.5);if(fk>.01)g.fill()}}
  /* pure-water tank with a big window */
- if(inView(s.x,s.y,140))lkTall(s.y+40,[s.x-50,s.y-66,s.x+50,s.y+44],()=>{lkPut(laS('ew',s.x-60,s.y-84,s.x+60,s.y+56,q=>{leCan(q,s.x,s.y,50,62,'#eef2f5',{bands:[[5,7,'#4fa9d8',.8],[88,6,'#4fa9d8',.8]],dome:26,top:'#ffffff'});q.fillStyle='#cfd8e0';rr(s.x-5,s.y-66,10,6,2,q);q.fill();laGl(q,s.x-25,s.y-10,50,32,9,LEWA,.86);lkStairs(q,s.x+36,s.y+34,9,84,11)}),0,0);if(on)laBub(s.x-20,s.y+20,40,24,6,.35,5,'#ffffff')});
+ if(inView(s.x,s.y,140))lkUp(s.x,s.y+40,[s.x-50,s.y-66,s.x+50,s.y+44],()=>{lkPut(laS('ew',s.x-60,s.y-84,s.x+60,s.y+56,q=>{leCan(q,s.x,s.y,50,62,'#eef2f5',{bands:[[5,7,'#4fa9d8',.8],[88,6,'#4fa9d8',.8]],dome:26,top:'#ffffff'});q.fillStyle='#cfd8e0';rr(s.x-5,s.y-66,10,6,2,q);q.fill();laGl(q,s.x-25,s.y-10,50,32,9,LEWA,.86);lkStairs(q,s.x+36,s.y+34,9,84,11)}),0,0);if(on)laBub(s.x-20,s.y+20,40,24,6,.35,5,'#ffffff')});
  /* cooler and compressor */
  const fan=(k,x,y,w)=>{lkPut(laS('ef'+k,x-w/2-4,y-52,x+w/2+4,y+28,q=>{laBox(q,x-w/2,y-22,w,46,36,{r:7,ac:'#4fa9d8'});laFanP(q,x-(k?10:0),y+1,14);if(k){lkCyl(q,x+18,y+12,7,34,'#dfe6ec',{dome:9});q.fillStyle=FPAL.c;q.fillRect(x+11,y+2,14,2.4)}}),0,0);laFan(x-(k?10:0),y+1,14,on?8:0)};
- fan(0,st.x,st.y,46);SK.pipe(g,[[-1222,262],[-1222,300],[b.x,300],[b.x,b.y-26]],4,'#cfd8e3',T,{flow:on?'#4fd8ff':null,speed:22});fan(1,b.x,b.y,60);
+ fan(0,st.x,st.y,46);SK.pipe(g,[[-454,262],[-454,300],[b.x,300],[b.x,b.y-26]],4,'#cfd8e3',T,{flow:on?'#4fd8ff':null,speed:22});fan(1,b.x,b.y,60);
  /* power yard: transformers where the lorries used to tip */
  if(inView((Y.x0+Y.x1)/2,400,220))laHC('ep',WX0+6,Y.y0-6,Y.x1+6,Y.y1,on?1:0,(q,v)=>{laBox(q,WX0+12,P4G.rail-14,Y.x1-WX0-14,30,7,{r:5,seam:9});for(let i=0;i<4;i++){const x=Y.x0+20+i*72,y=Y.y0+70;lkPipe(q,[[x+30,y+30],[x+30,P4G.rail+14]],6,'#c9d3db');laBox(q,x,y+22,60,54,40,{r:6});q.fillStyle='#8d99a6';for(let k=0;k<9;k++)rr(x+5+k*5.7,y+42,3.6,28,1.4,q),q.fill();q.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<9;k++)q.fillRect(x+5+k*5.7,y+42,1.2,28);for(const d of[14,30,46]){mzCyl(q,x+d,y+2,3.6,13,['#ffffff','#c9b8a6','#7a5a44'],.4);q.fillStyle='#c98a4a';circ(x+d,y-12,2.4,q);q.fill()}laLamp(q,x+53,y+33+4,2,FPAL.c,v)}});
- leWaterPipes();if(mb)mbVeil(h.x0-10,h.y0-14,-790,Y.y1+8,-1180,330)}
+ leWaterPipes();if(mb)mbVeil(h.x0-10,h.y0-14,-22,Y.y1+8,-412,330)}
 {const D0=drawDRI;drawDRI=function(){if(!B_('h2')||mbSt('dri')==='gone')return D0();const e=era();if(e>=10||e===9&&!mbOn('dri'))leElectro();else leRecycle()}}
 
 /* ===== era 7: the batch & cullet preheater ===== */
@@ -397,7 +397,7 @@ const LEFX=i=>ESFG.trafo.x0+20+i*((ESFG.trafo.x1-ESFG.trafo.x0-40)/2);
 function lePreheat(){if(!B_('esf')||mbSt('esf')==='gone')return;const E=ESFG,e7=era()===7,mb=mbOn('esf'),run=e7?ESF.heat:0,on=e7&&ESF.rate>.01,cx=(E.x0+E.x1)/2;if(!inView(cx-60,E.cy,340))return;
  const np=4+min(5,floor(lv('esfmw')/3)),k=clamp(S.dri.bin/binCap(),0,1),kb=Math.ceil(k*5)/5,H=50;
  /* hoppers behind the housing: batch in the middle, clean cullet on both sides */
- E.bins.forEach((x,j)=>{const b=j===1?1:kb;lkPut(laS('pb'+(j===1?'b':'')+b,-28,-78,28,24,q=>{leCan(q,0,0,21,H,'#c4ccc9',{bands:[[4,4,'#b5603c',.6]]});leMouth(q,0,leTop(0,21,H),18,b,j===1?null:[2,2,0])}),x,E.binY)});
+ E.bins.forEach((x,j)=>{const b=j===1?1:kb;up(x,()=>lkPut(laS('pb'+(j===1?'b':'')+b,-28,-78,28,24,q=>{leCan(q,0,0,21,H,'#c4ccc9',{bands:[[4,4,'#b5603c',.6]]});leMouth(q,0,leTop(0,21,H),18,b,j===1?null:[2,2,0])}),x,E.binY))});
  lkTall(E.y1+4,[E.slag.x-24,E.y0-64,E.x1+30,E.y1+4],()=>{laHC('ph'+np,E.slag.x-34,E.y0-76,E.x1+36,E.y1+10,run,(q,h)=>lePreArt(q,np,h));
   if(on&&!RM){for(let i=0;i<6;i++){const x0=LEPX(i)-25,w=50/np;for(let c=0;c<np;c++){const x=x0+c*w;if(c%2){const f=(T*.9+hsh(i*3+c))%1;g.fillStyle=`rgba(255,226,170,${.5*Math.sin(f*PI)})`;g.fillRect(x+1.4,LEPY+(LEPD-9)*(1-f),w-2.8,9)}else for(let j=0;j<3;j++){const f=(j/3+hsh(i+c*2)+T*.09)%1;leShard(g,x+w*(.3+.4*hsh(j+c)),LEPY+3+f*(LEPD-6),2.3,j,j%3?BATCH:LEGL[2])}}}
    const s=E.slag;g.fillStyle='rgba(240,232,212,.85)';for(let i=0;i<3;i++){circ(s.x+(hsh(i)-.5)*8,s.y+10+((T*1.3+i/3)%1)*12,1.7);g.fill()}}});
@@ -416,10 +416,10 @@ const LE7=()=>era()===7&&ET()==='conv';
   lkPut(laS('wgB'+kk,-58,-46,58,4,c=>{/* the open top with warm batch */c.fillStyle='#39423f';rr(-47,-39,94,20,6,c);c.fill();if(kk){const K=c.createRadialGradient(-14,-36,2,0,-30,48);K.addColorStop(0,'#fffaf0');K.addColorStop(.5,'#f0d3b0');K.addColorStop(1,'#a9713f');c.fillStyle=K;c.beginPath();c.ellipse(0,-27,42,7,0,0,PI);c.quadraticCurveTo(-20,-34-kk*1.6,0,-33-kk*1.6);c.quadraticCurveTo(22,-34-kk*1.6,42,-27);c.fill();for(let i=0;i<14+kk*3;i++)leShard(c,-34+hsh(i*3.3)*68,-33+hsh(i*5.7)*9-kk*.8,2.6,i,i%3?'#e2bb8d':LEGL[2],i%3===0)}
    const K=c.createLinearGradient(-54,0,54,0);K.addColorStop(0,'#ffffff');K.addColorStop(.6,'#d7ddda');K.addColorStop(1,'#87928f');c.fillStyle=K;c.beginPath();c.moveTo(-54,-26);c.lineTo(54,-26);c.lineTo(47,1);c.lineTo(-47,1);c.closePath();c.fill();c.fillStyle='rgba(0,0,0,.12)';c.fillRect(-47,-5,94,6);c.fillStyle='#fff';rr(-55,-28.5,110,3.4,1.6,c);c.fill();c.fillStyle='#b5603c';c.fillRect(-50,-9,100,3.4);c.fillStyle='rgba(70,84,84,.3)';for(let i=-42;i<48;i+=12)c.fillRect(i,-24,1.3,22);laLamp(c,40,-18,2,LEH,kk>0)}),0,0,q);
   q.restore()}}
-{const TO=drawTorps;drawTorps=function(){if(era()!==7)return TO();G.torpPour=null;if(!inView(-200,700,900))return;
-  for(const t of TORPS){const onA=t.st==='go'||t.st==='pour'||(t.st==='fill'&&fillQ()[0]===t&&Math.abs(t.x-POS.torpX0)<3),y=onA?POS.torpA:POS.torpB;if(!inView(t.x,y,90))continue;const pour=t.st==='pour'&&t.pouring;SK2.torpedo(g,t.x,y,130,t.load/max(1,torpCap()),T,{tilt:pour?.9:0});if(pour)G.torpPour=[t.x+62,y-12];
-   if(t.load>.5){const s=tf(t.load)+' t';ctx.font=`800 10px ${FONT}`;const w=ctx.measureText(s).width+8;LBL.push({k:'tp'+t.i,x:t.x-w/2,y:y-60,w,h:15,pr:0,ax:t.x,f:(lx,ly)=>txt(s,lx+w/2,ly+7,10,C.ui,800,'center',3)})}}
-  const tc=castTorp();if(tc&&RJ.tapping&&!RJ.overflow)batchFall(ESFG.x1+18,ESFG.cy-30,tc.x,POS.torpA-26,1)};
+{const TO=drawTorps;drawTorps=function(){if(era()!==7)return TO();G.torpPour=null;if(!inView(240,700,700))return;
+  for(const t of TORPS){const[tx,y]=tlOf(t);if(!inView(tx,y,90))continue;const pour=t.st==='pour'&&t.pouring;SK2.torpedo(g,tx,y,130,t.load/max(1,torpCap()),T,{tilt:pour?.9:0});if(pour)G.torpPour=[tx+62,y-12];
+   if(t.load>.5){const s=tf(t.load)+' t';ctx.font=`800 10px ${FONT}`;const w=ctx.measureText(s).width+8;LBL.push({k:'tp'+t.i,x:tx-w/2,y:y-60,w,h:15,pr:0,ax:tx,f:(lx,ly)=>txt(s,lx+w/2,ly+7,10,C.ui,800,'center',3)})}}
+  const tc=castTorp();if(tc&&RJ.tapping&&!RJ.overflow){const p=tlPt(0,1);batchFall(ESFG.x1+18,ESFG.cy-30,p[0],p[1]-26,1)}};
  /* the charging hopper stands still; a screw in a raised tube takes the batch up to the end of the furnace */
  const ST=drawHMStation;drawHMStation=function(){if(era()!==7)return ST();if(!usesHM()||!inView(POS.hmL.x,POS.hmL.y,200))return;const hp=POS.hmL,f=clamp(S.hm/hmCap(),0,1),c=F.ch,go=c&&c.hm>0&&c.t/c.dur>.3,ax=hp.x+8,ay=hp.y-12,bx=F.x-96,by=F.y+22,L=hyp(bx-ax,by-ay),an=Math.atan2(by-ay,bx-ax),fq=Math.ceil(f*8)/8;
   lkPut(laS('hs',min(ax,bx)-20,min(ay,by)-24,max(ax,bx)+20,max(ay,by)+24,q=>{for(const u of[.35,.75]){const x=lerp(ax,bx,u),y=lerp(ay,by,u);q.fillStyle='#59646a';q.fillRect(x-7,y,3,20);q.fillRect(x+4,y,3,20)}lkPipe(q,[[ax,ay],[bx,by]],19,'#cdd4d2');q.save();q.translate(ax,ay);q.rotate(an);q.fillStyle='#3a4346';rr(10,-6,L-24,10,4,q);q.fill();q.restore()}),0,0);
@@ -456,7 +456,7 @@ function leOxyArt(q,nb,hot){const x=F.x,y=F.y,B=LEOB,yb=y+84,H=42;
  for(let i=0;i<8;i++){const up=i%2===0,bx=x-56+i*16,by=up?y-90:yb-22;if(i>=nb){q.fillStyle='rgba(70,44,28,.55)';circ(bx,by,3.2,q);q.fill();continue}
   if(up){laBox(q,bx-6,y-94,12,10,9,{r:2.5});lkPipe(q,[[bx-3,y-100],[bx-3,y-112]],3,'#4f9ee0');lkPipe(q,[[bx+3,y-100],[bx+3,y-108]],2.6,'#e8c23a')}else{q.fillStyle='#39454a';circ(bx,by,8,q);q.fill();q.fillStyle='#e6ecee';circ(bx-.6,by-.8,6.4,q);q.fill();q.fillStyle=hot?'#fff2c4':'#59656a';circ(bx,by,2.8,q);q.fill();lkPipe(q,[[bx-4,by+4],[bx-4,yb-6]],3,'#4f9ee0');lkPipe(q,[[bx+4,by+4],[bx+4,yb-10]],2.6,'#e8c23a')}}
  lkPipe(q,[[x-66,y-112],[x+110,y-112],[x+110,y-26]],5,'#4f9ee0');lkPipe(q,[[x-70,yb-5],[x+116,yb-5],[x+116,y+30]],5,'#4f9ee0')}
-function leOxyStack(q){const x=F.x,y=F.y;/* one small insulated flue: far less gas than before */lkCyl(q,x+14,y-104,13,92,'#d5dad8',{k:.42,open:'#23292c',bands:[[6,6,'#b5603c',.8],[78,5,'#8f999b',.8]]});lkPipe(q,[[x-32,y-90],[x-32,y-122],[x+2,y-122]],11,'#c9cfcd')}
+function leOxyStack(q){const x=F.x,y=F.y;upQ(q,x+14,()=>{/* one small insulated flue: far less gas than before */lkCyl(q,x+14,y-104,13,92,'#d5dad8',{k:.42,open:'#23292c',bands:[[6,6,'#b5603c',.8],[78,5,'#8f999b',.8]]});lkPipe(q,[[x-32,y-90],[x-32,y-122],[x+2,y-122]],11,'#c9cfcd')})}
 function leOxy(){const x=F.x,y=F.y,B=LEOB,nb=3+min(5,floor(lv('power')/3)),k=clamp((F.bath+F.solid)/fcap(),0,1),bk=clamp(F.bath/fcap(),0,1),blow=convBlow(),tap=F.state==='tapping'&&F.tapT>.6,hot=clamp(.35+bk+(blow?.4:0),0,1);
  laLit(x+10,y+90,150,40,'#ffa03c',.3*hot);
  lkTall(y+86,[x-104,y-168,x+104,y+86],()=>{lkPut(laS('os',x-46,y-176,x+34,y-84,leOxyStack),0,0);laHC('ox'+nb,x-122,y-124,x+136,y+92,hot,(q,h)=>leOxyArt(q,nb,h));
@@ -490,7 +490,7 @@ function txt2(q,s,x,y,z,c){q.fillStyle=c;q.font=`800 ${z}px ${FONT}`;q.textAlign
 /* ===== era 8: the all-electric melting hall ===== */
 const LEM={x:null},LEMF=26;/* the service robot's place; the height of a melter's front */
 /* one electric melter: a white box, a crust of batch that hides the glass, a window in the front, electrodes through both long walls */
-function leCellArt(q,v,h){const w=35,y0=1214,y1=1360,f=y1-LEMF;laBox(q,0,y0,w,y1-y0,LEMF,{r:5});
+function leCellArt(q,v,h){const w=35,y0=P5G.moe.cy0,y1=P5G.moe.cy1,f=y1-LEMF;laBox(q,0,y0,w,y1-y0,LEMF,{r:5});
  q.fillStyle='#b98d68';rr(3,y0-LEMF+4,w-6,y1-y0-10,4,q);q.fill();q.save();rr(5.5,y0-LEMF+7,w-11,y1-y0-16,3,q);q.clip();const k=q.createLinearGradient(5,0,30,0);k.addColorStop(0,'#cdbfa4');k.addColorStop(1,'#8f8068');q.fillStyle=k;q.fillRect(0,y0-LEMF,w,y1-y0);
  for(let i=0;i<70;i++){const a=hsh(i*3.1+v),b=hsh(i*5.3+v*2),X=5+a*25,Y=y0-LEMF+8+b*(y1-y0-18),r=2+3*hsh(i);q.fillStyle='rgba(70,54,38,.4)';q.beginPath();q.ellipse(X+.8,Y+1.4,r,r*.6,a*3,0,TAU);q.fill();q.fillStyle=i%3===0?'#efe6d0':i%3===1?'#a5967c':'#cbbd9f';q.beginPath();q.ellipse(X,Y,r,r*.6,a*3,0,TAU);q.fill()}
  const s=q.createLinearGradient(0,y0-LEMF+6,0,y0-LEMF+18);s.addColorStop(0,'rgba(40,26,14,.5)');s.addColorStop(1,'rgba(40,26,14,0)');q.fillStyle=s;q.fillRect(0,y0-LEMF,w,20);q.restore();if(h){q.strokeStyle='rgba(255,150,70,.55)';q.lineWidth=1.5;rr(5.5,y0-LEMF+7,w-11,y1-y0-16,3,q);q.stroke()}
@@ -507,11 +507,11 @@ function leMeltHallArt(q,n,h){const m=P5G.moe,x0=m.hx0;
   q.save();q.translate(X,0);leCellArt(q,i%4,h);q.restore()}
  leHallF(q,x0,m.hy1+2,m.hx1,8,{wall:'#eef2f4',ac:'#f2b84b'});
  /* the heated channel: a white trough with an open slot on top, out to the wagons */
- laBox(q,x0+10,m.tapY-9,m.hx1-x0-14,17,4,{r:5});laBox(q,m.hx1-4,m.tapY-9,P5G.A-8-m.hx1,17,4,{r:5});for(const px of[m.hx1+30,m.hx1+80]){q.fillStyle='#8d99a6';q.fillRect(px-3,m.tapY+8,6,8)}q.fillStyle='#7d5d4b';q.fillRect(x0+16,m.tapY-9,W_(x0+16,m.hx1),7);q.fillRect(m.hx1,m.tapY-9,P5G.A-16-m.hx1,7)}
+ laBox(q,x0+10,m.tapY-9,m.hx1-x0-14,17,4,{r:5});laBox(q,m.hx1-4,m.tapY-9,m.tx-8-m.hx1,17,4,{r:5});for(const px of[m.hx1+30,m.hx1+80]){q.fillStyle='#8d99a6';q.fillRect(px-3,m.tapY+8,6,8)}q.fillStyle='#7d5d4b';q.fillRect(x0+16,m.tapY-9,W_(x0+16,m.hx1),7);q.fillRect(m.hx1,m.tapY-9,m.tx-16-m.hx1,7)}
 const W_=(a,b)=>b-a;
 function leMelters(){if(!B_('moe')||mbSt('moe')==='gone')return;const m=P5G.moe;if(!inView((m.yx0+m.hx1)/2,(m.hy0+m.hy1)/2,460))return;
  const run=era()===8,live=run?MOE.heat:0,mb=mbOn('moe'),n=nCell(),A=P5.an,flow=run&&MOE.rate>.01,H2=m.hy1-m.hy0,ty=m.tapY-6;
- laHC('mh'+n,m.yx0-6,m.hy0-26,P5G.A-6,m.hy1+20,live,(q,h)=>leMeltHallArt(q,n,h));
+ laHC('mh'+n,m.yx0-6,m.hy0-26,m.tx-6,m.hy1+20,live,(q,h)=>leMeltHallArt(q,n,h));
  laLamps(m.yx0+13,m.hy1-31,6,11,2,FPAL.g,flow);
  for(let i=0;i<n;i++){const x0=m.hx0+12+m.pitch*i,w=35,cx=x0+w/2,chg=flow&&A.st==='change'&&A.i===i;
   /* fresh pale batch lands on the crust and slowly darkens */
@@ -519,16 +519,16 @@ function leMelters(){if(!B_('moe')||mbSt('moe')==='gone')return;const m=P5G.moe;
   if(flow&&!chg){laBub(x0+9,m.cy1-11,17,9,2,.4,i,'#fff6d8');g.fillStyle=LEH;g.fillRect(cx-2,m.cy1,4,ty-m.cy1-2);g.fillStyle=LEHI;g.fillRect(cx-.8,m.cy1,1.6,ty-m.cy1-2)}
   /* current runs in the cables: a small pulse of light at the holders */
   if(flow&&!chg&&!RM){g.fillStyle=`rgba(255,255,255,${.45+.45*Math.sin(T*4+i)})`;for(const u of[.2,.46,.72]){const ey=m.cy0-LEMF+146*u;g.fillRect(x0-5,ey,2,5);g.fillRect(x0+w+3,ey,2,5)}}}
- const ch=(x0,x1,on)=>{if(!on)return;g.fillStyle=LEH;g.fillRect(x0,ty-3,x1-x0,6);g.fillStyle=LEHI;g.fillRect(x0,ty-1.2,x1-x0,2.2);if(!RM){g.fillStyle='rgba(255,255,255,.55)';for(let x=x0+(T*34)%46;x<x1-12;x+=46)g.fillRect(x,ty-2,12,1.2)}};ch(m.hx0+16,m.hx1-8,flow||live>.4);ch(m.hx1,P5G.A-16,flow&&RJ.tapping);
+ const ch=(x0,x1,on)=>{if(!on)return;g.fillStyle=LEH;g.fillRect(x0,ty-3,x1-x0,6);g.fillStyle=LEHI;g.fillRect(x0,ty-1.2,x1-x0,2.2);if(!RM){g.fillStyle='rgba(255,255,255,.55)';for(let x=x0+(T*34)%46;x<x1-12;x+=46)g.fillRect(x,ty-2,12,1.2)}};ch(m.hx0+16,m.hx1-8,flow||live>.4);ch(m.hx1,m.tx-16,flow&&RJ.tapping);
  /* the service robot on its bridge over the melters: spreads batch over the crust, pushes electrodes in */
  if(!mb){if(flow||LEM.x==null)LEM.x=run?A.x:m.hx0+60;const ax=LEM.x,busy=flow&&A.st==='change',k=busy?clamp(A.t/(4/(1+.4*lv('anode'))),0,1):0,yy=lerp(m.cy0-4,m.cy1-60,busy?.5-.5*Math.cos(k*TAU):.5);
   lkPut(laS('mr',-16,m.hy0-46,18,m.hy1+4,q=>{q.fillStyle='rgba(30,44,58,.22)';q.fillRect(3,m.hy0,12,H2-20);for(const y of[m.hy0-2,m.hy1-10]){q.fillStyle='#7f8d9a';q.fillRect(-9,y-24,4,26);q.fillRect(5,y-24,4,26)}q.fillStyle='#8d99a6';rr(-8,m.hy0-34,16,H2-2,4,q);q.fill();const c=q.createLinearGradient(-8,0,8,0);c.addColorStop(0,'#ffffff');c.addColorStop(1,'#cdd6de');q.fillStyle=c;rr(-8,m.hy0-38,16,H2-2,4,q);q.fill();q.fillStyle=FPAL.t;q.fillRect(-1,m.hy0-32,2,H2-14)}),ax,0);
   lkPut(laS('mt'+(busy?1:0),-20,-26,22,30,q=>{q.fillStyle='rgba(30,44,58,.25)';rr(-11,2,30,22,6,q);q.fill();laBox(q,-15,-9,30,24,14,{r:6});mzEye(q,0,8,4,busy?FPAL.c:'#90a0ae');q.fillStyle='#59656f';q.beginPath();q.moveTo(-8,15);q.lineTo(8,15);q.lineTo(4,23);q.lineTo(-4,23);q.fill()}),ax,yy);
   if(busy&&!RM){g.fillStyle='rgba(248,240,220,.85)';for(let i=0;i<10;i++){const f=(T*1.8+i/10)%1;circ(ax+(hsh(i)-.5)*26*f,yy+22+f*16,1.8);g.fill()}}}
  /* heat recovery: warm cooling water, a heat pump with its fan, the hot-water tank, a pipe to the buyer */
- const o=m.o2;SK.pipe(g,[[m.hx1-10,m.hy0+16],[o.x,m.hy0+16],[o.x,o.y-o.r]],5,'#f0b9a4',T,{flow:flow?'#ff8a5a':null,speed:24});SK.pipe(g,[[o.x+o.r-4,o.y-6],[o.x+o.r+16,o.y-6],[o.x+o.r+16,ZN.moe.y0+12]],5,'#f0b9a4',T,{flow:flow?'#ff8a5a':null,speed:24});
- lkPut(laS('mw',o.x-32,o.y-62,o.x+32,o.y+28,q=>{leCan(q,o.x,o.y,o.r,42,'#f0f3f5',{bands:[[5,5,'#ff8a5a',.6],[56,5,'#ff8a5a',.6]],dome:14});laGl(q,o.x-8,o.y-19,16,20,6,['#ffe1cf','#ffad85','#e8703c'],.8)}),0,0);
- lkPut(laS('mf',-946,1248,-888,1322,q=>{laBox(q,-940,1276,46,40,26,{r:7,ac:'#ff8a5a'});laFanP(q,-917,1302,10)}),0,0);laFan(-917,1302,10,flow?8:0);
+ const o=m.o2;SK.pipe(g,[[m.hx1-10,m.hy0+16],[o.x,m.hy0+16],[o.x,o.y-o.r]],5,'#f0b9a4',T,{flow:flow?'#ff8a5a':null,speed:24});SK.pipe(g,[[o.x+12,o.y-30],[o.x+12,ZN.moe.y0+12]],5,'#f0b9a4',T,{flow:flow?'#ff8a5a':null,speed:24});
+ up(o.x,()=>lkPut(laS('mw',o.x-32,o.y-62,o.x+32,o.y+28,q=>{leCan(q,o.x,o.y,o.r,42,'#f0f3f5',{bands:[[5,5,'#ff8a5a',.6],[56,5,'#ff8a5a',.6]],dome:14});laGl(q,o.x-8,o.y-19,16,20,6,['#ffe1cf','#ffad85','#e8703c'],.8)}),0,0));
+ lkPut(laS('mf',438,2932,496,3006,q=>{laBox(q,444,2960,46,40,26,{r:7,ac:'#ff8a5a'});laFanP(q,467,2986,10)}),0,0);laFan(467,2986,10,flow?8:0);
  if(mb)mbVeil(m.yx0-10,m.hy0-10,m.hx1+60,m.hy1+12,(m.hx0+m.hx1)/2,(m.hy0+m.hy1)/2)}
 drawMOE=leMelters;
 
@@ -614,15 +614,14 @@ function leSubArt(q,nt,h){const R=P5G.pls.R,B=LESB,yb=R.y+B.y,yt=yb-B.H,r=R.r;q.
  /* gas and oxygen ring main with a burner at every branch */q.strokeStyle='#5c8fb5';q.lineWidth=7;q.beginPath();q.ellipse(R.x,yb-6,r+4,(r+4)*B.k,0,.25,PI-.25);q.stroke();q.strokeStyle='#a9d3f0';q.lineWidth=4;q.beginPath();q.ellipse(R.x,yb-7,r+4,(r+4)*B.k,0,.25,PI-.25);q.stroke();
  for(let i=0;i<nt;i++){const a=PI*.14+i*PI*.72/max(1,nt-1),X=R.x+Math.cos(a)*(r+4),Y=yb-7+Math.sin(a)*(r+4)*B.k;q.fillStyle='#7f8d9a';rr(X-6,Y-6,12,16,3,q);q.fill();q.fillStyle='#fff';rr(X-6,Y-9,11,15,3,q);q.fill();q.fillStyle=h?FPAL.c:'#90a0ae';circ(X-.5,Y-2,3,q);q.fill()}}
 const lePlsBurn=(i,n)=>{const R=P5G.pls.R,B=LESB,a=i*TAU/n+.5;return[R.x+Math.cos(a)*B.r*.52,R.y+B.y-B.H+Math.sin(a)*B.r*.52*B.k]};
-function leSub(){if(!B_('pls')||mbSt('pls')==='gone')return;const q=P5G.pls;if(!inView(-1220,1760,460))return;
+function leSub(){if(!B_('pls')||mbSt('pls')==='gone')return;const q=P5G.pls;if(!inView(948,3024,460))return;
  const run=era()===9,live=run?PLS.heat:0,mb=mbOn('pls'),on=run&&PLS.rate>.01,hk=clamp(PLS.rate/max(.01,plsCap()),0,1),R=q.R,B=LESB,yb=R.y+B.y,ty=yb-B.H,ri=B.r,nt=nTorch();
- SK.pipe(g,[[-1600,1604],[-1600,1640],[-1300,1640],[-1300,R.y+40],[R.x-R.r+6,R.y+40]],5,'#cfd8e3',T,{flow:on?'#4fd8ff':null,speed:26});SK.pipe(g,[[q.cond.x0+20,q.cond.y0],[q.cond.x0+20,1614],[-1607,1614],[-1607,1580]],4,'#8fc0ea',T,{flow:on?'#ffffff':null,speed:22});
  /* outlet to the car line */
- const tpy=q.tapY,hc=on&&RJ.tapping,ox=R.x+R.r-10;lkPut(laS('so',ox-4,tpy-20,P5G.A-4,tpy+24,q=>{for(const X of[ox+70,ox+160,ox+250]){q.fillStyle='#8d99a6';q.fillRect(X,tpy+4,6,14)}laBox(q,ox,tpy-7,P5G.A-8-ox,17,5,{r:5});q.fillStyle='#7d5d4b';q.fillRect(ox+6,tpy-8,P5G.A-20-ox,7)}),0,0);if(hc){g.fillStyle=LEH;g.fillRect(ox+6,tpy-7.4,P5G.A-20-ox,6);g.fillStyle=LEHI;g.fillRect(ox+6,tpy-5.6,P5G.A-20-ox,2.4)}
+ const tpy=q.tapY,hc=on&&RJ.tapping,ox=R.x+R.r-10;lkPut(laS('so',ox-4,tpy-20,q.tx-4,tpy+24,c=>{for(const X of[ox+70,ox+160,ox+250]){c.fillStyle='#8d99a6';c.fillRect(X,tpy+4,6,14)}laBox(c,ox,tpy-7,q.tx-8-ox,17,5,{r:5});c.fillStyle='#7d5d4b';c.fillRect(ox+6,tpy-8,q.tx-20-ox,7)}),0,0);if(hc){g.fillStyle=LEH;g.fillRect(ox+6,tpy-7.4,q.tx-20-ox,6);g.fillStyle=LEHI;g.fillRect(ox+6,tpy-5.6,q.tx-20-ox,2.4)}
  /* sand and batch silo, and a screw in a tube up to the melter's rim */
  const s=q.silo,ff=clamp(S.p5.fines/finesCap(),0,1),fb=Math.ceil(ff*8)/8,HS=66;
- lkTall(s.y+16,[s.x-38,s.y-64,s.x+38,s.y+18],()=>{lkPut(laS('ss'+fb,s.x-42,s.y-92,s.x+42,s.y+38,q=>{leCan(q,s.x,s.y,s.r,HS,'#eef2f5',{bands:[[5,6,'#f0a45a',.6],[94,6,'#f0a45a',.6]]});leMouth(q,s.x,leTop(s.y,s.r,HS),s.r-3,fb,null);leGauge(q,s.x,s.y-16,40)}),0,0);leLevel(s.x,s.y-16,40,ff,BATCH)});
- lkTall(R.y+B.y+R.r*B.k,[R.x-R.r,ty-44,R.x+R.r,yb+40],()=>{
+ lkUp(s.x,s.y+16,[s.x-38,s.y-64,s.x+38,s.y+18],()=>{lkPut(laS('ss'+fb,s.x-42,s.y-92,s.x+42,s.y+38,q=>{leCan(q,s.x,s.y,s.r,HS,'#eef2f5',{bands:[[5,6,'#f0a45a',.6],[94,6,'#f0a45a',.6]]});leMouth(q,s.x,leTop(s.y,s.r,HS),s.r-3,fb,null);leGauge(q,s.x,s.y-16,40)}),0,0);leLevel(s.x,s.y-16,40,ff,BATCH)});
+ lkUp(R.x,R.y+B.y+R.r*B.k,[R.x-R.r,ty-44,R.x+R.r,yb+40],()=>{
  laHC('su'+nt,R.x-R.r-14,ty-R.r*B.k-6,R.x+R.r+14,yb+R.r*B.k+14,live,(c,h)=>leSubArt(c,nt,h));
  /* the melt: it boils */
  g.save();g.beginPath();g.ellipse(R.x,ty,ri,ri*B.k,0,0,TAU);g.clip();
@@ -634,12 +633,12 @@ function leSub(){if(!B_('pls')||mbSt('pls')==='gone')return;const q=P5G.pls;if(!
     else{g.strokeStyle=`rgba(255,248,205,${(1-f)*3.6})`;g.lineWidth=2;g.beginPath();g.ellipse(px,py,r,r*.55,0,0,TAU);g.stroke();for(let k=0;k<3;k++){const q2=hsh(k+i+c)*TAU;g.fillStyle=`rgba(255,226,140,${(1-f)*3.6})`;circ(px+Math.cos(q2)*r*1.4,py+Math.sin(q2)*r*.7-7*Math.sin((f-.75)*4*PI),1.8);g.fill()}}}}
  g.restore();
  /* the feed screw */
- const X0=s.x+s.r-4,Y0=s.y-34,X1=R.x-ri+4,Y1=ty-14,L=hyp(X1-X0,Y1-Y0),an=Math.atan2(Y1-Y0,X1-X0);lkPut(laS('sf',X0-14,min(Y0,Y1)-22,X1+18,s.y+34,q=>{for(const u of[.3,.66]){const X=lerp(X0,X1,u),Y=lerp(Y0,Y1,u);q.fillStyle='#8d99a6';q.fillRect(X-3,Y,6,s.y+28-Y)}lkPipe(q,[[X0,Y0],[X1,Y1],[X1+8,Y1+12]],17,'#e6ebf0');q.save();q.translate(X0,Y0);q.rotate(an);q.fillStyle='#49545f';rr(14,-5.5,L-34,8.5,4,q);q.fill();q.fillStyle='#a9cbd8';rr(15,-4.6,L-36,6.6,3,q);q.fill();q.restore()}),0,0);
+ const du=VSL*(s.x-R.x),X0=s.x+s.r-4,Y0=s.y-34+du,X1=R.x-ri+4,Y1=ty-14,L=hyp(X1-X0,Y1-Y0),an=Math.atan2(Y1-Y0,X1-X0);lkPut(laS('sf',X0-14,min(Y0,Y1)-22,X1+18,s.y+34,q=>{for(const u of[.3,.66]){const X=lerp(X0,X1,u),Y=lerp(Y0,Y1,u);q.fillStyle='#8d99a6';q.fillRect(X-3,Y,6,s.y+28+VSL*(X-R.x)-Y)}lkPipe(q,[[X0,Y0],[X1,Y1],[X1+8,Y1+12]],17,'#e6ebf0');q.save();q.translate(X0,Y0);q.rotate(an);q.fillStyle='#49545f';rr(14,-5.5,L-34,8.5,4,q);q.fill();q.fillStyle='#a9cbd8';rr(15,-4.6,L-36,6.6,3,q);q.fill();q.restore()}),0,0);
  g.save();g.translate(X0,Y0);g.rotate(an);rr(16,-4.4,L-38,6.2,3);g.clip();leItems(on?1:.3,'b',0,['sub',on])(g,L,9,T);g.restore();
  if(on&&!RM)laLit(R.x,ty,R.r+30,(R.r+30)*.6,'#ffb04a',.28)});
  /* steam to the condenser */
- const c=q.cond;SK.pipe(g,[[R.x+R.r-6,R.y-32],[c.x0+50,R.y-32],[c.x0+50,c.y1-4]],8,'#d5dde4',T,{flow:on?'rgba(255,255,255,.9)':null,speed:30});
- const st=q.stack;lkTall(c.y1,[c.x0,c.y0-100,c.x1,c.y1],()=>{lkPut(laS('sc',c.x0-6,c.y0-122,c.x1+8,c.y1+6,q=>{leCan(q,st.x,st.y+8,13,96,'#f1f5f7',{bands:[[60,8,'#8fc0ea',.6],[142,7,'#8fc0ea',.6]],open:'#39454f'});laBox(q,c.x0,c.y0,c.x1-c.x0,c.y1-c.y0,38,{r:9,ac:'#8fc0ea',seam:4});for(const d of[30,78])laFanP(q,c.x0+d,c.y1-19,14)}),0,0);for(const d of[30,78])laFan(c.x0+d,c.y1-19,14,on?9:0);if(on&&!RM)mzSmoke(st.x,st.y-86,5,56,13,.3,.3+.4*hk,3)});
+ const c=q.cond;SK.pipe(g,[[R.x+R.r-6,R.y-32-VSL*R.r],[c.x0+50,R.y-32-VSL*R.r],[c.x0+50,c.y1-4]],8,'#d5dde4',T,{flow:on?'rgba(255,255,255,.9)':null,speed:30});
+ const st=q.stack;lkTall(c.y1,[c.x0,c.y0-100,c.x1,c.y1],()=>{lkPut(laS('sc',c.x0-6,c.y0-122,c.x1+8,c.y1+6,q=>{upQ(q,st.x,()=>leCan(q,st.x,st.y+8,13,96,'#f1f5f7',{bands:[[60,8,'#8fc0ea',.6],[142,7,'#8fc0ea',.6]],open:'#39454f'}));laBox(q,c.x0,c.y0,c.x1-c.x0,c.y1-c.y0,38,{r:9,ac:'#8fc0ea',seam:4});for(const d of[30,78])laFanP(q,c.x0+d,c.y1-19,14)}),0,0);for(const d of[30,78])laFan(c.x0+d,c.y1-19,14,on?9:0);if(on&&!RM)mzSmoke(st.x,st.y-86,5,56,13,.3,.3+.4*hk,3)});
  if(mb)mbVeil(s.x-s.r-14,c.y0-24,c.x1+14,R.y+R.r+14,R.x,R.y+R.r+2)}
 drawPLS=leSub;
 /* the plants stand in halls of their own now: no frame is laid round them */
@@ -647,7 +646,7 @@ futPlantsTop=function(){};
 
 /* ===== era 10: the sol-gel hall ===== */
 const LEGB={d:58,H:20};/* a bath: depth and height of its clear front */
-function leGel(){if(!B_('ew'))return;const w=P5G.ew;if(!inView(-1220,2160,460))return;
+function leGel(){if(!B_('ew'))return;const w=P5G.ew;if(!inView(1732,3004,460))return;
  const run=era()>=10,live=run?EW.heat:0,mk=EW.rate>.01,hvOn=run&&EW.harv>.01,n=nTankE(),cf=clamp(S.p5.cath/max(1,cathCap()),0,1),hv=P5.hv,W2=w.hx1-w.hx0,tw=(W2-50)/4,th=LEGB.d,H=LEGB.H,at=i=>[w.hx0+14+(i%4)*(tw+8),w.hy0+20+floor(i/4)*(th+18)];
  const l=w.leach,r=w.rect;
  SK.pipe(g,[[l.x+l.r,l.y],[w.hx0+10,l.y]],5,'#bfe6f2',T,{flow:mk&&live>.1?'#ffffff':null,speed:20});
@@ -662,7 +661,7 @@ function leGel(){if(!B_('ew'))return;const w=P5G.ew;if(!inView(-1220,2160,460))r
   leHallF(q,w.hx0,w.hy1,w.hx1,8,{wall:'#eef2f4',ac:'#5cc8e8'})}),0,0);
  laLamps(r.x0+14,r.y1-37,6,12,2,FPAL.g,mk&&live>.1);
  /* the solution tank: a clear, slowly stirred bath */
- lkTall(l.y+18,[l.x-40,l.y-54,l.x+40,l.y+20],()=>{const HT=46,yt=leTop(l.y,l.r-2,HT);lkPut(laS('gl',l.x-44,yt-24,l.x+44,l.y+38,q=>{leCan(q,l.x,l.y,l.r-2,HT,'#eef3f6',{bands:[[5,6,'#5cc8e8',.6]]});laGl(q,l.x-22,l.y-10,44,26,8,LEWA,.9);q.fillStyle='#ffffff';q.beginPath();q.ellipse(l.x,yt,l.r-2,(l.r-2)*.44,0,0,TAU);q.fill();const k=q.createLinearGradient(l.x-30,0,l.x+30,0);k.addColorStop(0,'#f2fdff');k.addColorStop(1,'#8fd0e2');q.fillStyle=k;q.beginPath();q.ellipse(l.x,yt+1,l.r-6,(l.r-6)*.42,0,0,TAU);q.fill()}),0,0);
+ lkUp(l.x,l.y+18,[l.x-40,l.y-54,l.x+40,l.y+20],()=>{const HT=46,yt=leTop(l.y,l.r-2,HT);lkPut(laS('gl',l.x-44,yt-24,l.x+44,l.y+38,q=>{leCan(q,l.x,l.y,l.r-2,HT,'#eef3f6',{bands:[[5,6,'#5cc8e8',.6]]});laGl(q,l.x-22,l.y-10,44,26,8,LEWA,.9);q.fillStyle='#ffffff';q.beginPath();q.ellipse(l.x,yt,l.r-2,(l.r-2)*.44,0,0,TAU);q.fill();const k=q.createLinearGradient(l.x-30,0,l.x+30,0);k.addColorStop(0,'#f2fdff');k.addColorStop(1,'#8fd0e2');q.fillStyle=k;q.beginPath();q.ellipse(l.x,yt+1,l.r-6,(l.r-6)*.42,0,0,TAU);q.fill()}),0,0);
   const a=RM?.4:lePhase('gelst',mk&&live>.1)*1.2;g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=4;g.beginPath();g.moveTo(l.x-Math.cos(a)*26,yt-Math.sin(a)*10);g.lineTo(l.x+Math.cos(a)*26,yt+Math.sin(a)*10);g.stroke();lkPut(laS('gm',-10,-30,10,6,q=>{q.fillStyle='#8d99a6';q.fillRect(-2,-16,4,16);mzCyl(q,0,-10,8,12,MZW,.42);mzDome(q,0,-22,7,5,MZW,1)}),l.x,yt)});
  for(let i=0;i<n;i++){const[x0,y0]=at(i),row=floor(i/4),lifted=hvOn&&hv.row===row&&hv.t<.6;
   /* plates standing in the bath, a little bigger the longer they have grown; each leans a little, so its clear face shows */
@@ -679,7 +678,7 @@ function leGel(){if(!B_('ew'))return;const w=P5G.ew;if(!inView(-1220,2160,460))r
  /* the plate rack and the belt out to the wagon */
  const sk=w.stack,ns=Math.round(clamp(S.rj.hearth/hearthCap(),0,1)*8);
  lkPut(laS('gk'+ns,sk.x-30,sk.y-60,sk.x+32,sk.y+36,q=>{laBox(q,sk.x-25,sk.y-26,50,56,12,{r:7,ac:'#5cc8e8'});q.fillStyle='#b9c6d1';rr(sk.x-20,sk.y-33,40,42,4,q);q.fill();for(let i=0;i<ns;i++){const X=sk.x-17+i*4.4;q.fillStyle='rgba(200,238,246,.6)';q.beginPath();q.moveTo(X,sk.y+6);q.lineTo(X+6,sk.y-4);q.lineTo(X+6,sk.y-48);q.lineTo(X,sk.y-38);q.closePath();q.fill();q.strokeStyle='#5fa9b8';q.lineWidth=.8;q.stroke();q.strokeStyle='#fff';q.lineWidth=1.2;q.beginPath();q.moveTo(X+.7,sk.y-37);q.lineTo(X+.7,sk.y+5);q.stroke()}for(const X of[sk.x-23,sk.x+20]){q.fillStyle='#8d99a6';rr(X,sk.y-40,3.4,48,1.6,q);q.fill()}}),0,0);
- leBelt([sk.x+25,w.fill],[P5G.A-20,w.fill],18,(q,L)=>{if(!RJ.tapping)return;for(let i=0;i<3;i++)lePlate(q,((RM?i/3:T*.6+i/3)%1)*(L-10)+5,0,16,13)},{f:1})}
+ leBelt([sk.x+25,w.fill],[w.tx-20,w.fill],18,(q,L)=>{if(!RJ.tapping)return;for(let i=0;i<3;i++)lePlate(q,((RM?i/3:T*.6+i/3)%1)*(L-10)+5,0,16,13)},{f:1})}
 drawEW=leGel;
 
 /* ===== eras 8–12: supply, control room, plants laid down ===== */
@@ -727,7 +726,7 @@ LK.futMB=()=>{for(const u of MBK){if(!mbOn(u)||u==='rj')continue;const G2=mbGeo(
 /* ===== glow, sparks, debris ===== */
 /* light only where there really is open hot glass */
 glowP4=function(){if(era()!==7)return;if(ESF.rate>.01){const E=ESFG;glowC((E.x0+E.x1)/2,E.y1,170,C.molten,.07*ESF.heat)}};
-glowP5=function(){const e=era();if(e===8&&MOE.rate>.01){const m=P5G.moe;for(let i=0;i<nCell();i++)glowC(m.hx0+12+m.pitch*i+17,m.cy1-6,18,C.molten,.2*MOE.heat);if(RJ.tapping)glowC(-830,m.tapY-6,34,C.molten,.15)}
+glowP5=function(){const e=era();if(e===8&&MOE.rate>.01){const m=P5G.moe;for(let i=0;i<nCell();i++)glowC(m.hx0+12+m.pitch*i+17,m.cy1-6,18,C.molten,.2*MOE.heat);if(RJ.tapping)glowC(m.tx-18,m.tapY-6,34,C.molten,.15)}
  if(e===9&&PLS.rate>.01){const R=P5G.pls.R;glowC(R.x,R.y+LESB.y-LESB.H,R.r+34,'#ffab4a',.2*PLS.heat)}
  if(ET()==='hold'&&TORPS.some(t=>t.st==='pour'&&t.pouring))glowC(720,672,40,C.molten,.22);if(ET()==='hold'||ET()==='ind')glowC(F.x,F.y+20,74,C.molten,.1*clamp(F.bath/fcap(),0,1))};
 /* glass does not throw sparks: none from era 6 on */
@@ -739,10 +738,10 @@ glowP5=function(){const e=era();if(e===8&&MOE.rate>.01){const m=P5G.moe;for(let 
 DPG.push(A=>{const B=(x,y,w,d,h)=>A(dpBox(x,y,w,d,h)),C1=(x,y,r,h)=>A(dpProf(x,y+r*.1,[[0,r*.8],[h,r*.8]])),wall=(x0,y0,x1,y1,h)=>{B(x0,y0-3,x1-x0,6,h+5);B(x1-6,y0,6,y1-y0,h+4);B(x0,y1-6,x1-x0,6,9)};
  if(B_('h2')&&mbSt('dri')!=='gone'){const q=P4G,h=q.hall,s=q.shaft,el=era()>=10||era()===9&&!mbOn('dri');wall(h.x0,h.y0,h.x1,h.y1,12);for(const t of q.tank.slice(0,nTank()))el?A(dpProf(t.x,t.y+8,[[6,8],[22,24],[46,24],[64,8]])):C1(t.x,t.y,t.r,50);
   if(el){C1(s.x,s.y,56,84);B(q.stack.x-23,q.stack.y-20,46,44,48);B(q.bin.x-30,q.bin.y-20,60,44,48);for(let i=0;i<4;i++)B(q.yard.x0+20+i*72,q.yard.y0+94,60,50,46)}
-  else{B(s.x-50,s.y+8,104,38,24);A(dpBar(s.x-38,s.y+16,46,s.x+46,s.y+16,46,20));B(s.x-62,s.y-16,34,32,66);C1(q.stack.x,q.stack.y,18,104);C1(q.bin.x,q.bin.y,q.bin.r+2,64);B(-1307,388,36,30,20);const f=Math.round(clamp(S.dri.pel/pelCap(),0,1)*12)/12,k=Math.sqrt(f);if(f)A(dpMound(q.pile.x-22,q.pile.y+12,34+78*k,20+34*k,8+30*f));for(const[x,y]of[[-1330,477],[-1302,481],[-1274,477]])A(dpMound(x,y,12,7,24))}
+  else{B(s.x-50,s.y+8,104,38,24);A(dpBar(s.x-38,s.y+16,46,s.x+46,s.y+16,46,20));B(s.x-62,s.y-16,34,32,66);C1(q.stack.x,q.stack.y,18,104);C1(q.bin.x,q.bin.y,q.bin.r+2,64);B(-539,388,36,30,20);const f=Math.round(clamp(S.dri.pel/pelCap(),0,1)*12)/12,k=Math.sqrt(f);if(f)A(dpMound(q.pile.x-22,q.pile.y+12,34+78*k,20+34*k,8+30*f));for(const[x,y]of[[-562,477],[-534,481],[-506,477]])A(dpMound(x,y,12,7,24))}
   if(lv('h2st')>=3){const c=q.cav;B(c.x,c.y,c.w,c.h-6,el?12:26)}}
  if(B_('esf')&&mbSt('esf')!=='gone'){const E=ESFG;B(E.x0,E.y0,E.x1-E.x0,E.y1-E.y0,72);B(E.trafo.x0-14,E.trafo.y+8,E.trafo.x1-E.trafo.x0+90,20,28);C1(E.slag.x,E.slag.y,24,50);for(const x of E.bins)C1(x,E.binY,22,74)}
- if(B_('moe')&&mbSt('moe')!=='gone'){const m=P5G.moe;wall(m.hx0,m.hy0,m.hx1,m.hy1,14);B(m.yx0,m.hy0+16,80,54,46);B(m.yx0,m.hy0+96,80,54,46);B(m.yx0,m.hy1-44,80,40,34);C1(m.o2.x,m.o2.y,m.o2.r+2,76);B(-940,1278,46,36,34);B(m.hx1,m.tapY-6,P5G.A-8-m.hx1,12,14)}
+ if(B_('moe')&&mbSt('moe')!=='gone'){const m=P5G.moe;wall(m.hx0,m.hy0,m.hx1,m.hy1,14);B(m.yx0,m.hy0+16,80,54,46);B(m.yx0,m.hy0+96,80,54,46);B(m.yx0,m.hy1-44,80,40,34);C1(m.o2.x,m.o2.y,m.o2.r+2,76);B(444,2962,46,36,34);B(m.hx1,m.tapY-6,m.tx-8-m.hx1,12,14)}
  if(B_('pls')&&mbSt('pls')!=='gone'){const q=P5G.pls,c=q.cond;C1(q.silo.x,q.silo.y,q.silo.r+4,100);A(dpProf(q.R.x,q.R.y+18,[[0,72],[76,72]]));B(c.x0,c.y0+4,c.x1-c.x0,c.y1-c.y0-4,50);C1(q.stack.x,q.stack.y,13,130)}
  if(B_('ew')){const w=P5G.ew,r=w.rect;C1(w.leach.x,w.leach.y,w.leach.r,66);B(r.x0,r.y0,r.x1-r.x0,r.y1-r.y0,50);wall(w.hx0,w.hy0,w.hx1,w.hy1,14);B(w.stack.x-25,w.stack.y-20,50,46,36)}
  /* the furnace hall and its supply strip */

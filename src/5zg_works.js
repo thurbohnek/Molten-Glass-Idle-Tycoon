@@ -4,7 +4,7 @@
 {const BX0=SK.box;SK.box=function(g,x,y,w,h,fill,edge,r){if(!(h===20&&r===10&&edge===null))return BX0(g,x,y,w,h,fill,edge,r);
  g.fillStyle='rgba(0,0,0,.28)';SK.rr(g,x+1,y+2,w,h,4);g.fill();g.fillStyle='#f7f3e6';SK.rr(g,x,y,w,h,4);g.fill();g.fillStyle=mix(fill,'#2a5a54',.35);SK.rr(g,x+2,y+3,3.4,h-6,1.5);g.fill();g.strokeStyle='rgba(47,74,70,.55)';g.lineWidth=1;SK.rr(g,x+.5,y+.5,w-1,h-1,4);g.stroke()}}
 /* the closed batch yard is only faded, not blackened */
-{const RJ0=drawRJ;drawRJ=function(){RJ0();const t=wgTier();if(t<2||!rjClosed()||rjGone()||FUT()||!inView(-368,570,560))return;const a=ZN.rjsup,b=ZN.rj;g.fillStyle='rgba(206,216,210,.34)';g.fillRect(a.x0,a.y0,a.x1-a.x0,b.y1-a.y0)}}
+{const RJ0=drawRJ;drawRJ=function(){RJ0();const t=wgTier();if(t<2||!rjClosed()||rjGone()||FUT()||!inView(116,1678,560))return;const a=ZN.rjsup,b=ZN.rj;g.fillStyle='rgba(206,216,210,.34)';g.fillRect(a.x0,a.y0,a.x1-a.x0,b.y1-a.y0)}}
 /* no safety striping anywhere: a painted trim strip instead */
 SK.hazardBar=function(g,x,y,w,h){const t=wgTier();g.fillStyle=t===0?'#2c2f35':t===1?'#3f5752':t===2?'#5d8f86':'#a8cfc8';SK.rr(g,x,y,w,h,1.5);g.fill();g.fillStyle='rgba(255,255,255,.22)';if(w>h)g.fillRect(x+1,y+.4,w-2,h*.3);else g.fillRect(x+.4,y+1,w*.3,h-2)};
 hazPat=function(){const t=wgTier();return t===0?'#6a5a44':WGC[t].kerb};

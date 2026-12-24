@@ -128,7 +128,7 @@ function lfGround(f,t,X0,X1,Y0,Y1,s){const r=seeded(77+t),vis=(x,y,R)=>x+R>X0&&x
   else if(t===1){if(k<.35)lfCrumbs(f,x,y,i,12);else if(k<.7)lfSpot(f,x,y,40+a*40,20+b*20,'#2b2c2b',.2);else lfSpot(f,x,y,50+a*60,26+b*30,'#f3ecd8',.14)}
   else lfSpot(f,x,y,40+a*50,20+b*24,'#7f908a',.12)}}
 /* pegs and a string round a plot that is not built */
-function lfPegs(f,z,t){const x0=z.x0+4,y0=z.y0+4,x1=z.x1-4,y1=z.y1-4,w=x1-x0,h=y1-y0;f.fillStyle=t<2?'rgba(40,30,16,.13)':'rgba(70,90,84,.09)';f.fillRect(x0,y0,w,h);
+function lfPegs(f,z,t){const x0=z.x0+4,y0=z.y0+4,x1=z.x1-4,y1=z.y1-4,w=x1-x0,h=y1-y0;f.fillStyle=t<2?'rgba(40,30,16,.12)':'rgba(70,90,84,.05)';f.fillRect(x0,y0,w,h);
  const P=[],n=max(2,Math.round(w/90)),m=max(2,Math.round(h/90));for(let i=0;i<n;i++)P.push([x0+w*i/n,y0]);for(let i=0;i<m;i++)P.push([x1,y0+h*i/m]);for(let i=0;i<n;i++)P.push([x1-w*i/n,y1]);for(let i=0;i<m;i++)P.push([x0,y1-h*i/m]);
  f.lineWidth=1.3;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];f.strokeStyle='rgba(30,22,12,.22)';f.beginPath();f.moveTo(a[0]+2,a[1]+2);f.lineTo(b[0]+2,b[1]+2);f.stroke();f.strokeStyle=t<2?'rgba(240,226,190,.8)':'rgba(47,147,132,.8)';f.beginPath();f.moveTo(a[0],a[1]-9);f.quadraticCurveTo((a[0]+b[0])/2,(a[1]+b[1])/2-5.5,b[0],b[1]-9);f.stroke()}
  P.sort((a,b)=>a[1]-b[1]);for(const p of P)lkBox(f,p[0]-2,p[1]-2,4,4,18,t<2?'#a87e50':'#e9efec',{r:.6})}
