@@ -1,31 +1,50 @@
 /* ================= 5q_quality – smooth on phones: floor bake in slices, memory, adaptive quality (23.12, Ørjan: "it must not lag") =================
    Visual only; nothing here touches positions, economy or the save.
    1. FLOOR JOB. bakeFloor() used to paint the whole works at once (up to 1–3 s when an era changed). Now it only asks for a new floor;
-      flPump() paints it in cells of FLW×FLH, nearest the camera first, one or two per frame. The old floor stays until its cell is new.
+      flPump() paints it in cells, nearest the camera first, a few ms per frame. The old floor stays until its cell is new.
    2. MEMORY. Caches have a cap in MB.
    3. QUALITY. QL.rs lowers the canvas resolution (the graphics chip is the bottleneck), QL.fx the effects (the processor is). Decided
       from real frame times over several seconds, remembered on the device (localStorage 'glass.q'), never in the save.
    Owner's meter: ?fps or #fps in the address (or localStorage glass.fps = 1) – only file:, localhost or Studio.dev(true). */
 
-/* ---------------- 1. the floor in cells ---------------- */
-const FLW=512,FLH=520,FLC=new Map(),FLJ={g:null,want:1,ready:0,cell:0,n:0,ms:0,mx:0};
-/* the cells of the world as it is now: [key, x, y, w, h, group y] – what lies left of the wall or below the hall is not painted */
-function flCells(){const o=[];for(const[gy,ye,xe]of[[0,min(WH,WHM),WW],[WHM,WH,OUTX]])for(let y=gy;y<ye;y+=FLH)for(let x=WX0;x<xe;x+=FLW){if(x+FLW<=WXL)continue;o.push([x+'|'+y,x,y,min(FLW,xe-x),min(FLH,ye-y),gy])}return o}
-/* one cell; a pixel more to the right and below, so neighbours overlap and no seam shows between them */
-function flCell(a){const[k,x,y,w,h,gy]=a;let c=FLC.get(k);if(!c)FLC.set(k,c={cv:document.createElement('canvas'),x,y});c.w=w+1;c.h=h+1;const e=c.cv;if(e.width!==w+1||e.height!==h+1){e.width=w+1;e.height=h+1}const f=e.getContext('2d');c.gen=FLJ.n;if(!f)return c;
- f.setTransform(1,0,0,1,0,0);f.globalAlpha=1;f.globalCompositeOperation='source-over';f.setLineDash([]);f.lineCap='butt';f.lineJoin='miter';FLJ.cell=1;const t0=performance.now();
- f.save();try{lfBake(f,x-WX0,y,w+1,h+1)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;if(d>FLJ.mx)FLJ.mx=d;return c}
-const flD=a=>{const dx=max(0,a[1]-cam.x,cam.x-a[1]-a[3]),dy=max(0,a[2]-cam.y,cam.y-a[2]-a[4]);return dx*dx+dy*dy};
-function*flJob(){const m=lfMat();for(const k of[m,m+1])if(!LFT[k])yield*lfTileG(k);/* the other materials are not needed any more */for(let i=0;i<8;i++)if(i!==m&&i!==m+1&&LFT[i]){LFT[i].width=LFT[i].height=1;LFT[i]=LFP[i]=null}
- flowSync();if(FUT()){FPV++;for(const k in FPC)FPC[k].v=-1}yield*lfMaskG();dfInval();if(FLJ.e!==era()){FLJ.e=era();dfTone();dfFlush(true)}yield;FLJ.n++;FLJ.ready=1;
- const L=flCells(),K=new Set(L.map(a=>a[0]));for(const[k,c]of FLC)if(!K.has(k)){c.cv.width=c.cv.height=1;FLC.delete(k)}
- while(L.length){let b=0,bd=1e18;for(let i=0;i<L.length;i++){const d=flD(L[i]);if(d<bd){bd=d;b=i}}const a=L.splice(b,1)[0],c=FLC.get(a[0]);if(!c||c.gen!==FLJ.n)flCell(a);yield}}
-/* called every frame; ms = how long it may work (always at least one step) */
-function flPump(ms){if(!LOOK)return;if(FLJ.want){FLJ.want=0;FLJ.g=flJob()}if(!FLJ.g)return;const t=performance.now();do{let r;try{r=FLJ.g.next()}catch(e){console.error('floor',e);r={done:true}}if(r.done){FLJ.g=null;break}}while(performance.now()-t<ms)}
+/* ---------------- 1. the ground in cells ----------------
+   One picture of the whole land, cut in cells of 512×520 px, in four sharpnesses (FLL: one px = 1, 2, 4 or 8 units), chosen from the zoom.
+   Only the cells in view and one ring round them are kept (flCap), so the memory does not grow with the world. A coarse cell is painted
+   in pieces of FLW×FLH units, a few a frame. While a cell is missing, a coarser or finer one lies in its place, else plain meadow. */
+const FLW=512,FLH=520,FLC=new Map(),FLJ={g:null,want:1,ready:0,cell:0,n:0,ms:0,mx:0,fr:0,l:0};
+const flK=(l,i,j)=>l*1e6+(i+500)*1000+j+500;
+function flLv(){const p=zoom*dpr,l=p>=.72?0:p>=.34?1:p>=.15?2:3;if(l!==FLJ.l&&!zoomCalm()&&Math.abs(l-FLJ.l)<2&&(FLJ.l>l?p<[0,.9,.44,.2][FLJ.l]:false))return FLJ.l;return FLJ.l=l}
+/* the cells of a sharpness in view, m units more on each side: [i, j, distance]. The view is a slanted window on the square ground */
+function flView(l,m){const W=FLW<<l,H=FLH<<l,hw=cssW/2/zoom+m,hh=cssH/2/zoom+m,o=[],i1=floor((cam.x+hw-WX0)/W);
+ for(let i=floor((cam.x-hw-WX0)/W);i<=i1;i++){const a=max(WX0+i*W-cam.x,-hw),b=min(WX0+(i+1)*W-cam.x,hw),j1=floor((cam.y+hh-VSL*a)/H);for(let j=floor((cam.y-hh-VSL*b)/H);j<=j1;j++)o.push([i,j,hyp(WX0+(i+.5)*W-cam.x,(j+.5)*H-cam.y)])}return o}
+/* the next piece of a cell; true when the cell is done */
+function flPiece(l,i,j){const k=flK(l,i,j),W=FLW<<l,H=FLH<<l,N=1<<l;let c=FLC.get(k);
+ if(!c){const cap=flCap();let e=null;if(FLC.size>=cap){let o=null;for(const q of FLC.values())if(q.u<FLJ.fr-1&&(!o||q.u<o.u))o=q;if(o){FLC.delete(o.k);e=o.cv}}if(!e){e=document.createElement('canvas');e.width=FLW+1;e.height=FLH+1}
+  FLC.set(k,c={k,l,i,j,cv:e,x:WX0+i*W,y:j*H,W,H,gen:-1,at:-1,n:0,ok:false,u:FLJ.fr,v:0})}
+ if(c.at!==FLJ.n){c.at=FLJ.n;c.n=0}const f=c.cv.getContext('2d'),a=c.n%N,b=floor(c.n/N),s=1/N,X0=c.x+a*FLW,Y0=c.y+b*FLH,ex=a===N-1?N:0,ey=b===N-1?N:0;c.n++;c.v++;
+ if(f){FLJ.cell=1;const t0=performance.now();f.save();f.setTransform(1,0,0,1,0,0);f.globalAlpha=1;f.globalCompositeOperation='source-over';f.setLineDash([]);f.lineCap='butt';f.lineJoin='miter';f.imageSmoothingEnabled=true;f.imageSmoothingQuality=l?'medium':'low';
+  f.beginPath();f.rect(a*FLW*s,b*FLH*s,(FLW+ex)*s,(FLH+ey)*s);f.clip();f.setTransform(s,0,0,s,-c.x*s,-c.y*s);
+  try{lfBake(f,X0,Y0,X0+FLW+ex,Y0+FLH+ey,s)}catch(err){console.error('floor',err)}finally{FLJ.cell=0;f.restore()}const d=performance.now()-t0;FLJ.ms+=d;FLJ.np=(FLJ.np|0)+1;if(d>FLJ.mx)FLJ.mx=d}
+ if(c.n<N*N)return false;c.ok=true;c.gen=FLJ.n;return true}
+const flCap=()=>max(26,(FLJ.vis||0)+12);
+function*flJob(){const m=lfMat();for(const k of[m,m+1])if(!LFT[k])yield*lfTileG(k);/* the other materials are not needed any more */for(let i=0;i<8;i++)if(i!==m&&i!==m+1&&LFT[i]){LFT[i].width=LFT[i].height=1;LFT[i]=null;for(let q=0;q<4;q++)LFP[i*4+q]=null}
+ glSync();if(FUT()){FPV++;for(const k in FPC)FPC[k].v=-1}yield*lfMaskG();dfInval();if(FLJ.e!==era()){FLJ.e=era();dfTone();dfFlush(true)}yield;FLJ.n++;FLJ.ready=1}
+/* one step of painting: first what is in view, nearest first, then the ring round it. False = all there is */
+function flStep(){const l=flLv(),K=FLJ.n+'|'+l+'|'+floor(cam.x/96)+'|'+floor(cam.y/96)+'|'+floor(zoom*24)+'|'+cssW+cssH;if(FLJ.lk!==K){FLJ.lk=K;const V=flView(l,12/zoom),s=new Set(V.map(a=>flK(l,a[0],a[1])));V.sort((a,b)=>a[2]-b[2]);FLJ.vis=V.length;
+  const R=flView(l,(180<<l)).filter(a=>!s.has(flK(l,a[0],a[1]))).sort((a,b)=>a[2]-b[2]).slice(0,11);FLJ.L=V.map(a=>[l,a[0],a[1],1]).concat(R.map(a=>[l,a[0],a[1],0]))}
+ while(FLJ.L.length){const a=FLJ.L[0],c=FLC.get(flK(a[0],a[1],a[2]));if(c)c.u=max(c.u,FLJ.fr-(a[3]?0:1));if(c&&c.gen===FLJ.n){FLJ.L.shift();continue}FLJ.hot=a[3];if(flPiece(a[0],a[1],a[2]))FLJ.L.shift();return true}FLJ.hot=0;return false}
+/* called every frame; ms = how long it may work (always at least one step). Holes in the view get more time than a new coat of paint */
+function flPump(ms){if(!LOOK)return;if(FLJ.want){FLJ.want=0;FLJ.g=flJob()}const t=performance.now();do{if(FLJ.g){let r;try{r=FLJ.g.next()}catch(e){console.error('floor',e);r={done:true}}if(r.done)FLJ.g=null}else if(!FLJ.ready||!flStep())break}while(performance.now()-t<(FLJ.hole?max(ms,9):ms))}
 LK.bakeFloor=()=>{FLJ.want=1};
-/* the floor in view. A cell that is not there yet (start, a jump to the other end) is painted now */
-function flDraw(x0,y0,x1,y1){while(!FLJ.ready||!LFT[lfMat()]&&FLC.size===0){if(!FLJ.g&&!FLJ.want)FLJ.want=1;flPump(50)}
- for(const a of flCells()){if(a[1]>=x1||a[1]+a[3]<=x0||a[2]>=y1||a[2]+a[4]<=y0)continue;let c=FLC.get(a[0]);if(!c)c=flCell(a);/* the extra pixel only where a neighbour covers it */const w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;ctx.drawImage(c.cv,0,0,w,h,a[1],a[2],w,h)}}
+/* the ground in view, as blits for the ground's list (5_draw). At the very start the cells are painted at once */
+function flDraw(){while(!FLJ.ready){if(!FLJ.g&&!FLJ.want)FLJ.want=1;flPump(50)}FLJ.fr++;const l=flLv(),V=flView(l,12/zoom),W=FLW<<l,H=FLH<<l;FLJ.vis=V.length;if(!FLC.size&&l<2)for(const a of V)while(!flPiece(l,a[0],a[1]));
+ const put=(c,sx,sy,sw,sh,x,y,w,h)=>gbPut(c.cv,c.v,0,1,sx,sy,sw,sh,x,y,w,h);let hole=0;
+ for(const a of V){const c=FLC.get(flK(l,a[0],a[1]));if(c&&c.ok){c.u=FLJ.fr;continue}hole=1;const x=WX0+a[0]*W,y=a[1]*H,o=1<<l;gbPut(null,0,0,1,0,0,0,0,x,y,W+o,H+o,LFG[wgTier()][0]);let done=false;
+  for(let q=l+1;q<4&&!done;q++){const d=q-l,p=FLC.get(flK(q,a[0]>>d,a[1]>>d));if(p&&p.ok){const w=FLW>>d,h=FLH>>d,m=(1<<d)-1;put(p,(a[0]&m)*w,(a[1]&m)*h,w,h,x,y,W+o,H+o);p.u=FLJ.fr;done=true}}
+  if(l){for(let i=0;i<2;i++)for(let j=0;j<2;j++){const p=FLC.get(flK(l-1,a[0]*2+i,a[1]*2+j));if(p&&p.ok){put(p,0,0,FLW,FLH,p.x,p.y,p.W,p.H);p.u=FLJ.fr}}}
+  if(c&&c.n){/* what is painted of it so far */const N=1<<l;for(let n=0;n<c.n;n++){const i=n%N,j=floor(n/N);put(c,i*FLW/N,j*FLH/N,FLW/N,FLH/N,x+i*FLW,y+j*FLH,FLW,FLH)}c.u=FLJ.fr}}
+ for(const a of V){const c=FLC.get(flK(l,a[0],a[1]));if(c&&c.ok)put(c,0,0,FLW+1,FLH+1,c.x,c.y,c.W+(1<<l),c.H+(1<<l))}FLJ.hole=hole;
+ if(FLC.size>flCap()+4)for(const c of FLC.values())if(c.u<FLJ.fr-240&&FLC.size>flCap()){c.cv.width=c.cv.height=1;FLC.delete(c.k)}}
 /* the big canvases of the old bake are not used any more */
 fc.width=fc.height=fc2.width=fc2.height=1;for(const t of FT)t.width=t.height=1;FT.length=0;FLREADY=1;
 

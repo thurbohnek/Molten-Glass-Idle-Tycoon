@@ -846,21 +846,17 @@ function gbFlush(){const L=GB.L;if(!L)return;GB.L=null;const D=GB.D.length?GB.D.
  GB.hit++;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(GB.cv,0,0);ctx.restore();
  for(const b of B){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.beginPath();ctx.rect(b[0],b[1],b[2]-b[0],b[3]-b[1]);ctx.clip();gbRun(ctx,L,t,D,b);ctx.restore()}}
 try{window.__ground=GB}catch(e){}/* test hook: .off = 1 draws the layers one by one, .hit / .miss count */
-/* the floor's cells (5q) as blits; the same rule for the extra pixel as in flDraw */
-function gbFloor(x0,y0,x1,y1){if(!FLJ.ready||!LFT[lfMat()]&&FLC.size===0)return false;const C1=flCells().filter(a=>a[1]<x1&&a[1]+a[3]>x0&&a[2]<y1&&a[2]+a[4]>y0);for(const a of C1)if(!FLC.get(a[0]))return false;
- for(const a of C1){const c=FLC.get(a[0]),w=a[3]<FLW||a[1]+a[3]===WW?a[3]:c.w,h=a[4]<FLH||a[2]+a[4]===WHM||a[2]+a[4]===WH?a[4]:c.h;gbPut(c.cv,c.gen,0,1,0,0,w,h,a[1],a[2],w,h)}return true}
 function draw(){ZC.f=(ZC.f|0)+1;qEraTick();flPump(G.fling||J.drag?2:4);if(zoom!==ZC.z){ZC.z=zoom;ZC.t=performance.now()}
  VX0=cam.x-cssW/2/zoom-20;VX1=cam.x+cssW/2/zoom+20;{const s=VSL*(cssW/2/zoom+20);VY0=cam.y-cssH/2/zoom-60-s;VY1=cam.y+cssH/2/zoom+60+s}
  ctx.setTransform(dpr,0,0,dpr,0,0);/* the background only where the floor does not cover the whole screen */if(!LOOK){ctx.fillStyle=C.frame;ctx.fillRect(0,0,cssW,cssH)}
  ctx.save();ctx.translate(shx,shy);vTf(ctx);VSH=1;DIRT_W=1;/* 5k: world pass */
  const sx0=clamp(VX0,WX0,WW),sy0=clamp(VY0,0,WH),sx1=clamp(VX1,WX0,WW),sy1=clamp(VY1,0,WH);
- {const ya=min(sy1,WHM);if(LOOK){const on=sx1>sx0&&sy1>sy0;GB.L=null;if(on&&(!FUT()||VY1<WHM)){/* (the future eras too, where the band below the works is out of sight) */gbStart(1);lfOut();if(!gbFloor(sx0,sy0,sx1,sy1))GB.L=null}
-   if(!GB.L){lfOut();if(on)flDraw(sx0,sy0,sx1,sy1)}}else if(sx1>sx0&&ya>sy0){if(FT.length){for(const t of FT){const tx0=WX0+t.x0/FS,tx1=tx0+t.width/FS,a=max(sx0,tx0),b=min(sx1,tx1);if(b>a)ctx.drawImage(t,(a-tx0)*FS,sy0*FS,(b-a)*FS,(ya-sy0)*FS,a,sy0,b-a,ya-sy0)}}else ctx.drawImage(fc,(sx0-WX0)*FS,sy0*FS,(sx1-sx0)*FS,(ya-sy0)*FS,sx0,sy0,sx1-sx0,ya-sy0)}
+ {const ya=min(sy1,WHM);if(LOOK){gbStart(1);flDraw()}else if(sx1>sx0&&ya>sy0){if(FT.length){for(const t of FT){const tx0=WX0+t.x0/FS,tx1=tx0+t.width/FS,a=max(sx0,tx0),b=min(sx1,tx1);if(b>a)ctx.drawImage(t,(a-tx0)*FS,sy0*FS,(b-a)*FS,(ya-sy0)*FS,a,sy0,b-a,ya-sy0)}}else ctx.drawImage(fc,(sx0-WX0)*FS,sy0*FS,(sx1-sx0)*FS,(ya-sy0)*FS,sx0,sy0,sx1-sx0,ya-sy0)}
   /* Phase 5: the plot column below 1560 */const xb=min(sx1,OUTX),yb=max(sy0,WHM);if(!LOOK&&WH>WHM&&xb>sx0&&sy1>yb)ctx.drawImage(fc2,(sx0-WX0)*FS,(yb-WHM)*FS,(xb-sx0)*FS,(sy1-yb)*FS,sx0,yb,xb-sx0,sy1-yb)}
  ctx.lineCap='butt';ctx.lineJoin='miter';if(LOOK)lkFrame();
- if(!GB.L)neDrawUnder();/* Phase 6 (5g): the band floor, the sea beside it */
+ if(!LOOK)neDrawUnder();
  flowPulse();/* (5h) light pulses along the flow line (future eras), under machines, pads and labels */
- if(LOOK&&!GB.L&&FUT())gbStart(0);drawGrimeFloor();if(DPK)dpDraw();gbFlush();/* 5o: light and cast shadows, under everything that stands on the floor */if(LOOK)lkPrints();drawSweeper();
+ drawGrimeFloor();if(DPK)dpDraw();gbFlush();/* 5o: light and cast shadows, under everything that stands on the floor */if(LOOK)lkPrints();drawSweeper();
  const wm=qWarm();if(wm){VX0-=wm;VX1+=wm;VY0-=wm;VY1+=wm}/* 5q: now and then the machines just outside the screen are drawn too, so that their pictures are ready before they come into view */
  /* floor rings */
  {const L=tapLadle(),tg=F.state==='ready'&&L?.5+.5*Math.sin(T*8):0;padRing(POS.tapPad.x,POS.tapPad.y,38,t_(lv('operator')?'AUTO':'TAPP'),lv('operator')?0:tg)}

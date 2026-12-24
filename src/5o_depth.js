@@ -75,7 +75,7 @@ function dpSync(){/* twice a second: has anything been built, moved or piled up?
 /* daylight on the floor of the halls, and only there: through small windows in the roof (tier 0), long roof lights (1), and a glazed
    roof (2–3). Slanted panes, cut by the shadows like everything else */
 function dpWin(q,col){const v=DPS.v,t=wgTier(),[GW,GH,na,nb,pw,ph,gp]=[[250,240,2,2,30,34,6],[230,210,4,2,30,30,4],[210,170,4,2,36,30,4],[190,140,4,2,38,30,3]][t],sl=DPY/DPX;
- for(const z of ZONES){if(z.ne||z.x1<v.x||z.x0>v.x+v.w||z.y1<v.y||z.y0>v.y+v.h||!wgIsHall(z))continue;const w=z.x1-z.x0,h=z.y1-z.y0,nx=max(1,Math.round(w/GW)),ny=max(1,Math.round(h/GH)),W=na*(pw+gp),H=nb*(ph+gp)+W*sl;
+ for(const z of ZONES){if(z.x1<v.x||z.x0>v.x+v.w||z.y1<v.y||z.y0>v.y+v.h||!wgIsHall(z))continue;const w=z.x1-z.x0,h=z.y1-z.y0,nx=max(1,Math.round(w/GW)),ny=max(1,Math.round(h/GH)),W=na*(pw+gp),H=nb*(ph+gp)+W*sl;
   q.save();q.beginPath();q.rect(z.x0+8,z.y0+8,w-16,h-16);q.clip();q.fillStyle=col;q.beginPath();
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x0=z.x0+(i+.5)*w/nx-W/2+(t<2&&j&1?14:0),y0=z.y0+(j+.5)*h/ny-H/2;for(let a=0;a<na;a++)for(let b=0;b<nb;b++){const x=x0+a*(pw+gp)-b*ph*.28,y=y0+b*(ph+gp)+a*(pw+gp)*sl;q.moveTo(x,y);q.lineTo(x+pw,y+pw*sl);q.lineTo(x+pw-ph*.28,y+pw*sl+ph);q.lineTo(x-ph*.28,y+ph);q.closePath()}}q.fill();q.restore()}}
 /* (23.12, performance) the still layer lives in square tiles of DPT px, a few sharpness levels, kept while they are used. Panning only
@@ -85,9 +85,9 @@ const DPT=256,DPL=[1,.7,.5,.35,.25,.18],DPM=new Map();
 function dpTHash(t){let h=DPS.gh;const A=t.x-5,B=t.y-5,C1=t.x+t.w+5,D1=t.y+t.w+5;for(const o of DPS.list)if(o.x1>A&&o.x0<C1&&o.y1>B&&o.y0<D1)h=Math.imul(h^o.h,16777619);return h}
 function dpTRender(t,h){const s=t.s,v=DPS.v={x:t.x,y:t.y,w:t.w,h:t.w};if(!t.cv){t.cv=document.createElement('canvas');t.cv.width=t.cv.height=DPT}t.h=h;t.n2=DPS.n2;
  const q=t.cv.getContext('2d');if(!q)return;q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,DPT,DPT);q.setTransform(s,0,0,s,-v.x*s,-v.y*s);
- const K=dpLook(),x0=WXL,x1=WW,yb=min(WH,WHM),L=DPS.list.filter(o=>o.x1>t.x-5&&o.x0<t.x+t.w+5&&o.y1>t.y-5&&o.y0<t.y+t.w+5);t.any=!!(K.lit||L.length);if(!t.any)return;
+ const K=dpLook(),x0=WXL,x1=WW,L=DPS.list.filter(o=>o.x1>t.x-5&&o.x0<t.x+t.w+5&&o.y1>t.y-5&&o.y0<t.y+t.w+5);t.any=!!(K.lit||L.length);if(!t.any)return;
  /* only on the works' own floor */
- q.save();q.beginPath();q.rect(x0,0,x1-x0,yb);if(WH>WHM)q.rect(x0,yb-1,OUTX-x0,WH-yb+1);if(bandOn())q.rect(OUTX-1,WHM,WW-OUTX+1,NEG.y1-WHM);q.clip();
+ q.save();q.beginPath();q.rect(x0,-60,x1-x0,WH+90);q.clip();
  let pa=null;if(L.length&&typeof Path2D==='function'){pa=new Path2D();dpHPath(pa,L)}
  const pt=how=>{if(!L.length)return;if(pa)q[how](pa);else{q.beginPath();dpHPath(q,L);q[how]()}};
  if(K.lit){q.fillStyle=K.lit;q.fillRect(v.x,v.y,v.w,v.h);dpWin(q,K.win);q.globalCompositeOperation='destination-out';q.fillStyle='#000';pt('fill');q.globalCompositeOperation='source-over'}

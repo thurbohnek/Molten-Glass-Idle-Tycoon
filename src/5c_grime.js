@@ -133,7 +133,7 @@ function tidyK(){return S&&S.tidyT>0?1.03:1}
 function drawCleanRing(){if(!inView(CLEANP.x,CLEANP.y,60))return;padRing(CLEANP.x,CLEANP.y,CLEANP.r,'',SWEEP.on?.25+.25*Math.sin(T*5):0,null,'#3a9ad9');
  txt(t_('VASK'),CLEANP.x,CLEANP.y-7,10.5,C.ui,800);txt(kr(cleanCost()),CLEANP.x,CLEANP.y+9,9,C.hazard,800)}
 /* ---------- life: walkers on the gangways in the manned eras, inspection drones in the automated ones, beacons, heat shimmer ---------- */
-const GWX=[548,1052,1308,1788,2008,2298,2908,3148,3528],GWY=[308,1124];
+const GWX=[548,1052,1308,1788,2008],GWY=[308,1124];
 const WALK=[];
 function walkTick(dt){const n=era()>=7?0:4;while(WALK.length<n)WALK.push({x:GWX[floor(Math.random()*4)],y:GWY[0],tx:0,ty:0,leg:[],stack:[],moving:true,boss:1,col:['#2c3442','#3b3f48','#3a332c','#28313a'][WALK.length%4]});/* (14.12, Ørjan) the walkers are the bosses doing their round */WALK.length=n;
  for(const w of WALK){if(!w.leg.length){const xs=GWX.filter(x=>x>(rjClosed()?20:-760)),tx=xs[floor(Math.random()*xs.length)],ty=GWY[Math.random()<.5?0:1],vx=w.x;

@@ -69,7 +69,7 @@ var darkPass;
   if(key!==KEY){KEY=key;const q=DC.getContext('2d'),hs=holeSpr();q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,pw,ph);
    q.fillStyle=`rgba(18,14,8,${(k*.2).toFixed(3)})`;q.fillRect(0,0,pw,ph);const lamps=[];
    /* halls are darker than the yard */
-   q.fillStyle=`rgba(14,9,6,${(k*.78).toFixed(3)})`;for(const z of ZONES){if(z.ne||!wgIsHall(z))continue;const X=sx(z.x0),Y=sy(z.y0,z.x0),w=sr(z.x1-z.x0),h=sr(z.y1-z.y0);const sl=w*VSL;if(X>pw||Y>ph||X+w<0||Y+h+sl<0)continue;q.beginPath();q.moveTo(X,Y);q.lineTo(X+w,Y+sl);q.lineTo(X+w,Y+sl+h);q.lineTo(X,Y+h);q.fill();for(const l of wgLamps(z))lamps.push(l)}
+   q.fillStyle=`rgba(14,9,6,${(k*.78).toFixed(3)})`;for(const z of ZONES){if(!wgIsHall(z))continue;const X=sx(z.x0),Y=sy(z.y0,z.x0),w=sr(z.x1-z.x0),h=sr(z.y1-z.y0);const sl=w*VSL;if(X>pw||Y>ph||X+w<0||Y+h+sl<0)continue;q.beginPath();q.moveTo(X,Y);q.lineTo(X+w,Y+sl);q.lineTo(X+w,Y+sl+h);q.lineTo(X,Y+h);q.fill();for(const l of wgLamps(z))lamps.push(l)}
    q.globalCompositeOperation='destination-out';const hole=(x,y,r,a)=>{const X=sx(x),Y=sy(y,x),r1=sr(r);if(!(a>0)||X<-r1||Y<-r1||X>pw+r1||Y>ph+r1)return;q.globalAlpha=min(1,a);q.drawImage(hs,X-r1,Y-r1,2*r1,2*r1)};
    if(on){hole(F.x,F.y,e<=2?330:300,.95*fl);hole(F.x+150,F.y-20,150,.7*fl)}
    if(e<=2){hole(F.x-232,F.y,150,.55);hole(F.x+232,F.y+40,130,.5)}
