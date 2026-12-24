@@ -364,54 +364,11 @@ function mStat(id){if(id==='h2'||id==='pel'){const d=status('dri');if(d&&d.lv===
  if(id==='dri'){const d=status('dri');if(d&&d.lv===2&&DRI.shortB&&driLim()!=='shaft')return{lv:1,t:d.t};return d}
  if(id==='malm'){if(RJ.starve>1.5)return F.waitHM>1.5?{lv:2,t:t_('Flaskehals: malm til ovnen')}:{lv:1,t:t_('Venter på malm')};return{lv:0,t:''}}if(MN[id].sup&&!MN[id].rj){if(F.lim===id)return{lv:2,t:lv(id)?t_('Flaskehals: {0} – for liten kapasitet',t_(SUPN[id])):t_('Flaskehals: {0} mangler',t_(SUPN[id]))};return{lv:0,t:''}}if(MN[id].rj&&MN[id].sup){if(RJ.lim===id&&status('rjsup')&&status('rjsup').lv===2)return{lv:2,t:t_('Flaskehals: {0}',t_(SUPN[id]))};return{lv:0,t:''}}return status(id)}
 function nodeVA(id){let vin=0,vout=0;for(const e of MEDG){const v=edgeV(e)*VALT(e[2]);if(e[1]===id)vin+=v;if(e[0]===id)vout+=e[1]==='salg'?rate('v:'+id):v}return{vin,vout,va:vout-vin}}
-function mPath(a,b){const A=MN[a],B=MN[b],NW=104,NH=54;
- if(MN[a].p5&&b==='ovn')return`M${A.x+NW/2},${A.y} C${A.x+NW/2+50},${A.y} ${B.x+30},${B.y+80} ${B.x+30},${B.y+NH/2}`;
- if(a==='moe'&&b==='salg'){const bx=B.x-50;return`M${A.x+NW/2},${A.y+10} C${A.x+NW/2+40},${A.y+10} ${A.x+NW/2+20},476 ${A.x+NW/2+80},476 L${bx},476`}
- if(a==='h2'&&b==='pls')return`M${A.x+NW/2},${A.y+8} C${A.x+NW/2+90},${A.y+8} ${B.x-NW/2-60},${B.y} ${B.x-NW/2},${B.y}`;
- if(a==='dri'&&b==='ovn'){const ax=A.x,bx=B.x;return`M${ax},${A.y-NH/2} C${ax},${A.y-90} ${bx},${B.y-90} ${bx-20},${B.y-NH/2}`}
- if(a==='pel'&&b==='dri')return`M${A.x+NW/2},${A.y} C${A.x+NW/2+40},${A.y} ${B.x},${B.y-70} ${B.x},${B.y-NH/2}`;
- if(a==='esf'&&b==='ovn'){const ax=A.x+NW/2;return`M${ax},${A.y} C${ax+40},${A.y} ${B.x},${B.y+70} ${B.x},${B.y+NH/2}`}
- if(a==='esf'&&b==='salg'){const bx=B.x-50;return`M${A.x},${A.y+NH/2} C${A.x},${A.y+110} ${A.x+60},460 ${A.x+120},460 L${bx},460`}
- if(a==='rj'&&b==='ovn'){const ax=A.x+NW/2,bx=B.x-NW/2;return`M${ax},${A.y} C${ax+70},${A.y} ${bx-60},${B.y+16} ${bx},${B.y+16}`}
- if(a==='rj'&&b==='salg'){const bx=B.x-50;return`M${A.x},${A.y+NH/2} C${A.x},${A.y+120} ${A.x+60},476 ${A.x+120},476 L${bx},476`}
- if(b==='salg'){const ax=A.x+NW/2,bx=B.x-50,ay=A.y,by=clamp(A.y,80,440);if(a==='blokk')return`M${ax},${ay} C${ax+40},${ay} ${ax+20},470 ${ax+70},470 L${bx},470 L${bx},${by+40}`;if(a==='stel')return`M${ax},${ay-8} C${ax+24},${ay-8} ${ax+14},70 ${ax+44},70 L${bx},70`;if(a==='ovn')return`M${A.x},${A.y+NH/2} C${A.x},${A.y+200} ${A.x+60},486 ${A.x+120},486 L${bx},486`;const dx=(bx-ax)/2;return`M${ax},${ay} C${ax+dx},${ay} ${bx-dx},${by} ${bx},${by}`}
- if(a==='vv'&&b==='kob'){return`M${A.x+20},${A.y+NH/2} C${A.x+20},${A.y+150} ${B.x-120},${B.y} ${B.x-NW/2},${B.y}`}
- if(a==='ovn'&&(b==='blokk'||b==='strang')){const ax=A.x+NW/2,bx=B.x-NW/2;return`M${ax},${A.y+(b==='blokk'?14:-14)} C${ax+80},${A.y+(b==='blokk'?60:-60)} ${bx-60},${B.y} ${bx},${B.y}`}
- const ax=A.x+NW/2,bx=B.x-NW/2,ay=A.y,by=B.y,dx=(bx-ax)/2;return`M${ax},${ay} C${ax+dx},${ay} ${bx-dx},${by} ${bx},${by}`}
-function renderMap(){if(!G.mapOn)return;if(mvRender())return;const money=MMODE==='money',FN='font-family="Rubik, system-ui, sans-serif"';let h='';p5MapPos();
- const income=rate('v:salg');
- for(const s of['koks','cowper']){if(!mBuilt(s)||mHidden(s))continue;const A=MN[s],B=MN.rj,off=s==='koks'?-14:14,d=`M${A.x},${A.y+16} C${A.x},${A.y+120} ${B.x+off},${B.y-140} ${B.x+off},${B.y-27}`,on=rate('s:'+s)>.01;
-  h+=`<path d="${d}" fill="none" stroke="${RJ.lim===s?'#ff6b5a':'#7d8590'}" stroke-width="2.5" stroke-dasharray="5 5" opacity=".85"/>`;if(on)h+=`<path class="flow" d="${d}" fill="none" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="2 14" stroke-linecap="round"/>`}
- for(const s of['kalk','o2','kull']){if(!mBuilt(s)||mHidden(s))continue;const A=MN[s],B=MN.ovn,off=(['kalk','o2','kull'].indexOf(s)-1)*18,d=`M${A.x},${A.y+16} C${A.x},${A.y+76} ${B.x+off},${B.y-87} ${B.x+off},${B.y-27}`,on=rate('s:'+s)>.01;
-  h+=`<path d="${d}" fill="none" stroke="${F.lim===s?'#ff6b5a':'#7d8590'}" stroke-width="2.5" stroke-dasharray="5 5" opacity=".85"/>`;if(on)h+=`<path class="flow" d="${d}" fill="none" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="2 14" stroke-linecap="round"/>`}
- for(const e of MEDG){if(!mBuilt(e[0])||!mBuilt(e[1])||mHidden(e[0])||mHidden(e[1]))continue;const v=edgeV(e);if(v<.005){/* the strip line keeps its links (dim) while it ships nothing: it comes in batches */if(e[0]==='strip'||e[1]==='strip')h+=`<path d="${mPath(e[0],e[1])}" fill="none" stroke="${PCOL[e[2]]||'#7d8590'}" stroke-width="2.5" stroke-opacity=".35" stroke-dasharray="6 6"/>`;continue}const val=e[1]==='salg'?rate('v:'+e[0]):v*VALT(e[2]);
-  const w=money?2+min(16,Math.log10(1+val)*2.2):2+min(14,Math.sqrt(v)*1.1),col=money?'#ffcf33':PCOL[e[2]],d=mPath(e[0],e[1]);
-  h+=`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="${w+3}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity=".88"/><path class="flow" d="${d}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="${max(1.4,w*.32)}" stroke-dasharray="2 14" stroke-linecap="round"/>`}
- const nb=nextBuild();
- for(const id in MN){if(mHidden(id))continue;const o=MN[id],built=mBuilt(id);
-  if(mClosed(id)&&(!o.sup||lv(id)>0)){const w=o.sup?92:104,hh=o.sup?32:54,x=o.x-w/2,y=o.y-hh/2;h+=`<g class="node${MSEL===id?' sel':''}" data-id="${id}" tabindex="0" role="button" aria-label="${t_(o.n)}, ${t_('nedlagt')}"><rect class="nb" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${o.sup?16:10}" fill="#14161b" stroke="rgba(244,241,234,.18)" stroke-width="1.5"/><text x="${o.x}" y="${o.y-(o.sup?2:6)}" text-anchor="middle" fill="#6b7079" font-size="${o.sup?11:12}" font-weight="700" ${FN}>${t_(o.n)}</text><text x="${o.x}" y="${o.y+(o.sup?11:12)}" text-anchor="middle" fill="#6b7079" font-size="9.5" font-weight="800" ${FN}>${t_('NEDLAGT')}</text></g>`;continue}const isNext=!built&&nb&&(nb.z===id||(nb.id==='vv'&&(id==='gjv'||id==='vv'))||(id==='ovn'));if(!built&&!isNext)continue;
-  const sup=o.sup,w=o.sale?100:sup?92:104,hh=o.sale?400:sup?32:54,x=o.x-w/2,y=o.y-hh/2,sel=MSEL===id;
-  if(!built){h+=`<g class="node" data-id="${id}" tabindex="0" role="button" aria-label="${t_(o.n)}, ${t_('neste bygg')}"><rect class="nb" x="${x}" y="${y}" width="${w}" height="${hh}" rx="10" fill="none" stroke="rgba(244,241,234,.35)" stroke-dasharray="5 5" stroke-width="1.5"/><text x="${o.x}" y="${o.y-4}" text-anchor="middle" fill="#a7adb7" font-size="11" font-weight="700" ${FN}>${t_(o.n)}</text><text x="${o.x}" y="${o.y+12}" text-anchor="middle" fill="#7d8590" font-size="9.5" ${FN}>${t_('neste · {0}',kr(nb.cost))}</text></g>`;continue}
-  const st=id==='salg'?null:mStat(id),bad=st&&st.lv===2,amb=st&&st.lv===1;let stat;
-  if(sup){const cap=(o.rj?rjSupCap(id):supCap(id))*60,lim=o.rj?RJ.lim===id:F.lim===id,need=(o.rj?RJ.rp:F.rp)*60;stat=money?t_('{0} drift',kr(0,'/min')):lim?tf(cap)+' < '+tf(need)+' t/min':tf(rate('s:'+id))+' / '+tf(cap)+' t/min'}
-  else if(o.sale)stat='';else if(money){const v=nodeVA(id),va=v.va;stat=v.vin<.5&&v.vout<.5?'—':(va>=0?'+':'')+kr(va,'/min')}else{let out=0;for(const e of MEDG)if(e[0]===id)out+=edgeV(e);stat=t_('ut {0} t/min',tf(out))}
-  const sc=money?(sup?'#a7adb7':nodeVA(id).va>=0?'#5fd38d':'#ff6b5a'):'#a7adb7',fill=bad?'#2a1414':sup?'#151a22':'#1b2029',stc=bad?'#ff6b5a':amb?'rgba(245,197,24,.7)':sup?'rgba(255,255,255,.18)':'rgba(255,255,255,.22)';
-  h+=`<g class="node${sel?' sel':''}" data-id="${id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${t_(o.n)}${bad?', '+t_('flaskehals'):''}">`;
-  if(bad)h+=`<rect class="pulse" x="${x-5}" y="${y-5}" width="${w+10}" height="${hh+10}" rx="14" fill="none" stroke="#ff6b5a" stroke-width="2"/>`;
-  h+=`<rect class="nb" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${sup?16:10}" fill="${fill}" stroke="${stc}" stroke-width="1.5"/>`;
-  if(o.sale)h+=`<text x="${o.x}" y="${o.y-14}" text-anchor="middle" fill="#f4f1ea" font-size="15" font-weight="800" ${FN}>${t_('SALG')}</text><text x="${o.x}" y="${o.y+6}" text-anchor="middle" fill="#a7adb7" font-size="10.5" ${FN}>${t_(B_('mag')?'bil · tog · kai · maglev':B_('kai')?'bil · tog · kai':B_('tog')?'bil · tog':'lastebil')}</text><text x="${o.x}" y="${o.y+28}" text-anchor="middle" fill="#ffcf33" font-size="12" font-weight="800" ${FN}>${NO_()?fmt(income):'$'+fmt(income)}</text><text x="${o.x}" y="${o.y+43}" text-anchor="middle" fill="#a7adb7" font-size="10" ${FN}>${NO_()?'kr/min':t_('per min')}</text>`;
-  else if(sup)h+=`<text x="${o.x}" y="${o.y-2}" text-anchor="middle" fill="#f4f1ea" font-size="11" font-weight="700" ${FN}>${t_(o.n)}</text><text x="${o.x}" y="${o.y+11}" text-anchor="middle" fill="${(o.rj?RJ.lim:F.lim)===id?'#ff6b5a':sc}" font-size="9" ${FN}>${lv(id)?stat:t_('ikke bygget')}</text>`;
-  else{h+=`<text x="${o.x}" y="${o.y-8}" text-anchor="middle" fill="#f4f1ea" font-size="12" font-weight="700" ${FN}>${id==='rj'?t_('kart§'+RJE[rjEra()].k.replace('EL-RÅJERNSOVN','EL-RÅJERN')):id==='ovn'?t_('kart§'+E_().k.replace('-KONVERTER','').replace('-LYSBUEOVN',' EAF').replace('LYSBUEOVN','EAF').replace('-OVN','').replace('INDUKSJONSOVN','INDUKSJON')):t_(o.n)}</text><text x="${o.x}" y="${o.y+10}" text-anchor="middle" fill="${sc}" font-size="10.5" font-weight="600" ${FN}>${stat}</text>`;
-   if(bad)h+=`<rect x="${o.x-40}" y="${y-11}" width="80" height="16" rx="5" fill="#ff6b5a"/><text x="${o.x}" y="${y+1}" text-anchor="middle" fill="#1a0b08" font-size="9.5" font-weight="800" ${FN}>${t_('FLASKEHALS')}</text>`;
-   else if(amb)h+=`<rect x="${o.x-40}" y="${y-11}" width="80" height="16" rx="5" fill="#f5c518"/><text x="${o.x}" y="${y+1}" text-anchor="middle" fill="#111" font-size="9.5" font-weight="800" ${FN}>${t_('VENTER')}</text>`}
-  h+='</g>'}
-
- $('mapSvg').innerHTML=glassMap(h);
- const bn=bottlenecks();$('mapSum').innerHTML=t_(era()===8||era()===9?'Inntekt <b>{0}</b> · Flytende stål <b>{1} t/min</b>':'Inntekt <b>{0}</b> · Smelter <b>{1} t/min</b>',kr(income,'/min'),tf(era()===8?rate('o:moe'):era()===9?rate('o:pls'):rate('melt')))+(bn.length?' · '+t_('Flaskehals')+': <b class="bad">'+[...new Set(bn.map(b=>b[0]==='rjsup'?t_(MN[RJ.lim||'koks'].n):b[0]==='rj'?(RJ.lim&&b[1]===t_('Flaskehals: {0}',t_(SUPN[RJ.lim]))?t_(MN[RJ.lim].n):t_('Råjernsovn')):b[0]==='sup'||b[0]==='ovn'&&F.lim?t_(MN[F.lim||'kalk'].n):MN[b[0]]?t_(MN[b[0]].n):t_(ZN[b[0]].n).toLowerCase()))].join(', ')+'</b>':' · '+t_('ingen flaskehals'))+(()=>{const l=MBK.filter(mbOn);return l.length?'<br>'+t_('Lagt ned: {0} · vedlikehold {1}',l.map(mbName).join(', '),kr(mbUpkeep(),'/min')):''})()+'<br><span class="mnote">'+t_('målt · glidende snitt · per spillminutt')+'</span>';
- renderPanel()}
+/* the plan is drawn in 4m_mapviews.js (which view) and 4n_plan.js (the sheet) */
+function renderMap(){if(G.mapOn)mvRender()}
 const li=(col,t)=>'<li><i style="background:'+col+'"></i><span>'+t+'</span></li>';
 const MZ={pel:'dri',h2:'dri',kalk:'sup',o2:'sup',kull:'sup',salg:'salg1',koks:'rjsup',cowper:'rjsup',malm:'rj'};
-function renderPanel(){const id=MSEL,o=MN[id],on=o?t_(o.n):'';if(!o){$('mapPanel').innerHTML='';return}if(mClosed(id)){$('mapPanel').innerHTML='<h3>'+on+' <span class="flag amb">'+t_('NEDLAGT')+'</span></h3><p class="pnote">'+t_('Råjernsverket ble lagt ned ved omleggingen. Stålet lages nå av skrap.')+(PILE.pig.length?' '+t_('{0} masseljern ligger igjen for salg.',PILE.pig.length):'')+'</p>';return}
+function renderPanel(){const id=MSEL,o=MN[id],on=o?mvName(id):'';if(!o){$('mapPanel').innerHTML='';return}if(mClosed(id)){$('mapPanel').innerHTML='<h3>'+on+' <span class="flag amb">'+t_('NEDLAGT')+'</span></h3><p class="pnote">'+t_('Råjernsverket ble lagt ned ved omleggingen. Stålet lages nå av skrap.')+(PILE.pig.length?' '+t_('{0} masseljern ligger igjen for salg.',PILE.pig.length):'')+'</p>';return}
  const built=mBuilt(id),st=id==='salg'?null:mStat(id);let h='<h3>'+on;
  if(st&&st.lv===2)h+=' <span class="flag">'+t_('FLASKEHALS')+'</span>';else if(st&&st.lv===1)h+=' <span class="flag amb">'+t_('VENTER')+'</span>';else if(built&&id!=='salg')h+=' <span class="flag ok">OK</span>';h+='</h3>';
  const row=(k,v,sty)=>'<div class="prow"><div class="k">'+k+'</div><div'+(sty||'')+'>'+v+'</div></div>',tm=v=>tf(v)+' t/min';
@@ -444,14 +401,16 @@ function renderPanel(){const id=MSEL,o=MN[id],on=o?t_(o.n):'';if(!o){$('mapPanel
  const zid=MZ[id]||id,hi=HIRE[zid];if(hi)h+=row(t_('Hjelpere'),t_('{0} av {1}',lv(hi.id),hi.costs.length));
  const ups=UP.filter(u=>u.st===zid);if(ups.length)h+='<div class="prow"><div class="k">'+t_('Oppgr.')+'</div><div class="lv">'+ups.map(u=>{const l=lv(u.id),on=upOpen(u),mx=l>=u.max,ok=on||l>0,urg=on&&!mx&&urgentIds(u.st).indexOf(u.id)>=0;return'<span'+(ok?'':' class="lk"')+'>'+upName(u)+(urg?' <i class="urg">'+t_('flaskehals')+'</i>':'')+'</span><b class="'+(mx?'mx':ok?'':'lk')+'">'+(mx?t_('MAKS'):!on?t_('låst'):(u.max>1?t_('Nivå {0}/{1}',l,u.max):t_('kan kjøpes'))+' · '+kr(upCost(u)))+'</b>'}).join('')+'</div></div>';
  h+='<p class="pnote">'+t_('Hver oppgradering har sin egen rute i stasjonen – velg selv rekkefølgen. Låst = kommer med en senere ovn eller et nytt bygg.')+'</p>';$('mapPanel').innerHTML=h}
-function openMap(on){if(on)hideInfo();G.mapOn=on;$('mapov').classList.toggle('on',on);$('mapBtn').setAttribute('aria-expanded',on?'true':'false');if(on){J.on=false;menu.classList.remove('on');G.mapT=0;G.mvFit=1;renderMap();if(mvView()==='line')try{mapZoom(MZ_,null,true);const sc=$('mapScroll'),zx=MN[MSEL]?MN[MSEL].x:500;sc.scrollLeft=max(0,zx*mapK()-sc.clientWidth/2)}catch(e){};try{$('mapClose').focus()}catch(e){}}else{try{cv.focus({preventScroll:true})}catch(e){}}}
+function openMap(on){if(on)hideInfo();G.mapOn=on;$('mapov').classList.toggle('on',on);$('mapBtn').setAttribute('aria-expanded',on?'true':'false');if(on){J.on=false;menu.classList.remove('on');G.mapT=0;G.mvFit=1;G.mvPick=0;renderMap();try{$('mapClose').focus()}catch(e){}}else{try{cv.focus({preventScroll:true})}catch(e){}}}
 /* map zoom: buttons, pinch, wheel, mouse drag */
 let MZ_=1;const MZMAX=4;
-function mapBase(){const sc=$('mapScroll');/* the works and the river views start fitted to the width (they are much wider than tall) */const v=typeof mvView==='function'?mvView():'line';if(v==='layout'||v==='width'){try{const vb=$('mapSvg').viewBox.baseVal;if(vb&&vb.width)return max(120,min(sc.clientHeight-2,(sc.clientWidth-2)*vb.height/vb.width))}catch(e){}}return max(200,sc.clientHeight-2)}
-function mapK(){const sv=$('mapSvg');return(parseFloat(sv.style.height)||mapBase())/500}
-function mapZoom(z,f,force){const sc=$('mapScroll'),sv=$('mapSvg');const zmax=typeof mvView==='function'&&mvView()==='layout'?12:MZMAX;z=clamp(z,1,zmax);const oldH=parseFloat(sv.style.height)||mapBase(),nh=mapBase()*z;if(!force&&Math.abs(nh-oldH)<.5){MZ_=z;return}
+/* at zoom 1 the whole sheet is in the window */
+function mapBase(){const sc=$('mapScroll');try{const vb=PL.vb;if(vb)return max(100,min(sc.clientHeight-2,(sc.clientWidth-2)*vb[3]/vb[2]))}catch(e){}return max(200,sc.clientHeight-2)}
+/* screen px per unit of the works */
+function mapK(){const vb=PL.vb;return(parseFloat($('mapSvg').style.height)||mapBase())/(vb?vb[3]:500)}
+function mapZoom(z,f,force){if(!PL.vb)return;const sc=$('mapScroll'),sv=$('mapSvg');const zmax=max(MZMAX,.55*PL.vb[3]/mapBase());z=clamp(z,1,zmax);const oldH=parseFloat(sv.style.height)||mapBase(),nh=mapBase()*z;if(!force&&Math.abs(nh-oldH)<.5){MZ_=z;return}
  const fx=f?f[0]:sc.clientWidth/2,fy=f?f[1]:sc.clientHeight/2,cx=sc.scrollLeft+fx,cy=sc.scrollTop+fy,r=nh/oldH;MZ_=z;sv.style.height=nh+'px';sv.style.minHeight='0';sc.scrollLeft=cx*r-fx;sc.scrollTop=cy*r-fy;
- $('mzIn').disabled=z>=zmax-.01;$('mzOut').disabled=z<=1.01}
+ $('mzIn').disabled=z>=zmax-.01;$('mzOut').disabled=z<=1.01;plLabels()}
 {const sc=$('mapScroll'),rel=(x,y)=>{const b=sc.getBoundingClientRect();return[x-b.left,y-b.top]};
  $('mzIn').addEventListener('click',()=>mapZoom(MZ_*1.5));$('mzOut').addEventListener('click',()=>mapZoom(MZ_/1.5));$('mzFit').addEventListener('click',()=>mapZoom(1));
  sc.addEventListener('wheel',e=>{e.preventDefault();const k=Math.exp(-(e.deltaMode===1?e.deltaY*16:e.deltaY)*(e.ctrlKey?.01:.0018));mapZoom(MZ_*k,rel(e.clientX,e.clientY))},{passive:false});
@@ -468,7 +427,7 @@ $('mapBtn').addEventListener('click',e=>{initAudio();openMap(!G.mapOn);e.stopPro
 $('mapClose').addEventListener('click',()=>openMap(false));
 $('mProd').addEventListener('click',()=>{MMODE='prod';$('mProd').setAttribute('aria-pressed','true');$('mMoney').setAttribute('aria-pressed','false');renderMap()});
 $('mMoney').addEventListener('click',()=>{MMODE='money';$('mProd').setAttribute('aria-pressed','false');$('mMoney').setAttribute('aria-pressed','true');renderMap()});
-{const pick=e=>{const n=e.target.closest&&e.target.closest('.node');if(!n)return;MSEL=n.dataset.id;renderMap();const m=$('mapSvg').querySelector('.node[data-id="'+MSEL+'"]');if(m)try{m.focus({preventScroll:true})}catch(_){}};
+{const pick=e=>{const n=e.target.closest&&e.target.closest('.node');if(n)plPick(ZN[n.dataset.z])};
  $('mapSvg').addEventListener('click',pick);$('mapSvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}})}
 const tons=v=>v>=1e6?dsep((v/1e6).toFixed(1))+' Mt':v>=1e4?Math.round(v/1e3)+' kt':Math.round(v)+' t';
 /* under the goal: what the worker is carrying, e.g. "Carrying 5/6: 3 scrap, 2 lime" (empty when his hands are free) */

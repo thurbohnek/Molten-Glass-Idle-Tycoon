@@ -24,9 +24,9 @@ const setup=await p.evaluate(()=>{const W=window.__smelt;try{W.endIntro()}catch(
 ok(setup.ac&&setup.v,'audio context and ambience voices exist: '+JSON.stringify(setup));
 const n0=await p.evaluate(()=>window.__an.n);
 await p.evaluate(()=>{window.__smelt.AMB.log=[]});
-/* walk east past the furnace (800,600) and the rolling mill (2470,600), then back west */
+/* walk east past the furnace (800,600) and the plate works (1770,1416), then back west */
 const walk=async(x,y,ms)=>{await p.evaluate(([x,y])=>window.__smelt.goTo(x,y),[x,y]);await p.waitForTimeout(ms)};
-await walk(560,760,4000);await walk(1250,760,6000);await walk(2000,760,6000);await walk(2600,760,6000);await walk(3000,760,4000);await walk(1000,760,14000);
+await walk(560,760,4000);await walk(1250,760,6000);await walk(1788,1124,7000);await walk(1700,1540,6000);await walk(1900,1560,4000);await walk(1000,760,14000);
 /* footsteps: count the step envelopes the player made */
 const steps=await p.evaluate(()=>{const v=window.__smelt.AMB.v.step;return v.t>0});
 ok(steps,'footstep envelopes were scheduled while walking');
@@ -36,8 +36,8 @@ await p.waitForTimeout(Math.max(0,60000-40000-500));
 const n1=await p.evaluate(()=>window.__an);
 ok(n1.n-n0<=40,`audio nodes made during ~60 s of play: ${n1.n-n0} (only the game's one-shot sfx may make nodes) – by kind ${JSON.stringify(n1.by)}`);
 /* rise and fall: near the furnace the crackle/hum is up, near the mill the furnace layer is down and the mill hum is up */
-const near=(x0,x1)=>log.filter(r=>r.x>=x0&&r.x<=x1);const avg=(a,k)=>a.length?a.reduce((s,r)=>s+r[k],0)/a.length:0;
-const fz=near(650,950),mz=near(2300,2700),far=near(1500,1900);
+const near=(x0,x1,y0,y1)=>log.filter(r=>r.x>=x0&&r.x<=x1&&r.y>=(y0||0)&&r.y<=(y1||9999));const avg=(a,k)=>a.length?a.reduce((s,r)=>s+r[k],0)/a.length:0;
+const fz=near(650,950),mz=near(1600,2000,1300,1700),far=near(1200,1790,900,1200);
 const fh=avg(fz,'hum'),mh=avg(mz,'hum'),fc=avg(fz,'crack'),mc=avg(mz,'crack'),fr=avg(fz,'roar'),mr=avg(mz,'roar');
 console.log(`  furnace zone: n=${fz.length} hum ${fh.toFixed(4)} crack ${fc.toFixed(4)} roar ${fr.toFixed(4)} | mill zone: n=${mz.length} hum ${mh.toFixed(4)} crack ${mc.toFixed(4)} roar ${mr.toFixed(4)} | between: roar ${avg(far,'roar').toFixed(4)}`);
 ok(fz.length>5&&mz.length>5,'the camera passed both the furnace and the mill');
@@ -71,11 +71,11 @@ ok(errs.length===0,'no page errors '+JSON.stringify(errs));
 /* write the gains log */
 fs.mkdirSync(path.dirname(LOG),{recursive:true});
 const K=['roar','crack','hum','rumble','hiss','whine'];
-fs.writeFileSync(LOG,'# Molten Mill Idle – ambience voice gains per tick (before master 0.7) while walking east past the furnace (x≈800) and the rolling mill (x≈2470) and back.\n# era 3 (arc furnace 1975) + rolling mill; t = game seconds, x,y = camera centre\n'+
+fs.writeFileSync(LOG,'# Molten Mill Idle – ambience voice gains per tick (before master 0.7) while walking east past the furnace (x≈800) and the plate works (x≈1770) and back.\n# era 3 (arc furnace 1975) + rolling mill; t = game seconds, x,y = camera centre\n'+
  't\tx\ty\t'+K.join('\t')+'\n'+log.map(r=>[r.t,r.x,r.y,...K.map(k=>r[k].toFixed(4))].join('\t')).join('\n')+'\n');
 console.log('  gains log: '+LOG+' ('+log.length+' rows)');
 /* other eras: the steam age, Consteel, the future plants – no errors, some voice is on near the furnace, future tones are sines */
-const SPOT={11:[-300,2000,100,2000],12:[3000,2000,3300,2000]};
+const SPOT={11:[208,3664,608,3664],12:[2300,3260,2600,3260]};
 for(const e of[0,5,8,10,11,12]){const sp=SPOT[e]||[700,760,1100,760];const cx2=await b.newContext({viewport:{width:800,height:600}});const pg=await cx2.newPage();const er=[];pg.on('pageerror',x=>er.push(x.message));await pg.goto('file://'+PG);await pg.waitForTimeout(600);
  try{await pg.getByText('Start',{exact:true}).click({timeout:3000})}catch(_){}await pg.keyboard.press('KeyQ');
  await pg.evaluate(([e,sp])=>{const W=window.__smelt;try{W.endIntro()}catch(_){}if(e)W.toEra(e);W.rebuildSolids&&W.rebuildSolids();W.P.x=sp[0];W.P.y=sp[1];W.cam.x=sp[0];W.cam.y=sp[1];W.AMB.log=[];

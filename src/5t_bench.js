@@ -595,7 +595,6 @@ function bnHand(q){if((bnS().h[BN.st]|0)>1||BN.p.on||BN.t<.5||BN.kk.go)return;co
 function bnZoneOn(){return true}/* the workshop has its own plot from the first day */
 {const W0=setWorldH;setWorldH=function(){W0();if(bnZoneOn()&&WH<WHM)WH=WHM}}
 {const R0=rebuildSolids;rebuildSolids=function(){R0();if(bnZoneOn()){SOLIDS.push({x:600,y:1150,w:164,h:112},{x:790,y:1150,w:236,h:44},{x:612,y:1332,w:128,h:52},{x:786,y:1290,w:140,h:50});navDirty=true}}}
-{const M0=drawMB;drawMB=function(){M0();bnDrawZone()}}
 function bnTick(dt){const b=bnS();if(b.m.t>0){b.m.t=max(0,b.m.t-dt);if(!b.m.t){b.m.v=0;if(!BN.on)toast('The bench bonus has ended. Make a new piece')}}
  const at=bnZoneOn()&&near(P,BNR.x,BNR.y,BNR.r);if(!at){BN.stand=0;if(!near(P,BNR.x,BNR.y,90))BN.went=0;if(!G.go)BN.rw=0;return}
  if(BN.on||P.moving||P.stack.length||G.modal||G.mapOn||G.crane||G.mode!=='play')return;BN.stand+=dt;if(BN.rw||!BN.went&&BN.stand>.6){BN.rw=0;BN.went=1;bnOpen(null)}}

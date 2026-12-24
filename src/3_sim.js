@@ -184,7 +184,7 @@ function sell(a,it,z){const pr=sellVal(it,z);if(a===P||a.agv)S.money+=pr;else z.
  if(onS){ftext('+'+kr(pr),a.x,a.y-60,a===P?C.coin:C.uidim);if(a===P&&coins.length<30){const[tx,ty]=moneyTarget();coins.push({x:sx,y:sy,x0:sx,y0:sy,tx,ty,t:0,d:.55+Math.random()*.15})}else bumpMoney();if(a===P)sfx('coin')}
  if(a===P)buzz(10)}
 /* helper cash stacks beside a sale point */
-const cashAt=z=>z.id==='bil1'?{x:z.x-70,y:z.y+168}/* (14.12) below the cleaning ring, left of the bay: was on the Nattskift pad and hid its plate */:{x:z.x+62,y:z.y+12};
+const cashAt=z=>z.id==='bil1'?{x:z.x-70,y:z.y+168}/* (14.12) below the cleaning ring, left of the bay: was on the Nattskift pad and hid its plate */:z.id==='bil2'?{x:z.x,y:z.y+76}/* below the ring: to the right of it stands the wagon */:{x:z.x+62,y:z.y+12};
 function collectCash(){for(const z of TG){if(!z.cash||!z.open())continue;const cp=cashAt(z);if(!near(P,cp.x,cp.y,62)&&!near(P,z.x,z.y,z.r))continue;
   const c=z.cash;z.cash=0;S.money+=c;ftext('+'+kr(c),P.x,P.y-70,C.coin);sfx('coin');buzz(12);
   const[sx,sy]=ws(cp.x,cp.y),[tx,ty]=moneyTarget();for(let i=0;i<min(8,2+floor(Math.log10(c+1)*1.5));i++)if(coins.length<30)coins.push({x:sx,y:sy,x0:sx+rnd(-10,10),y0:sy+rnd(-10,10),tx,ty,t:-i*.06,d:.55+Math.random()*.15})}}
@@ -536,7 +536,7 @@ const CRANES=[
    return best},
   pick(c,j){if(j.L.state!=='await')return false;const to=ladleDest(j.L);if(!to)return false;j.to=to;j.L.state='carried';c.pay=j.L;return true},
   drop(c,j){const L=c.pay;if(!L)return true;L.x=j.to.x;L.y=j.to.y;arriveLadle(L,j.to);c.pay=null;return true}}),
- mkCrane('mag',{n:'magnetkran',built:()=>B_('vv')&&(lv('magkran')>0||AUTO()),spd:()=>150*(1+.08*lv('magkran')),bonus:'dobbel last',
+ mkCrane('mag',{n:'magnetkran',built:()=>B_('vv')&&(lv('magkran')>0||AUTO()),spd:()=>225*(1+.08*lv('magkran'))/* (1.5 × the old speed: its way is 1.5 × as long, a lift takes the same time) */,bonus:'dobbel last',
   find(c){if(!S.tg.strang||lv('varm'))return null;if(PILE.billet.length<=0||nodeRoom('gjv')<=0)return null;return{from:{x:PR.billet.pile.x,y:PR.billet.pile.y},to:{x:POS.gjvIn.x,y:POS.gjvIn.y}}},
   pick(c){const n=min(magLoad()*(c.man?2:1),PILE.billet.length,nodeRoom('gjv'));if(n<=0)return false;c.pay=PILE.billet.splice(PILE.billet.length-n,n);return true},
   drop(c){const a=c.pay||[];while(a.length&&nodeRoom('gjv')>0){const it=a.shift();NODE.gjv.in.push(it);rec('f:strang>gjv',it.t)}if(a.length)return false;c.pay=null;return true}})];

@@ -40,11 +40,10 @@ function zoneClr(z){if(!S.mb)return false;if(z.mbp)return!!(S.clr&&S.clr[z.id])&
 function clrPlate(z){return{t:t_('RYDDET TOMT')+(z.mbp?'':' · '+t_(z.id==='rjsup'||z.id==='rj'?'RÅJERNSVERK':z.n)),x:z.x0+12,y:z.y0+12,h:20,w:0,col:FUT()&&FUTOK?'#b9c6d2':'#8d96a3'}}
 /* keep-out for the trees and panels of a cleared site: rails, conveyors, the flow line, the pads standing there */
 function clrKO(){const L=[],P=[];const e=era();
- if(e>=8){L.push([TL.A,46],[TL.B,46])}
- if(e===7)L.push([[[ESFG.tapX-80,POS.torpA],[POS.torpX1+70,POS.torpA]],34],[[[ESFG.tapX+60,POS.torpB],[POS.torpX1,POS.torpB]],34]);
+ tlSet();if(e<3||e>=7)L.push([TL.A,46],[TL.B,46]);
  if(e===6||e===7)L.push([P4G.gal,34],[P4G.feed,34]);
  if(e>=5&&e<8)L.push([[[20,CSG.y],[CSG.xf,CSG.y]],50]);
- if(B_('pls')&&mbSt('pls')!=='gone')L.push([[[-1222,262],[-1222,276],[-1600,276],[-1600,1604]],22]);
+ if(B_('pls')&&mbSt('pls')!=='gone')try{L.push([PIPEH,22],[PIPEW,22])}catch(x){}/* the hydrogen pipe and the water back (1_core) */
  for(const f of FLOW.paths)L.push([f.p,30]);
  for(const d of PADS)if(d.kind!=='up'&&vis(d))P.push([d.x,d.y,80]);for(const d of PADS)if(d.kind==='up'&&d.slot>=0)P.push([d.x,d.y,70]);
  for(const q of SW)if(q.on())P.push([q.x,q.y,60]);return{L,P}}
@@ -94,24 +93,29 @@ function futClear(){if(S.futClr||!FUT())return 0;S.futClr=1;let n=0,sc=0,back=0;
  return n}
 /* ---- 3. the flow line ---- */
 const FLOW={key:'',paths:[],chk:0,band:null,pl:[]};
-function flowPaths(){const e=era(),o=[],A=(p,m)=>o.push({p,m:m?1:0}),Fp=[POS.F.x,POS.F.y];
- /* upstream: where the furnace's charge comes from */
- if(e<=2){A([[POS.ore.x,POS.ore.y],[POS.skip.x,POS.skip.y],[POS.rjF.x,POS.rjF.y]],0);A([[POS.rjF.x,POS.rjF.y],[POS.rjF.x,POS.torpA],[668,POS.torpA],Fp],1);A([[POS.y0.x,POS.y0.y],[POS.drop.x,POS.drop.y],[POS.F.x-120,POS.F.y]],0)}
+function flowPaths(){const e=era(),o=[],A=(p,m)=>o.push({p,m:m?1:0}),Fp=[POS.F.x,POS.F.y];tlSet();
+ /* upstream: where the furnace's charge comes from (TL.A = the wagon line, 3_sim tlSet) */
+ if(e<=2){A([[POS.ore.x,POS.ore.y],[POS.skip.x,POS.skip.y],[POS.rjF.x,POS.rjF.y]],0);A([[POS.rjF.x,POS.rjF.y]].concat(TL.A,[Fp]),1);A([[POS.y0.x,POS.y0.y],[POS.drop.x,POS.drop.y],[POS.F.x-120,POS.F.y]],0)}
  else if(e<=4){A([[POS.y0.x,POS.y0.y],[POS.drop.x,POS.drop.y],Fp],1);if(lv('yard2'))A([[POS.y1.x,POS.y1.y],[POS.drop.x,POS.drop.y]],0)}
  else if(e<=6){A([[CSG.x0,CSG.y],Fp],1);if(e===6)A([[P4G.pile.x,P4G.pile.y],[P4G.shaft.x,P4G.shaft.y],[P4G.bin.x,P4G.bin.y]].concat(P4G.gal),0)}
- else if(e===7){A([[P4G.pile.x,P4G.pile.y],[P4G.shaft.x,P4G.shaft.y],[P4G.bin.x,P4G.bin.y]],0);A([[P4G.bin.x,P4G.bin.y],[-1040,648],[-1166,648],[-1166,ESFG.cy],[ESFG.tapX,ESFG.cy],[ESFG.tapX,POS.torpA],[668,POS.torpA],Fp],1)}
- else{const a=P5G.A,m=P5G.moe,q=P5G.pls,w=P5G.ew;
-  if(e===8)A([[m.hx0+20,(m.hy0+m.hy1)/2],[m.hx1,(m.hy0+m.hy1)/2],[m.hx1,m.fill],[a,m.fill]],1);
-  else if(e===9)A([[q.silo.x,q.silo.y],[q.R.x,q.R.y],[q.R.x,q.fill],[a,q.fill]],1);
-  else A([[w.leach.x,w.leach.y],[w.leach.x,2148],[w.hx1,2148],[w.hx1,w.fill],[a,w.fill]],1);
+ else if(e===7){const q=P4G.feed,l=q[q.length-1];A([[P4G.pile.x,P4G.pile.y],[P4G.shaft.x,P4G.shaft.y],[P4G.bin.x,P4G.bin.y]],0);A([[P4G.bin.x,P4G.bin.y]].concat(q,[[l[0],ESFG.cy],[ESFG.tapX,ESFG.cy]],TL.A,[Fp]),1)}
+ else{const m=P5G.moe,q=P5G.pls,w=P5G.ew;
+  if(e===8)A([[m.hx0+20,(m.hy0+m.hy1)/2],[m.hx1,(m.hy0+m.hy1)/2],[m.hx1,m.fill],TL.A[0]],1);
+  else if(e===9)A([[q.silo.x,q.silo.y],[q.R.x,q.R.y],[q.R.x,q.fill],TL.A[0]],1);
+  else{const y=(w.hy0+w.hy1)/2;A([[w.leach.x,w.leach.y],[w.leach.x,y],[w.hx1,y],[w.hx1,w.fill],TL.A[0]],1)}
   A(TL.A.concat([Fp]),1);
-  /* the strip line: plates from the tank house across the transfer corridor into the band, cast, rolled, coiled, out on the track */
-  if(e>=11)try{const L=NEG.L,y=L.y,ye=NEG.edge-30;A([[w.hx1,y],[L.mag0,y],[L.chute,y],[L.chute,ye],[B_('mag')?NEG.hall.x0:QX-30,ye]],1)}catch(x){FLOW.late=1}/* (a bake while 5g is still loading: done again from flowPulse) */}
- /* downstream: furnace → (ladle furnace) → caster → (mill) → outlet */
+  /* the display-film line: from the electric tank house down the lane beside it into the long hall, cast, rolled, coiled, out on the track */
+  if(e>=11)try{const L=NEG.L,y=L.y,ye=NEG.edge-30,z=ZN.ew,xl=z.x0-8,ys=ZN.strip.y0-8;A([[w.leach.x,z.y1-20],[w.leach.x,ys],[xl,ys],[ZN.strip.x0-14,ys],[ZN.strip.x0-14,y],[L.mag0,y],[L.chute,y],[L.chute,ye],[B_('mag')?NEG.hall.x0:QX-30,ye]],1)}catch(x){FLOW.late=1}/* (a bake while 5g is still loading: done again from flowPulse) */}
+ /* downstream: furnace → (ladle furnace) → caster → over the aisle to the lehr → hardening → outlet */
  const d=[Fp,[POS.tap.x,POS.tap.y]];if(B_('lf'))d.push([POS.lf.x,POS.lf.y]);
  if(B_('strang')){d.push([1308,POS.lf.y],[1308,POS.strang.y],[POS.strang.x,POS.strang.y]);
-  if(B_('vv')){d.push([1788,POS.strang.y],[1788,POS.gjv.y],[POS.gjv.x,POS.gjv.y],[POS.vv.x,POS.vv.y],[POS.kb.x,POS.kb.y]);if(B_('tc'))d.push([POS.tc.x,POS.tc.y]);d.push([3148,POS.tc.y]);
-   const out=feedTo();if(out==='mag')d.push([3148,2032/* NEG.hall.y0 */]);else if(out==='kai')d.push([3528,POS.tc.y],[3528,POS.kai.y],[POS.kai.x-60,POS.kai.y]);else if(out==='tog')d.push([3528,POS.tc.y],[3528,POS.tog.y],[POS.tog.x-60,POS.tog.y])}
+  if(B_('vv')){const ya=ZN.gjv.y0-8,xa=ZN.gjv.x0+34,xe=ZN.tc.x1+8,yc=POS.gjv.y;/* down past the cooling bed, along the aisle, into the lehr's end */
+   d.push([POS.bed.x,POS.strang.y],[POS.bed.x,ya],[xa,ya],[xa,yc],[POS.gjv.x,yc],[POS.vv.x,yc],[POS.kb.x,yc]);if(B_('tc'))d.push([POS.tc.x,yc]);d.push([xe,yc]);
+   const out=feedTo(),yk=ZN.salg2.y1+8,yt=ZN.salg2.y0-8,xr=ZN.salg2.x1+8;
+   if(out==='mag'){const y=ZN.mag.y0-14;d.push([xe,y],[(ZN.mag.x0+ZN.mag.x1)/2,y],[(ZN.mag.x0+ZN.mag.x1)/2,NEG.hall.y0])}
+   else if(out==='kai')d.push([xe,yk],[xr,yk],[xr,POS.kai.y],[POS.kai.x-60,POS.kai.y]);
+   else if(out==='tog')d.push([xe,yt],[xr,yt],[xr,POS.tog.y],[POS.tog.x-60,POS.tog.y]);
+   else if(B_('stel'))d.push([xe,POS.bil2.y],[POS.bil2.x-40,POS.bil2.y])}
   else d.push([1788,POS.strang.y],[POS.truck1.x,POS.truck1.y])}
  else d.push([1308,POS.lf.y],[1308,POS.pit.y],[POS.pit.x,POS.pit.y]);
  A(d,1);return o}

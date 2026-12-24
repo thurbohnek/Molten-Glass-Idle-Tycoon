@@ -44,7 +44,7 @@ function padRects(W){W.layoutPads();const R=[];for(const d of W.PADS){if(!W.vis(
 function worldRects(W){const R=padRects(W),S=W.S;
  const lab=(id,own,x,y,w,h)=>R.push({id,own,lab:1,x,y,w,h});
  for(const s of W.SW)if(s.on())R.push({id:'sw:'+s.id,x:s.x-38,y:s.y-24,w:76,h:44,pad:1});
- for(const z of W.ZONES){if(z.on?!z.on():!(!z.b||W.B_(z.b)))continue;const p=W.zonePlate(z),pw=W.plateW(p);lab('plate:'+z.id,'plate:'+z.id,p.x,p.y,pw,p.h);
+ for(const z of W.ZONES){if(z.id==='bench'||z.id==='yard2p'||(z.on?!z.on():!(!z.b||W.B_(z.b))))continue;/* (the two plots hang their sign on the wall over their own furniture) */const p=W.zonePlate(z),pw=W.plateW(p);lab('plate:'+z.id,'plate:'+z.id,p.x,p.y,pw,p.h);
   /* status chip: every status text the game can show, at its widest after the chip clamping (zone edge / gauge) */
   let best=null;for(const t of STATUS_TEXTS){const c=W.chipLayout(z,t);if(!best||c.w>best.w)best=c}
   if(best&&!/^(salg1|salg2|utlast)$/.test(z.id)){lab('chip:'+z.id,'plate:'+z.id,best.x,best.y,best.w,20);if(best.x+best.w>z.x1-6)R.push({id:'chipEdge:'+z.id,lab:1,x:best.x,y:best.y,w:best.w,h:20,edge:1})}}
@@ -54,7 +54,7 @@ function worldRects(W){const R=padRects(W),S=W.S;
  for(const z of W.TG)if(z.open()&&!['drop','bil1','plate'].includes(z.id))ring('ring:'+z.id,z.x,z.y,40);
  for(const k of W.PRK){if(!W.prodOn(k))continue;const p=W.PR[k].pile;R.push({id:'pile:'+k,own:'pile:'+k,x:p.x-42,y:p.y-34,w:84,h:68,pile:1});lab('pilelab:'+k,'pile:'+k,p.x-44,p.y+38,88,30)}
  for(const s of W.SRC)if(s.store&&s.open()){const w=s.store==='elek'?116:96;R.push({id:'store:'+s.id,own:'store:'+s.id,x:s.x-w/2,y:s.y-47,w,h:75,pile:1})}
- if(!W.rjClosed()){R.push({id:'track',x:-340,y:W.POS.torpA-16,w:W.POS.torpX1+410,h:62,machine:1});ring('ring:skip',P.skip.x,P.skip.y,40)}
+ if(!W.rjClosed()){W.tlSet();for(let i=1;i<W.TL.A.length;i++){const a=W.TL.A[i-1],b=W.TL.A[i];R.push({id:'track',own:'track',x:Math.min(a[0],b[0])-16,y:Math.min(a[1],b[1])-16,w:Math.abs(a[0]-b[0])+46,h:Math.abs(a[1]-b[1])+62,machine:1})}ring('ring:skip',P.skip.x,P.skip.y,40)}
  if(W.usesHM())R.push({id:'hmladle',own:'hmladle',x:P.hmL.x-36,y:P.hmL.y-30,w:72,h:76,pile:1});
  R.push({id:'koklag',own:'koklag',x:P.koklag.x-80,y:P.koklag.y-49,w:160,h:83,pile:1});
  lab('gauge','gauge',966-60,356-22,120,48);

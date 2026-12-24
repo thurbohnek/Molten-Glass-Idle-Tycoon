@@ -88,12 +88,12 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 .seg{display:flex;gap:6px}.seg .mbtn{min-width:40px;font-size:12.5px;padding:0 10px}
 .msum{font-size:12.5px;color:var(--uidim);font-variant-numeric:tabular-nums}.msum b{color:var(--ui)}.msum .bad{color:var(--danger)}
 .mwrap{position:relative;flex:1 1 auto;min-height:150px;display:flex;flex-direction:column;gap:6px;min-width:0}
-/* zoom buttons sit in a bar under the map, never on top of it */.mzoom{position:static;display:flex;flex-direction:row;justify-content:flex-end;gap:6px;flex:0 0 auto}.mzoom button{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(27,32,41,.92);color:var(--ui);font:inherit;font-size:20px;font-weight:800;cursor:pointer;padding:0;line-height:1}.mzoom button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.mzoom button:disabled{opacity:.35}
+/* zoom buttons sit in a bar under the map, never on top of it */.mzoom{position:static;display:flex;flex-direction:row;justify-content:flex-end;gap:6px;flex:0 0 auto}.mzoom button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(27,32,41,.92);color:var(--ui);font:inherit;font-size:20px;font-weight:800;cursor:pointer;padding:0;line-height:1}.mzoom button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.mzoom button:disabled{opacity:.35}
 .mscroll{flex:1 1 auto;min-width:0;min-height:0;overflow:auto;cursor:grab;overscroll-behavior:contain;border-radius:12px;background:#0f1218;border:1px solid rgba(255,255,255,.08);-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
-.mscroll svg{display:block;height:100%;width:auto;max-width:none;min-height:240px}
-@media (min-aspect-ratio:4/3){#mapov.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,36%);grid-template-rows:auto auto minmax(0,1fr)}.mtop,.msum{grid-column:1/-1}.mwrap{grid-row:3;min-height:0}.mpanel{grid-row:3;max-height:none;min-height:0}.mscroll svg{min-height:0}}
+.mscroll svg{display:block;height:100%;width:auto;max-width:none;margin:0 auto}
+/* wide screens: the sheet on the left over the whole height, everything else in a column beside it */@media (min-aspect-ratio:4/3){#mapov.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,34%);grid-template-rows:auto auto minmax(0,1fr);column-gap:12px}.mwrap{grid-column:1;grid-row:1/4;min-height:0}.mtop{grid-column:2;grid-row:1}.msum{grid-column:2;grid-row:2}#mapov .mpanel{grid-column:2;grid-row:3;max-height:none;min-height:0;align-self:start}}@media (min-aspect-ratio:4/3) and (max-height:520px){.mtop h2{display:none}#mapClose{margin-left:auto}.mhead{font-size:12.5px;margin:0}#mapov{row-gap:6px}}
 #mapov [hidden]{display:none!important}
-.mviews{width:100%;order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mviews .mbtn{width:100%;padding:0 4px}@media (min-aspect-ratio:4/3){.mviews{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.mviews{width:100%;order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mviews .mbtn{width:100%;padding:0 4px}
 .mvx{float:right;margin:-2px -4px 4px 8px;min-width:0;font-size:12px;padding:0 10px}.seg .mbtn[aria-pressed="true"]{background:var(--hazard);color:#111}
 .mhead{font-size:13.5px;color:var(--ui);margin-bottom:2px}
 .mhint{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ui);background:#1b2029;border:1px solid rgba(245,197,24,.45);border-radius:12px;padding:8px 10px}.mhint span{flex:1}.mhint .mbtn{flex:0 0 auto}
@@ -111,7 +111,9 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 .mvbar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.mvbar i{display:block;height:100%;border-radius:3px}
 .mvrow:focus-visible,.mvtile:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .msum .mnote{color:#7d8590;font-size:11px}.mscroll .node{cursor:pointer}.mscroll .node.sel .nb{stroke:var(--hazard);stroke-width:2.5}.mscroll .node:focus{outline:none}.mscroll .node:focus-visible .nb{stroke:var(--hazard);stroke-width:3}
-.mscroll .flow{animation:dash 1.1s linear infinite}@keyframes dash{to{stroke-dashoffset:-16}}
+.mscroll .plflow{animation:plf 2.4s linear infinite}@keyframes plf{to{stroke-dashoffset:-60}}.mscroll .plmul{mix-blend-mode:multiply}.mscroll .node{outline:none}.mscroll .node:focus-visible{stroke:var(--teal,#1f7a72);stroke-width:14}
+.plk{display:inline-flex;align-items:center;gap:5px;margin-right:12px;white-space:nowrap}.plk i{width:18px;height:7px;border-radius:4px;transform:rotate(-6deg)}
+.mvtop{display:flex;float:right;gap:6px;margin:-2px -4px 4px 8px}#mapPanel .mvtop~.prow{clear:both}.mvtop .mvx{float:none;margin:0}.mvtop .mbtn{min-height:44px;margin:0;padding:0 14px}.mvtop .mvgo{background:linear-gradient(170deg,#3aa097,#1b6a63);color:#fff}
 .mscroll .pulse{animation:pul 1.4s ease-in-out infinite}@keyframes pul{50%{opacity:.35}}
 .mpanel{flex:0 0 auto;max-height:42%;overflow-y:auto;overscroll-behavior:contain;background:#11141a;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;font-size:13px;font-variant-numeric:tabular-nums}
 .mpanel h3{margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -183,7 +185,7 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 .rcard,.mvrow,.mvcard,.mvtile,.mhint{background:rgba(255,255,255,.7);border-color:var(--line)}
 .mvcard.bad,.mvtile.bad{background:#f8ddd4;border-color:var(--danger)}.mvcard.amb,.mvtile.amb{border-color:#e3a33c}.mvcard.ok{border-color:var(--good)}
 .rcard.new{border-color:var(--hazard);box-shadow:0 0 0 2px rgba(31,122,114,.22)}.rcard h3 em{background:var(--hazard);color:#fff}
-.mscroll,.malt{background:#f4eedd;border-color:var(--line)}@media (max-aspect-ratio:4/3){.mwrap{min-height:min(330px,46vh)}.mpanel{flex:0 1 auto;min-height:110px}}.mpanel{background:#fdfaf1;border-color:var(--line)}.util{background:rgba(31,50,54,.14)}
+.mscroll{background:#fbf3df;box-shadow:inset 0 0 0 5px rgba(255,255,255,.55)}.malt{background:#f4eedd}.mscroll,.malt{border-color:var(--line)}@media (max-aspect-ratio:4/3){.mwrap{min-height:min(330px,46vh)}.mpanel{flex:0 1 auto;min-height:110px}}.mpanel{background:#fdfaf1;border-color:var(--line)}.util{background:rgba(31,50,54,.14)}
 .mpanel .flag,.flag{color:#fff}.flag.amb{background:#e3a33c;color:#2a1c06}.msum .mnote{color:#6b7c7a}
 #mBoost{background:#fdf3dc;border-color:#e3a33c}#mBoost .bt{color:#a4500f}
 @keyframes rflash{0%{box-shadow:0 0 0 4px rgba(31,122,114,.7)}100%{box-shadow:0 0 0 0 rgba(31,122,114,0)}}
@@ -426,9 +428,9 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
   </div>
   <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="box"><div id="mdArt" aria-hidden="true"></div><h2 id="mdT"></h2><p id="mdP"></p><div class="btns"><button class="mbtn go" id="mdYes" type="button"></button><button class="mbtn" id="mdNo" type="button" data-i="Avbryt">Avbryt</button></div></div></div>
   <div id="mapov" role="dialog" aria-modal="true" aria-label="Kart over produksjonslinja" data-ia="Kart over produksjonslinja">
-    <div class="mtop"><h2 data-i="Kart">Kart</h2><div class="seg" id="mProdSeg" role="group" aria-label="Produkt eller penger" data-ia="Produkt eller penger"><button class="mbtn" type="button" id="mProd" aria-pressed="true" data-i="Produktflyt">Produktflyt</button><button class="mbtn" type="button" id="mMoney" aria-pressed="false" data-i="Pengeflyt">Pengeflyt</button></div><button class="mbtn" id="mapClose" type="button" aria-label="Lukk kartet" data-ia="Lukk kartet" data-i="Lukk">Lukk</button><div class="seg mviews" id="mViews" role="radiogroup" aria-label="Kartvisning" data-ia="Kartvisning"><button class="mbtn" type="button" role="radio" data-v="simple" data-i="Enkel">Enkel</button><button class="mbtn" type="button" role="radio" data-v="tiles" data-i="Fliser">Fliser</button><button class="mbtn" type="button" role="radio" data-v="layout" data-i="Verket">Verket</button><button class="mbtn" type="button" role="radio" data-v="line" data-i="Linje">Linje</button><button class="mbtn" type="button" role="radio" data-v="width" data-i="Flytbredde">Flytbredde</button><button class="mbtn" type="button" role="radio" data-v="load" data-i="Belastning">Belastning</button></div></div>
+    <div class="mtop"><h2 data-i="Kart">Kart</h2><div class="seg" id="mProdSeg" role="group" aria-label="Produkt eller penger" data-ia="Produkt eller penger"><button class="mbtn" type="button" id="mProd" aria-pressed="true">Tonnes</button><button class="mbtn" type="button" id="mMoney" aria-pressed="false">Money</button></div><button class="mbtn" id="mapClose" type="button" aria-label="Lukk kartet" data-ia="Lukk kartet" data-i="Lukk">Lukk</button><div class="seg mviews" id="mViews" role="radiogroup" aria-label="Kartvisning" data-ia="Kartvisning"><button class="mbtn" type="button" role="radio" data-v="layout">Plan</button><button class="mbtn" type="button" role="radio" data-v="line">Output</button><button class="mbtn" type="button" role="radio" data-v="width">Bottlenecks</button><button class="mbtn" type="button" role="radio" data-v="load">Load</button><button class="mbtn" type="button" role="radio" data-v="tiles">Halls</button><button class="mbtn" type="button" role="radio" data-v="simple">Advice</button></div></div>
     <div class="msum"><div id="mapHead" class="mhead"></div><div id="mapSum"></div></div>
-    <div class="mwrap"><div id="mapHint" class="mhint" hidden><span id="mapHintT"></span><button class="mbtn" id="mapHintOk" type="button" data-i="Skjønner">Skjønner</button></div><div id="mapAlt" class="malt" hidden></div><div class="mscroll" id="mapScroll"><svg id="mapSvg" viewBox="0 0 1420 500" role="group" aria-label="Linja fra skrap til salg" data-ia="Linja fra skrap til salg"></svg></div><div class="mzoom" id="mapZoomBar" role="group" aria-label="Zoom"><button type="button" id="mzIn" aria-label="Zoom inn" data-ia="Zoom inn">+</button><button type="button" id="mzOut" aria-label="Zoom ut" data-ia="Zoom ut">−</button><button type="button" id="mzFit" aria-label="Tilpass kartet" data-ia="Tilpass kartet">⤢</button></div></div>
+    <div class="mwrap"><div id="mapHint" class="mhint" hidden><span id="mapHintT"></span><button class="mbtn" id="mapHintOk" type="button" data-i="Skjønner">Skjønner</button></div><div id="mapAlt" class="malt" hidden></div><div class="mscroll" id="mapScroll"><svg id="mapSvg" viewBox="0 0 100 100" role="group" aria-label="Site plan of the works"></svg></div><div class="mzoom" id="mapZoomBar" role="group" aria-label="Zoom"><button type="button" id="mzIn" aria-label="Zoom inn" data-ia="Zoom inn">+</button><button type="button" id="mzOut" aria-label="Zoom ut" data-ia="Zoom ut">−</button><button type="button" id="mzFit" aria-label="Tilpass kartet" data-ia="Tilpass kartet">⤢</button></div></div>
     <div id="mapPanel" class="mpanel" aria-live="polite"></div>
   </div>
   <div id="eracard" role="status" aria-live="polite"><div id="ecA" aria-hidden="true"><span id="ecS"></span><span id="ecN"></span></div><small id="ecY"></small><b id="ecT"></b><p id="ecP"></p><p id="ecQ"></p><p class="dim" id="ecD"></p></div>
@@ -543,6 +545,9 @@ const ZONES=[
  {id:'salg2',x0:2456,y0:1696,x1:2820,y1:2004,col:'#ffcf33',n:'SALG 2',b:'stel',sale:1},
  {id:'kob',x0:2456,y0:2020,x1:2820,y1:2376,col:'#ef8ad6',n:'KLIPP OG BØY',b:'kob'},
  {id:'utlast',x0:2836,y0:1284,x1:3580,y1:2376,col:'#ffcf33',n:'UTLASTING',b:'tog',sale:1},
+ /* the blowing workshop (5t: bnDrawZone) and the project yard (5u: gpDrawYard): there from the first day, no pads or stations of the engine */
+ {id:'bench',x0:556,y0:1132,x1:1044,y1:1536,col:'#e3a33c',n:'BLÅSEVERKSTED'},
+ {id:'yard2p',x0:556,y0:1552,x1:1044,y1:2216,col:'#1f7a72',n:'PROSJEKTPLASS'},
  /* reserve plots for mothballed plants (b:'mb' keeps them out of the station logic; shown only while a plant stands there) */
  {id:'mbp0',x0:2467,y0:444,x1:2902,y1:848,col:'#8d96a3',n:'RESERVETOMT',b:'mb',mbp:1},
  {id:'mbp1',x0:2467,y0:864,x1:2902,y1:1268,col:'#8d96a3',n:'RESERVETOMT',b:'mb',mbp:1},
@@ -593,7 +598,8 @@ const CRNX={malm:{x0:-232,x1:60,y0:1728,y1:2158,park:{x:-76,y:2118}}};
 const CRN={
  skrap:{x0:56,x1:512,y0:330,y1:1100,park:{x:300,y:440}},
  ose:{x0:930,x1:1770,y0:40,y1:1100,park:{x:1240,y:470}},
- mag:{x0:1330,x1:1770,y0:590,y1:1716,park:{x:1560,y:1070}},malm:CRNX.malm};
+ /* the sheet hoist: from the end of the cooling bed over the aisle down to the lehr's infeed (gjvIn) */
+ mag:{x0:1336,x1:1764,y0:1012,y1:1632,park:{x:1601,y:1124}},malm:CRNX.malm};
 /* Phase 3 geometry: the endless line (along y), casting-tech cabinets, by-product plants, robot cells, scrap sorting line */
 const ELG={y:2148,bend:1090,loop0:1106,loop1:1170,heat0:1184,heat1:1258,st0:1300,stN:8,stD:36,q0:1600,q1:1730,gauge:1752,shear:1778,bund0:2000,bund1:2064,end:2070};
 const ELF={x:1138,y:2264};/* the small furnace that feeds the display line */
@@ -878,7 +884,7 @@ const UPROW={
  rjsup:{s:R_(288,1358,3,78),lw:74},
  skrap:{s:[...R_(296,414,3,78),...R_(296,506,3,78),[382,930]],lw:74},
  sup:{s:[[612,250],[690,250],[768,250],[934,250],[1010,250]],lw:72},
- ovn:{s:[[600,413],[600,504],[682,930],[838,930],[916,930],[994,930],[676,413],[760,930]],lw:74},
+ ovn:{s:[[600,413],[600,504],[682,930],[838,930],[916,930],[994,930],[676,413],[916,839]],lw:74},
  lf:{s:R_(1102,880,3,78),lw:74},
  blokk:{s:R_(1418,484,6,66),lw:62},
  strang:{s:R_(1346,1056,4,78),lw:74},
@@ -1661,11 +1667,10 @@ function zoneClr(z){if(!S.mb)return false;if(z.mbp)return!!(S.clr&&S.clr[z.id])&
 function clrPlate(z){return{t:t_('RYDDET TOMT')+(z.mbp?'':' · '+t_(z.id==='rjsup'||z.id==='rj'?'RÅJERNSVERK':z.n)),x:z.x0+12,y:z.y0+12,h:20,w:0,col:FUT()&&FUTOK?'#b9c6d2':'#8d96a3'}}
 /* keep-out for the trees and panels of a cleared site: rails, conveyors, the flow line, the pads standing there */
 function clrKO(){const L=[],P=[];const e=era();
- if(e>=8){L.push([TL.A,46],[TL.B,46])}
- if(e===7)L.push([[[ESFG.tapX-80,POS.torpA],[POS.torpX1+70,POS.torpA]],34],[[[ESFG.tapX+60,POS.torpB],[POS.torpX1,POS.torpB]],34]);
+ tlSet();if(e<3||e>=7)L.push([TL.A,46],[TL.B,46]);
  if(e===6||e===7)L.push([P4G.gal,34],[P4G.feed,34]);
  if(e>=5&&e<8)L.push([[[20,CSG.y],[CSG.xf,CSG.y]],50]);
- if(B_('pls')&&mbSt('pls')!=='gone')L.push([[[-1222,262],[-1222,276],[-1600,276],[-1600,1604]],22]);
+ if(B_('pls')&&mbSt('pls')!=='gone')try{L.push([PIPEH,22],[PIPEW,22])}catch(x){}/* the hydrogen pipe and the water back (1_core) */
  for(const f of FLOW.paths)L.push([f.p,30]);
  for(const d of PADS)if(d.kind!=='up'&&vis(d))P.push([d.x,d.y,80]);for(const d of PADS)if(d.kind==='up'&&d.slot>=0)P.push([d.x,d.y,70]);
  for(const q of SW)if(q.on())P.push([q.x,q.y,60]);return{L,P}}
@@ -1715,24 +1720,29 @@ function futClear(){if(S.futClr||!FUT())return 0;S.futClr=1;let n=0,sc=0,back=0;
  return n}
 /* ---- 3. the flow line ---- */
 const FLOW={key:'',paths:[],chk:0,band:null,pl:[]};
-function flowPaths(){const e=era(),o=[],A=(p,m)=>o.push({p,m:m?1:0}),Fp=[POS.F.x,POS.F.y];
- /* upstream: where the furnace's charge comes from */
- if(e<=2){A([[POS.ore.x,POS.ore.y],[POS.skip.x,POS.skip.y],[POS.rjF.x,POS.rjF.y]],0);A([[POS.rjF.x,POS.rjF.y],[POS.rjF.x,POS.torpA],[668,POS.torpA],Fp],1);A([[POS.y0.x,POS.y0.y],[POS.drop.x,POS.drop.y],[POS.F.x-120,POS.F.y]],0)}
+function flowPaths(){const e=era(),o=[],A=(p,m)=>o.push({p,m:m?1:0}),Fp=[POS.F.x,POS.F.y];tlSet();
+ /* upstream: where the furnace's charge comes from (TL.A = the wagon line, 3_sim tlSet) */
+ if(e<=2){A([[POS.ore.x,POS.ore.y],[POS.skip.x,POS.skip.y],[POS.rjF.x,POS.rjF.y]],0);A([[POS.rjF.x,POS.rjF.y]].concat(TL.A,[Fp]),1);A([[POS.y0.x,POS.y0.y],[POS.drop.x,POS.drop.y],[POS.F.x-120,POS.F.y]],0)}
  else if(e<=4){A([[POS.y0.x,POS.y0.y],[POS.drop.x,POS.drop.y],Fp],1);if(lv('yard2'))A([[POS.y1.x,POS.y1.y],[POS.drop.x,POS.drop.y]],0)}
  else if(e<=6){A([[CSG.x0,CSG.y],Fp],1);if(e===6)A([[P4G.pile.x,P4G.pile.y],[P4G.shaft.x,P4G.shaft.y],[P4G.bin.x,P4G.bin.y]].concat(P4G.gal),0)}
- else if(e===7){A([[P4G.pile.x,P4G.pile.y],[P4G.shaft.x,P4G.shaft.y],[P4G.bin.x,P4G.bin.y]],0);A([[P4G.bin.x,P4G.bin.y],[-1040,648],[-1166,648],[-1166,ESFG.cy],[ESFG.tapX,ESFG.cy],[ESFG.tapX,POS.torpA],[668,POS.torpA],Fp],1)}
- else{const a=P5G.A,m=P5G.moe,q=P5G.pls,w=P5G.ew;
-  if(e===8)A([[m.hx0+20,(m.hy0+m.hy1)/2],[m.hx1,(m.hy0+m.hy1)/2],[m.hx1,m.fill],[a,m.fill]],1);
-  else if(e===9)A([[q.silo.x,q.silo.y],[q.R.x,q.R.y],[q.R.x,q.fill],[a,q.fill]],1);
-  else A([[w.leach.x,w.leach.y],[w.leach.x,2148],[w.hx1,2148],[w.hx1,w.fill],[a,w.fill]],1);
+ else if(e===7){const q=P4G.feed,l=q[q.length-1];A([[P4G.pile.x,P4G.pile.y],[P4G.shaft.x,P4G.shaft.y],[P4G.bin.x,P4G.bin.y]],0);A([[P4G.bin.x,P4G.bin.y]].concat(q,[[l[0],ESFG.cy],[ESFG.tapX,ESFG.cy]],TL.A,[Fp]),1)}
+ else{const m=P5G.moe,q=P5G.pls,w=P5G.ew;
+  if(e===8)A([[m.hx0+20,(m.hy0+m.hy1)/2],[m.hx1,(m.hy0+m.hy1)/2],[m.hx1,m.fill],TL.A[0]],1);
+  else if(e===9)A([[q.silo.x,q.silo.y],[q.R.x,q.R.y],[q.R.x,q.fill],TL.A[0]],1);
+  else{const y=(w.hy0+w.hy1)/2;A([[w.leach.x,w.leach.y],[w.leach.x,y],[w.hx1,y],[w.hx1,w.fill],TL.A[0]],1)}
   A(TL.A.concat([Fp]),1);
-  /* the strip line: plates from the tank house across the transfer corridor into the band, cast, rolled, coiled, out on the track */
-  if(e>=11)try{const L=NEG.L,y=L.y,ye=NEG.edge-30;A([[w.hx1,y],[L.mag0,y],[L.chute,y],[L.chute,ye],[B_('mag')?NEG.hall.x0:QX-30,ye]],1)}catch(x){FLOW.late=1}/* (a bake while 5g is still loading: done again from flowPulse) */}
- /* downstream: furnace → (ladle furnace) → caster → (mill) → outlet */
+  /* the display-film line: from the electric tank house down the lane beside it into the long hall, cast, rolled, coiled, out on the track */
+  if(e>=11)try{const L=NEG.L,y=L.y,ye=NEG.edge-30,z=ZN.ew,xl=z.x0-8,ys=ZN.strip.y0-8;A([[w.leach.x,z.y1-20],[w.leach.x,ys],[xl,ys],[ZN.strip.x0-14,ys],[ZN.strip.x0-14,y],[L.mag0,y],[L.chute,y],[L.chute,ye],[B_('mag')?NEG.hall.x0:QX-30,ye]],1)}catch(x){FLOW.late=1}/* (a bake while 5g is still loading: done again from flowPulse) */}
+ /* downstream: furnace → (ladle furnace) → caster → over the aisle to the lehr → hardening → outlet */
  const d=[Fp,[POS.tap.x,POS.tap.y]];if(B_('lf'))d.push([POS.lf.x,POS.lf.y]);
  if(B_('strang')){d.push([1308,POS.lf.y],[1308,POS.strang.y],[POS.strang.x,POS.strang.y]);
-  if(B_('vv')){d.push([1788,POS.strang.y],[1788,POS.gjv.y],[POS.gjv.x,POS.gjv.y],[POS.vv.x,POS.vv.y],[POS.kb.x,POS.kb.y]);if(B_('tc'))d.push([POS.tc.x,POS.tc.y]);d.push([3148,POS.tc.y]);
-   const out=feedTo();if(out==='mag')d.push([3148,2032/* NEG.hall.y0 */]);else if(out==='kai')d.push([3528,POS.tc.y],[3528,POS.kai.y],[POS.kai.x-60,POS.kai.y]);else if(out==='tog')d.push([3528,POS.tc.y],[3528,POS.tog.y],[POS.tog.x-60,POS.tog.y])}
+  if(B_('vv')){const ya=ZN.gjv.y0-8,xa=ZN.gjv.x0+34,xe=ZN.tc.x1+8,yc=POS.gjv.y;/* down past the cooling bed, along the aisle, into the lehr's end */
+   d.push([POS.bed.x,POS.strang.y],[POS.bed.x,ya],[xa,ya],[xa,yc],[POS.gjv.x,yc],[POS.vv.x,yc],[POS.kb.x,yc]);if(B_('tc'))d.push([POS.tc.x,yc]);d.push([xe,yc]);
+   const out=feedTo(),yk=ZN.salg2.y1+8,yt=ZN.salg2.y0-8,xr=ZN.salg2.x1+8;
+   if(out==='mag'){const y=ZN.mag.y0-14;d.push([xe,y],[(ZN.mag.x0+ZN.mag.x1)/2,y],[(ZN.mag.x0+ZN.mag.x1)/2,NEG.hall.y0])}
+   else if(out==='kai')d.push([xe,yk],[xr,yk],[xr,POS.kai.y],[POS.kai.x-60,POS.kai.y]);
+   else if(out==='tog')d.push([xe,yt],[xr,yt],[xr,POS.tog.y],[POS.tog.x-60,POS.tog.y]);
+   else if(B_('stel'))d.push([xe,POS.bil2.y],[POS.bil2.x-40,POS.bil2.y])}
   else d.push([1788,POS.strang.y],[POS.truck1.x,POS.truck1.y])}
  else d.push([1308,POS.lf.y],[1308,POS.pit.y],[POS.pit.x,POS.pit.y]);
  A(d,1);return o}
@@ -2223,7 +2233,7 @@ let PLB=null;
    'MELT SHOP · …' plate with pad labels and hid the labels of the pads under the chip. The floor bake always uses zonePlate0
    (the banner position at bake time used to be baked into the floor); a slid plate is drawn live by drawStatus, so it only slides
    when the baked one is wholly under the banner (a half-hidden one peeking out above the slid copy looked like two plates). */
-function zonePlate(z){const p=zonePlate0(z);if(PLB&&p.y>=PLB.y0-2&&p.y+p.h<=PLB.y-4&&PLB.y<z.y1-60&&p.x<PLB.x1&&p.x+plateW(p)>PLB.x0&&plateFree(p.x,PLB.y,plateW(p)+190,p.h))p.y=PLB.y;return p}
+function zonePlate(z){const p=zonePlate0(z);if(z.id==='ovn'){p.x=max(p.x,724);p.y-=22}/* right of the two pads whose plates stand there, above the gauge */if(PLB&&p.y>=PLB.y0-2&&p.y+p.h<=PLB.y-4&&PLB.y<z.y1-60&&p.x<PLB.x1&&p.x+plateW(p)>PLB.x0&&plateFree(p.x,PLB.y,plateW(p)+190,p.h))p.y=PLB.y;return p}
 function plateFree(x,y,w,h){const ov=(a,b,c,d)=>x<a+c&&a<x+w&&y-4<b+d&&b<y+h+4;
  for(const d of PADS){if(!(padMaks(d)||vis(d)))continue;const row=d.kind==='up'||d.kind==='hire',s=d.kind==='build'?34:row?24:30;if(ov(d.x-(row?37:60),d.y-s-(row?64:36),row?74:120,s*2+(row?64:36)))return false}
  for(const q of SW)if(q.on()&&ov(q.x-38,q.y-24,76,44))return false;
@@ -2464,7 +2474,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
  {const veh=(v,x,y,R,idle)=>put('rumble',x,y,v.drive>0?.85:idle,c===2?200:110,R);
   veh(VEH.bil1,POS.truck1.x,POS.truck1.y+VEH.bil1.off+85,.9,.12);/* vertical truck: cab at +62…+108 */
   if(B_('stel'))veh(VEH.bil2,POS.truck2.x+VEH.bil2.off+120,POS.truck2.y,.9,.12);/* horizontal truck: cab at +94…+148 */
-  if(B_('tog')){const v=VEH.tog,lx=3255+v.off,y=POS.railY;/* locomotive 3200…3310, three wagons back to 2804 */veh(v,lx-200,y,1.3,.25);
+  if(B_('tog')){const v=VEH.tog,lx=WW-345+v.off,y=POS.railY;/* the locomotive; three wagons behind it */veh(v,lx-200,y,1.3,.25);
    if(c===0&&v.drive>0&&T-AMB.puff>.34){AMB.puff=T;const[a,p]=ambAt(lx,y,1.2);if(a>.03)ambHit('thump',p,.07*a,.09,950,.8,'bandpass')}
    else if(c===0&&v.drive<=0)put('hiss',lx,y,.25,2200,1)}
   if(B_('kai'))veh(VEH.kai,QX+370+VEH.kai.off,QY+SHIPY+60,1.4,.2);/* hull QX+60…+680 */
@@ -2674,7 +2684,7 @@ function sell(a,it,z){const pr=sellVal(it,z);if(a===P||a.agv)S.money+=pr;else z.
  if(onS){ftext('+'+kr(pr),a.x,a.y-60,a===P?C.coin:C.uidim);if(a===P&&coins.length<30){const[tx,ty]=moneyTarget();coins.push({x:sx,y:sy,x0:sx,y0:sy,tx,ty,t:0,d:.55+Math.random()*.15})}else bumpMoney();if(a===P)sfx('coin')}
  if(a===P)buzz(10)}
 /* helper cash stacks beside a sale point */
-const cashAt=z=>z.id==='bil1'?{x:z.x-70,y:z.y+168}/* (14.12) below the cleaning ring, left of the bay: was on the Nattskift pad and hid its plate */:{x:z.x+62,y:z.y+12};
+const cashAt=z=>z.id==='bil1'?{x:z.x-70,y:z.y+168}/* (14.12) below the cleaning ring, left of the bay: was on the Nattskift pad and hid its plate */:z.id==='bil2'?{x:z.x,y:z.y+76}/* below the ring: to the right of it stands the wagon */:{x:z.x+62,y:z.y+12};
 function collectCash(){for(const z of TG){if(!z.cash||!z.open())continue;const cp=cashAt(z);if(!near(P,cp.x,cp.y,62)&&!near(P,z.x,z.y,z.r))continue;
   const c=z.cash;z.cash=0;S.money+=c;ftext('+'+kr(c),P.x,P.y-70,C.coin);sfx('coin');buzz(12);
   const[sx,sy]=ws(cp.x,cp.y),[tx,ty]=moneyTarget();for(let i=0;i<min(8,2+floor(Math.log10(c+1)*1.5));i++)if(coins.length<30)coins.push({x:sx,y:sy,x0:sx+rnd(-10,10),y0:sy+rnd(-10,10),tx,ty,t:-i*.06,d:.55+Math.random()*.15})}}
@@ -3026,7 +3036,7 @@ const CRANES=[
    return best},
   pick(c,j){if(j.L.state!=='await')return false;const to=ladleDest(j.L);if(!to)return false;j.to=to;j.L.state='carried';c.pay=j.L;return true},
   drop(c,j){const L=c.pay;if(!L)return true;L.x=j.to.x;L.y=j.to.y;arriveLadle(L,j.to);c.pay=null;return true}}),
- mkCrane('mag',{n:'magnetkran',built:()=>B_('vv')&&(lv('magkran')>0||AUTO()),spd:()=>150*(1+.08*lv('magkran')),bonus:'dobbel last',
+ mkCrane('mag',{n:'magnetkran',built:()=>B_('vv')&&(lv('magkran')>0||AUTO()),spd:()=>225*(1+.08*lv('magkran'))/* (1.5 × the old speed: its way is 1.5 × as long, a lift takes the same time) */,bonus:'dobbel last',
   find(c){if(!S.tg.strang||lv('varm'))return null;if(PILE.billet.length<=0||nodeRoom('gjv')<=0)return null;return{from:{x:PR.billet.pile.x,y:PR.billet.pile.y},to:{x:POS.gjvIn.x,y:POS.gjvIn.y}}},
   pick(c){const n=min(magLoad()*(c.man?2:1),PILE.billet.length,nodeRoom('gjv'));if(n<=0)return false;c.pay=PILE.billet.splice(PILE.billet.length-n,n);return true},
   drop(c){const a=c.pay||[];while(a.length&&nodeRoom('gjv')>0){const it=a.shift();NODE.gjv.in.push(it);rec('f:strang>gjv',it.t)}if(a.length)return false;c.pay=null;return true}})];
@@ -4222,54 +4232,11 @@ function mStat(id){if(id==='h2'||id==='pel'){const d=status('dri');if(d&&d.lv===
  if(id==='dri'){const d=status('dri');if(d&&d.lv===2&&DRI.shortB&&driLim()!=='shaft')return{lv:1,t:d.t};return d}
  if(id==='malm'){if(RJ.starve>1.5)return F.waitHM>1.5?{lv:2,t:t_('Flaskehals: malm til ovnen')}:{lv:1,t:t_('Venter på malm')};return{lv:0,t:''}}if(MN[id].sup&&!MN[id].rj){if(F.lim===id)return{lv:2,t:lv(id)?t_('Flaskehals: {0} – for liten kapasitet',t_(SUPN[id])):t_('Flaskehals: {0} mangler',t_(SUPN[id]))};return{lv:0,t:''}}if(MN[id].rj&&MN[id].sup){if(RJ.lim===id&&status('rjsup')&&status('rjsup').lv===2)return{lv:2,t:t_('Flaskehals: {0}',t_(SUPN[id]))};return{lv:0,t:''}}return status(id)}
 function nodeVA(id){let vin=0,vout=0;for(const e of MEDG){const v=edgeV(e)*VALT(e[2]);if(e[1]===id)vin+=v;if(e[0]===id)vout+=e[1]==='salg'?rate('v:'+id):v}return{vin,vout,va:vout-vin}}
-function mPath(a,b){const A=MN[a],B=MN[b],NW=104,NH=54;
- if(MN[a].p5&&b==='ovn')return`M${A.x+NW/2},${A.y} C${A.x+NW/2+50},${A.y} ${B.x+30},${B.y+80} ${B.x+30},${B.y+NH/2}`;
- if(a==='moe'&&b==='salg'){const bx=B.x-50;return`M${A.x+NW/2},${A.y+10} C${A.x+NW/2+40},${A.y+10} ${A.x+NW/2+20},476 ${A.x+NW/2+80},476 L${bx},476`}
- if(a==='h2'&&b==='pls')return`M${A.x+NW/2},${A.y+8} C${A.x+NW/2+90},${A.y+8} ${B.x-NW/2-60},${B.y} ${B.x-NW/2},${B.y}`;
- if(a==='dri'&&b==='ovn'){const ax=A.x,bx=B.x;return`M${ax},${A.y-NH/2} C${ax},${A.y-90} ${bx},${B.y-90} ${bx-20},${B.y-NH/2}`}
- if(a==='pel'&&b==='dri')return`M${A.x+NW/2},${A.y} C${A.x+NW/2+40},${A.y} ${B.x},${B.y-70} ${B.x},${B.y-NH/2}`;
- if(a==='esf'&&b==='ovn'){const ax=A.x+NW/2;return`M${ax},${A.y} C${ax+40},${A.y} ${B.x},${B.y+70} ${B.x},${B.y+NH/2}`}
- if(a==='esf'&&b==='salg'){const bx=B.x-50;return`M${A.x},${A.y+NH/2} C${A.x},${A.y+110} ${A.x+60},460 ${A.x+120},460 L${bx},460`}
- if(a==='rj'&&b==='ovn'){const ax=A.x+NW/2,bx=B.x-NW/2;return`M${ax},${A.y} C${ax+70},${A.y} ${bx-60},${B.y+16} ${bx},${B.y+16}`}
- if(a==='rj'&&b==='salg'){const bx=B.x-50;return`M${A.x},${A.y+NH/2} C${A.x},${A.y+120} ${A.x+60},476 ${A.x+120},476 L${bx},476`}
- if(b==='salg'){const ax=A.x+NW/2,bx=B.x-50,ay=A.y,by=clamp(A.y,80,440);if(a==='blokk')return`M${ax},${ay} C${ax+40},${ay} ${ax+20},470 ${ax+70},470 L${bx},470 L${bx},${by+40}`;if(a==='stel')return`M${ax},${ay-8} C${ax+24},${ay-8} ${ax+14},70 ${ax+44},70 L${bx},70`;if(a==='ovn')return`M${A.x},${A.y+NH/2} C${A.x},${A.y+200} ${A.x+60},486 ${A.x+120},486 L${bx},486`;const dx=(bx-ax)/2;return`M${ax},${ay} C${ax+dx},${ay} ${bx-dx},${by} ${bx},${by}`}
- if(a==='vv'&&b==='kob'){return`M${A.x+20},${A.y+NH/2} C${A.x+20},${A.y+150} ${B.x-120},${B.y} ${B.x-NW/2},${B.y}`}
- if(a==='ovn'&&(b==='blokk'||b==='strang')){const ax=A.x+NW/2,bx=B.x-NW/2;return`M${ax},${A.y+(b==='blokk'?14:-14)} C${ax+80},${A.y+(b==='blokk'?60:-60)} ${bx-60},${B.y} ${bx},${B.y}`}
- const ax=A.x+NW/2,bx=B.x-NW/2,ay=A.y,by=B.y,dx=(bx-ax)/2;return`M${ax},${ay} C${ax+dx},${ay} ${bx-dx},${by} ${bx},${by}`}
-function renderMap(){if(!G.mapOn)return;if(mvRender())return;const money=MMODE==='money',FN='font-family="Rubik, system-ui, sans-serif"';let h='';p5MapPos();
- const income=rate('v:salg');
- for(const s of['koks','cowper']){if(!mBuilt(s)||mHidden(s))continue;const A=MN[s],B=MN.rj,off=s==='koks'?-14:14,d=`M${A.x},${A.y+16} C${A.x},${A.y+120} ${B.x+off},${B.y-140} ${B.x+off},${B.y-27}`,on=rate('s:'+s)>.01;
-  h+=`<path d="${d}" fill="none" stroke="${RJ.lim===s?'#ff6b5a':'#7d8590'}" stroke-width="2.5" stroke-dasharray="5 5" opacity=".85"/>`;if(on)h+=`<path class="flow" d="${d}" fill="none" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="2 14" stroke-linecap="round"/>`}
- for(const s of['kalk','o2','kull']){if(!mBuilt(s)||mHidden(s))continue;const A=MN[s],B=MN.ovn,off=(['kalk','o2','kull'].indexOf(s)-1)*18,d=`M${A.x},${A.y+16} C${A.x},${A.y+76} ${B.x+off},${B.y-87} ${B.x+off},${B.y-27}`,on=rate('s:'+s)>.01;
-  h+=`<path d="${d}" fill="none" stroke="${F.lim===s?'#ff6b5a':'#7d8590'}" stroke-width="2.5" stroke-dasharray="5 5" opacity=".85"/>`;if(on)h+=`<path class="flow" d="${d}" fill="none" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="2 14" stroke-linecap="round"/>`}
- for(const e of MEDG){if(!mBuilt(e[0])||!mBuilt(e[1])||mHidden(e[0])||mHidden(e[1]))continue;const v=edgeV(e);if(v<.005){/* the strip line keeps its links (dim) while it ships nothing: it comes in batches */if(e[0]==='strip'||e[1]==='strip')h+=`<path d="${mPath(e[0],e[1])}" fill="none" stroke="${PCOL[e[2]]||'#7d8590'}" stroke-width="2.5" stroke-opacity=".35" stroke-dasharray="6 6"/>`;continue}const val=e[1]==='salg'?rate('v:'+e[0]):v*VALT(e[2]);
-  const w=money?2+min(16,Math.log10(1+val)*2.2):2+min(14,Math.sqrt(v)*1.1),col=money?'#ffcf33':PCOL[e[2]],d=mPath(e[0],e[1]);
-  h+=`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="${w+3}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity=".88"/><path class="flow" d="${d}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="${max(1.4,w*.32)}" stroke-dasharray="2 14" stroke-linecap="round"/>`}
- const nb=nextBuild();
- for(const id in MN){if(mHidden(id))continue;const o=MN[id],built=mBuilt(id);
-  if(mClosed(id)&&(!o.sup||lv(id)>0)){const w=o.sup?92:104,hh=o.sup?32:54,x=o.x-w/2,y=o.y-hh/2;h+=`<g class="node${MSEL===id?' sel':''}" data-id="${id}" tabindex="0" role="button" aria-label="${t_(o.n)}, ${t_('nedlagt')}"><rect class="nb" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${o.sup?16:10}" fill="#14161b" stroke="rgba(244,241,234,.18)" stroke-width="1.5"/><text x="${o.x}" y="${o.y-(o.sup?2:6)}" text-anchor="middle" fill="#6b7079" font-size="${o.sup?11:12}" font-weight="700" ${FN}>${t_(o.n)}</text><text x="${o.x}" y="${o.y+(o.sup?11:12)}" text-anchor="middle" fill="#6b7079" font-size="9.5" font-weight="800" ${FN}>${t_('NEDLAGT')}</text></g>`;continue}const isNext=!built&&nb&&(nb.z===id||(nb.id==='vv'&&(id==='gjv'||id==='vv'))||(id==='ovn'));if(!built&&!isNext)continue;
-  const sup=o.sup,w=o.sale?100:sup?92:104,hh=o.sale?400:sup?32:54,x=o.x-w/2,y=o.y-hh/2,sel=MSEL===id;
-  if(!built){h+=`<g class="node" data-id="${id}" tabindex="0" role="button" aria-label="${t_(o.n)}, ${t_('neste bygg')}"><rect class="nb" x="${x}" y="${y}" width="${w}" height="${hh}" rx="10" fill="none" stroke="rgba(244,241,234,.35)" stroke-dasharray="5 5" stroke-width="1.5"/><text x="${o.x}" y="${o.y-4}" text-anchor="middle" fill="#a7adb7" font-size="11" font-weight="700" ${FN}>${t_(o.n)}</text><text x="${o.x}" y="${o.y+12}" text-anchor="middle" fill="#7d8590" font-size="9.5" ${FN}>${t_('neste · {0}',kr(nb.cost))}</text></g>`;continue}
-  const st=id==='salg'?null:mStat(id),bad=st&&st.lv===2,amb=st&&st.lv===1;let stat;
-  if(sup){const cap=(o.rj?rjSupCap(id):supCap(id))*60,lim=o.rj?RJ.lim===id:F.lim===id,need=(o.rj?RJ.rp:F.rp)*60;stat=money?t_('{0} drift',kr(0,'/min')):lim?tf(cap)+' < '+tf(need)+' t/min':tf(rate('s:'+id))+' / '+tf(cap)+' t/min'}
-  else if(o.sale)stat='';else if(money){const v=nodeVA(id),va=v.va;stat=v.vin<.5&&v.vout<.5?'—':(va>=0?'+':'')+kr(va,'/min')}else{let out=0;for(const e of MEDG)if(e[0]===id)out+=edgeV(e);stat=t_('ut {0} t/min',tf(out))}
-  const sc=money?(sup?'#a7adb7':nodeVA(id).va>=0?'#5fd38d':'#ff6b5a'):'#a7adb7',fill=bad?'#2a1414':sup?'#151a22':'#1b2029',stc=bad?'#ff6b5a':amb?'rgba(245,197,24,.7)':sup?'rgba(255,255,255,.18)':'rgba(255,255,255,.22)';
-  h+=`<g class="node${sel?' sel':''}" data-id="${id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${t_(o.n)}${bad?', '+t_('flaskehals'):''}">`;
-  if(bad)h+=`<rect class="pulse" x="${x-5}" y="${y-5}" width="${w+10}" height="${hh+10}" rx="14" fill="none" stroke="#ff6b5a" stroke-width="2"/>`;
-  h+=`<rect class="nb" x="${x}" y="${y}" width="${w}" height="${hh}" rx="${sup?16:10}" fill="${fill}" stroke="${stc}" stroke-width="1.5"/>`;
-  if(o.sale)h+=`<text x="${o.x}" y="${o.y-14}" text-anchor="middle" fill="#f4f1ea" font-size="15" font-weight="800" ${FN}>${t_('SALG')}</text><text x="${o.x}" y="${o.y+6}" text-anchor="middle" fill="#a7adb7" font-size="10.5" ${FN}>${t_(B_('mag')?'bil · tog · kai · maglev':B_('kai')?'bil · tog · kai':B_('tog')?'bil · tog':'lastebil')}</text><text x="${o.x}" y="${o.y+28}" text-anchor="middle" fill="#ffcf33" font-size="12" font-weight="800" ${FN}>${NO_()?fmt(income):'$'+fmt(income)}</text><text x="${o.x}" y="${o.y+43}" text-anchor="middle" fill="#a7adb7" font-size="10" ${FN}>${NO_()?'kr/min':t_('per min')}</text>`;
-  else if(sup)h+=`<text x="${o.x}" y="${o.y-2}" text-anchor="middle" fill="#f4f1ea" font-size="11" font-weight="700" ${FN}>${t_(o.n)}</text><text x="${o.x}" y="${o.y+11}" text-anchor="middle" fill="${(o.rj?RJ.lim:F.lim)===id?'#ff6b5a':sc}" font-size="9" ${FN}>${lv(id)?stat:t_('ikke bygget')}</text>`;
-  else{h+=`<text x="${o.x}" y="${o.y-8}" text-anchor="middle" fill="#f4f1ea" font-size="12" font-weight="700" ${FN}>${id==='rj'?t_('kart§'+RJE[rjEra()].k.replace('EL-RÅJERNSOVN','EL-RÅJERN')):id==='ovn'?t_('kart§'+E_().k.replace('-KONVERTER','').replace('-LYSBUEOVN',' EAF').replace('LYSBUEOVN','EAF').replace('-OVN','').replace('INDUKSJONSOVN','INDUKSJON')):t_(o.n)}</text><text x="${o.x}" y="${o.y+10}" text-anchor="middle" fill="${sc}" font-size="10.5" font-weight="600" ${FN}>${stat}</text>`;
-   if(bad)h+=`<rect x="${o.x-40}" y="${y-11}" width="80" height="16" rx="5" fill="#ff6b5a"/><text x="${o.x}" y="${y+1}" text-anchor="middle" fill="#1a0b08" font-size="9.5" font-weight="800" ${FN}>${t_('FLASKEHALS')}</text>`;
-   else if(amb)h+=`<rect x="${o.x-40}" y="${y-11}" width="80" height="16" rx="5" fill="#f5c518"/><text x="${o.x}" y="${y+1}" text-anchor="middle" fill="#111" font-size="9.5" font-weight="800" ${FN}>${t_('VENTER')}</text>`}
-  h+='</g>'}
-
- $('mapSvg').innerHTML=glassMap(h);
- const bn=bottlenecks();$('mapSum').innerHTML=t_(era()===8||era()===9?'Inntekt <b>{0}</b> · Flytende stål <b>{1} t/min</b>':'Inntekt <b>{0}</b> · Smelter <b>{1} t/min</b>',kr(income,'/min'),tf(era()===8?rate('o:moe'):era()===9?rate('o:pls'):rate('melt')))+(bn.length?' · '+t_('Flaskehals')+': <b class="bad">'+[...new Set(bn.map(b=>b[0]==='rjsup'?t_(MN[RJ.lim||'koks'].n):b[0]==='rj'?(RJ.lim&&b[1]===t_('Flaskehals: {0}',t_(SUPN[RJ.lim]))?t_(MN[RJ.lim].n):t_('Råjernsovn')):b[0]==='sup'||b[0]==='ovn'&&F.lim?t_(MN[F.lim||'kalk'].n):MN[b[0]]?t_(MN[b[0]].n):t_(ZN[b[0]].n).toLowerCase()))].join(', ')+'</b>':' · '+t_('ingen flaskehals'))+(()=>{const l=MBK.filter(mbOn);return l.length?'<br>'+t_('Lagt ned: {0} · vedlikehold {1}',l.map(mbName).join(', '),kr(mbUpkeep(),'/min')):''})()+'<br><span class="mnote">'+t_('målt · glidende snitt · per spillminutt')+'</span>';
- renderPanel()}
+/* the plan is drawn in 4m_mapviews.js (which view) and 4n_plan.js (the sheet) */
+function renderMap(){if(G.mapOn)mvRender()}
 const li=(col,t)=>'<li><i style="background:'+col+'"></i><span>'+t+'</span></li>';
 const MZ={pel:'dri',h2:'dri',kalk:'sup',o2:'sup',kull:'sup',salg:'salg1',koks:'rjsup',cowper:'rjsup',malm:'rj'};
-function renderPanel(){const id=MSEL,o=MN[id],on=o?t_(o.n):'';if(!o){$('mapPanel').innerHTML='';return}if(mClosed(id)){$('mapPanel').innerHTML='<h3>'+on+' <span class="flag amb">'+t_('NEDLAGT')+'</span></h3><p class="pnote">'+t_('Råjernsverket ble lagt ned ved omleggingen. Stålet lages nå av skrap.')+(PILE.pig.length?' '+t_('{0} masseljern ligger igjen for salg.',PILE.pig.length):'')+'</p>';return}
+function renderPanel(){const id=MSEL,o=MN[id],on=o?mvName(id):'';if(!o){$('mapPanel').innerHTML='';return}if(mClosed(id)){$('mapPanel').innerHTML='<h3>'+on+' <span class="flag amb">'+t_('NEDLAGT')+'</span></h3><p class="pnote">'+t_('Råjernsverket ble lagt ned ved omleggingen. Stålet lages nå av skrap.')+(PILE.pig.length?' '+t_('{0} masseljern ligger igjen for salg.',PILE.pig.length):'')+'</p>';return}
  const built=mBuilt(id),st=id==='salg'?null:mStat(id);let h='<h3>'+on;
  if(st&&st.lv===2)h+=' <span class="flag">'+t_('FLASKEHALS')+'</span>';else if(st&&st.lv===1)h+=' <span class="flag amb">'+t_('VENTER')+'</span>';else if(built&&id!=='salg')h+=' <span class="flag ok">OK</span>';h+='</h3>';
  const row=(k,v,sty)=>'<div class="prow"><div class="k">'+k+'</div><div'+(sty||'')+'>'+v+'</div></div>',tm=v=>tf(v)+' t/min';
@@ -4302,14 +4269,16 @@ function renderPanel(){const id=MSEL,o=MN[id],on=o?t_(o.n):'';if(!o){$('mapPanel
  const zid=MZ[id]||id,hi=HIRE[zid];if(hi)h+=row(t_('Hjelpere'),t_('{0} av {1}',lv(hi.id),hi.costs.length));
  const ups=UP.filter(u=>u.st===zid);if(ups.length)h+='<div class="prow"><div class="k">'+t_('Oppgr.')+'</div><div class="lv">'+ups.map(u=>{const l=lv(u.id),on=upOpen(u),mx=l>=u.max,ok=on||l>0,urg=on&&!mx&&urgentIds(u.st).indexOf(u.id)>=0;return'<span'+(ok?'':' class="lk"')+'>'+upName(u)+(urg?' <i class="urg">'+t_('flaskehals')+'</i>':'')+'</span><b class="'+(mx?'mx':ok?'':'lk')+'">'+(mx?t_('MAKS'):!on?t_('låst'):(u.max>1?t_('Nivå {0}/{1}',l,u.max):t_('kan kjøpes'))+' · '+kr(upCost(u)))+'</b>'}).join('')+'</div></div>';
  h+='<p class="pnote">'+t_('Hver oppgradering har sin egen rute i stasjonen – velg selv rekkefølgen. Låst = kommer med en senere ovn eller et nytt bygg.')+'</p>';$('mapPanel').innerHTML=h}
-function openMap(on){if(on)hideInfo();G.mapOn=on;$('mapov').classList.toggle('on',on);$('mapBtn').setAttribute('aria-expanded',on?'true':'false');if(on){J.on=false;menu.classList.remove('on');G.mapT=0;G.mvFit=1;renderMap();if(mvView()==='line')try{mapZoom(MZ_,null,true);const sc=$('mapScroll'),zx=MN[MSEL]?MN[MSEL].x:500;sc.scrollLeft=max(0,zx*mapK()-sc.clientWidth/2)}catch(e){};try{$('mapClose').focus()}catch(e){}}else{try{cv.focus({preventScroll:true})}catch(e){}}}
+function openMap(on){if(on)hideInfo();G.mapOn=on;$('mapov').classList.toggle('on',on);$('mapBtn').setAttribute('aria-expanded',on?'true':'false');if(on){J.on=false;menu.classList.remove('on');G.mapT=0;G.mvFit=1;G.mvPick=0;renderMap();try{$('mapClose').focus()}catch(e){}}else{try{cv.focus({preventScroll:true})}catch(e){}}}
 /* map zoom: buttons, pinch, wheel, mouse drag */
 let MZ_=1;const MZMAX=4;
-function mapBase(){const sc=$('mapScroll');/* the works and the river views start fitted to the width (they are much wider than tall) */const v=typeof mvView==='function'?mvView():'line';if(v==='layout'||v==='width'){try{const vb=$('mapSvg').viewBox.baseVal;if(vb&&vb.width)return max(120,min(sc.clientHeight-2,(sc.clientWidth-2)*vb.height/vb.width))}catch(e){}}return max(200,sc.clientHeight-2)}
-function mapK(){const sv=$('mapSvg');return(parseFloat(sv.style.height)||mapBase())/500}
-function mapZoom(z,f,force){const sc=$('mapScroll'),sv=$('mapSvg');const zmax=typeof mvView==='function'&&mvView()==='layout'?12:MZMAX;z=clamp(z,1,zmax);const oldH=parseFloat(sv.style.height)||mapBase(),nh=mapBase()*z;if(!force&&Math.abs(nh-oldH)<.5){MZ_=z;return}
+/* at zoom 1 the whole sheet is in the window */
+function mapBase(){const sc=$('mapScroll');try{const vb=PL.vb;if(vb)return max(100,min(sc.clientHeight-2,(sc.clientWidth-2)*vb[3]/vb[2]))}catch(e){}return max(200,sc.clientHeight-2)}
+/* screen px per unit of the works */
+function mapK(){const vb=PL.vb;return(parseFloat($('mapSvg').style.height)||mapBase())/(vb?vb[3]:500)}
+function mapZoom(z,f,force){if(!PL.vb)return;const sc=$('mapScroll'),sv=$('mapSvg');const zmax=max(MZMAX,.55*PL.vb[3]/mapBase());z=clamp(z,1,zmax);const oldH=parseFloat(sv.style.height)||mapBase(),nh=mapBase()*z;if(!force&&Math.abs(nh-oldH)<.5){MZ_=z;return}
  const fx=f?f[0]:sc.clientWidth/2,fy=f?f[1]:sc.clientHeight/2,cx=sc.scrollLeft+fx,cy=sc.scrollTop+fy,r=nh/oldH;MZ_=z;sv.style.height=nh+'px';sv.style.minHeight='0';sc.scrollLeft=cx*r-fx;sc.scrollTop=cy*r-fy;
- $('mzIn').disabled=z>=zmax-.01;$('mzOut').disabled=z<=1.01}
+ $('mzIn').disabled=z>=zmax-.01;$('mzOut').disabled=z<=1.01;plLabels()}
 {const sc=$('mapScroll'),rel=(x,y)=>{const b=sc.getBoundingClientRect();return[x-b.left,y-b.top]};
  $('mzIn').addEventListener('click',()=>mapZoom(MZ_*1.5));$('mzOut').addEventListener('click',()=>mapZoom(MZ_/1.5));$('mzFit').addEventListener('click',()=>mapZoom(1));
  sc.addEventListener('wheel',e=>{e.preventDefault();const k=Math.exp(-(e.deltaMode===1?e.deltaY*16:e.deltaY)*(e.ctrlKey?.01:.0018));mapZoom(MZ_*k,rel(e.clientX,e.clientY))},{passive:false});
@@ -4326,7 +4295,7 @@ $('mapBtn').addEventListener('click',e=>{initAudio();openMap(!G.mapOn);e.stopPro
 $('mapClose').addEventListener('click',()=>openMap(false));
 $('mProd').addEventListener('click',()=>{MMODE='prod';$('mProd').setAttribute('aria-pressed','true');$('mMoney').setAttribute('aria-pressed','false');renderMap()});
 $('mMoney').addEventListener('click',()=>{MMODE='money';$('mProd').setAttribute('aria-pressed','false');$('mMoney').setAttribute('aria-pressed','true');renderMap()});
-{const pick=e=>{const n=e.target.closest&&e.target.closest('.node');if(!n)return;MSEL=n.dataset.id;renderMap();const m=$('mapSvg').querySelector('.node[data-id="'+MSEL+'"]');if(m)try{m.focus({preventScroll:true})}catch(_){}};
+{const pick=e=>{const n=e.target.closest&&e.target.closest('.node');if(n)plPick(ZN[n.dataset.z])};
  $('mapSvg').addEventListener('click',pick);$('mapSvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}})}
 const tons=v=>v>=1e6?dsep((v/1e6).toFixed(1))+' Mt':v>=1e4?Math.round(v/1e3)+' kt':Math.round(v)+' t';
 /* under the goal: what the worker is carrying, e.g. "Carrying 5/6: 3 scrap, 2 lime" (empty when his hands are free) */
@@ -4443,24 +4412,21 @@ function padKeyMenu(){const L=$('mPadList');if(!L)return;L.innerHTML='';
  const n=document.createElement('p');n.className='pknote';n.textContent='What moves: the dashed frame creeps slowly round every pad that is not finished. Only the yellow ring (you can buy) pulses, and NEXT blinks softly. A pad with nothing moving except the frame cannot be bought yet.';L.appendChild(n)}
 /* on the Help page */
 for(const b of qa('.mtabs button[data-tab="help"]'))b.addEventListener('click',padKeyMenu);
-/* ---------- KART: several ways to look at the same flow (18.12, Ørjan: "flere måter å vise det på … også fliser som representerer verkets layout").
-   The view is chosen at the top of the map and remembered (S.mapView). Every view reads the same numbers as the line drawing
-   (mUtil, mStat, edgeV) and a tap on a station selects it, so the detail panel under the map works in all of them.
-   - simple: one card that says what slows the works down and what to buy, then the stations as a plain list
-   - tiles:  one tile per station in flow order (left to right through the works)
-   - layout: the halls drawn where they really are in the works, coloured by state, with the flow between them and "you are here"
-   - line:   the original schematic (product or money flow)
-   - width:  the main line as a river: the thicker, the more steel goes through; where it narrows is the bottleneck
+/* ---------- THE WORKS PLAN: several ways to look at the same flow.
+   The view is chosen at the top and remembered (S.mapView). Every view reads the same numbers (mUtil, mStat, edgeV).
+   - layout, line, width: the site plan in ink and watercolour (4n_plan.js): the works, output or money, bottlenecks
    - load:   how much of its capacity each station uses, fullest first
+   - tiles:  one card per station in flow order
+   - simple: one card that says what slows the works down and what to buy, then the stations as a plain list
    The first time a view is opened, one line explains how to read it. ---------- */
-const MVIEWS=[['simple','Enkel'],['tiles','Fliser'],['layout','Verket'],['line','Linje'],['width','Flytbredde'],['load','Belastning']];
-const MVHINT={simple:'Prikkene viser hvordan hver stasjon har det: grønn går fint, gul venter på noe, rød bremser hele verket. Kortet øverst sier hva du bør gjøre.',
- tiles:'Én flis per stasjon, i samme rekkefølge som stålet går. Stolpen viser hvor mye av kapasiteten som brukes.',
- layout:'Hallene ligger der de står i verket. Fargen viser tilstanden, linjene viser hvor stålet går, og prikken er deg.',
- line:'Tykke linjer betyr mye flyt. Bytt mellom produkt og penger øverst.',
- width:'Elva er stålet gjennom linja: jo bredere, jo mer går gjennom. Der den blir smal, er flaskehalsen.',
- load:'Full stolpe betyr at stasjonen jobber på det den klarer. Nesten tom betyr at den står og venter på noe foran seg.'};
-let MV=null;const mvView=()=>MV||(MV=MVIEWS.some(v=>v[0]===S.mapView)?S.mapView:'simple');
+const MVIEWS=['layout','line','width','load','tiles','simple'];
+const MVHINT={layout:'Your works, seen from above. The amber road is the way of the glass. Tap a hall to walk there.',
+ line:'The wider the stroke, the more goes that way. Tap a hall for its figures.',
+ width:'The paint on each roof rises with the load. The red pencil rings what holds the works back.',
+ load:'A full bar: the station works as hard as it can. Nearly empty: it stands and waits for something before it.',
+ tiles:'One card per station, in the order the glass goes.',
+ simple:'Green runs well, amber waits for something, red holds up the whole works. The card at the top says what to do.'};
+let MV=null;const mvView=()=>MV||(MV=MVIEWS.indexOf(S.mapView)>=0?S.mapView:'layout');
 /* the stations that show on the map now, in the order the steel goes */
 function mvNodes(){p5MapPos();const nb=nextBuild(),out=[];
  for(const id in MN){if(mHidden(id))continue;const o=MN[id];if(o.sup&&!(lv(id)>0))continue;const built=mBuilt(id),closed=mClosed(id);
@@ -4468,8 +4434,7 @@ function mvNodes(){p5MapPos();const nb=nextBuild(),out=[];
   let u=null,st=null,outR=0;if(built&&!closed&&id!=='salg'){const v=mUtil(id);u=typeof v==='number'?v:null;st=mStat(id);for(const e of MEDG)if(e[0]===id)outR+=edgeV(e)}
   out.push({id,o,built,closed,next:!built&&!closed,u,st,bad:!!(st&&st.lv===2),amb:!!(st&&st.lv===1),outR,name:mvName(id)})}
  return out.sort((a,b)=>(a.o.sale?1e4:a.o.x)-(b.o.sale?1e4:b.o.x)||a.o.y-b.o.y)}
-function mvName(id){const o=MN[id];if(id==='rj')return t_('kart§'+RJE[rjEra()].k.replace('EL-RÅJERNSOVN','EL-RÅJERN'));
- if(id==='ovn')return t_('kart§'+E_().k.replace('-KONVERTER','').replace('-LYSBUEOVN',' EAF').replace('LYSBUEOVN','EAF').replace('-OVN','').replace('INDUKSJONSOVN','INDUKSJON'));return t_(o.n)}
+function mvName(id){return id==='rj'||id==='ovn'?plName(ZN[id]):t_(MN[id].n)}
 /* the cheapest upgrade that helps a station that holds the works back */
 function mvFix(id){const zid=MZ[id]||id;let ids=[];try{ids=urgentIds(zid)||[]}catch(e){}
  const us=UP.filter(u=>ids.indexOf(u.id)>=0&&upOpen(u)&&lv(u.id)<u.max).sort((a,b)=>upCost(a)-upCost(b));return us[0]||null}
@@ -4477,13 +4442,15 @@ function mvFix(id){const zid=MZ[id]||id;let ids=[];try{ids=urgentIds(zid)||[]}ca
 function mvMain(){const e=era();return e===8?'moe':e===9?'pls':'ovn'}
 const mvCol=n=>n.closed||n.next?'#7d8a86':n.bad?'#b8402c':n.amb?'#a8730f':'#22804f';
 const mvPct=u=>u==null?'—':Math.round(u*100)+' %';
-function mvHead(ns){const m=ns.find(n=>n.id===mvMain()),bad=ns.filter(n=>n.bad);const pc=m&&m.u!=null?Math.round(m.u*100):null;
+function mvHead(ns){const m=ns.find(n=>n.id===mvMain()),bad=ns.filter(n=>n.bad);if(!bad.length)bad.push(...mvBadZ());const pc=m&&m.u!=null?Math.round(m.u*100):null;
  let h=pc==null?'':t_('Verket går på <b>{0} %</b> av det ovnen klarer',pc);
  if(bad.length)h+=(h?' · ':'')+t_('Bremses av <b class="bad">{0}</b>',bad.map(n=>n.name).join(', '));else if(pc!=null)h+=' · '+t_('ingen flaskehals');
  $('mapHead').innerHTML=h}
-function mvSelect(id){MSEL=id;G.mvPick=1;renderMap()}
+/* halls that hold the works back although none of their stations is on the list (a supply that is not bought yet) */
+function mvBadZ(){return bottlenecks().slice(0,2).map(([id,t])=>({id:MVZ[id]||id,z:id,name:plName(ZN[id]),bad:true,st:{lv:2,t}}))}
+function mvSelect(id){MSEL=id;PL.z=(ZN[MZ[id]||id]||{}).id||null;G.mvPick=1;renderMap()}
 /* --- 1 simple --- */
-function mvSimple(ns){const bad=ns.filter(n=>n.bad),amb=ns.filter(n=>n.amb),nb=nextBuild();let h='';
+function mvSimple(ns){let bad=ns.filter(n=>n.bad);if(!bad.length)bad=mvBadZ();const amb=ns.filter(n=>n.amb),nb=nextBuild();let h='';
  if(bad.length){const n=bad[0],f=mvFix(n.id);h+='<div class="mvcard bad"><div class="mvk">'+t_('{0} bremser verket',n.name)+'</div><div class="mvt">'+(n.st&&n.st.t||'')+'</div>'
    +(f?'<div class="mvt">'+t_('Kjøp <b>{0}</b> ({1}) – det løser flaskehalsen her.',upName(f),kr(upCost(f)))+'</div>':'')+'<button class="mbtn mvgo" type="button" data-go="'+n.id+'">'+t_('Gå dit')+'</button></div>'}
  else if(amb.length){const n=amb[0];h+='<div class="mvcard amb"><div class="mvk">'+t_('Alt går, men {0} venter',n.name)+'</div><div class="mvt">'+(n.st&&n.st.t||'')+'</div></div>'}
@@ -4501,41 +4468,7 @@ function mvTile(n){const c=mvCol(n),cls='mvtile'+(n.bad?' bad':n.amb?' amb':'')+
   if(n.bad){const f=mvFix(n.id);if(f)b+='<div class="mvs">'+t_('Kjøp {0}',upName(f))+' · '+kr(upCost(f))+'</div>'}}
  return'<button type="button" class="'+cls+'" data-id="'+n.id+'">'+b+'</button>'}
 const mvTiles=ns=>'<div class="mvgrid">'+ns.map(mvTile).join('')+'</div>';
-/* --- 3 the works as it is laid out: the halls where they stand --- */
 const MVZ={};for(const id in MN){const z=MZ[id]||id;if(ZN[z]&&!MVZ[z])MVZ[z]=id}MVZ.salg2='salg';MVZ.utlast='salg';
-function mvLayout(ns){const FN='font-family="Rubik, system-ui, sans-serif"',byId={};for(const n of ns)byId[n.id]=n;
- const zs=ZONES.filter(z=>{try{return zoneShown(z)}catch(e){return false}});if(!zs.length)return null;
- let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const z of zs){x0=min(x0,z.x0);y0=min(y0,z.y0);x1=max(x1,z.x1);y1=max(y1,z.y1)}x0-=40;y0-=40;x1+=40;y1+=40;
- let h='';const zc=z=>[(z.x0+z.x1)/2,(z.y0+z.y1)/2];
- for(const z of zs){const id=MVZ[z.id],n=id?byId[id]:null;let st=null;if(!n){try{st=status(z.id)}catch(e){}}
-  const bad=n?n.bad:!!(st&&st.lv===2),amb=n?n.amb:!!(st&&st.lv===1),off=n?(n.next||n.closed):false,sel=id&&MSEL===id;
-  const fill=bad?'#f8dcd5':amb?'#fbecc8':off?'#e3dfd0':'#e6f1ec',stroke=sel?'#1f7a72':bad?'#b8402c':amb?'#c98a2a':'#8fb3aa';
-  const w=z.x1-z.x0,hh=z.y1-z.y0,fs=min(clamp(min(w/8,hh/4),44,90),(w-30)/(t_(z.n).length*.68)),[cx,cy]=zc(z);
-  h+=`<g class="node${sel?' sel':''}"${id?` data-id="${id}" tabindex="0" role="button"`:''} aria-label="${t_(z.n)}"><rect class="nb" x="${z.x0+6}" y="${z.y0+6}" width="${w-12}" height="${hh-12}" rx="26" fill="${fill}" stroke="${stroke}" stroke-width="${sel?10:6}"${off?' stroke-dasharray="24 18"':''}/>`;
-  h+=`<text x="${cx}" y="${cy-(n&&n.u!=null?fs*.25:-fs*.3)}" text-anchor="middle" fill="${off?'#7d8a86':'#1f3236'}" font-size="${fs}" font-weight="800" ${FN}>${t_(z.n)}</text>`;
-  if(n&&n.u!=null)h+=`<text x="${cx}" y="${cy+fs*1.05}" text-anchor="middle" fill="${bad?'#b8402c':amb?'#8a5d0c':'#4d6663'}" font-size="${fs*.8}" font-weight="700" ${FN}>${bad?t_('FLASKEHALS'):amb?t_('VENTER'):mvPct(n.u)}</text>`;
-  else if(n&&n.next)h+=`<text x="${cx}" y="${cy+fs*1.05}" text-anchor="middle" fill="#66787a" font-size="${fs*.75}" ${FN}>${t_('neste bygg')}</text>`;
-  h+='</g>'}
- /* the flow between the halls, as straight arrows from centre to centre */
- const zOf=id=>ZN[MZ[id]||id];let ar='';
- for(const e of MEDG){const A=zOf(e[0]),B=zOf(e[1]);if(!A||!B||A===B||!byId[e[0]]||!byId[e[1]]||!byId[e[0]].built||!byId[e[1]].built)continue;const v=edgeV(e);if(v<.005)continue;
-  const[ax,ay]=zc(A),[bx,by]=e[1]==='salg'?zc(ZN.salg1):zc(B),w=10+min(40,Math.sqrt(v)*4);
-  ar+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#fdfaf1" stroke-opacity=".9" stroke-width="${w+10}" stroke-linecap="round"/><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${PCOL[e[2]]||'#7d8590'}" stroke-opacity=".75" stroke-width="${w}" stroke-linecap="round"/><line class="flow" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#fff" stroke-opacity=".7" stroke-width="${w*.3}" stroke-dasharray="6 46" stroke-linecap="round"/>`}
- /* you are here */
- const me=`<circle cx="${P.x}" cy="${P.y}" r="46" fill="#e8a02b" stroke="#fdfaf1" stroke-width="10"/><text x="${P.x}" y="${P.y-70}" text-anchor="middle" fill="#8a4b08" stroke="#fdfaf1" stroke-width="12" paint-order="stroke" font-size="52" font-weight="800" ${FN}>${t_('DEG')}</text>`;
- return{vb:`${x0} ${y0} ${x1-x0} ${y1-y0}`,svg:h+ar+me}}
-/* --- 5 the main line as a river --- */
-function mvWidth(ns){const FN='font-family="Rubik, system-ui, sans-serif"',ch=ns.filter(n=>n.built&&!n.closed&&!n.o.sup&&!n.o.sale&&n.id!=='h2'&&n.id!=='pel');if(!ch.length)return null;
- const sal=ns.find(n=>n.o.sale);if(sal)ch.push(sal);const top=max(1,...ch.map(n=>n.outR)),GAP=170,H=360,MID=200,W=60+ch.length*GAP;let h='';
- for(let i=0;i<ch.length-1;i++){const a=ch[i],b=ch[i+1],t=max(4,a.outR/top*H*.8),t2=max(4,(b.o.sale?a.outR:b.outR)/top*H*.8),x=60+i*GAP+44,x2=60+(i+1)*GAP-44,col=b.bad?'#d2553f':'#f08a2c';
-  h+=`<path d="M${x},${MID-t/2} C${x+40},${MID-t/2} ${x2-40},${MID-t2/2} ${x2},${MID-t2/2} L${x2},${MID+t2/2} C${x2-40},${MID+t2/2} ${x+40},${MID+t/2} ${x},${MID+t/2} Z" fill="${col}" fill-opacity=".55"/>`;
-  h+=`<text x="${(x+x2)/2}" y="${MID+5}" text-anchor="middle" fill="#5a2c08" stroke="#fdfaf1" stroke-width="3" paint-order="stroke" font-size="15" font-weight="800" ${FN}>${tf(a.outR)}</text>`}
- ch.forEach((n,i)=>{const x=60+i*GAP,c=mvCol(n),sel=MSEL===n.id;
-  h+=`<g class="node${sel?' sel':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.name}"><rect class="nb" x="${x-44}" y="${MID-150}" width="88" height="300" rx="12" fill="#fdfaf1" fill-opacity=".95" stroke="${sel?'#1f7a72':c}" stroke-width="${sel?3:2}"/>`
-   +`<text x="${x}" y="${MID-120}" text-anchor="middle" fill="#1f3236" font-size="13" font-weight="800" ${FN}>${n.name.length>12?n.name.slice(0,11)+'…':n.name}</text>`
-   +`<text x="${x}" y="${MID+136}" text-anchor="middle" fill="${c}" font-size="12" font-weight="800" ${FN}>${n.o.sale?kr(rate('v:salg'),'/min'):n.bad?t_('FLASKEHALS'):n.amb?t_('VENTER'):mvPct(n.u)}</text></g>`});
- h+=`<text x="60" y="${H+60}" fill="#66787a" font-size="13" ${FN}>${t_('Tallene er tonn per minutt ut av hver stasjon.')}</text>`;
- return{vb:`0 0 ${W} ${H+80}`,svg:h}}
 /* --- 6 load, fullest first --- */
 function mvLoad(ns){const l=ns.filter(n=>n.u!=null).sort((a,b)=>(b.bad-a.bad)||(b.u-a.u));
  return'<ul class="mvlist">'+l.map(n=>{const c=mvCol(n);return'<li><button type="button" class="mvrow'+(MSEL===n.id?' sel':'')+'" data-id="'+n.id+'"><span class="mvn">'+n.name+'</span><span class="mvs" style="color:'+c+'">'+mvPct(n.u)+'</span><span class="mvbar"><i style="width:'+Math.round(n.u*100)+'%;background:'+c+'"></i></span>'
@@ -4543,24 +4476,24 @@ function mvLoad(ns){const l=ns.filter(n=>n.u!=null).sort((a,b)=>(b.bad-a.bad)||(
 /* --- the switch: returns true when this view drew the map (the line view falls through to the original drawing) --- */
 function mvRender(){const v=mvView(),ns=mvNodes();mvHead(ns);
  try{for(const b of $('mViews').querySelectorAll('.mbtn')){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false');b.setAttribute('aria-checked',b.dataset.v===v?'true':'false')}}catch(e){}
- $('mProdSeg').hidden=v!=='line';const hs=S.mapHint||{};$('mapHint').hidden=!!hs[v];if(!hs[v])$('mapHintT').textContent=t_(MVHINT[v]);
- const svgV=v==='line'||v==='layout'||v==='width';$('mapScroll').hidden=!svgV;$('mapZoomBar').hidden=!svgV;$('mapAlt').hidden=svgV;
- if(v==='line'){$('mapPanel').hidden=false;$('mapSvg').setAttribute('viewBox','0 0 1420 500');if(G.mvFit){G.mvFit=0;try{mapZoom(MZ_,null,true)}catch(e){}}return false}
- if(v==='simple'||v==='tiles'||v==='load'){const alt=$('mapAlt'),y=alt.scrollTop;alt.innerHTML=v==='simple'?mvSimple(ns):v==='tiles'?mvTiles(ns):mvLoad(ns);alt.scrollTop=y}
- else{const r=v==='layout'?mvLayout(ns):mvWidth(ns);if(r){const sv=$('mapSvg');if(sv.getAttribute('viewBox')!==r.vb){sv.setAttribute('viewBox',r.vb);G.mvFit=1}sv.innerHTML=r.svg;
-  if(G.mvFit){G.mvFit=0;try{const sc=$('mapScroll');/* the panel of the line view must be gone before the height is measured */if(!G.mvPick&&window.innerWidth/max(1,window.innerHeight)<4/3)$('mapPanel').hidden=true;mapZoom(1,null,true);if(v==='layout'){/* start filling the height, centred on the player; pinch or − for the whole works */mapZoom(max(1,(sc.clientHeight-2)/mapBase()),null,true);const vb=r.vb.split(' ').map(Number),k=(parseFloat(sv.style.height)||sc.clientHeight)/vb[3];sc.scrollLeft=max(0,(P.x-vb[0])*k-sc.clientWidth/2);sc.scrollTop=0}else sc.scrollLeft=0}catch(e){}}}}
- $('mapSum').innerHTML='<span class="mnote">'+t_('målt · glidende snitt · per spillminutt')+'</span>';mvPanel();return true}
-function mvPanel(){let wide=false;try{wide=window.innerWidth/max(1,window.innerHeight)>=4/3}catch(e){}const show=wide||mvView()==='line'||!!G.mvPick;$('mapPanel').hidden=!show;if(!show)return;renderPanel();if(!wide&&mvView()!=='line'){const mp=$('mapPanel');mp.innerHTML='<button class="mbtn mvx" type="button" id="mvX">'+t_('Skjul')+'</button>'+mp.innerHTML}}
+ $('mProdSeg').hidden=v!=='line';const hs=S.mapHint||{};$('mapHint').hidden=!!hs[v];if(!hs[v])$('mapHintT').textContent=MVHINT[v];
+ const sheet=v==='line'||v==='layout'||v==='width';$('mapScroll').hidden=!sheet;$('mapZoomBar').hidden=!sheet;$('mapAlt').hidden=sheet;
+ $('mapSum').innerHTML=v==='line'?plLegend():'';$('mapSum').hidden=v!=='line'||MMODE==='money'||!!G.mvPick;mvPanel();
+ if(sheet)plRender(v,ns);else{const alt=$('mapAlt'),y=alt.scrollTop;alt.innerHTML=v==='simple'?mvSimple(ns):v==='tiles'?mvTiles(ns):mvLoad(ns);alt.scrollTop=y}
+ return true}
+/* the card of the hall that was picked, with the way there */
+function mvPanel(){let wide=false;try{wide=window.innerWidth/max(1,window.innerHeight)>=4/3}catch(e){}const mp=$('mapPanel'),show=!!G.mvPick||wide&&mvView()!=='simple'&&mvView()!=='line';$('mapov').classList.toggle('nopanel',!show);mp.hidden=!show;if(!show)return;
+ const z=ZN[MZ[MSEL]||MSEL]&&MSEL!=='salg'?ZN[MZ[MSEL]||MSEL]:ZN[PL.z]||null;if(MN[MSEL])renderPanel();else mp.innerHTML=z?'<h3>'+plName(z)+'</h3><p class="pnote">'+ixs(IX.zone[z.id]||['',''])+'</p>':'';
+ mp.innerHTML='<div class="mvtop">'+(G.mvPick?'<button class="mbtn mvx" type="button" id="mvX">'+t_('Skjul')+'</button>':'')+(z?'<button class="mbtn mvgo" type="button" data-zgo="'+z.id+'">Walk there</button>':'')+'</div>'+mp.innerHTML}
 function mvSet(v){MV=v;S.mapView=v;G.mvFit=1;G.mvPick=0;renderMap();save()}
 {const bar=$('mViews');
  bar.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mbtn');if(b)mvSet(b.dataset.v)});
  $('mapHintOk').addEventListener('click',()=>{S.mapHint=S.mapHint||{};S.mapHint[mvView()]=1;$('mapHint').hidden=true;save()});
- $('mapPanel').addEventListener('click',e=>{if(e.target&&e.target.id==='mvX'){G.mvPick=0;renderMap()}});
- $('mapSvg').addEventListener('click',e=>{if(mvView()!=='line'&&e.target.closest&&e.target.closest('.node[data-id]'))G.mvPick=1},true);
+ $('mapPanel').addEventListener('click',e=>{const q=e.target;if(!q)return;if(q.id==='mvX'){G.mvPick=0;PL.z=null;renderMap()}else if(q.dataset&&q.dataset.zgo)plGo(ZN[q.dataset.zgo])});
  $('mapAlt').addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(g){const z=ZN[MZ[g.dataset.go]||g.dataset.go];openMap(false);if(z)mvGoZone(z);return}
   const b=e.target.closest&&e.target.closest('[data-id]');if(b)mvSelect(b.dataset.id)})}
 /* walk to a hall: its middle if a path goes there, else the nearest reachable spot along its edges */
-function mvGoZone(z){const cx=(z.x0+z.x1)/2,cy=(z.y0+z.y1)/2,pts=[[cx,cy],[cx,z.y0+40],[cx,z.y1-40],[z.x0+40,cy],[z.x1-40,cy],[z.x0+40,z.y0+40],[z.x1-40,z.y1-40],[z.x0+40,z.y1-40],[z.x1-40,z.y0+40]];
+function mvGoZone(z){/* the workshop: into its ring (5t); the project yard: 5u */if(z.id==='bench'&&goTo(BNR.x,BNR.y))return true;const cx=(z.x0+z.x1)/2,cy=(z.y0+z.y1)/2,pts=[[cx,cy],[cx,z.y0+40],[cx,z.y1-40],[z.x0+40,cy],[z.x1-40,cy],[z.x0+40,z.y0+40],[z.x1-40,z.y1-40],[z.x0+40,z.y1-40],[z.x1-40,z.y0+40]];
  for(const q of pts)if(goTo(q[0],q[1]))return true;return false}
 
 /* ---------- orders: glass made to order, a bonus for ACTIVE players ----------
@@ -5581,6 +5514,7 @@ function draw(){ZC.f=(ZC.f|0)+1;qEraTick();flPump(G.fling||J.drag?2:4);if(zoom!=
  if(B_('nett'))padRing(POS.nettIn.x,POS.nettIn.y,36,t_('KVEILER'),0,1-nodeRoom('nett')/NODE.nett.cap,'#3a6ea8');
  if(B_('kob'))padRing(POS.kobIn.x,POS.kobIn.y,36,t_('STENGER'),0,1-nodeRoom('kob')/NODE.kob.cap,'#3a6ea8');
  drawMovers();
+ if(typeof bnDrawZone==='function')bnDrawZone();if(typeof gpDrawYard==='function')gpDrawYard();/* the blowing workshop and the project yard */
  for(const s of SRC){if(s.yard)drawYard(s);else if(s.store)drawStore(s)}
  drawRJ();drawDRI();drawESF();drawMOE();drawPLS();drawEW();if(FUT())futPlantsTop();neDraw();drawTorps();drawMB();drawCR();drawTwin();
  drawKok();for(const k of PRK)drawPileK(k);
@@ -6148,7 +6082,7 @@ function grimeInit(){if(GZ)return;GZ=[];
  /* hot spots: burn marks and spatter at the tap hole and slag pot, the ingot pit, oil under the parked trucks, scale under the rolls,
     red dust round the blast furnace */
  const H=[[POS.F.x+92,POS.F.y+30,120,1,2.2,()=>era()<8],[POS.slagp.x,POS.slagp.y,80,1,1.6,()=>slagOn()],[POS.pit.x,POS.pit.y,120,1,1.5,()=>true],
-  [POS.truck1.x,POS.truck1.y+20,46,1,.5,()=>true],[POS.truck2.x,POS.truck2.y,60,1,.5,()=>B_('stel')],[-368,570,200,2,1.1,()=>!rjClosed()],
+  [POS.truck1.x,POS.truck1.y+20,46,1,.5,()=>true],[POS.truck2.x,POS.truck2.y,60,1,.5,()=>B_('stel')],[POS.rjF.x-68,POS.rjF.y+10,200,2,1.1,()=>!rjClosed()],
   [1680,1416,60,1,1.4,()=>B_('vv')],[1780,1416,60,1,1.4,()=>B_('vv')],[1880,1416,60,1,1.2,()=>B_('vv')],[1980,1416,60,1,1,()=>B_('vv')],[1455,1286,70,1,.8,()=>B_('vv')]];
  GHOT=H.map(([x,y,r,kind,rate,on])=>{const idx=[],w=[];for(let yy=y-r;yy<=y+r;yy+=GC)for(let xx=x-r;xx<=x+r;xx+=GC){const d=hyp(xx-x,yy-y);if(d>r)continue;const k=gcell(xx,yy);if(k<0)continue;
    idx.push(k);w.push((1-d/r)*(.4+gnoise(floor((xx-GX0)/GC)+7,floor(yy/GC)+3)))}return{kind,rate,on,idx:Int32Array.from(idx),w:Float32Array.from(w)}})}
@@ -6207,7 +6141,7 @@ function drand(k){let h=dirtSeed()^0x9e3779b9;const s=String(k);for(let i=0;i<s.
 const CLEANCB=[];/* fn(x,y,R) called for every cleaned spot (sweeper) */
 /* ---------- puddles of cooling water: they spread while the water runs and dry up when the plant stops ---------- */
 const PUD=[[2290,1516,70,()=>B_('tc')&&!!NODE.tc&&!!NODE.tc.cur],[2370,1336,46,()=>B_('tc')],[1560,980,60,()=>B_('strang')&&CAST.flow>0],[1650,1040,40,()=>B_('strang')],
- [760,1060,54,()=>era()>=3&&era()<8],[2000,1516,44,()=>B_('vv')&&!!NODE.vv.cur],[-1180,2300,60,()=>B_('ew')],[1860,2288,46,()=>AUTO()&&B_('vv')]].map(([x,y,r,on])=>({x,y,r,on,p:0}));
+ [760,1060,54,()=>era()>=3&&era()<8],[2000,1516,44,()=>B_('vv')&&!!NODE.vv.cur],[1772,3144,60,()=>B_('ew')],[1860,2288,46,()=>AUTO()&&B_('vv')]].map(([x,y,r,on])=>({x,y,r,on,p:0}));
 function puddleTick(dt){for(const q of PUD){let on=false;try{on=q.on()}catch(e){}q.p=clamp(q.p+(on?dt/40:-dt/90),0,1)}}
 function drawPuddles(){if(FUT())return;for(const q of PUD){if(q.p<.02||!inView(q.x,q.y,q.r))continue;const r=q.r*(.4+.6*q.p),a=q.p;
  ctx.fillStyle=`rgba(46,62,76,${.42*a})`;ctx.beginPath();ctx.ellipse(q.x,q.y,r,r*.55,0,0,TAU);ctx.fill();
@@ -6253,11 +6187,13 @@ function tidyK(){return S&&S.tidyT>0?1.03:1}
 function drawCleanRing(){if(!inView(CLEANP.x,CLEANP.y,60))return;padRing(CLEANP.x,CLEANP.y,CLEANP.r,'',SWEEP.on?.25+.25*Math.sin(T*5):0,null,'#3a9ad9');
  txt(t_('VASK'),CLEANP.x,CLEANP.y-7,10.5,C.ui,800);txt(kr(cleanCost()),CLEANP.x,CLEANP.y+9,9,C.hazard,800)}
 /* ---------- life: walkers on the gangways in the manned eras, inspection drones in the automated ones, beacons, heat shimmer ---------- */
-const GWX=[548,1052,1308,1788,2008],GWY=[308,1124];
+/* two rounds: along the aisles of the hot halls, and (once the plate works stands) of the halls south of them */
+const GWX=[548,1052,1308,1788,2008],GWY=[308,1124];/* the aisles of the hot halls */
+const GWR=[{x:[1052,1308,1788,2008],y:[308,1124]},{x:[1308,2208,2448],y:[1124,1764]}];
 const WALK=[];
-function walkTick(dt){const n=era()>=7?0:4;while(WALK.length<n)WALK.push({x:GWX[floor(Math.random()*4)],y:GWY[0],tx:0,ty:0,leg:[],stack:[],moving:true,boss:1,col:['#2c3442','#3b3f48','#3a332c','#28313a'][WALK.length%4]});/* (14.12, Ørjan) the walkers are the bosses doing their round */WALK.length=n;
- for(const w of WALK){if(!w.leg.length){const xs=GWX.filter(x=>x>(rjClosed()?20:-760)),tx=xs[floor(Math.random()*xs.length)],ty=GWY[Math.random()<.5?0:1],vx=w.x;
-   /* along the cross gangway, then down the side gangway */const yA=GWY.includes(w.y)?w.y:(Math.abs(w.y-GWY[0])<Math.abs(w.y-GWY[1])?GWY[0]:GWY[1]);w.leg=[[vx,yA]];/* (glass) the bottle machine stands across the upper gangway in eras 3–6: down the side aisle, past the front of it and up again */if(yA===GWY[0]&&era()>=3&&era()<=6&&min(vx,tx)<=1308&&max(vx,tx)>=1788){const f=vx<tx;w.leg.push([f?1308:1788,yA],[f?1308:1788,412],[f?1788:1308,412],[f?1788:1308,yA])}w.leg.push([tx,yA],[tx,ty]);if(Math.random()<.4)w.leg.push([tx,ty===GWY[0]?GWY[1]:GWY[0]])}
+function walkTick(dt){const n=era()>=7?0:4;while(WALK.length<n)WALK.push({x:GWR[0].x[floor(Math.random()*4)],y:GWR[0].y[0],tx:0,ty:0,leg:[],stack:[],moving:true,boss:1,col:['#2c3442','#3b3f48','#3a332c','#28313a'][WALK.length%4]});/* (14.12, Ørjan) the walkers are the bosses doing their round */WALK.length=n;
+ for(const w of WALK){if(!w.leg.length){/* where the two rounds meet (x 1308, y 1124) a walker may change to the other */if(w.x===1308&&w.y===1124)w.rd=B_('vv')&&Math.random()<.5?1:0;const R=GWR[w.rd||0],GWY=R.y,xs=R.x,tx=xs[floor(Math.random()*xs.length)],ty=GWY[Math.random()<.5?0:1],vx=w.x;
+   /* along the cross gangway, then down the side gangway */const yA=GWY.includes(w.y)?w.y:(Math.abs(w.y-GWY[0])<Math.abs(w.y-GWY[1])?GWY[0]:GWY[1]);w.leg=[[vx,yA]];/* (glass) the bottle machine (the moulding bench before it) stands across the upper gangway: down the side aisle, past the front of it and up again */if(yA===GWY[0]&&!w.rd&&min(vx,tx)<=1308&&max(vx,tx)>=1788){const f=vx<tx;w.leg.push([f?1308:1788,yA],[f?1308:1788,412],[f?1788:1308,412],[f?1788:1308,yA])}w.leg.push([tx,yA],[tx,ty]);if(Math.random()<.4)w.leg.push([tx,ty===GWY[0]?GWY[1]:GWY[0]])}
   const[tx,ty]=w.leg[0],dx=tx-w.x,dy=ty-w.y,d=hyp(dx,dy),st=62*dt;if(d<=st){w.x=tx;w.y=ty;w.leg.shift();w.pause=Math.random()<.35?2+Math.random()*4:0}else if((w.pause||0)>0){w.pause-=dt;w.moving=false;continue}else{w.x+=dx/d*st;w.y+=dy/d*st;w.vx=dx/d;w.vy=dy/d}w.moving=true;w.walk=(w.walk||0)+dt*9;wearAt(w.x,w.y,.012*dt)}}
 const DRONE=[];
 function droneTick(dt){const n=era()>=7?3:0;while(DRONE.length<n)DRONE.push({x:1200+DRONE.length*500,y:600,tx:0,ty:0,w:0});DRONE.length=n;
@@ -10272,22 +10208,19 @@ LK.drawDrones=()=>{if(era()<9)return;for(const d of DRONE){if(!inView(d.x,d.y,70
    One slim beam on a light runway, an electric hoist and a small grab for cullet and sand, a frame with suction cups for sheet glass.
    mvH = height of the beam on the screen. Runway and beam go into the queue early in the frame (LK.drawSweeper), so people walk behind
    the posts and under the beam; hoist, ropes and load come last. 0–2: men with barrows (5z_glass) instead of the cullet and sand hoists. */
-const mvH=id=>id==='mag'?93:id==='malm'?40:52/* the sheet hoist is higher: its rail passes between the SALE and CLEAN rings */,MVX={skrap:[70,214,356,498],mag:[1612,1794,2020,2110],malm:[-704,-570,-436]};
+const mvH=id=>id==='mag'?93:id==='malm'?40:52,MVX={skrap:[70,214,356,498],mag:[1318,1601,1769],malm:[-220,-86,48]};
 /* the taking-in "crane" is men with trays or the glass channels, and from era 8 the cullet comes by belt */
 const mvHas=c=>c.id!=='ose'&&c.built()&&(c.id==='mag'||wgTier()>0&&!(c.id==='skrap'&&era()>=8));
-/* the display glass line runs where the near rail of the sheet hoist would stand: there the rail ends before it */
-const mvCut=(id,top)=>id==='mag'&&!top&&zoneShown(ZN.endl)?1794:0;
-const mvCols=(id,top)=>id==='mag'&&top?MVX.mag.filter(x=>x<2100):mvCut(id,top)?MVX[id].filter(x=>x<1700):MVX[id];
 /* beam, trim, dark, gear */
 const mvHC=()=>[['#8a6844','#d9b25e','#4a3a2c','#6f6458'],['#5c8472','#f1e5c2','#365044','#c98f3e'],['#f1f4ee','#2a9a8a','#8fa29c','#2a9a8a'],['#ffffff','#38b8ac','#a9c4c4','#38b8ac']][wgTier()];
 const mvAl={};/* how solid each beam is drawn: it fades while the player is under it */
 /* 5o draws a shadow for the engine's crane at a fixed place: an empty size keeps it away; ours is below */
 LK.crnGeo=()=>({ose:false,g0:0,g1:-2,wk:0,EW:0,rt:0,rb:0,TW:0,TT:0,TB:0});LK.crnBeaconPt=()=>({x:-9e4,y:0});LK.crnCabPt=()=>null;
 /* on the floor the runway leaves only the feet of its posts */
-LK.crnRunway=(f,id)=>{const c=CRN[id],k=CRm[id];if(!c||!k||!mvHas(k))return;const K=mvHC();for(const y of crnRails(id,c))for(const x of mvCols(id,y<c.y0)){f.fillStyle='rgba(20,26,30,.24)';SK.ell(f,x+3,y+1,10,5);f.fill();f.fillStyle=K[2];SK.rr(f,x-6.5,y-4,13,7.4,2);f.fill();f.fillStyle=lkL(K[2],.3);SK.rr(f,x-6.5,y-5,13,5.6,2);f.fill()}};
+LK.crnRunway=(f,id)=>{const c=CRN[id],k=CRm[id];if(!c||!k||!mvHas(k))return;const K=mvHC();for(const y of crnRails(id,c))for(const x of MVX[id]){f.fillStyle='rgba(20,26,30,.24)';SK.ell(f,x+3,y+1,10,5);f.fill();f.fillStyle=K[2];SK.rr(f,x-6.5,y-4,13,7.4,2);f.fill();f.fillStyle=lkL(K[2],.3);SK.rr(f,x-6.5,y-5,13,5.6,2);f.fill()}};
 /* the rail on its slim posts; floor line y=0 */
-function mvRunQ(q,id,top){const M=mvH(id),c=CRN[id],K=mvHC(),x0=c.x0-18,x1=mvCut(id,top)||c.x1+18;if(id==='mag'&&top){/* no post on the lehr roof: a strut from the last one */q.strokeStyle=K[2];q.lineWidth=4;q.beginPath();q.moveTo(2022,-M+38);q.lineTo(2080,-M+8);q.stroke();q.strokeStyle=K[0];q.lineWidth=2;q.beginPath();q.moveTo(2021.4,-M+37);q.lineTo(2079.4,-M+7);q.stroke()}
- for(const x of mvCols(id,top)){lkBox(q,x-3.4,-2,6.8,4,M/OK-8,K[0],{r:1.4});q.fillStyle=K[1];q.fillRect(x-3.4,-7,6.8,3);for(const u of[-1,1]){q.strokeStyle=lkL(K[0],-.2);q.lineWidth=2.6;q.lineCap='round';q.beginPath();q.moveTo(x,-M+22);q.quadraticCurveTo(x+u*2,-M+11,x+u*13,-M+8);q.stroke();q.lineCap='butt'}}
+function mvRunQ(q,id,top){const M=mvH(id),c=CRN[id],K=mvHC(),x0=c.x0-18,x1=c.x1+18;
+ for(const x of MVX[id]){lkBox(q,x-3.4,-2,6.8,4,M/OK-8,K[0],{r:1.4});q.fillStyle=K[1];q.fillRect(x-3.4,-7,6.8,3);for(const u of[-1,1]){q.strokeStyle=lkL(K[0],-.2);q.lineWidth=2.6;q.lineCap='round';q.beginPath();q.moveTo(x,-M+22);q.quadraticCurveTo(x+u*2,-M+11,x+u*13,-M+8);q.stroke();q.lineCap='butt'}}
  q.fillStyle=mvVG(q,-M-2,-M+7,lkL(K[0],.4),K[0],lkL(K[0],-.35));lkRR(q,x0,-M-2,x1-x0,8.6,1.6);q.fill();q.fillStyle='rgba(20,30,30,.2)';q.fillRect(x0+1,-M+1.4,x1-x0-2,.8);q.fillStyle=lkL(K[2],-.2);q.fillRect(x0+2,-M-3.4,x1-x0-4,2.2);q.fillStyle='rgba(255,255,255,.8)';q.fillRect(x0+2,-M-3.6,x1-x0-4,.8);for(const x of[x0,x1-5])lkBox(q,x,-2,5,4,9,K[1],{z:M/OK,r:1.4})}
 /* the beam: one steel section with a small carriage at each end. x 0 = its middle, y 0 = the far rail */
 function mvBeamQ(q,L){const K=mvHC(),y0=-12,y1=L-10,car=y=>{for(const u of[-1,1])mvWheel(q,u*8.4,y-3.4,4,1,'#c9d2cd');lkBox(q,-13,y-7,26,10,7,K[0],{z:6,r:3});q.fillStyle=K[1];q.fillRect(-11,y-4.6,22,1.6)};car(0);
@@ -10298,9 +10231,9 @@ function mvBeamQ(q,L){const K=mvHC(),y0=-12,y1=L-10,car=y=>{for(const u of[-1,1]
 function mvCranesEarly(){let any=0;ctx.beginPath();const R=(x,y,w,h)=>ctx.rect(x,y,w,h);
  for(const c of CRANES){if(!mvHas(c))continue;const d=c.d,[rt,rb]=crnRails(c.id,d),M=mvH(c.id),t=wgTier(),z=dpH(M/OK),ox=z*DPX,oy=z*DPY,x=c.x;
   if(DPK&&inView(x+ox,(rt+rb)/2+oy,(rb-rt)/2+60)){any=1;R(x+ox-5,rt+oy,10,rb-rt);R(x+ox-13,rt+oy-4,26,8);R(x+ox-13,rb+oy-4,26,8);R(x+ox-10,c.y+oy-7,20,14)}
-  for(const y of[rt,rb])if(y+20>VY0&&y-M-20<VY1&&d.x1+30>VX0&&d.x0-30<VX1){const top=y===rt,s=mvS('run'+c.id+t+(top?'t':'')+mvCut(c.id,top),d.x0-26,-M-16,d.x1+26,6,q=>mvRunQ(q,c.id,top));lkTall(y+1,null,()=>lkPut(s,0,y))}
+  for(const y of[rt,rb])if(y+20>VY0&&y-M-20<VY1&&d.x1+30>VX0&&d.x0-30<VX1){const top=y===rt,s=mvS('run'+c.id+t+(top?'t':''),d.x0-26,-M-16,d.x1+26,6,q=>mvRunQ(q,c.id,top));lkTall(y+1,null,()=>lkPut(s,0,y))}
   if(inView(x,(rt+rb)/2-M,(rb-rt)/2+60)){const u=Math.abs(P.x-x)<26&&P.y>rt-M&&P.y-44<rb-M+20?.5:1,a=mvAl[c.id]=mvAl[c.id]==null?u:mvAl[c.id]+clamp(u-mvAl[c.id],-.05,.05),s=mvS('beam'+c.id+t,-18,-24,18,rb-rt+14,q=>mvBeamQ(q,rb-rt));
-   lkTall(1e5+x*.001,null,()=>{/* the sheet hoist parks over the CLEAN ring: there its beam is only a hint, so the price can be read */const cut=c.id==='mag'?clamp((62-Math.abs(x-CLEANP.x))/8,0,1):0,yc=CLEANP.y+CLEANP.r,draw=(k,y0,y1)=>{g.save();if(y0!=null){g.beginPath();g.rect(x-50,y0,100,y1-y0);g.clip()}g.globalAlpha*=k;lkPut(s,x,rt-M);g.restore()};if(cut>0){draw(a*(1-.76*cut),rt-M-60,yc);draw(a,yc,rb+60)}else draw(a)})}}
+   lkTall(1e5+x*.001,null,()=>{g.save();g.globalAlpha*=a;lkPut(s,x,rt-M);g.restore()})}}
  if(any){ctx.fillStyle=dpLook().cr;ctx.fill()}}
 LK.drawSweeper=()=>{mvCranesEarly();mvSweep()};
 /* how high (screen) the gear is held when the hook is all the way down: in the hopper's mouth, over the bed, on the heap */
@@ -10328,11 +10261,15 @@ function mvCups(c,x,ry,hx,my,K,t){const n=c.pay?min(6,c.pay.length):0,yb=my-(n?7
  if(n)lkPut(mvS('sheet'+n,-34,-20,34,20,q=>{for(let i=n-1;i>=0;i--){const o=i*1.7;ppP(q,'#3d8f7e',-24,-9+o+1.4,26,-9+o+1.4,22,11+o+1.6,-28,11+o+1.6);const k=q.createLinearGradient(-26,-9,24,12);k.addColorStop(0,'rgba(236,255,250,.95)');k.addColorStop(.5,'rgba(166,226,212,.86)');k.addColorStop(1,'rgba(106,182,170,.9)');ppP(q,k,-24,-9+o,26,-9+o,22,11+o,-28,11+o)}ppP(q,'rgba(255,255,255,.75)',-14,-8.6,-6,-8.6,-14,10.6,-22,10.6);ppP(q,'rgba(255,255,255,.6)',0,-8.6,3,-8.6,-5,10.6,-8,10.6)}),hx,yb);
  lkPut(mvS('cups'+t,-26,-22,26,8,q=>{for(const v of[-9,-1])for(const u of[-18,0,18]){lkCone(q,u,v+3,4.6,2.4,4,'#3a4a4e');mvC(q,u,v-1,1.8,K[1])}for(const v of[-9,-1])lkBox(q,-21,v-2,42,3,3,K[0],{z:5,r:1});for(const u of[-18,0,18])lkBox(q,u-1.5,-10,3,10,3,K[0],{z:6,r:1});lkBox(q,-6,-9,12,7,6,K[3],{z:8,r:2.4})}),hx,yb-2);if(n)vLamp(hx+8,yb-13,1.3,'#8ff0c8',true,.8)}
 /* the man at the hoist walks below it with the push buttons on a cable */
-{const WK={};LK.crnDriver=(c,col)=>{if(!mvHas(c))return;const id=c.id,m=WK[id]||(WK[id]={gi:id.length+2,r:id,stack:[],face:'l',moving:false,x:c.x}),x=c.x+28,y=clamp(c.y+44,c.d.y0+40,c.d.y1-6);if(!inView(x,y,90))return;const mv=!RM&&Math.abs(x-m.x)+Math.abs(y-(m.y||y))>.15;m.x=x;m.y=y;m.face='l';
+/* the sheet hoist's man keeps south of the roller table (y 1106) and walks down the gap between the lehr and the plate line */
+function mvMagMan(c,m){const gx=1598,yT=1330,yB=1520,tx=c.x+28,ty=clamp(c.y+44,1146,c.d.y1-6);if(m.y==null||RM)return m.t=T,ty>yT&&ty<yB?[gx,ty]:[tx,ty];
+ const dt=clamp(T-(m.t||T),0,.2);m.t=T;let l=(60+hyp(tx-m.x,ty-m.y)*2)*dt,x=m.x,y=m.y;const band=v=>v>yT&&v<yB,cross=band(y)||band(ty)||(y<=yT)!==(ty<=yT),st=(a,b)=>{const d=clamp(b-a,-l,l);l-=Math.abs(d);return a+d};
+ if(cross){if(!band(y))x=st(x,gx);if(Math.abs(x-gx)<1||band(y))y=st(y,ty)}else{y=st(y,ty);x=st(x,tx)}return[x,y]}
+{const WK={};LK.crnDriver=(c,col)=>{if(!mvHas(c))return;const id=c.id,m=WK[id]||(WK[id]={gi:id.length+2,r:id,stack:[],face:'l',moving:false,x:c.x}),p=id==='mag'?mvMagMan(c,m):[c.x+28,clamp(c.y+44,c.d.y0+40,c.d.y1-6)],x=p[0],y=p[1];if(!inView(x,y,90)){m.x=x;m.y=y;return}const mv=!RM&&Math.abs(x-m.x)+Math.abs(y-(m.y||y))>.15;m.x=x;m.y=y;m.face='l';
  g.strokeStyle='#2f3c3e';g.lineWidth=1.2;g.beginPath();g.moveTo(c.x+7,c.y-mvH(id)-4);g.quadraticCurveTo(c.x+13,y-50,x-9,y-22);g.stroke();drawPerson(m,x,y,mv?Math.abs(Math.sin(T*8))*1.6:0,mv?Math.sin(T*8)*4:0,col);mvR(g,x-11.6,y-23,4.8,8,1.4,'#e8b23e');mvC(g,x-9.2,y-20.6,1,'#2f6a58');mvC(g,x-9.2,y-17.6,1,'#b5492f')}}
 
 /* =================================== SHADOWS OF WHAT STANDS STILL =================================== */
-DPG.push(A=>{if(!LOOK)return;for(const c of CRANES){if(!mvHas(c))continue;const z=mvH(c.id)/OK,d=c.d;for(const y of crnRails(c.id,d)){const top=y<d.y0,x1=mvCut(c.id,top)||d.x1+18,r=dpRect(d.x0-18,y-2,x1-d.x0+18,3,z);A([r,r.map(p=>[p[0]+.01,p[1]])]);for(const x of mvCols(c.id,top))A(dpBar(x,y,0,x,y,z,2.6))}}});
+DPG.push(A=>{if(!LOOK)return;for(const c of CRANES){if(!mvHas(c))continue;const z=mvH(c.id)/OK,d=c.d;for(const y of crnRails(c.id,d)){const x1=d.x1+18,r=dpRect(d.x0-18,y-2,x1-d.x0+18,3,z);A([r,r.map(p=>[p[0]+.01,p[1]])]);for(const x of MVX[c.id])A(dpBar(x,y,0,x,y,z,2.6))}}});
 DPG.push(A=>{for(const id of['tog','kai']){if(!B_(id))continue;const G=MVGY[id],z=G.H/OK,sea=id==='kai';/* nothing falls on the water */for(const u of[-1,1]){const x=G.x+u*G.w;for(const y of[G.y0,G.y1])A(dpBar(x,y,0,x,y,sea&&y===G.y1?22:z,3.4));if(!sea)A(dpBar(G.x+u*G.w*.52,G.y0,z,G.x+u*G.w*.52,G.ye,z,4))}for(const y of sea?[G.y0]:[G.y0,G.y1])A(dpBar(G.x-G.w,y,z,G.x+G.w,y,z,4))}
  if(B_('kai'))A(dpBox(MVSTK.x,MVSTK.y,120,42,mvSt()>=2?40:18))});
 /* =================================== THE QUAY (floor bake) ===================================
@@ -10843,8 +10780,8 @@ function hitInfo(wx,wy){/* (18.12, Ørjan) hold on the worker or on what he carr
  for(const r in POSTS){const p=postOf(r);if((lv(HIRE[r].id)||AUTO()&&r!=='rj')&&stOn(r)&&inR(wx,wy,p.x-24,p.y-14,48,40))return{type:'misc',key:'misc:desk',id:AUTO()?'pult':'desk',r,x:p.x,y:p.y}}
  if(lv('operator')&&inR(wx,wy,TAPDESK.x-24,TAPDESK.y-40,48,66))return{type:'pad',key:'pad:u_operator',d:PAD.u_operator,x:TAPDESK.x,y:TAPDESK.y};
  /* plant equipment: supply plants and the råjernsverk machines explain their upgrade */
- const eq=[['kalk',928,68,112,56,()=>lv('kalk')],['o2',786,56,150,104,()=>lv('o2')],['kull',666,60,98,108,()=>lv('kull')],['koks',-716,130,160,110,()=>lv('koks')],
-  ['cowper',-500,110,300,160,()=>!rjEra()],['rjsize',-480,180,240,70,()=>rjEra()],['malmkran',CRN.malm.x0,CRN.malm.y0-10,CRN.malm.x1-CRN.malm.x0,14,()=>lv('malmkran')]];
+ const eq=[['kalk',928,68,112,56,()=>lv('kalk')],['o2',786,56,150,104,()=>lv('o2')],['kull',666,60,98,108,()=>lv('kull')],['koks',-232,1238,160,110,()=>lv('koks')],
+  ['cowper',-16,1218,300,160,()=>!rjEra()],['rjsize',4,1288,240,70,()=>rjEra()],['malmkran',CRN.malm.x0,CRN.malm.y0-10,CRN.malm.x1-CRN.malm.x0,14,()=>lv('malmkran')]];
  for(const[id,x,y,w,h,on]of eq)if(on()&&inR(wx,wy,x,y,w,h))return{type:'up',key:'up:'+id,u:UPm[id],x:x+w/2,y:y+h/2};
  /* continuous caster machines */
  if(B_('strang')&&wx>1300&&wx<1764&&wy>630&&wy<1000){const c=(id,x,y)=>({type:'cast',key:'cast:'+id,id,x,y});
@@ -10855,8 +10792,8 @@ function hitInfo(wx,wy){/* (18.12, Ørjan) hold on the worker or on what he carr
   if(inR(wx,wy,WSX-2,TD.y0-8,30,TD.y1-TD.y0+16))return c('wsu',WSX+13,TUR.y);
   if(inR(wx,wy,1570,TD.y0-8,82,TD.y1-TD.y0+16))return c('cutter',CUTX(),TUR.y);
   if(inR(wx,wy,1652,668,110,326))return c('bed',1707,830)}
- if(!rjClosed()||PILE.pig.length){if(inR(wx,wy,-56,630,32,280))return{type:'misc',key:'misc:pigm',id:'pigm',x:-40,y:760}}
- if(!rjClosed()&&Math.abs(wy-POS.oreTrainY)<26&&wx>WXL0+10&&wx<-150)return{type:'misc',key:'misc:train',id:'train',x:wx,y:POS.oreTrainY};
+ if(!rjClosed()||PILE.pig.length){if(inR(wx,wy,428,1738,32,280))return{type:'misc',key:'misc:pigm',id:'pigm',x:444,y:1868}}
+ if(!rjClosed()&&Math.abs(wy-POS.oreTrainY)<26&&wx>WXL&&wx<334)return{type:'misc',key:'misc:train',id:'train',x:wx,y:POS.oreTrainY};
  if(inR(wx,wy,POS.truck1.x-48,POS.truck1.y-110,96,260))return{type:'ring',key:'ring:bil1',o:TGm.bil1,x:POS.truck1.x,y:POS.truck1.y};
  if(B_('tog')&&Math.abs(wy-POS.railY)<30&&wx>ZN.utlast.x0&&wx<WW)return{type:'ring',key:'ring:tog',o:TGm.tog,x:wx,y:POS.railY};
  if(B_('kai')&&wx>QX&&wy>QY)return{type:'ring',key:'ring:kai',o:TGm.kai,x:wx,y:wy};
@@ -10981,6 +10918,8 @@ Object.assign(IX.op,{moe:['Celleoperatører følger cellene fra pulten: strøm, 
 Object.assign(IX.hire,{moe:['Celleoperatører sitter ved pulten i cellehallen – her bærer ingen noe.','Cell operators sit at the desk in the cell hall – nobody carries anything here.'],
  pls:['Plasmaoperatører sitter ved pulten ved reaktoren – her bærer ingen noe.','Plasma operators sit at the desk by the reactor – nobody carries anything here.'],
  ew:['Karoperatører sitter ved pulten i karhallen – robotene høster platene.','Tank operators sit at the desk in the tank house – the robots harvest the plates.']});
+Object.assign(IX.zone,{bench:['Blåseverkstedet: her blåses og formes glass for hånd. Gå til ringen for å blåse et stykke selv.','The blowing workshop: glass is still blown and shaped by hand here. Go to the ring to blow a piece yourself.'],
+ yard2p:['Prosjektplassen: store bestillinger av glass samles og settes sammen her før de forlater verket.','The project yard: large orders for glass are gathered and fitted together here before they leave the works.']});
 Object.assign(IX.zone,{moe:['Smelteelektrolyse: malm løst i et smeltet oksidbad splittes av likestrøm til flytende stål og oksygen. Ingen kull, ingen hydrogen – bare strøm.','Molten oxide electrolysis: ore dissolved in a molten oxide bath is split by direct current into liquid steel and oxygen. No coal, no hydrogen – only electricity.'],
  pls:['Hydrogenplasma: malmstøv blåses inn i en lysbue av hydrogenplasma. Reduksjon og smelting skjer i samme kar; ut kommer flytende stål og vanndamp.','Hydrogen plasma: ore fines are blown into an arc of hydrogen plasma. Reduction and melting happen in the same vessel; out come liquid steel and water vapour.'],
  ew:['Kald elektrolyse: jernmalm løses i en lut ved rundt 110 °C, og strøm setter rent jern av som plater på katodene. Platene smeltes i induksjonsovnen.','Low-temperature electrowinning: iron ore is dissolved in a caustic bath at about 110 °C, and current deposits pure iron as plates on the cathodes. The plates are melted in the induction furnace.']});
@@ -11019,17 +10958,19 @@ function p5Nums(id){switch(id){
  case'cond':return t_('{0} % vann tilbake',Math.round(waterK()*100));case'pipes':return t_('{0} t/min H₂',tf(rate('f:h2>pls')));
  case'leach':case'tankh':return status('ew')?status('ew').t:'';case'harv':return t_('{0} t/min',tf(rate('harv')))+' · '+upNums(UPm.harv);case'stack':return t_('{0} t',tf(S.rj.hearth));
  case'line':return t_(nTorp()===1?'{0} vogn':'{0} vogner',nTorp())+' · '+torpCap()+' t';case'feed':return ET()==='ind'?t_('Platebinge {0}/{1} t',tf(S.hm),hmCap()):t_('{0} t/min inn',tf(rate('holdin')))}return''}
+/* is the point beside this line of corners */
+function near5(p,x,y,r){for(let i=1;i<p.length;i++)if(segD(x,y,p[i-1],p[i])<r)return true;return false}
 function p5Hit(wx,wy){const o=(id,x,y)=>({type:'p5',key:'p5:'+id,id,x,y}),g5=P5G;
  if(era()>=8&&(ET()==='hold'||ET()==='ind')&&inR(wx,wy,686,610,64,84))return o('feed',716,650);
  if(B_('moe')&&mbSt('moe')!=='gone'&&!mbOn('moe')){const m=g5.moe;if(inR(wx,wy,m.yx0,m.hy0,m.yx1-m.yx0,m.hy1-m.hy0))return o('rect',(m.yx0+m.yx1)/2,(m.hy0+m.hy1)/2);
-  if(Math.abs(wy-m.tapY)<12&&wx>m.hx0&&wx<g5.A)return o('launder',wx,m.tapY);if(era()===8&&Math.abs(wx-P5.an.x)<16&&wy>m.hy0&&wy<m.hy1)return o('robot',P5.an.x,(m.cy0+m.cy1)/2);
-  if(inR(wx,wy,m.hx0,m.hy0,m.hx1-m.hx0,m.hy1-m.hy0))return o('hall',(m.hx0+m.hx1)/2,(m.hy0+m.hy1)/2);if(hyp(wx-m.o2.x,wy-m.o2.y)<m.o2.r+6||inR(wx,wy,-940,1276,46,40))return o('o2',m.o2.x,m.o2.y)}
+  if(Math.abs(wy-m.tapY)<12&&wx>m.hx0&&wx<m.tx)return o('launder',wx,m.tapY);if(era()===8&&Math.abs(wx-P5.an.x)<16&&wy>m.hy0&&wy<m.hy1)return o('robot',P5.an.x,(m.cy0+m.cy1)/2);
+  if(inR(wx,wy,m.hx0,m.hy0,m.hx1-m.hx0,m.hy1-m.hy0))return o('hall',(m.hx0+m.hx1)/2,(m.hy0+m.hy1)/2);if(hyp(wx-m.o2.x,wy-m.o2.y)<m.o2.r+6||inR(wx,wy,444,2960,46,40))return o('o2',m.o2.x,m.o2.y)}
  if(B_('pls')&&mbSt('pls')!=='gone'&&!mbOn('pls')){const q=g5.pls;if(hyp(wx-q.silo.x,wy-q.silo.y)<q.silo.r+8)return o('silo',q.silo.x,q.silo.y);if(hyp(wx-q.R.x,wy-q.R.y)<q.R.r+8)return o('reactor',q.R.x,q.R.y);
-  if(inR(wx,wy,q.cond.x0,q.cond.y0-30,q.cond.x1-q.cond.x0,q.cond.y1-q.cond.y0+30))return o('cond',(q.cond.x0+q.cond.x1)/2,(q.cond.y0+q.cond.y1)/2);if(Math.abs(wx+1603)<10&&wy>270&&wy<1650)return o('pipes',-1603,wy)}
+  if(inR(wx,wy,q.cond.x0,q.cond.y0-30,q.cond.x1-q.cond.x0,q.cond.y1-q.cond.y0+30))return o('cond',(q.cond.x0+q.cond.x1)/2,(q.cond.y0+q.cond.y1)/2);if(typeof PIPEH!=='undefined'&&near5(PIPEH,wx,wy,10))return o('pipes',wx,wy)}
  if(B_('ew')){const w=g5.ew;if(hyp(wx-w.leach.x,wy-w.leach.y)<w.leach.r+8)return o('leach',w.leach.x,w.leach.y);if(inR(wx,wy,w.rect.x0,w.rect.y0,w.rect.x1-w.rect.x0,w.rect.y1-w.rect.y0))return o('rect',(w.rect.x0+w.rect.x1)/2,(w.rect.y0+w.rect.y1)/2);
   if(inR(wx,wy,w.stack.x-25,w.stack.y-30,50,60))return o('stack',w.stack.x,w.stack.y);if(era()>=10){const gy=w.hy0+16+P5.hv.row*76+29;if(Math.abs(wy-gy)<14&&wx>w.hx0&&wx<w.hx1)return o('harv',wx,gy)}
   if(inR(wx,wy,w.hx0,w.hy0,w.hx1-w.hx0,w.hy1-w.hy0))return o('tankh',(w.hx0+w.hx1)/2,(w.hy0+w.hy1)/2)}
- if(era()>=8&&(Math.abs(wx-g5.A-14)<30&&wy>692&&wy<TL.yF+20||Math.abs(wy-707)<30&&wx>g5.A&&wx<680))return o('line',wx,wy);
+ if(era()>=8&&(near5(TL.A,wx,wy,24)||near5(TL.B,wx,wy,24)))return o('line',wx,wy);
  for(const u of['esf','dri','moe','pls'])if(mbOn(u)&&inZone(ZN[MBU[u].own],wx,wy,0)){const c=ownC(u);return{type:'mb',key:'mb:'+u,u,x:c.cx,y:c.cy}}
  return null}
 
@@ -11727,7 +11668,7 @@ function sandCart(q,x,y,dir,load,tip,ph){q.save();q.translate(x,y);q.scale(dir,1
 function cullBarrow(x,y,an,f){const n=f>.02?1+Math.round(f*2):0;barrowTop(g,x,y,an,n?'cullet'+n:null)}
 
 /* names of the trade instead of the engine's words */
-Object.assign(EN,{'Fase {0} · Nivå {1}':'Furnace {0} · Campaign {1}','Fase {0} · ny stasjon':'Stage {0} · new station','Fase 1: Masovn og Bessemer-konverter':'Furnace 1: Mixing room and pot furnace',
+Object.assign(EN,{'BLÅSEVERKSTED':'BLOWING WORKSHOP','PROSJEKTPLASS':'PROJECT YARD','Fase {0} · Nivå {1}':'Furnace {0} · Campaign {1}','Fase {0} · ny stasjon':'Stage {0} · new station','Fase 1: Masovn og Bessemer-konverter':'Furnace 1: Mixing room and pot furnace',
  'SALG':'DESPATCH','SALG 2':'DESPATCH 2','Malmhjelper':'Sand carrier','Skraphjelper':'Cullet carrier','Ovnshjelper':'Furnace man',
  'Hjelpere {0} av {1}':'Hands {0} of {1}','Hjelpere':'Hands','Hjelperfart':'Pace of the hands','Hjelperkapasitet':'Load per man','Hjelpere leverer til':'The hands deliver to',
  'Malmhjelperne får nye jobber · +{0} tilbake':'The sand carriers get new jobs · +{0} refunded',
@@ -11754,7 +11695,7 @@ const ERATXT={0:{en:{'Torpedovogner':'Batch barrows','Større torpedovogn':'Bigg
    torp:['Two men wheel the mixed batch on planks from the mixing room to the furnace. Bigger barrows take more per trip and run a little faster.'],torpn:['One more pair of wheelers, so one pair can load while the other empties at the furnace.'],
    koks:['Soda ash makes the sand melt at a much lower heat. It is bought in by the cask and mixed into the batch.']},
   rje:{0:['The mixing room: sand, soda ash and limestone are weighed, spread on the floor and turned with shovels until the batch is even. Men wheel it to the furnace.']},
-  zone:{rj:['The mixing room: washed sand, soda ash and limestone are weighed and mixed cold into batch, which is wheeled to the furnace. When the furnace needs no more, washed sand is sold.'],
+  zone:{bench:['The blowing workshop: the master and his men blow and shape glass by hand here. Go to the ring to blow a piece yourself.'],yard2p:['The project yard: large orders for glass are gathered and fitted together here before they leave the works.'],rj:['The mixing room: washed sand, soda ash and limestone are weighed and mixed cold into batch, which is wheeled to the furnace. When the furnace needs no more, washed sand is sold.'],
    salg1:['Despatch: the horse wagon buys everything you bring. Money from your hands is stacked next to it.']},
   misc:{torp:['Batch barrows','Wooden barrows that take the batch on planks from the mixing room to the furnace.'],hmL:['Batch box','The barrows tip into this box. It is pushed to the furnace and the batch is shovelled into the pots.'],desk:['Bench','Hands who are not needed wait here, and go back to work when there is something to carry.']}}}};
 let eraTxt=-1;const eraTxtOld=[];
@@ -14137,7 +14078,7 @@ function txt2(q,s,x,y,z,c){q.fillStyle=c;q.font=`800 ${z}px ${FONT}`;q.textAlign
 
 /* the arrows in the floor follow the glass: yard, sorter, bunkers, washer, silo */
 {const F0=flowPaths;flowPaths=function(){const o=F0(),e=era();if(e!==6&&e!==7)return o;const P_=P4G,b=[P_.bin.x,P_.bin.y],i=o.findIndex(q=>q.p[0][0]===P_.pile.x);
-  if(i>=0){const tail=e===6?P_.gal:[];o[i].p=[[P_.pile.x,P_.pile.y],[-1289,404],[-1289,268],[-1239,268],[-1239,196],[-1130,196],[P_.shaft.x,P_.shaft.y],b].concat(tail)}return o}}
+  if(i>=0){const tail=e===6?P_.gal:[];o[i].p=[[P_.pile.x,P_.pile.y],[-521,404],[-521,268],[-471,268],[-471,196],[-362,196],[P_.shaft.x,P_.shaft.y],b].concat(tail)}return o}}
 
 /* ===== era 8: the all-electric melting hall ===== */
 const LEM={x:null},LEMF=26;/* the service robot's place; the height of a melter's front */
@@ -18390,7 +18331,6 @@ function bnHand(q){if((bnS().h[BN.st]|0)>1||BN.p.on||BN.t<.5||BN.kk.go)return;co
 function bnZoneOn(){return true}/* the workshop has its own plot from the first day */
 {const W0=setWorldH;setWorldH=function(){W0();if(bnZoneOn()&&WH<WHM)WH=WHM}}
 {const R0=rebuildSolids;rebuildSolids=function(){R0();if(bnZoneOn()){SOLIDS.push({x:600,y:1150,w:164,h:112},{x:790,y:1150,w:236,h:44},{x:612,y:1332,w:128,h:52},{x:786,y:1290,w:140,h:50});navDirty=true}}}
-{const M0=drawMB;drawMB=function(){M0();bnDrawZone()}}
 function bnTick(dt){const b=bnS();if(b.m.t>0){b.m.t=max(0,b.m.t-dt);if(!b.m.t){b.m.v=0;if(!BN.on)toast('The bench bonus has ended. Make a new piece')}}
  const at=bnZoneOn()&&near(P,BNR.x,BNR.y,BNR.r);if(!at){BN.stand=0;if(!near(P,BNR.x,BNR.y,90))BN.went=0;if(!G.go)BN.rw=0;return}
  if(BN.on||P.moving||P.stack.length||G.modal||G.mapOn||G.crane||G.mode!=='play')return;BN.stand+=dt;if(BN.rw||!BN.went&&BN.stand>.6){BN.rw=0;BN.went=1;bnOpen(null)}}
@@ -18755,6 +18695,181 @@ function glOcc(){if(zoom<.3)return;const t=wgTier(),seen=new Set(),A=[P];for(con
  for(const a of GLOC.L)if(a[1]>P.y&&a[1]-a[2]*4.4<P.y&&Math.abs(a[0]-P.x)<a[2]*1.3)lkTall(a[1],null,()=>up(a[0],()=>{ctx.globalAlpha=.8;const c=glTreeS(t,a[3]),m=a[2]/32;ctx.drawImage(c.e,a[0]-c.ax*m,a[1]-c.ay*m,c.w*m,c.h*m);ctx.globalAlpha=1}));
  for(const d of LND.D)if(d.s.length&&d.y>0&&P.y<d.y-6&&P.y>d.b[1]&&P.x>d.b[0]&&P.x<d.b[2])lkTall(d.y,null,()=>{ctx.save();ctx.globalAlpha=.75;d.f(ctx);ctx.restore()})}
 GLOK=1;
+/* ---------- THE WORKS PLAN: a site plan in ink and watercolour on cream paper. The halls lie where they stand (ZONES), on the same
+   slope as the works; the paint is one picture baked per stage of the works, the ink is drawn as lines over it, and only what
+   changes (flows, loads, red pencil, names) is drawn anew each second. Three views share it:
+   - layout: the works with its road of glass; tap a hall to walk there
+   - line:   output or money: brush strokes from hall to hall, as wide as what goes through
+   - width:  bottlenecks: how full each hall is (a wash that rises over the roof), and a red pencil ring round what holds the works back
+   Units are the works' own; plY puts them on the slope. ---------- */
+const PLI='#2c3638',PLRED='#b23a26',PLS_="font-family=\"Georgia,'Times New Roman',serif\"",PLB_='font-family="Rubik, system-ui, sans-serif"';
+const plY=(x,y)=>y+VSL*x,plR=v=>Math.round(v);
+const PL={key:'',vb:null,ink:'',img:'',hit:'',labs:[],dyn:'',z:null};
+/* which halls are open yards, and what stands on them / what roof they have */
+const PLYARD={skrap:'heaps',salg1:'van',salg2:'van',utlast:'rail',yard2p:'frames',sup:'tanks',dri:'silos'};
+const PLCOL={rjsup:'#b9a06a',rj:'#c98f62',skrap:'#7fa58d',sup:'#9db4b8',ovn:'#d9825a',lf:'#dba35e',blokk:'#8fb3a0',strang:'#86b0b8',salg1:'#c9b787',gjv:'#dba972',vv:'#8fabba',tc:'#9ebfc2',stel:'#b9aac6',nett:'#a9bd8e',salg2:'#c9b787',kob:'#c79fab',utlast:'#c9b787',
+ bench:'#e0a552',yard2p:'#7fb0a4',cr:'#a7c3cc',endl:'#dcae88',qa:'#a4bfd0',byp:'#a3bd96',rob:'#bfaacb',dri:'#9cc0b2',esf:'#d99a72',moe:'#e0b765',pls:'#bda3cc',ew:'#92bccb',strip:'#8fc4c6',mag:'#9ccbb8'};
+/* a hand-drawn line: every stretch wanders a little */
+function plLine(p,o){o=o||{};const r=seeded(o.s||7),a=o.a==null?3.2:o.a,st=o.st||90;let d='';const q=o.c?p.concat([p[0]]):p;
+ for(let i=0;i<q.length-1;i++){const[x0,y0]=q[i],[x1,y1]=q[i+1],L=hyp(x1-x0,y1-y0)||1,n=max(1,Math.round(L/st)),nx=-(y1-y0)/L,ny=(x1-x0)/L;
+  if(!i)d='M'+plR(x0+(r()-.5)*a)+' '+plR(y0+(r()-.5)*a);
+  for(let k=1;k<=n;k++){const t=k/n,m=(k-.5)/n,e=k===n?(r()-.5)*a:(r()-.5)*a*1.2,w=(r()-.5)*a*1.9;d+='Q'+plR(lerp(x0,x1,m)+nx*w)+' '+plR(lerp(y0,y1,m)+ny*w)+' '+plR(lerp(x0,x1,t)+nx*e)+' '+plR(lerp(y0,y1,t)+ny*e)}}
+ return d}
+const plInk=(d,w,o,x)=>'<path d="'+d+'" fill="none" stroke="'+(x||PLI)+'" stroke-width="'+(w||4)+'" stroke-opacity="'+(o||.85)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+/* the ground outline of a hall and its roof */
+function plGeo(z){const i=10,x0=z.x0+i,x1=z.x1-i,y0=z.y0+i,y1=z.y1-i,H=PLYARD[z.id]||z.mbp?0:min(74,(z.y1-z.y0)*.16),q=(x,y,h)=>[x,plY(x,y)-(h||0)];return{x0,x1,y0,y1,H,q,g:[q(x0,y0),q(x1,y0),q(x1,y1),q(x0,y1)],r:[q(x0,y0,H),q(x1,y0,H),q(x1,y1,H),q(x0,y1,H)]}}
+/* what a plot is now: built, next to be built, laid down, cleared */
+function plState(z){if(zoneClr(z))return'clr';if(z.mbp||z.mbu&&mbOn(z.mbu)||z.rj&&rjClosed())return'old';return zoneBuilt(z)&&!(z.id==='endl'&&!lv('endless'))&&!(z.id==='rob'&&!lv('robot'))?'on':'plot'}
+/* the name in the hand of the draughtsman: "Plate works", without the plate's own prefixes */
+function plName(z){let t=(zonePlate0(z).t||'').split(' · ');const drop=[t_('TOMT'),t_('LAGT NED'),t_('NEDLAGT'),t_('RYDDET TOMT')];t=t.filter(s=>s&&drop.indexOf(s)<0);
+ const s=(z.id==='ovn'||z.id==='rj'?t[t.length-1]:t[0]||t_(z.n))||'';return s.charAt(0)+s.slice(1).toLowerCase()}
+
+/* ===== the paint ===== */
+function plPaint(vb,zs,st){const K=min(1900/max(vb[2],vb[3]),.6),W=Math.round(vb[2]*K),H=Math.round(vb[3]*K),c=document.createElement('canvas'),c2=document.createElement('canvas');c.width=c2.width=W;c.height=c2.height=H;const g=c.getContext('2d'),o=c2.getContext('2d');if(!g||!o||!g.getImageData)return'';
+ const r=seeded(41);g.setTransform(K,0,0,K,-vb[0]*K,-vb[1]*K);
+ const poly=(p,j)=>{g.beginPath();p.forEach((q,i)=>{const x=q[0]+(r()-.5)*j,y=q[1]+(r()-.5)*j;i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath()};
+ /* a wash: three thin coats that do not quite meet, pigment gathered along the edge, and a few blooms */
+ const wash=(p,col,a,n)=>{g.globalCompositeOperation='multiply';for(let i=0;i<3;i++){poly(p,16);g.fillStyle=rgba(col,a*(.3+.16*i));g.fill()}
+  poly(p,5);g.strokeStyle=rgba(col,a*.55);g.lineWidth=9;g.lineJoin='round';g.stroke();g.save();poly(p,3);g.clip();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of p){x0=min(x0,q[0]);x1=max(x1,q[0]);y0=min(y0,q[1]);y1=max(y1,q[1])}
+  for(let i=0;i<(n==null?5:n);i++){const x=lerp(x0,x1,r()),y=lerp(y0,y1,r()),R=(60+r()*150),lift=r()<.45,k=g.createRadialGradient(x,y,R*.1,x,y,R);g.globalCompositeOperation=lift?'screen':'multiply';if(lift){k.addColorStop(0,'rgba(255,250,235,.34)');k.addColorStop(1,'rgba(255,250,235,0)')}else{k.addColorStop(0,rgba(col,0));k.addColorStop(.82,rgba(col,a*.26));k.addColorStop(1,rgba(col,0))}g.fillStyle=k;g.fillRect(x-R,y-R,2*R,2*R)}g.restore();g.globalCompositeOperation='multiply'};
+ const X0=vb[0]-100,X1=vb[0]+vb[2]+100,sx0=WXL+20,sx1=WW-20,Q=(x,y)=>[x,plY(x,y)];
+ g.fillStyle='#fff';g.fillRect(X0,vb[1]-100,vb[2]+200,vb[3]+200);
+ /* meadow, road, the works' ground, the river */
+ for(let i=0;i<70;i++){const x=lerp(X0,X1,r()),y=lerp(vb[1],vb[1]+vb[3],r()),R=160+r()*320,k=g.createRadialGradient(x,y,0,x,y,R),c0=r()<.6?'#a9bd7c':r()<.5?'#c6c98a':'#8fae84';k.addColorStop(0,rgba(c0,.3));k.addColorStop(.75,rgba(c0,.2));k.addColorStop(1,rgba(c0,0));g.globalCompositeOperation='multiply';g.fillStyle=k;g.fillRect(x-R,y-R,2*R,2*R)}
+ g.globalCompositeOperation='source-over';g.fillStyle='rgba(255,253,244,.9)';poly([Q(sx0,0),Q(sx1,0),Q(sx1,WH),Q(sx0,WH)],8);g.fill();wash([Q(sx0,0),Q(sx1,0),Q(sx1,WH),Q(sx0,WH)],'#cdbf9a',.42,26);
+ g.globalCompositeOperation='source-over';g.fillStyle='rgba(255,252,243,.95)';poly([Q(X0,-150),Q(X1,-150),Q(X1,-60),Q(X0,-60)],4);g.fill();wash([Q(X0,-150),Q(X1,-150),Q(X1,-60),Q(X0,-60)],'#b5a78c',.4,8);
+ {const w=[Q(QX,QY),Q(X1,QY),Q(X1,WH+3000),Q(QX,WH+3000)];g.globalCompositeOperation='source-over';g.fillStyle='#fdfaf0';poly(w,4);g.fill();wash(w,'#6fa3b4',.75,24);wash([Q(QX,QY),Q(QX+90,QY),Q(QX+70,WH+3000),Q(QX,WH+3000)],'#4f8799',.4,6)}
+ /* shadows first, then the halls: north slope light, south slope and wall darker */
+ for(const z of zs){const s=st[z.id],G=plGeo(z),y=PLYARD[z.id];if(s==='on'&&!y){const d=G.H*1.1;g.globalCompositeOperation='multiply';g.fillStyle='rgba(70,84,96,.26)';poly([G.q(G.x1,G.y0,G.H*.2),[G.g[1][0]+d,G.g[1][1]+d*.3],[G.g[2][0]+d,G.g[2][1]+d*.75],[G.g[3][0]+d*.6,G.g[3][1]+d*.6],G.g[3],G.g[2]],6);g.fill()}}
+ for(const z of zs){const s=st[z.id],G=plGeo(z),col=PLCOL[z.id]||'#a9a291',y=PLYARD[z.id];
+  if(s==='clr'){wash(G.g,'#8fb27a',.7,8);continue}if(s==='plot'){wash(G.g,'#cfc4a4',.25,2);continue}if(s==='old'){wash(G.g,'#8b8b88',.42,5);continue}
+  g.globalCompositeOperation='source-over';g.fillStyle='rgba(255,253,245,.92)';poly(G.r,2);g.fill();if(y){wash(G.g,col,.34,5);continue}
+  poly([G.r[3],G.r[2],G.g[2],G.g[3]],1);g.fill();const m=(G.y0+G.y1)/2,a=G.q(G.x0,m,G.H*1.5),b=G.q(G.x1,m,G.H*1.5);poly([G.r[0],G.r[1],b,a],1);g.fill();
+  wash([G.r[0],G.r[1],b,a],col,.42,4);wash([a,b,G.r[2],G.r[3]],col,.7,5);wash([G.r[3],G.r[2],G.g[2],G.g[3]],lkMixH(col,'#5b5a55',.45),.85,2)}
+ /* the paint stops short of the paper's edge, unevenly */
+ g.setTransform(1,0,0,1,0,0);const E=min(W,H)*.045;g.globalCompositeOperation='source-over';
+ for(let i=0;i<460;i++){const t=i/460*2*(W+H);let x,y;if(t<W){x=t;y=0}else if(t<W+H){x=W;y=t-W}else if(t<2*W+H){x=t-W-H;y=H}else{x=0;y=t-2*W-H}const R=E*(.45+r()*1.1),k=g.createRadialGradient(x,y,R*.55,x,y,R);k.addColorStop(0,'rgba(255,255,255,1)');k.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=k;g.fillRect(x-R,y-R,2*R,2*R)}
+ /* cream paper with its grain */
+ const T_=document.createElement('canvas');T_.width=T_.height=128;const q=T_.getContext('2d'),im=q.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const v=236+r()*19;im.data[i]=im.data[i+1]=v;im.data[i+2]=v-3;im.data[i+3]=255}q.putImageData(im,0,0);
+ o.fillStyle='#fbf3df';o.fillRect(0,0,W,H);for(let i=0;i<14;i++){const x=r()*W,y=r()*H,R=W*(.1+r()*.25),k=o.createRadialGradient(x,y,0,x,y,R);k.addColorStop(0,'rgba(196,160,96,.09)');k.addColorStop(1,'rgba(196,160,96,0)');o.fillStyle=k;o.fillRect(0,0,W,H)}
+ o.globalCompositeOperation='multiply';o.drawImage(c,0,0);o.fillStyle=o.createPattern(T_,'repeat');o.fillRect(0,0,W,H);
+ let u='';try{u=c2.toDataURL('image/jpeg',.88)}catch(e){}c.width=c2.width=1;return u}
+function lkMixH(a,b,t){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),p=h(a),q=h(b);return'#'+p.map((v,i)=>Math.round(v+(q[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+
+/* ===== the ink ===== */
+function plTree(x,y,s,k){const d=plLine([[x-s,y-s*.5],[x-s*.55,y-s*1.5],[x+s*.35,y-s*1.7],[x+s,y-s*.8],[x+s*.5,y-s*.1],[x-s*.4,y-s*.1]],{c:1,a:s*.5,s:k,st:40});return'<path d="'+d+'" fill="#8fa76b" fill-opacity=".42" stroke="'+PLI+'" stroke-opacity=".6" stroke-width="3"/>'+plInk('M'+plR(x)+' '+plR(y)+'v'+plR(s*.55),3.4,.6)}
+function plHall(z,s,k){const G=plGeo(z),q=G.q,y=PLYARD[z.id];let h='';
+ if(s==='plot'||s==='clr'){h+='<path d="'+plLine(G.g,{c:1,s:k,a:5})+'" fill="none" stroke="'+PLI+'" stroke-opacity=".5" stroke-width="3.6" stroke-dasharray="26 18"/>';if(s==='clr')for(let i=0;i<4;i++){const x=lerp(G.x0+50,G.x1-50,hsh(k+i*3.1)),w=lerp(G.y0+80,G.y1-30,hsh(k+i*7.7));h+=plTree(x,plY(x,w),26,k+i)}return h}
+ if(s==='old'){h+='<path d="'+plLine(G.g,{c:1,s:k,a:5})+'" fill="none" stroke="'+PLI+'" stroke-opacity=".5" stroke-width="4"/>';/* the old furnace, cold, struck through with a few hatches */for(let i=1;i<7;i++){const x=lerp(G.x0,G.x1,i/7);h+=plInk(plLine([q(x,G.y0+30),q(x-60,G.y1-30)],{s:k+i,a:6}),2.4,.22)}return h}
+ if(y){/* a yard: a fence with posts, and what is kept there */h+=plInk(plLine(G.g,{c:1,s:k,a:4}),4,.7);for(let i=0;i<4;i++){const a=G.g[i],b=G.g[(i+1)%4],n=Math.round(hyp(b[0]-a[0],b[1]-a[1])/70);let d='';for(let j=0;j<n;j++){const x=lerp(a[0],b[0],j/n),w=lerp(a[1],b[1],j/n);d+='M'+plR(x)+' '+plR(w)+'v-17'}h+=plInk(d,3,.6)}
+  h+=plThing(y,z,G,k);return h}
+ const m=(G.y0+G.y1)/2,a=q(G.x0,m,G.H*1.5),b=q(G.x1,m,G.H*1.5),e=era();
+ h+=plInk(plLine([G.g[3],G.g[2],G.r[2],G.r[3]],{c:1,s:k,a:3}),4.4,.9)+plInk(plLine([G.r[3],a,G.r[0],G.r[1],b,G.r[2]],{s:k+1,a:3}),4.4,.9)+plInk(plLine([a,b],{s:k+2,a:4}),3.6,.75)+plInk(plLine([G.r[0],G.r[1]],{s:k+5,a:7}),1.8,.4);
+ /* the roof: slates and skylights in the old days, saw teeth, then glass */
+ let d='';const w=G.x1-G.x0,t=e<3?0:e<8?1:2;if(t===0){const n=Math.round(w/46);for(let i=1;i<n;i++){if(hsh(k*3+i)<.35)continue;const x=G.x0+w*i/n,u=hsh(k+i*2.3)*.55;const p0=q(x,lerp(m,G.y1,u),lerp(G.H*1.5,G.H,u)),v=min(1,u+.18+hsh(i)*.2),p1=q(x,lerp(m,G.y1,v),lerp(G.H*1.5,G.H,v));d+='M'+plR(p0[0])+' '+plR(p0[1])+'L'+plR(p1[0])+' '+plR(p1[1])}}
+ else{const n=max(2,Math.round(w/(t===1?96:62)));for(let i=1;i<n;i++){const x=G.x0+w*i/n;const p0=q(x,m,G.H*1.5),p1=q(x,G.y1,G.H),p2=q(x-(t===1?22:0),G.y0,G.H);d+='M'+plR(p1[0])+' '+plR(p1[1])+'L'+plR(p0[0])+' '+plR(p0[1])+'L'+plR(p2[0])+' '+plR(p2[1])}}
+ h+=plInk(d,2.4,t?.3:.38);
+ /* windows along the wall */d='';for(let x=G.x0+34;x<G.x1-40;x+=58){const p=q(x,G.y1),t0=G.H*.68,b0=G.H*.26,dy=VSL*26;d+='M'+plR(x)+' '+plR(p[1]-b0)+'v'+-plR(t0-b0)+'l26 '+plR(dy)+'v'+plR(t0-b0)}h+=plInk(d,2.6,.6);
+ return h+plThing('roof',z,G,k)}
+/* small things drawn upright: chimneys with their smoke, heaps, tanks, a van, a railway wagon, frames of glass */
+function plStack(x,y,h,w,k,smoke){let s='<path d="M'+plR(x-w)+' '+plR(y)+'L'+plR(x-w*.7)+' '+plR(y-h)+'H'+plR(x+w*.7)+'L'+plR(x+w)+' '+plR(y)+'Z" fill="#c98a68" fill-opacity=".75" stroke="'+PLI+'" stroke-width="4" stroke-linejoin="round"/>'+plInk('M'+plR(x-w*.9)+' '+plR(y-h*.92)+'H'+plR(x+w*.9),4.4,.9)+plInk('M'+plR(x+w*.25)+' '+plR(y-h*.85)+'L'+plR(x+w*.45)+' '+plR(y-6),3,.4);
+ if(smoke){const p=[[x,y-h-8],[x+22,y-h-46],[x+8,y-h-78],[x+58,y-h-104],[x+52,y-h-142],[x+118,y-h-158]];s+=plInk(plLine(p,{s:k,a:22,st:26}),3.4,.45)+plInk(plLine(p.map(q=>[q[0]+18,q[1]+8]),{s:k+3,a:26,st:30}),2.4,.3)}return s}
+function plThing(y,z,G,k){let h='';const q=G.q,cx=(G.x0+G.x1)/2,cy=(G.y0+G.y1)/2,on=PLI;const P=(x,w)=>q(lerp(G.x0,G.x1,x),lerp(G.y0,G.y1,w));
+ if(y==='roof'){const smoky={ovn:2,bench:1,rj:1,esf:1,moe:1,pls:1,lf:1,gjv:1}[z.id],e=era();if(!smoky||e>=8&&z.id!=='ovn')return'';const n=z.id==='ovn'&&e<6?2:1;for(let i=0;i<n;i++){const p=q(lerp(G.x0,G.x1,.8-.16*i),lerp(G.y0,cy,.5),G.H*1.2);h+=plStack(p[0],p[1],z.id==='ovn'?190-i*40:104,z.id==='ovn'?20:13,k+i*9,smoky>0&&e<11)}return h}
+ if(y==='heaps'){const c=['#6fa28a','#b98a4c','#86b4bd','#5f8f6b'];[[.3,.2],[.68,.3],[.32,.78],[.72,.86]].forEach(([a,b],i)=>{const p=P(a,b),w=78-i*6;h+='<path d="'+plLine([[p[0]-w,p[1]+12],[p[0]-w*.45,p[1]-42],[p[0]+8,p[1]-62],[p[0]+w*.5,p[1]-34],[p[0]+w,p[1]+12]],{c:1,s:k+i,a:9,st:36})+'" fill="'+c[i]+'" fill-opacity=".5" stroke="'+on+'" stroke-width="3.4" stroke-opacity=".8"/>';let d='';for(let j=0;j<9;j++){const x=p[0]+(hsh(k+i*9+j)-.5)*w,v=p[1]-hsh(j*3+i)*34;d+='M'+plR(x)+' '+plR(v)+'l8 -7l6 9'}h+=plInk(d,2.2,.5)});return h}
+ if(y==='tanks'||y==='silos'){[[.24,.62],[.5,.62],[.76,.62]].forEach(([a,b],i)=>{const p=P(a,b),w=y==='silos'?30:27,H=y==='silos'?120:88-i*12;h+='<path d="M'+plR(p[0]-w)+' '+plR(p[1])+'v'+-H+'q'+w+' -26 '+2*w+' 0v'+H+'q'+-w+' 16 '+-2*w+' 0z" fill="#dfe6df" fill-opacity=".85" stroke="'+on+'" stroke-width="4"/>'+plInk('M'+plR(p[0]+w*.45)+' '+plR(p[1]-H*.85)+'v'+plR(H*.75)+'M'+plR(p[0]+w*.7)+' '+plR(p[1]-H*.8)+'v'+plR(H*.65),2.4,.4)});return h}
+ if(y==='van'||y==='rail'){const at=y==='rail'?[[.3,.42],[.5,.46]]:[[.5,.68]];if(y==='rail'){const a=P(0,.25),b=[WW,plY(WW,lerp(G.y0,G.y1,.25))];h+=plInk(plLine([a,b],{s:k,a:2}),3,.7)+plInk(plLine([[a[0],a[1]+18],[b[0],b[1]+18]],{s:k+1,a:2}),3,.7);let d='';for(let x=a[0]+10;x<WW;x+=30)d+='M'+plR(x)+' '+plR(a[1]+VSL*(x-a[0])-6)+'l-6 30';h+=plInk(d,2.6,.5)}
+  at.forEach(([a,b],i)=>{const p=P(a,y==='rail'?.25:b),w=y==='rail'?74:66,u=x=>VSL*x,x=p[0],v=p[1];h+='<path d="M'+plR(x-w)+' '+plR(v-u(w)-10)+'v-46L'+plR(x+w)+' '+plR(v+u(w)-56)+'v46z" fill="'+(i?'#8a9aa0':'#c06a4c')+'" fill-opacity=".55" stroke="'+on+'" stroke-width="4" stroke-linejoin="round"/>';for(const o of[-.6,.6])h+='<circle cx="'+plR(x+w*o)+'" cy="'+plR(v+u(w*o)-4)+'" r="12" fill="#fbf3df" stroke="'+on+'" stroke-width="4"/>'});return h}
+ if(y==='frames'){for(let i=0;i<4;i++){const p=P(.22+.19*i,.8),w=30,H=78;h+='<path d="M'+plR(p[0]-w)+' '+plR(p[1])+'l12 '+-H+'l'+2*w+' '+plR(VSL*2*w)+'l-12 '+H+'z" fill="#a9d3cd" fill-opacity=".6" stroke="'+on+'" stroke-width="3.6"/>'+plInk('M'+plR(p[0]-8)+' '+plR(p[1]-14)+'l26 -40',2.4,.5)}
+  /* the derrick */const p=P(.5,.42);h+=plInk('M'+plR(p[0]-62)+' '+plR(p[1]+20)+'L'+plR(p[0])+' '+plR(p[1]-150)+'L'+plR(p[0]+58)+' '+plR(p[1]+34)+'M'+plR(p[0])+' '+plR(p[1]-150)+'L'+plR(p[0]+14)+' '+plR(p[1]+8)+'M'+plR(p[0]+2)+' '+plR(p[1]-148)+'v96m-10 0h20',4,.8);return h}
+ return h}
+/* everything that does not move: road, river, fence, halls from the back to the front, trees, compass, title */
+function plInkAll(vb,zs,st){let h='';const Q=(x,y)=>[x,plY(x,y)],X0=vb[0]+70,X1=vb[0]+vb[2]-70,B=vb[1]+vb[3]-70,k0=era()*31+zs.length;
+ const inV=(x,y)=>x>X0&&x<X1&&y>vb[1]+80&&y<B;
+ const run=(y,s,w,o,a,b)=>{const p=[];for(let x=max(X0,a==null?X0:a);x<=min(X1,b==null?X1:b);x+=80){const v=plY(x,y);if(v>vb[1]+60&&v<B)p.push([x,v])}return p.length>1?plInk(plLine(p,{s,a:4}),w,o):''};
+ h+=run(-150,3,3.6,.6)+run(-60,4,3.6,.6);{let d='';for(let x=X0+20;x<X1;x+=130){const v=plY(x,-105);if(v>vb[1]+60&&v<B)d+='M'+plR(x)+' '+plR(v)+'l52 '+plR(52*VSL)}h+=plInk(d,3,.4)}
+ /* the fence round the works */const xw=max(WXL+20,X0),xe=min(WW-20,X1);h+=run(0,5,3.4,.55,xw,xe);if(WXL+20>X0)h+=plInk(plLine([Q(xw,0),Q(xw,min(WH,B-VSL*xw))],{s:6,a:5}),3.4,.55);
+ {const yb=WH;h+=run(yb,8,3.4,.55,xw,min(xe,QX))}
+ /* quay and river: a firm edge, waves, a boat */if(QX<X1){const a=Q(QX,QY),yb=min(B,plY(QX,WH+900));if(a[1]<B){h+=run(QY,9,6,.85,QX,X1)+plInk(plLine([a,[QX,yb]],{s:10,a:6}),6,.85);let d='';for(let i=0;i<46;i++){const x=lerp(QX+60,X1-50,hsh(i*3.3)),v=lerp(plY(x,QY)+90,B-20,hsh(i*7.1+2));if(v<plY(x,QY)+70||v>B-10)continue;d+='M'+plR(x-34)+' '+plR(v)+'q17 -13 34 0t34 0'}h+=plInk(d,3,.42,'#2f6476');
+  const bx=lerp(QX,X1,.55),by=plY(bx,QY)+210;if(B_('kai')&&by<B-60)h+='<path d="M'+plR(bx-150)+' '+plR(by-20)+'l40 62h200l54 -62z" fill="#a5573c" fill-opacity=".6" stroke="'+PLI+'" stroke-width="5" stroke-linejoin="round"/>'+plInk('M'+plR(bx-60)+' '+plR(by-20)+'v-60h80v60m-54 -60v-44h24v44',4.4,.85)}}
+ /* trees and a few houses outside the fence */
+ {const r=seeded(97),T=[];for(let i=0;i<150;i++){const x=lerp(X0,X1,r()),v=lerp(vb[1]+90,B,r()),y=v-VSL*x,s=22+r()*18;if(x>WXL-20&&x<WW+20&&y>-210&&y<WH+30||x>QX-60&&y>QY-60||y>-190&&y<-20)continue;T.push([x,v,s,i])}
+  T.sort((a,b)=>a[1]-b[1]);for(const[x,v,s,i]of T){if(i%6===0){const w=40;h+='<path d="M'+plR(x-w)+' '+plR(v)+'v-34l'+w+' -36l'+w+' 36v34z" fill="#c98a68" fill-opacity=".45" stroke="'+PLI+'" stroke-width="3.4" stroke-opacity=".75" stroke-linejoin="round"/>'+plInk('M'+plR(x-w-6)+' '+plR(v-32)+'l'+(w+6)+' -42l'+(w+6)+' 42M'+plR(x-8)+' '+plR(v)+'v-20h14v20',3.2,.7)}else h+=plTree(x,v,s,i)}}
+ const L=zs.slice().sort((a,b)=>a.y0+VSL*a.x0-b.y0-VSL*b.x0);L.forEach((z,i)=>{h+=plHall(z,st[z.id],k0+i*13)});
+ return h}
+/* the corner of the sheet: title, a compass, the scale */
+function plTitle(vb){const s=min(vb[2],vb[3])/1000,yr=typeof E_().y==='string'?E_().y:'',x=vb[0]+vb[2]-64*s-10,y=vb[1]+vb[3]-64*s;let h='';
+ const r=54*s,cx=x-r*.4,cy=y-r;h+='<g fill="none" stroke="'+PLI+'" stroke-width="'+3.4*s+'" stroke-opacity=".8"><circle cx="'+cx+'" cy="'+cy+'" r="'+r*.62+'"/><path d="M'+cx+' '+(cy-r)+'l'+r*.2+' '+r+'l'+-r*.2+' '+r*.8+'l'+-r*.2+' '+-r*.8+'z" fill="#fbf3df"/><path d="M'+cx+' '+(cy-r)+'l'+r*.2+' '+r+'h'+-r*.2+'z" fill="'+PLI+'" stroke="none"/></g><text x="'+cx+'" y="'+(cy-r*1.12)+'" text-anchor="middle" font-size="'+28*s+'" font-style="italic" fill="'+PLI+'" '+PLS_+'>N</text>';
+ return h}
+
+/* ===== build the sheet when the works has changed ===== */
+function plSheet(){const zs=ZONES.filter(z=>{try{return zoneShown(z)}catch(e){return false}}),st={};for(const z of zs)st[z.id]=plState(z);
+ /* the sheet has the shape of the window, so the land goes on to its edge */let asp=1;try{const sc=$('mapScroll');asp=clamp(sc.clientWidth/max(1,sc.clientHeight),.5,2)}catch(e){}asp=Math.round(asp*8)/8||1;
+ const key=era()+'|'+asp+'|'+WXL+'|'+WH+'|'+(B_('kai')?1:0)+zs.map(z=>z.id+st[z.id]).join();if(key===PL.key)return false;PL.key=key;
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const z of zs){x0=min(x0,z.x0);x1=max(x1,z.x1);y0=min(y0,plY(z.x0,z.y0));y1=max(y1,plY(z.x1,z.y1))}
+ const vb=[x0-210,y0-330,x1-x0+420,y1-y0+520];{const w=vb[3]*asp,h=vb[2]/asp;if(w>vb[2]){vb[0]-=(w-vb[2])/2;vb[2]=w}else{vb[1]-=(h-vb[3])*.35;vb[3]=h}}vb.forEach((v,i)=>{vb[i]=Math.round(v)});PL.vb=vb;PL.zs=zs;PL.st=st;
+ let img='';try{img=plPaint(vb,zs,st)}catch(e){}
+ PL.ink='<g id="plBase" pointer-events="none">'+(img?'<image href="'+img+'" x="'+vb[0]+'" y="'+vb[1]+'" width="'+vb[2]+'" height="'+vb[3]+'" preserveAspectRatio="none"/>':'<rect x="'+vb[0]+'" y="'+vb[1]+'" width="'+vb[2]+'" height="'+vb[3]+'" fill="#fbf3df"/>')+plInkAll(vb,zs,st)+plTitle(vb)+'</g>';
+ PL.hit='<g id="plHit">'+zs.map(z=>{const G=plGeo(z),p=[G.r[0],G.r[1],G.r[2],G.g[2],G.g[3],G.r[3]],id=MVZ[z.id];return'<path class="node" data-z="'+z.id+'"'+(id?' data-id="'+id+'"':'')+' tabindex="0" role="button" aria-label="'+plName(z)+'" d="M'+p.map(q=>plR(q[0])+' '+plR(q[1])).join('L')+'Z" fill="#fff" fill-opacity="0"/>'}).join('')+'</g>';
+ return true}
+
+/* ===== what changes ===== */
+const plMid=(z,dy)=>{const G=plGeo(z),x=(z.x0+z.x1)/2;return[x,plY(x,lerp(G.y0,G.y1,PLYARD[z.id]&&PLYARD[z.id]!=='heaps'?.34:.5))-G.H*1.2+(dy||0)]};
+/* a stroke of the brush: wider in the middle, with a dry edge */
+function plBrush(p,w,col,o){const d=plLine(p,{s:o.s||5,a:min(14,w*.35),st:150});return'<path d="'+d+'" fill="none" stroke="#fdf8ea" stroke-opacity=".75" stroke-width="'+(w+12)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-opacity=".62" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-opacity=".5" stroke-width="'+w*.55+'" stroke-linecap="round" stroke-linejoin="round"/>'
+ +(o.f?'<path class="plflow" d="'+d+'" fill="none" stroke="#fffdf4" stroke-opacity=".95" stroke-width="'+max(5,w*.22)+'" stroke-dasharray="4 56" stroke-linecap="round"/>':'')}
+/* where glass is sold just now: the hall that stands for "Sale" */
+function plSale(){let f=null;try{f=feedTo()}catch(e){}return f==='mag'&&B_('mag')?ZN.mag:(f==='tog'||f==='kai')&&B_('tog')?ZN.utlast:B_('stel')&&f!=='bil1'?ZN.salg2:ZN.salg1}
+/* the red pencil: a ring gone round twice */
+function plRing(z,k){const G=plGeo(z),[x,y]=[(G.r[0][0]+G.r[2][0])/2,(G.r[0][1]+G.g[2][1])/2],rx=(z.x1-z.x0)*.58,ry=(G.y1-G.y0+G.H)*.6,p=[];for(let i=0;i<=15;i++){const a=-2.2+i/14*TAU*1.04,s=1+.02*Math.sin(i*2.1);p.push([x+Math.cos(a)*rx*s,y+Math.sin(a)*ry*s+Math.cos(a)*rx*VSL])}const q=p.map(([u,v],i)=>[x+(u-x)*1.035+(i%3)*4,y+(v-y)*1.03-(i%2)*7]);
+ return plInk(plLine(p,{s:k,a:9,st:500}),13,.75,PLRED)+plInk(plLine(q,{s:k+4,a:12,st:500}),8,.5,PLRED)}
+function plDyn(v,ns){const by={};for(const n of ns)by[n.id]=n;let h='';const st=PL.st,zs=PL.zs,L=PL.labs=[];
+ const zst=z=>{const id=MVZ[z.id];let n=null;/* a hall that holds several stations (the supplies, the mixing side) shows the one that is worst off */for(const m of ns)if((MZ[m.id]||m.id)===z.id&&(!n||m.bad&&!n.bad||m.amb&&!n.bad&&!n.amb))n=m;if(z.id==='salg1'||z.id==='salg2'||z.id==='utlast'||z.id==='mag')n=null;else if(!n&&id)n=by[id]||null;let s=null;if(!n)try{s=status(z.id)}catch(e){}
+  return{n,bad:n?n.bad:!!(s&&s.lv===2),amb:n?n.amb:!!(s&&s.lv===1),u:n?n.u:null,t:n&&n.st?n.st.t:s?s.t:''}};
+ const sale=plSale(),inc=rate('v:salg');
+ if(v==='layout'){/* the road of glass, as it is laid in the works */try{flowSync();for(const f of FLOW.paths){const p=f.p.map(q=>[q[0],plY(q[0],q[1])]);h+=plBrush(p,f.m?20:11,f.m?'#d9822b':'#a8895a',{f:f.m&&!RM,s:3})}}catch(e){}}
+ if(v==='line'){const money=MMODE==='money',zOf=id=>id==='salg'?sale:ZN[MZ[id]||id];let i=0;const ed=[];
+  for(const e of MEDG){const A=zOf(e[0]),B=zOf(e[1]);if(!A||!B||A===B||!by[e[0]]||!by[e[1]]||!by[e[0]].built||!st[A.id]||!st[B.id])continue;const v_=edgeV(e);if(v_<.005)continue;const val=e[1]==='salg'?rate('v:'+e[0]):v_*VALT(e[2]);ed.push([A,B,money?14+min(86,Math.log10(1+val)*7.4):14+min(80,Math.sqrt(v_)*7),money?'#c08a1e':PCOL[e[2]]||'#7d8590'])}
+  ed.sort((a,b)=>b[2]-a[2]);for(const[A,B,w,c]of ed){const a=plMid(A,60),b=plMid(B,60),d=hyp(b[0]-a[0],b[1]-a[1]),k=min(150,d*.16)*(i%2?1:-1),mx=(a[0]+b[0])/2-(b[1]-a[1])/d*k,my=(a[1]+b[1])/2+(b[0]-a[0])/d*k,p=[];for(let j=0;j<=8;j++){const t=j/8,u=1-t;p.push([u*u*a[0]+2*u*t*mx+t*t*b[0],u*u*a[1]+2*u*t*my+t*t*b[1]])}
+   h+=plBrush(p,w,plInkCol(c),{f:!RM,s:11+i});/* the arrow's head */const q=p[7],an=Math.atan2(b[1]-q[1],b[0]-q[0]),s=w*.55+26,P_=(r,f)=>plR(b[0]+Math.cos(an+f)*r)+' '+plR(b[1]+Math.sin(an+f)*r);h+='<path d="M'+P_(s*.9,0)+'L'+P_(s,2.3)+'L'+P_(s*.4,PI)+'L'+P_(s,-2.3)+'Z" fill="'+plInkCol(c)+'" fill-opacity=".85" stroke="#fdf8ea" stroke-width="6" stroke-linejoin="round"/>';i++}}
+ let k=0;for(const z of zs){k++;const s=zst(z),on=st[z.id]==='on',G=plGeo(z),sel=PL.z===z.id&&v!=='layout';let sub='',col='#4d5f60',pr=on?3:1;
+  if(v==='width'&&on&&s.u!=null){/* the wash rises over the roof with the load */const c=s.bad?'#c2452d':s.amb?'#d99a2b':'#3f9068',y=lerp(G.y1,G.y0,clamp(s.u,.03,1)),q=G.q,p=[q(G.x0,G.y1,G.H),q(G.x1,G.y1,G.H),q(G.x1,y,G.H),q((G.x0+G.x1)/2,y-14,G.H),q(G.x0,y,G.H)];h+='<path class="plmul" d="'+plLine(p,{c:1,s:k,a:5})+'" fill="'+c+'" fill-opacity=".5" stroke="'+c+'" stroke-opacity=".7" stroke-width="7"/>'}
+  if(sel)h+='<path d="'+plLine([G.r[0],G.r[1],G.r[2],G.g[2],G.g[3],G.r[3]],{c:1,s:k,a:3})+'" fill="none" stroke="#1f7a72" stroke-width="13" stroke-opacity=".9" stroke-linejoin="round"/>';
+  if(on&&s.bad){h+=plRing(z,k);pr=6}else if(on&&s.amb)pr=5;if(sel)pr=7;
+  if(st[z.id]==='plot'){const nb=nextBuild();if(nb&&(ZN[nb.z]===z)){sub=kr(nb.cost);pr=4}else sub=''}
+  else if(on){if(v==='line'){if(z===sale){sub=kr(inc,'/min');col='#8a5a08';pr=6}else if(s.n&&s.n.id!=='salg'){if(MMODE==='money'){const w=nodeVA(s.n.id);if(w.vin>.5||w.vout>.5){sub=(w.va>=0?'+':'')+kr(w.va,'/min');col=w.va>=0?'#2b6e4b':PLRED;pr=5}}else if(s.n.outR>.005){sub=tf(s.n.outR)+' t/min';pr=5}}}
+   else if(v==='width'){if(s.bad){sub=t_('Flaskehals');col=PLRED}else if(s.amb){sub=t_('venter');col='#8a5a08'}else if(s.u!=null)sub=mvPct(s.u)}
+   else if(s.bad){sub=t_('Flaskehals');col=PLRED}}
+  if(st[z.id]==='clr'&&z.id==='rjsup')continue;/* (the meadow beside it carries the name) */
+  const m=plMid(z);L.push({x:m[0],y:m[1],w:z.x1-z.x0,t:plName(z),sub,col,pr:pr+(z.id==='ovn'?.5:0),dim:!on,z:z.id})}
+ /* you are here: a little figure in ink */{const x=P.x,y=plY(P.x,P.y);PL.me=[x,y]}
+ PL.dyn=h}
+/* the bright colours of the products as paint */
+const plInkCol=c=>lkMixH(c,'#8a5a30',.24);
+/* names and numbers keep their size on the glass of the phone: laid out again when the zoom changes. The most important first;
+   a name that would lie on another one waits until there is room (zoom in) */
+function plLabels(){const g=document.getElementById('plLab');if(!g||!PL.vb)return;const k=mapK(),B=[],F=k<.12?11:12.5,L=PL.labs.slice().sort((a,b)=>b.pr-a.pr||b.w-a.w);let h='';const me=PL.me;
+ if(me){const s=1/k;B.push([me[0]-13*s,me[1]-40*s,26*s,42*s])}
+ for(const l of L){const fs=(l.dim?F-1.5:F)/k,wd=l.t.split(' '),mx=max(l.w*.98,70/k),cw=fs*.56;let ln=[''];for(const w of wd){const c=ln[ln.length-1];if(c&&(c.length+1+w.length)*cw>mx)ln.push(w);else ln[ln.length-1]=c?c+' '+w:w}if(ln.length>3)ln=[ln[0],ln.slice(1).join(' ')];
+  const sf=(F-.5)/k,W=max(...ln.map(t=>t.length*cw),l.sub.length*sf*.58),H=ln.length*fs*1.08+(l.sub?sf*1.15:0);let ok=null;for(const dy of[0,-.55,.55,.9,-.9]){const b=[l.x-W/2,l.y-H/2+dy*H,W,H];if(!B.some(q=>b[0]<q[0]+q[2]&&q[0]<b[0]+W&&b[1]<q[1]+q[3]&&q[1]<b[1]+H)){ok=b;break}}
+  if(!ok)continue;if(l.dim&&W>l.w*1.25)continue;B.push(ok);let y=ok[1]+fs*.86;h+='<g text-anchor="middle" stroke="#fdf6e4" stroke-opacity=".92" stroke-width="'+(3.6/k).toFixed(1)+'" stroke-linejoin="round" paint-order="stroke">';
+  for(const t of ln){h+='<text x="'+plR(l.x)+'" y="'+plR(y)+'" font-size="'+fs.toFixed(1)+'" font-style="italic" font-weight="'+(l.dim?400:700)+'" fill="'+(l.dim?'#6d7672':PLI)+'" '+PLS_+'>'+t+'</text>';y+=fs*1.08}
+  if(l.sub)h+='<text x="'+plR(l.x)+'" y="'+plR(y+sf*.06)+'" font-size="'+sf.toFixed(1)+'" font-weight="700" fill="'+l.col+'" '+PLB_+'>'+l.sub+'</text>';h+='</g>'}
+ if(me){const s=1/k;h+='<g transform="translate('+plR(me[0])+' '+plR(me[1])+') scale('+s.toFixed(2)+')" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="1" rx="9" ry="3.6" fill="#2c3638" fill-opacity=".3"/><path d="M-6 -1L-5 -15Q0 -20 5 -15L6 -1Z" fill="#e39a2c" stroke="'+PLI+'" stroke-width="1.8"/><circle cx="0" cy="-22" r="5.6" fill="#f6dcc0" stroke="'+PLI+'" stroke-width="1.8"/><path d="M-6.6 -24.5Q0 -32 6.6 -24.5Z" fill="'+PLI+'"/><text x="0" y="-33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8a4b08" stroke="#fdf6e4" stroke-width="3.4" paint-order="stroke" '+PLB_+'>'+t_('DEG')+'</text></g>'}
+ g.innerHTML=h}
+/* the sheet on the screen; the paint and the ink stay while only the changing layer is written */
+function plRender(v,ns){const sv=$('mapSvg'),nw=plSheet();plDyn(v,ns);let d=document.getElementById('plDyn');
+ if(nw||!d||!d.parentNode||PL.on!==PL.key){PL.on=PL.key;sv.setAttribute('viewBox',PL.vb.join(' '));sv.innerHTML=PL.ink+'<g id="plDyn" pointer-events="none"></g>'+PL.hit+'<g id="plLab" pointer-events="none"></g>';d=document.getElementById('plDyn');G.mvFit=1}
+ if(d)d.innerHTML=PL.dyn;
+ if(G.mvFit){G.mvFit=0;plOpen(v,ns)}plLabels()}
+/* how the sheet is first shown: all of it when it is small, else near enough to read, over the player (or over the bottleneck) */
+function plOpen(v,ns){const sc=$('mapScroll');MZ_=1;mapZoom(1,null,true);const k=mapK(),want=max(k,.135);mapZoom(want/k,null,true);let c=PL.me;if(v==='width'){const b=ns.find(n=>n.bad),z=b&&ZN[MZ[b.id]||b.id];if(z)c=plMid(z)}
+ const K=mapK();sc.scrollLeft=(c[0]-PL.vb[0])*K-sc.clientWidth/2;sc.scrollTop=(c[1]-PL.vb[1])*K-sc.clientHeight/2}
+/* the colours of the strokes that are on the sheet now */
+function plLegend(){if(MMODE==='money')return'';const s=new Set();for(const e of MEDG)if(edgeV(e)>=.005&&mBuilt(e[0]))s.add(e[2]);return[...s].slice(0,8).map(p=>'<span class="plk"><i style="background:'+plInkCol(PCOL[p]||'#7d8590')+'"></i>'+t_(PNAME[p])+'</span>').join('')}
+/* tap a hall: on the plan you walk there; in the other views it is picked out, and its card has the button */
+function plPick(z){if(!z)return;PL.z=z.id;MSEL=z.id==='utlast'||z.id==='salg1'||z.id==='salg2'?'salg':MVZ[z.id]||'';if(mvView()==='layout'){plGo(z);return}G.mvPick=1;renderMap()}
+function plGo(z){openMap(false);if(z){mvGoZone(z);sfx('tick',300)}}
 /* ---------- THE SLANTED VIEW, last part (loaded after every drawing file) ----------
    The world transform (vTf in 4_game.js) lays the ground on the slant. Machines and walls slant with it, their vertical edges stay
    vertical. What must be read or stands on two legs is drawn upright here, round its own spot: people, carts, pads, plates, gauges.

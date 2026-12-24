@@ -59,7 +59,7 @@ const run=(W,sec,f)=>{for(let i=0;i<Math.round(sec/DT);i++){W.update(DT);if(f)f(
  W5.setLv('pass',1);const g1=W5.greenK(),v1=W5.val(it);ok(g1>1&&v1>v0,'the passport adds a green premium (×'+g1.toFixed(3)+')');
  W5.setLv('co2',3);ok(W5.co2t()<c5&&W5.greenK()>g1,'CO₂ capture lowers CO₂/t ('+W5.co2t().toFixed(2)+') and raises the premium (×'+W5.greenK().toFixed(3)+')');
  W5.setLv('endless',1);ok(W5.co2t()<c5-.27,'the endless line (no reheating furnace) lowers it too');
- W5.syncMenu();ok(/Furnace: /.test(global.document.getElementById('stats').innerHTML)&&/Green price: /.test(global.document.getElementById('stats').innerHTML)&&!/CO₂|steel/i.test(global.document.getElementById('stats').innerHTML),'the stats show the furnace and the green price, no CO₂ per tonne of the old metal');
+ W5.syncMenu();ok(/Furnace(: |<)/.test(global.document.getElementById('stats').innerHTML)&&/Green price(: |<)/.test(global.document.getElementById('stats').innerHTML)&&!/CO₂|steel/i.test(global.document.getElementById('stats').innerHTML),'the stats show the furnace and the green price, no CO₂ per tonne of the old metal');
  const pinfo=W5.infoFor({type:'pile',o:W5.SRCm.p_rebar});ok(pinfo&&/Green price ×\d/.test(pinfo.n),'the product bubble shows the green price: '+(pinfo&&pinfo.n))}
 
 /* ---------- 5. construction-site orders ---------- */
@@ -107,7 +107,7 @@ const run=(W,sec,f)=>{for(let i=0;i<Math.round(sec/DT);i++){W.update(DT);if(f)f(
 
 /* ---------- 9. bubbles for every new machine, both languages ---------- */
 {const W=setup('kai',{endless:1,robot:1,tdheat:1,slagdet:1,ems:1,hss:1,insp:1,sort:1,slagmill:1,dheat:1,co2:1,twin:1,pass:1});
- const pts=[[1440,620],[1771,946],[1584,800],[1386,882],[1836,1350],[2148,1350],[1838,1040],[1920,1040],[2100,1040],[2360,1040],[2470,1040],[2730,1040],[2450,1350],[2720,1350],[2990,1350],[3270,1200],[3420,1300],[240,1072],[1180,1372]];
+ const pts=[[1440,620],[1771,946],[1584,800],[1386,882],[1136,2458],[1448,2458],[1138,2148],[1220,2148],[1400,2148],[1660,2148],[1770,2148],[2030,2148],[1750,2458],[2020,2458],[2290,2458],[2570,2460],[2720,2560],[240,1072],[1180,1372]];
  for(const lang of['en','no']){W.setLang(lang);for(const[x,y]of pts){const h=W.p3Hit(x,y);const r=h&&W.infoFor(h);ok(r&&r.t&&r.d,lang+' bubble at '+x+','+y+': '+(r?r.t:'none'));if(lang==='en'&&r)ok(!/[æøåÆØÅ]/.test(r.t+r.d+r.n),'  no Norwegian in '+r.t)}}
  W.setLang('en');ok(W.I18N_MISS.size===0,'no missing English strings: '+JSON.stringify([...W.I18N_MISS]))}
 console.log(bad?'FAIL '+bad:'PASS');process.exitCode=bad?1:0;

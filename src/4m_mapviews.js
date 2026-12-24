@@ -1,21 +1,18 @@
-/* ---------- KART: several ways to look at the same flow (18.12, Ørjan: "flere måter å vise det på … også fliser som representerer verkets layout").
-   The view is chosen at the top of the map and remembered (S.mapView). Every view reads the same numbers as the line drawing
-   (mUtil, mStat, edgeV) and a tap on a station selects it, so the detail panel under the map works in all of them.
-   - simple: one card that says what slows the works down and what to buy, then the stations as a plain list
-   - tiles:  one tile per station in flow order (left to right through the works)
-   - layout: the halls drawn where they really are in the works, coloured by state, with the flow between them and "you are here"
-   - line:   the original schematic (product or money flow)
-   - width:  the main line as a river: the thicker, the more steel goes through; where it narrows is the bottleneck
+/* ---------- THE WORKS PLAN: several ways to look at the same flow.
+   The view is chosen at the top and remembered (S.mapView). Every view reads the same numbers (mUtil, mStat, edgeV).
+   - layout, line, width: the site plan in ink and watercolour (4n_plan.js): the works, output or money, bottlenecks
    - load:   how much of its capacity each station uses, fullest first
+   - tiles:  one card per station in flow order
+   - simple: one card that says what slows the works down and what to buy, then the stations as a plain list
    The first time a view is opened, one line explains how to read it. ---------- */
-const MVIEWS=[['simple','Enkel'],['tiles','Fliser'],['layout','Verket'],['line','Linje'],['width','Flytbredde'],['load','Belastning']];
-const MVHINT={simple:'Prikkene viser hvordan hver stasjon har det: grønn går fint, gul venter på noe, rød bremser hele verket. Kortet øverst sier hva du bør gjøre.',
- tiles:'Én flis per stasjon, i samme rekkefølge som stålet går. Stolpen viser hvor mye av kapasiteten som brukes.',
- layout:'Hallene ligger der de står i verket. Fargen viser tilstanden, linjene viser hvor stålet går, og prikken er deg.',
- line:'Tykke linjer betyr mye flyt. Bytt mellom produkt og penger øverst.',
- width:'Elva er stålet gjennom linja: jo bredere, jo mer går gjennom. Der den blir smal, er flaskehalsen.',
- load:'Full stolpe betyr at stasjonen jobber på det den klarer. Nesten tom betyr at den står og venter på noe foran seg.'};
-let MV=null;const mvView=()=>MV||(MV=MVIEWS.some(v=>v[0]===S.mapView)?S.mapView:'simple');
+const MVIEWS=['layout','line','width','load','tiles','simple'];
+const MVHINT={layout:'Your works, seen from above. The amber road is the way of the glass. Tap a hall to walk there.',
+ line:'The wider the stroke, the more goes that way. Tap a hall for its figures.',
+ width:'The paint on each roof rises with the load. The red pencil rings what holds the works back.',
+ load:'A full bar: the station works as hard as it can. Nearly empty: it stands and waits for something before it.',
+ tiles:'One card per station, in the order the glass goes.',
+ simple:'Green runs well, amber waits for something, red holds up the whole works. The card at the top says what to do.'};
+let MV=null;const mvView=()=>MV||(MV=MVIEWS.indexOf(S.mapView)>=0?S.mapView:'layout');
 /* the stations that show on the map now, in the order the steel goes */
 function mvNodes(){p5MapPos();const nb=nextBuild(),out=[];
  for(const id in MN){if(mHidden(id))continue;const o=MN[id];if(o.sup&&!(lv(id)>0))continue;const built=mBuilt(id),closed=mClosed(id);
@@ -23,8 +20,7 @@ function mvNodes(){p5MapPos();const nb=nextBuild(),out=[];
   let u=null,st=null,outR=0;if(built&&!closed&&id!=='salg'){const v=mUtil(id);u=typeof v==='number'?v:null;st=mStat(id);for(const e of MEDG)if(e[0]===id)outR+=edgeV(e)}
   out.push({id,o,built,closed,next:!built&&!closed,u,st,bad:!!(st&&st.lv===2),amb:!!(st&&st.lv===1),outR,name:mvName(id)})}
  return out.sort((a,b)=>(a.o.sale?1e4:a.o.x)-(b.o.sale?1e4:b.o.x)||a.o.y-b.o.y)}
-function mvName(id){const o=MN[id];if(id==='rj')return t_('kart§'+RJE[rjEra()].k.replace('EL-RÅJERNSOVN','EL-RÅJERN'));
- if(id==='ovn')return t_('kart§'+E_().k.replace('-KONVERTER','').replace('-LYSBUEOVN',' EAF').replace('LYSBUEOVN','EAF').replace('-OVN','').replace('INDUKSJONSOVN','INDUKSJON'));return t_(o.n)}
+function mvName(id){return id==='rj'||id==='ovn'?plName(ZN[id]):t_(MN[id].n)}
 /* the cheapest upgrade that helps a station that holds the works back */
 function mvFix(id){const zid=MZ[id]||id;let ids=[];try{ids=urgentIds(zid)||[]}catch(e){}
  const us=UP.filter(u=>ids.indexOf(u.id)>=0&&upOpen(u)&&lv(u.id)<u.max).sort((a,b)=>upCost(a)-upCost(b));return us[0]||null}
@@ -32,13 +28,15 @@ function mvFix(id){const zid=MZ[id]||id;let ids=[];try{ids=urgentIds(zid)||[]}ca
 function mvMain(){const e=era();return e===8?'moe':e===9?'pls':'ovn'}
 const mvCol=n=>n.closed||n.next?'#7d8a86':n.bad?'#b8402c':n.amb?'#a8730f':'#22804f';
 const mvPct=u=>u==null?'—':Math.round(u*100)+' %';
-function mvHead(ns){const m=ns.find(n=>n.id===mvMain()),bad=ns.filter(n=>n.bad);const pc=m&&m.u!=null?Math.round(m.u*100):null;
+function mvHead(ns){const m=ns.find(n=>n.id===mvMain()),bad=ns.filter(n=>n.bad);if(!bad.length)bad.push(...mvBadZ());const pc=m&&m.u!=null?Math.round(m.u*100):null;
  let h=pc==null?'':t_('Verket går på <b>{0} %</b> av det ovnen klarer',pc);
  if(bad.length)h+=(h?' · ':'')+t_('Bremses av <b class="bad">{0}</b>',bad.map(n=>n.name).join(', '));else if(pc!=null)h+=' · '+t_('ingen flaskehals');
  $('mapHead').innerHTML=h}
-function mvSelect(id){MSEL=id;G.mvPick=1;renderMap()}
+/* halls that hold the works back although none of their stations is on the list (a supply that is not bought yet) */
+function mvBadZ(){return bottlenecks().slice(0,2).map(([id,t])=>({id:MVZ[id]||id,z:id,name:plName(ZN[id]),bad:true,st:{lv:2,t}}))}
+function mvSelect(id){MSEL=id;PL.z=(ZN[MZ[id]||id]||{}).id||null;G.mvPick=1;renderMap()}
 /* --- 1 simple --- */
-function mvSimple(ns){const bad=ns.filter(n=>n.bad),amb=ns.filter(n=>n.amb),nb=nextBuild();let h='';
+function mvSimple(ns){let bad=ns.filter(n=>n.bad);if(!bad.length)bad=mvBadZ();const amb=ns.filter(n=>n.amb),nb=nextBuild();let h='';
  if(bad.length){const n=bad[0],f=mvFix(n.id);h+='<div class="mvcard bad"><div class="mvk">'+t_('{0} bremser verket',n.name)+'</div><div class="mvt">'+(n.st&&n.st.t||'')+'</div>'
    +(f?'<div class="mvt">'+t_('Kjøp <b>{0}</b> ({1}) – det løser flaskehalsen her.',upName(f),kr(upCost(f)))+'</div>':'')+'<button class="mbtn mvgo" type="button" data-go="'+n.id+'">'+t_('Gå dit')+'</button></div>'}
  else if(amb.length){const n=amb[0];h+='<div class="mvcard amb"><div class="mvk">'+t_('Alt går, men {0} venter',n.name)+'</div><div class="mvt">'+(n.st&&n.st.t||'')+'</div></div>'}
@@ -56,41 +54,7 @@ function mvTile(n){const c=mvCol(n),cls='mvtile'+(n.bad?' bad':n.amb?' amb':'')+
   if(n.bad){const f=mvFix(n.id);if(f)b+='<div class="mvs">'+t_('Kjøp {0}',upName(f))+' · '+kr(upCost(f))+'</div>'}}
  return'<button type="button" class="'+cls+'" data-id="'+n.id+'">'+b+'</button>'}
 const mvTiles=ns=>'<div class="mvgrid">'+ns.map(mvTile).join('')+'</div>';
-/* --- 3 the works as it is laid out: the halls where they stand --- */
 const MVZ={};for(const id in MN){const z=MZ[id]||id;if(ZN[z]&&!MVZ[z])MVZ[z]=id}MVZ.salg2='salg';MVZ.utlast='salg';
-function mvLayout(ns){const FN='font-family="Rubik, system-ui, sans-serif"',byId={};for(const n of ns)byId[n.id]=n;
- const zs=ZONES.filter(z=>{try{return zoneShown(z)}catch(e){return false}});if(!zs.length)return null;
- let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const z of zs){x0=min(x0,z.x0);y0=min(y0,z.y0);x1=max(x1,z.x1);y1=max(y1,z.y1)}x0-=40;y0-=40;x1+=40;y1+=40;
- let h='';const zc=z=>[(z.x0+z.x1)/2,(z.y0+z.y1)/2];
- for(const z of zs){const id=MVZ[z.id],n=id?byId[id]:null;let st=null;if(!n){try{st=status(z.id)}catch(e){}}
-  const bad=n?n.bad:!!(st&&st.lv===2),amb=n?n.amb:!!(st&&st.lv===1),off=n?(n.next||n.closed):false,sel=id&&MSEL===id;
-  const fill=bad?'#f8dcd5':amb?'#fbecc8':off?'#e3dfd0':'#e6f1ec',stroke=sel?'#1f7a72':bad?'#b8402c':amb?'#c98a2a':'#8fb3aa';
-  const w=z.x1-z.x0,hh=z.y1-z.y0,fs=min(clamp(min(w/8,hh/4),44,90),(w-30)/(t_(z.n).length*.68)),[cx,cy]=zc(z);
-  h+=`<g class="node${sel?' sel':''}"${id?` data-id="${id}" tabindex="0" role="button"`:''} aria-label="${t_(z.n)}"><rect class="nb" x="${z.x0+6}" y="${z.y0+6}" width="${w-12}" height="${hh-12}" rx="26" fill="${fill}" stroke="${stroke}" stroke-width="${sel?10:6}"${off?' stroke-dasharray="24 18"':''}/>`;
-  h+=`<text x="${cx}" y="${cy-(n&&n.u!=null?fs*.25:-fs*.3)}" text-anchor="middle" fill="${off?'#7d8a86':'#1f3236'}" font-size="${fs}" font-weight="800" ${FN}>${t_(z.n)}</text>`;
-  if(n&&n.u!=null)h+=`<text x="${cx}" y="${cy+fs*1.05}" text-anchor="middle" fill="${bad?'#b8402c':amb?'#8a5d0c':'#4d6663'}" font-size="${fs*.8}" font-weight="700" ${FN}>${bad?t_('FLASKEHALS'):amb?t_('VENTER'):mvPct(n.u)}</text>`;
-  else if(n&&n.next)h+=`<text x="${cx}" y="${cy+fs*1.05}" text-anchor="middle" fill="#66787a" font-size="${fs*.75}" ${FN}>${t_('neste bygg')}</text>`;
-  h+='</g>'}
- /* the flow between the halls, as straight arrows from centre to centre */
- const zOf=id=>ZN[MZ[id]||id];let ar='';
- for(const e of MEDG){const A=zOf(e[0]),B=zOf(e[1]);if(!A||!B||A===B||!byId[e[0]]||!byId[e[1]]||!byId[e[0]].built||!byId[e[1]].built)continue;const v=edgeV(e);if(v<.005)continue;
-  const[ax,ay]=zc(A),[bx,by]=e[1]==='salg'?zc(ZN.salg1):zc(B),w=10+min(40,Math.sqrt(v)*4);
-  ar+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#fdfaf1" stroke-opacity=".9" stroke-width="${w+10}" stroke-linecap="round"/><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${PCOL[e[2]]||'#7d8590'}" stroke-opacity=".75" stroke-width="${w}" stroke-linecap="round"/><line class="flow" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#fff" stroke-opacity=".7" stroke-width="${w*.3}" stroke-dasharray="6 46" stroke-linecap="round"/>`}
- /* you are here */
- const me=`<circle cx="${P.x}" cy="${P.y}" r="46" fill="#e8a02b" stroke="#fdfaf1" stroke-width="10"/><text x="${P.x}" y="${P.y-70}" text-anchor="middle" fill="#8a4b08" stroke="#fdfaf1" stroke-width="12" paint-order="stroke" font-size="52" font-weight="800" ${FN}>${t_('DEG')}</text>`;
- return{vb:`${x0} ${y0} ${x1-x0} ${y1-y0}`,svg:h+ar+me}}
-/* --- 5 the main line as a river --- */
-function mvWidth(ns){const FN='font-family="Rubik, system-ui, sans-serif"',ch=ns.filter(n=>n.built&&!n.closed&&!n.o.sup&&!n.o.sale&&n.id!=='h2'&&n.id!=='pel');if(!ch.length)return null;
- const sal=ns.find(n=>n.o.sale);if(sal)ch.push(sal);const top=max(1,...ch.map(n=>n.outR)),GAP=170,H=360,MID=200,W=60+ch.length*GAP;let h='';
- for(let i=0;i<ch.length-1;i++){const a=ch[i],b=ch[i+1],t=max(4,a.outR/top*H*.8),t2=max(4,(b.o.sale?a.outR:b.outR)/top*H*.8),x=60+i*GAP+44,x2=60+(i+1)*GAP-44,col=b.bad?'#d2553f':'#f08a2c';
-  h+=`<path d="M${x},${MID-t/2} C${x+40},${MID-t/2} ${x2-40},${MID-t2/2} ${x2},${MID-t2/2} L${x2},${MID+t2/2} C${x2-40},${MID+t2/2} ${x+40},${MID+t/2} ${x},${MID+t/2} Z" fill="${col}" fill-opacity=".55"/>`;
-  h+=`<text x="${(x+x2)/2}" y="${MID+5}" text-anchor="middle" fill="#5a2c08" stroke="#fdfaf1" stroke-width="3" paint-order="stroke" font-size="15" font-weight="800" ${FN}>${tf(a.outR)}</text>`}
- ch.forEach((n,i)=>{const x=60+i*GAP,c=mvCol(n),sel=MSEL===n.id;
-  h+=`<g class="node${sel?' sel':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.name}"><rect class="nb" x="${x-44}" y="${MID-150}" width="88" height="300" rx="12" fill="#fdfaf1" fill-opacity=".95" stroke="${sel?'#1f7a72':c}" stroke-width="${sel?3:2}"/>`
-   +`<text x="${x}" y="${MID-120}" text-anchor="middle" fill="#1f3236" font-size="13" font-weight="800" ${FN}>${n.name.length>12?n.name.slice(0,11)+'…':n.name}</text>`
-   +`<text x="${x}" y="${MID+136}" text-anchor="middle" fill="${c}" font-size="12" font-weight="800" ${FN}>${n.o.sale?kr(rate('v:salg'),'/min'):n.bad?t_('FLASKEHALS'):n.amb?t_('VENTER'):mvPct(n.u)}</text></g>`});
- h+=`<text x="60" y="${H+60}" fill="#66787a" font-size="13" ${FN}>${t_('Tallene er tonn per minutt ut av hver stasjon.')}</text>`;
- return{vb:`0 0 ${W} ${H+80}`,svg:h}}
 /* --- 6 load, fullest first --- */
 function mvLoad(ns){const l=ns.filter(n=>n.u!=null).sort((a,b)=>(b.bad-a.bad)||(b.u-a.u));
  return'<ul class="mvlist">'+l.map(n=>{const c=mvCol(n);return'<li><button type="button" class="mvrow'+(MSEL===n.id?' sel':'')+'" data-id="'+n.id+'"><span class="mvn">'+n.name+'</span><span class="mvs" style="color:'+c+'">'+mvPct(n.u)+'</span><span class="mvbar"><i style="width:'+Math.round(n.u*100)+'%;background:'+c+'"></i></span>'
@@ -98,22 +62,22 @@ function mvLoad(ns){const l=ns.filter(n=>n.u!=null).sort((a,b)=>(b.bad-a.bad)||(
 /* --- the switch: returns true when this view drew the map (the line view falls through to the original drawing) --- */
 function mvRender(){const v=mvView(),ns=mvNodes();mvHead(ns);
  try{for(const b of $('mViews').querySelectorAll('.mbtn')){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false');b.setAttribute('aria-checked',b.dataset.v===v?'true':'false')}}catch(e){}
- $('mProdSeg').hidden=v!=='line';const hs=S.mapHint||{};$('mapHint').hidden=!!hs[v];if(!hs[v])$('mapHintT').textContent=t_(MVHINT[v]);
- const svgV=v==='line'||v==='layout'||v==='width';$('mapScroll').hidden=!svgV;$('mapZoomBar').hidden=!svgV;$('mapAlt').hidden=svgV;
- if(v==='line'){$('mapPanel').hidden=false;$('mapSvg').setAttribute('viewBox','0 0 1420 500');if(G.mvFit){G.mvFit=0;try{mapZoom(MZ_,null,true)}catch(e){}}return false}
- if(v==='simple'||v==='tiles'||v==='load'){const alt=$('mapAlt'),y=alt.scrollTop;alt.innerHTML=v==='simple'?mvSimple(ns):v==='tiles'?mvTiles(ns):mvLoad(ns);alt.scrollTop=y}
- else{const r=v==='layout'?mvLayout(ns):mvWidth(ns);if(r){const sv=$('mapSvg');if(sv.getAttribute('viewBox')!==r.vb){sv.setAttribute('viewBox',r.vb);G.mvFit=1}sv.innerHTML=r.svg;
-  if(G.mvFit){G.mvFit=0;try{const sc=$('mapScroll');/* the panel of the line view must be gone before the height is measured */if(!G.mvPick&&window.innerWidth/max(1,window.innerHeight)<4/3)$('mapPanel').hidden=true;mapZoom(1,null,true);if(v==='layout'){/* start filling the height, centred on the player; pinch or − for the whole works */mapZoom(max(1,(sc.clientHeight-2)/mapBase()),null,true);const vb=r.vb.split(' ').map(Number),k=(parseFloat(sv.style.height)||sc.clientHeight)/vb[3];sc.scrollLeft=max(0,(P.x-vb[0])*k-sc.clientWidth/2);sc.scrollTop=0}else sc.scrollLeft=0}catch(e){}}}}
- $('mapSum').innerHTML='<span class="mnote">'+t_('målt · glidende snitt · per spillminutt')+'</span>';mvPanel();return true}
-function mvPanel(){let wide=false;try{wide=window.innerWidth/max(1,window.innerHeight)>=4/3}catch(e){}const show=wide||mvView()==='line'||!!G.mvPick;$('mapPanel').hidden=!show;if(!show)return;renderPanel();if(!wide&&mvView()!=='line'){const mp=$('mapPanel');mp.innerHTML='<button class="mbtn mvx" type="button" id="mvX">'+t_('Skjul')+'</button>'+mp.innerHTML}}
+ $('mProdSeg').hidden=v!=='line';const hs=S.mapHint||{};$('mapHint').hidden=!!hs[v];if(!hs[v])$('mapHintT').textContent=MVHINT[v];
+ const sheet=v==='line'||v==='layout'||v==='width';$('mapScroll').hidden=!sheet;$('mapZoomBar').hidden=!sheet;$('mapAlt').hidden=sheet;
+ $('mapSum').innerHTML=v==='line'?plLegend():'';$('mapSum').hidden=v!=='line'||MMODE==='money'||!!G.mvPick;mvPanel();
+ if(sheet)plRender(v,ns);else{const alt=$('mapAlt'),y=alt.scrollTop;alt.innerHTML=v==='simple'?mvSimple(ns):v==='tiles'?mvTiles(ns):mvLoad(ns);alt.scrollTop=y}
+ return true}
+/* the card of the hall that was picked, with the way there */
+function mvPanel(){let wide=false;try{wide=window.innerWidth/max(1,window.innerHeight)>=4/3}catch(e){}const mp=$('mapPanel'),show=!!G.mvPick||wide&&mvView()!=='simple'&&mvView()!=='line';$('mapov').classList.toggle('nopanel',!show);mp.hidden=!show;if(!show)return;
+ const z=ZN[MZ[MSEL]||MSEL]&&MSEL!=='salg'?ZN[MZ[MSEL]||MSEL]:ZN[PL.z]||null;if(MN[MSEL])renderPanel();else mp.innerHTML=z?'<h3>'+plName(z)+'</h3><p class="pnote">'+ixs(IX.zone[z.id]||['',''])+'</p>':'';
+ mp.innerHTML='<div class="mvtop">'+(G.mvPick?'<button class="mbtn mvx" type="button" id="mvX">'+t_('Skjul')+'</button>':'')+(z?'<button class="mbtn mvgo" type="button" data-zgo="'+z.id+'">Walk there</button>':'')+'</div>'+mp.innerHTML}
 function mvSet(v){MV=v;S.mapView=v;G.mvFit=1;G.mvPick=0;renderMap();save()}
 {const bar=$('mViews');
  bar.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mbtn');if(b)mvSet(b.dataset.v)});
  $('mapHintOk').addEventListener('click',()=>{S.mapHint=S.mapHint||{};S.mapHint[mvView()]=1;$('mapHint').hidden=true;save()});
- $('mapPanel').addEventListener('click',e=>{if(e.target&&e.target.id==='mvX'){G.mvPick=0;renderMap()}});
- $('mapSvg').addEventListener('click',e=>{if(mvView()!=='line'&&e.target.closest&&e.target.closest('.node[data-id]'))G.mvPick=1},true);
+ $('mapPanel').addEventListener('click',e=>{const q=e.target;if(!q)return;if(q.id==='mvX'){G.mvPick=0;PL.z=null;renderMap()}else if(q.dataset&&q.dataset.zgo)plGo(ZN[q.dataset.zgo])});
  $('mapAlt').addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(g){const z=ZN[MZ[g.dataset.go]||g.dataset.go];openMap(false);if(z)mvGoZone(z);return}
   const b=e.target.closest&&e.target.closest('[data-id]');if(b)mvSelect(b.dataset.id)})}
 /* walk to a hall: its middle if a path goes there, else the nearest reachable spot along its edges */
-function mvGoZone(z){const cx=(z.x0+z.x1)/2,cy=(z.y0+z.y1)/2,pts=[[cx,cy],[cx,z.y0+40],[cx,z.y1-40],[z.x0+40,cy],[z.x1-40,cy],[z.x0+40,z.y0+40],[z.x1-40,z.y1-40],[z.x0+40,z.y1-40],[z.x1-40,z.y0+40]];
+function mvGoZone(z){/* the workshop: into its ring (5t); the project yard: 5u */if(z.id==='bench'&&goTo(BNR.x,BNR.y))return true;const cx=(z.x0+z.x1)/2,cy=(z.y0+z.y1)/2,pts=[[cx,cy],[cx,z.y0+40],[cx,z.y1-40],[z.x0+40,cy],[z.x1-40,cy],[z.x0+40,z.y0+40],[z.x1-40,z.y1-40],[z.x0+40,z.y1-40],[z.x1-40,z.y0+40]];
  for(const q of pts)if(goTo(q[0],q[1]))return true;return false}

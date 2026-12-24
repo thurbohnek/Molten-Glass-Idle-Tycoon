@@ -17,7 +17,7 @@ Object.values(W.CASTN).forEach(add);Object.values(W.MIXN).forEach(add);W.CRANES.
 const code=html.slice(html.indexOf('<script>'));
 for(const m of code.matchAll(/t_\('((?:[^'\\]|\\.)+)'/g))add(m[1].replace(/\\u00AD/g,'­').replace(/\\'/g,"'"));
 for(const m of code.matchAll(/t_\((?:[^()]|\([^()]*\))*?\?'([^']+)':'([^']+)'/g)){add(m[1]);add(m[2])}
-for(const m of html.matchAll(/data-ia?="([^"]+)"/g))add(m[1]);
+for(const m of html.matchAll(/data-ia?="([^"]+)"/g))if(!m[1].startsWith("'+"))add(m[1]);/* ("'+id+'" is code that fills in a data-i attribute) */
 // upgrade names and pad titles in every furnace era / iron era / lance level
 const S=W.S;
 /* set the build / plant states of a furnace era (0…10) directly */

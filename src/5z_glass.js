@@ -669,7 +669,7 @@ function sandCart(q,x,y,dir,load,tip,ph){q.save();q.translate(x,y);q.scale(dir,1
 function cullBarrow(x,y,an,f){const n=f>.02?1+Math.round(f*2):0;barrowTop(g,x,y,an,n?'cullet'+n:null)}
 
 /* names of the trade instead of the engine's words */
-Object.assign(EN,{'Fase {0} · Nivå {1}':'Furnace {0} · Campaign {1}','Fase {0} · ny stasjon':'Stage {0} · new station','Fase 1: Masovn og Bessemer-konverter':'Furnace 1: Mixing room and pot furnace',
+Object.assign(EN,{'BLÅSEVERKSTED':'BLOWING WORKSHOP','PROSJEKTPLASS':'PROJECT YARD','Fase {0} · Nivå {1}':'Furnace {0} · Campaign {1}','Fase {0} · ny stasjon':'Stage {0} · new station','Fase 1: Masovn og Bessemer-konverter':'Furnace 1: Mixing room and pot furnace',
  'SALG':'DESPATCH','SALG 2':'DESPATCH 2','Malmhjelper':'Sand carrier','Skraphjelper':'Cullet carrier','Ovnshjelper':'Furnace man',
  'Hjelpere {0} av {1}':'Hands {0} of {1}','Hjelpere':'Hands','Hjelperfart':'Pace of the hands','Hjelperkapasitet':'Load per man','Hjelpere leverer til':'The hands deliver to',
  'Malmhjelperne får nye jobber · +{0} tilbake':'The sand carriers get new jobs · +{0} refunded',
@@ -696,7 +696,7 @@ const ERATXT={0:{en:{'Torpedovogner':'Batch barrows','Større torpedovogn':'Bigg
    torp:['Two men wheel the mixed batch on planks from the mixing room to the furnace. Bigger barrows take more per trip and run a little faster.'],torpn:['One more pair of wheelers, so one pair can load while the other empties at the furnace.'],
    koks:['Soda ash makes the sand melt at a much lower heat. It is bought in by the cask and mixed into the batch.']},
   rje:{0:['The mixing room: sand, soda ash and limestone are weighed, spread on the floor and turned with shovels until the batch is even. Men wheel it to the furnace.']},
-  zone:{rj:['The mixing room: washed sand, soda ash and limestone are weighed and mixed cold into batch, which is wheeled to the furnace. When the furnace needs no more, washed sand is sold.'],
+  zone:{bench:['The blowing workshop: the master and his men blow and shape glass by hand here. Go to the ring to blow a piece yourself.'],yard2p:['The project yard: large orders for glass are gathered and fitted together here before they leave the works.'],rj:['The mixing room: washed sand, soda ash and limestone are weighed and mixed cold into batch, which is wheeled to the furnace. When the furnace needs no more, washed sand is sold.'],
    salg1:['Despatch: the horse wagon buys everything you bring. Money from your hands is stacked next to it.']},
   misc:{torp:['Batch barrows','Wooden barrows that take the batch on planks from the mixing room to the furnace.'],hmL:['Batch box','The barrows tip into this box. It is pushed to the furnace and the batch is shovelled into the pots.'],desk:['Bench','Hands who are not needed wait here, and go back to work when there is something to carry.']}}}};
 let eraTxt=-1;const eraTxtOld=[];

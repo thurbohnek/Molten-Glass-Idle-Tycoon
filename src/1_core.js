@@ -101,6 +101,9 @@ const ZONES=[
  {id:'salg2',x0:2456,y0:1696,x1:2820,y1:2004,col:'#ffcf33',n:'SALG 2',b:'stel',sale:1},
  {id:'kob',x0:2456,y0:2020,x1:2820,y1:2376,col:'#ef8ad6',n:'KLIPP OG BØY',b:'kob'},
  {id:'utlast',x0:2836,y0:1284,x1:3580,y1:2376,col:'#ffcf33',n:'UTLASTING',b:'tog',sale:1},
+ /* the blowing workshop (5t: bnDrawZone) and the project yard (5u: gpDrawYard): there from the first day, no pads or stations of the engine */
+ {id:'bench',x0:556,y0:1132,x1:1044,y1:1536,col:'#e3a33c',n:'BLÅSEVERKSTED'},
+ {id:'yard2p',x0:556,y0:1552,x1:1044,y1:2216,col:'#1f7a72',n:'PROSJEKTPLASS'},
  /* reserve plots for mothballed plants (b:'mb' keeps them out of the station logic; shown only while a plant stands there) */
  {id:'mbp0',x0:2467,y0:444,x1:2902,y1:848,col:'#8d96a3',n:'RESERVETOMT',b:'mb',mbp:1},
  {id:'mbp1',x0:2467,y0:864,x1:2902,y1:1268,col:'#8d96a3',n:'RESERVETOMT',b:'mb',mbp:1},
@@ -151,7 +154,8 @@ const CRNX={malm:{x0:-232,x1:60,y0:1728,y1:2158,park:{x:-76,y:2118}}};
 const CRN={
  skrap:{x0:56,x1:512,y0:330,y1:1100,park:{x:300,y:440}},
  ose:{x0:930,x1:1770,y0:40,y1:1100,park:{x:1240,y:470}},
- mag:{x0:1330,x1:1770,y0:590,y1:1716,park:{x:1560,y:1070}},malm:CRNX.malm};
+ /* the sheet hoist: from the end of the cooling bed over the aisle down to the lehr's infeed (gjvIn) */
+ mag:{x0:1336,x1:1764,y0:1012,y1:1632,park:{x:1601,y:1124}},malm:CRNX.malm};
 /* Phase 3 geometry: the endless line (along y), casting-tech cabinets, by-product plants, robot cells, scrap sorting line */
 const ELG={y:2148,bend:1090,loop0:1106,loop1:1170,heat0:1184,heat1:1258,st0:1300,stN:8,stD:36,q0:1600,q1:1730,gauge:1752,shear:1778,bund0:2000,bund1:2064,end:2070};
 const ELF={x:1138,y:2264};/* the small furnace that feeds the display line */
@@ -436,7 +440,7 @@ const UPROW={
  rjsup:{s:R_(288,1358,3,78),lw:74},
  skrap:{s:[...R_(296,414,3,78),...R_(296,506,3,78),[382,930]],lw:74},
  sup:{s:[[612,250],[690,250],[768,250],[934,250],[1010,250]],lw:72},
- ovn:{s:[[600,413],[600,504],[682,930],[838,930],[916,930],[994,930],[676,413],[760,930]],lw:74},
+ ovn:{s:[[600,413],[600,504],[682,930],[838,930],[916,930],[994,930],[676,413],[916,839]],lw:74},
  lf:{s:R_(1102,880,3,78),lw:74},
  blokk:{s:R_(1418,484,6,66),lw:62},
  strang:{s:R_(1346,1056,4,78),lw:74},
