@@ -133,10 +133,11 @@ function tidyK(){return S&&S.tidyT>0?1.03:1}
 function drawCleanRing(){if(!inView(CLEANP.x,CLEANP.y,60))return;padRing(CLEANP.x,CLEANP.y,CLEANP.r,'',SWEEP.on?.25+.25*Math.sin(T*5):0,null,'#3a9ad9');
  txt(t_('VASK'),CLEANP.x,CLEANP.y-7,10.5,C.ui,800);txt(kr(cleanCost()),CLEANP.x,CLEANP.y+9,9,C.hazard,800)}
 /* ---------- life: walkers on the gangways in the manned eras, inspection drones in the automated ones, beacons, heat shimmer ---------- */
-const GWX=[548,1052,1308,1788,2008,2298,2908,3148,3528],GWY=[308,1124];
+/* two rounds: along the aisles of the hot halls, and (once the plate works stands) of the halls south of them */
+const GWR=[{x:[1052,1308,1788,2008],y:[308,1124]},{x:[1308,2208,2448],y:[1124,1764]}];
 const WALK=[];
-function walkTick(dt){const n=era()>=7?0:4;while(WALK.length<n)WALK.push({x:GWX[floor(Math.random()*4)],y:GWY[0],tx:0,ty:0,leg:[],stack:[],moving:true,boss:1,col:['#2c3442','#3b3f48','#3a332c','#28313a'][WALK.length%4]});/* (14.12, Ørjan) the walkers are the bosses doing their round */WALK.length=n;
- for(const w of WALK){if(!w.leg.length){const xs=GWX.filter(x=>x>(rjClosed()?20:-760)),tx=xs[floor(Math.random()*xs.length)],ty=GWY[Math.random()<.5?0:1],vx=w.x;
+function walkTick(dt){const n=era()>=7?0:4;while(WALK.length<n)WALK.push({x:GWR[0].x[floor(Math.random()*4)],y:GWR[0].y[0],tx:0,ty:0,leg:[],stack:[],moving:true,boss:1,col:['#2c3442','#3b3f48','#3a332c','#28313a'][WALK.length%4]});/* (14.12, Ørjan) the walkers are the bosses doing their round */WALK.length=n;
+ for(const w of WALK){if(!w.leg.length){/* where the two rounds meet (x 1308, y 1124) a walker may change to the other */if(w.x===1308&&w.y===1124)w.rd=B_('vv')&&Math.random()<.5?1:0;const R=GWR[w.rd||0],GWY=R.y,xs=R.x,tx=xs[floor(Math.random()*xs.length)],ty=GWY[Math.random()<.5?0:1],vx=w.x;
    /* along the cross gangway, then down the side gangway */const yA=GWY.includes(w.y)?w.y:(Math.abs(w.y-GWY[0])<Math.abs(w.y-GWY[1])?GWY[0]:GWY[1]);w.leg=[[vx,yA]];/* (glass) the bottle machine stands across the upper gangway in eras 3–6: down the side aisle, past the front of it and up again */if(yA===GWY[0]&&era()>=3&&era()<=6&&min(vx,tx)<=1308&&max(vx,tx)>=1788){const f=vx<tx;w.leg.push([f?1308:1788,yA],[f?1308:1788,412],[f?1788:1308,412],[f?1788:1308,yA])}w.leg.push([tx,yA],[tx,ty]);if(Math.random()<.4)w.leg.push([tx,ty===GWY[0]?GWY[1]:GWY[0]])}
   const[tx,ty]=w.leg[0],dx=tx-w.x,dy=ty-w.y,d=hyp(dx,dy),st=62*dt;if(d<=st){w.x=tx;w.y=ty;w.leg.shift();w.pause=Math.random()<.35?2+Math.random()*4:0}else if((w.pause||0)>0){w.pause-=dt;w.moving=false;continue}else{w.x+=dx/d*st;w.y+=dy/d*st;w.vx=dx/d;w.vy=dy/d}w.moving=true;w.walk=(w.walk||0)+dt*9;wearAt(w.x,w.y,.012*dt)}}
 const DRONE=[];

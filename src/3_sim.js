@@ -536,7 +536,7 @@ const CRANES=[
    return best},
   pick(c,j){if(j.L.state!=='await')return false;const to=ladleDest(j.L);if(!to)return false;j.to=to;j.L.state='carried';c.pay=j.L;return true},
   drop(c,j){const L=c.pay;if(!L)return true;L.x=j.to.x;L.y=j.to.y;arriveLadle(L,j.to);c.pay=null;return true}}),
- mkCrane('mag',{n:'magnetkran',built:()=>B_('vv')&&(lv('magkran')>0||AUTO()),spd:()=>150*(1+.08*lv('magkran')),bonus:'dobbel last',
+ mkCrane('mag',{n:'magnetkran',built:()=>B_('vv')&&(lv('magkran')>0||AUTO()),spd:()=>225*(1+.08*lv('magkran'))/* (1.5 × the old speed: its way is 1.5 × as long, a lift takes the same time) */,bonus:'dobbel last',
   find(c){if(!S.tg.strang||lv('varm'))return null;if(PILE.billet.length<=0||nodeRoom('gjv')<=0)return null;return{from:{x:PR.billet.pile.x,y:PR.billet.pile.y},to:{x:POS.gjvIn.x,y:POS.gjvIn.y}}},
   pick(c){const n=min(magLoad()*(c.man?2:1),PILE.billet.length,nodeRoom('gjv'));if(n<=0)return false;c.pay=PILE.billet.splice(PILE.billet.length-n,n);return true},
   drop(c){const a=c.pay||[];while(a.length&&nodeRoom('gjv')>0){const it=a.shift();NODE.gjv.in.push(it);rec('f:strang>gjv',it.t)}if(a.length)return false;c.pay=null;return true}})];
@@ -905,7 +905,7 @@ for(const st in HIRE){const hp=HIREPOS[st];PADS.push({id:'hire_'+st,kind:'hire',
 PADS.push({id:'build',kind:'build',x:0,y:0},{id:'prestige',kind:'prestige',x:PRESPAD.x,y:PRESPAD.y});
 for(const u of MBK){PADS.push({id:'dem_'+u,kind:'demol',u,x:-9999,y:-9999,st:'rj'});if(MBU[u].re)PADS.push({id:'rst_'+u,kind:'restart',u,x:-9999,y:-9999,st:'rj'})}
 /* pad position of a mothballed plant's Demolish / Restart pad */
-function mbPadPos(d){if(d.u==='rj'){d.x=-366;d.y=940;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
+function mbPadPos(d){if(d.u==='rj'){d.x=118;d.y=2048;d.st='rj';return true}if(MBU[d.u].own){const q=OWNP[d.u][d.kind==='demol'?'dem':'rst'];if(!q)return false;d.x=q.x;d.y=q.y;d.st=MBU[d.u].own;return true}const g2=mbGeo(d.u);if(!g2)return false;const p=d.kind==='demol'?g2.dem:g2.rst;d.x=p.x;d.y=p.y;d.st=g2.z.id;return true}
 /* a pad the player can pay into now (a locked Restart pad is shown but takes no money) */
 const payable=d=>d.kind!=='prestige'&&vis(d)&&!(d.kind==='restart'&&!restartOK(d.u));
 const PAD=Object.fromEntries(PADS.map(d=>[d.id,d]));

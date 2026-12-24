@@ -394,8 +394,8 @@ function hitInfo(wx,wy){if(G.mars)return MR_.tr?null:mrHit(wx,wy);/* (5n) */
  for(const r in POSTS){const p=postOf(r);if((lv(HIRE[r].id)||AUTO()&&r!=='rj')&&stOn(r)&&inR(wx,wy,p.x-24,p.y-14,48,40))return{type:'misc',key:'misc:desk',id:AUTO()?'pult':'desk',r,x:p.x,y:p.y}}
  if(lv('operator')&&inR(wx,wy,TAPDESK.x-24,TAPDESK.y-40,48,66))return{type:'pad',key:'pad:u_operator',d:PAD.u_operator,x:TAPDESK.x,y:TAPDESK.y};
  /* plant equipment: supply plants and the råjernsverk machines explain their upgrade */
- const eq=[['kalk',928,68,112,56,()=>lv('kalk')],['o2',786,56,150,104,()=>lv('o2')],['kull',666,60,98,108,()=>lv('kull')],['koks',-716,130,160,110,()=>lv('koks')],
-  ['cowper',-500,110,300,160,()=>!rjEra()],['rjsize',-480,180,240,70,()=>rjEra()],['malmkran',CRN.malm.x0,CRN.malm.y0-10,CRN.malm.x1-CRN.malm.x0,14,()=>lv('malmkran')]];
+ const eq=[['kalk',928,68,112,56,()=>lv('kalk')],['o2',786,56,150,104,()=>lv('o2')],['kull',666,60,98,108,()=>lv('kull')],['koks',-232,1238,160,110,()=>lv('koks')],
+  ['cowper',-16,1218,300,160,()=>!rjEra()],['rjsize',4,1288,240,70,()=>rjEra()],['malmkran',CRN.malm.x0,CRN.malm.y0-10,CRN.malm.x1-CRN.malm.x0,14,()=>lv('malmkran')]];
  for(const[id,x,y,w,h,on]of eq)if(on()&&inR(wx,wy,x,y,w,h))return{type:'up',key:'up:'+id,u:UPm[id],x:x+w/2,y:y+h/2};
  /* continuous caster machines */
  if(B_('strang')&&wx>1300&&wx<1764&&wy>630&&wy<1000){const c=(id,x,y)=>({type:'cast',key:'cast:'+id,id,x,y});
@@ -576,7 +576,7 @@ function p5Hit(wx,wy){const o=(id,x,y)=>({type:'p5',key:'p5:'+id,id,x,y}),g5=P5G
  if(era()>=8&&(ET()==='hold'||ET()==='ind')&&inR(wx,wy,686,610,64,84))return o('feed',716,650);
  if(B_('moe')&&mbSt('moe')!=='gone'&&!mbOn('moe')){const m=g5.moe;if(inR(wx,wy,m.yx0,m.hy0,m.yx1-m.yx0,m.hy1-m.hy0))return o('rect',(m.yx0+m.yx1)/2,(m.hy0+m.hy1)/2);
   if(Math.abs(wy-m.tapY)<12&&wx>m.hx0&&wx<g5.A)return o('launder',wx,m.tapY);if(era()===8&&Math.abs(wx-P5.an.x)<16&&wy>m.hy0&&wy<m.hy1)return o('robot',P5.an.x,(m.cy0+m.cy1)/2);
-  if(inR(wx,wy,m.hx0,m.hy0,m.hx1-m.hx0,m.hy1-m.hy0))return o('hall',(m.hx0+m.hx1)/2,(m.hy0+m.hy1)/2);if(hyp(wx-m.o2.x,wy-m.o2.y)<m.o2.r+6||inR(wx,wy,-940,1276,46,40))return o('o2',m.o2.x,m.o2.y)}
+  if(inR(wx,wy,m.hx0,m.hy0,m.hx1-m.hx0,m.hy1-m.hy0))return o('hall',(m.hx0+m.hx1)/2,(m.hy0+m.hy1)/2);if(hyp(wx-m.o2.x,wy-m.o2.y)<m.o2.r+6||inR(wx,wy,444,2960,46,40))return o('o2',m.o2.x,m.o2.y)}
  if(B_('pls')&&mbSt('pls')!=='gone'&&!mbOn('pls')){const q=g5.pls;if(hyp(wx-q.silo.x,wy-q.silo.y)<q.silo.r+8)return o('silo',q.silo.x,q.silo.y);if(hyp(wx-q.R.x,wy-q.R.y)<q.R.r+8)return o('reactor',q.R.x,q.R.y);
   if(inR(wx,wy,q.cond.x0,q.cond.y0-30,q.cond.x1-q.cond.x0,q.cond.y1-q.cond.y0+30))return o('cond',(q.cond.x0+q.cond.x1)/2,(q.cond.y0+q.cond.y1)/2);if(Math.abs(wx+1603)<10&&wy>270&&wy<1650)return o('pipes',-1603,wy)}
  if(B_('ew')){const w=g5.ew;if(hyp(wx-w.leach.x,wy-w.leach.y)<w.leach.r+8)return o('leach',w.leach.x,w.leach.y);if(inR(wx,wy,w.rect.x0,w.rect.y0,w.rect.x1-w.rect.x0,w.rect.y1-w.rect.y0))return o('rect',(w.rect.x0+w.rect.x1)/2,(w.rect.y0+w.rect.y1)/2);

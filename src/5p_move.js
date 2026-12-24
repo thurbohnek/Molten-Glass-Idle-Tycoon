@@ -242,22 +242,19 @@ LK.drawDrones=()=>{if(era()<9)return;for(const d of DRONE){if(!inView(d.x,d.y,70
    One slim beam on a light runway, an electric hoist and a small grab for cullet and sand, a frame with suction cups for sheet glass.
    mvH = height of the beam on the screen. Runway and beam go into the queue early in the frame (LK.drawSweeper), so people walk behind
    the posts and under the beam; hoist, ropes and load come last. 0–2: men with barrows (5z_glass) instead of the cullet and sand hoists. */
-const mvH=id=>id==='mag'?93:id==='malm'?40:52/* the sheet hoist is higher: its rail passes between the SALE and CLEAN rings */,MVX={skrap:[70,214,356,498],mag:[1612,1794,2020,2110],malm:[-704,-570,-436]};
+const mvH=id=>id==='mag'?93:id==='malm'?40:52,MVX={skrap:[70,214,356,498],mag:[1318,1601,1769],malm:[-220,-86,48]};
 /* the taking-in "crane" is men with trays or the glass channels, and from era 8 the cullet comes by belt */
 const mvHas=c=>c.id!=='ose'&&c.built()&&(c.id==='mag'||wgTier()>0&&!(c.id==='skrap'&&era()>=8));
-/* the display glass line runs where the near rail of the sheet hoist would stand: there the rail ends before it */
-const mvCut=(id,top)=>id==='mag'&&!top&&zoneShown(ZN.endl)?1794:0;
-const mvCols=(id,top)=>id==='mag'&&top?MVX.mag.filter(x=>x<2100):mvCut(id,top)?MVX[id].filter(x=>x<1700):MVX[id];
 /* beam, trim, dark, gear */
 const mvHC=()=>[['#8a6844','#d9b25e','#4a3a2c','#6f6458'],['#5c8472','#f1e5c2','#365044','#c98f3e'],['#f1f4ee','#2a9a8a','#8fa29c','#2a9a8a'],['#ffffff','#38b8ac','#a9c4c4','#38b8ac']][wgTier()];
 const mvAl={};/* how solid each beam is drawn: it fades while the player is under it */
 /* 5o draws a shadow for the engine's crane at a fixed place: an empty size keeps it away; ours is below */
 LK.crnGeo=()=>({ose:false,g0:0,g1:-2,wk:0,EW:0,rt:0,rb:0,TW:0,TT:0,TB:0});LK.crnBeaconPt=()=>({x:-9e4,y:0});LK.crnCabPt=()=>null;
 /* on the floor the runway leaves only the feet of its posts */
-LK.crnRunway=(f,id)=>{const c=CRN[id],k=CRm[id];if(!c||!k||!mvHas(k))return;const K=mvHC();for(const y of crnRails(id,c))for(const x of mvCols(id,y<c.y0)){f.fillStyle='rgba(20,26,30,.24)';SK.ell(f,x+3,y+1,10,5);f.fill();f.fillStyle=K[2];SK.rr(f,x-6.5,y-4,13,7.4,2);f.fill();f.fillStyle=lkL(K[2],.3);SK.rr(f,x-6.5,y-5,13,5.6,2);f.fill()}};
+LK.crnRunway=(f,id)=>{const c=CRN[id],k=CRm[id];if(!c||!k||!mvHas(k))return;const K=mvHC();for(const y of crnRails(id,c))for(const x of MVX[id]){f.fillStyle='rgba(20,26,30,.24)';SK.ell(f,x+3,y+1,10,5);f.fill();f.fillStyle=K[2];SK.rr(f,x-6.5,y-4,13,7.4,2);f.fill();f.fillStyle=lkL(K[2],.3);SK.rr(f,x-6.5,y-5,13,5.6,2);f.fill()}};
 /* the rail on its slim posts; floor line y=0 */
-function mvRunQ(q,id,top){const M=mvH(id),c=CRN[id],K=mvHC(),x0=c.x0-18,x1=mvCut(id,top)||c.x1+18;if(id==='mag'&&top){/* no post on the lehr roof: a strut from the last one */q.strokeStyle=K[2];q.lineWidth=4;q.beginPath();q.moveTo(2022,-M+38);q.lineTo(2080,-M+8);q.stroke();q.strokeStyle=K[0];q.lineWidth=2;q.beginPath();q.moveTo(2021.4,-M+37);q.lineTo(2079.4,-M+7);q.stroke()}
- for(const x of mvCols(id,top)){lkBox(q,x-3.4,-2,6.8,4,M/OK-8,K[0],{r:1.4});q.fillStyle=K[1];q.fillRect(x-3.4,-7,6.8,3);for(const u of[-1,1]){q.strokeStyle=lkL(K[0],-.2);q.lineWidth=2.6;q.lineCap='round';q.beginPath();q.moveTo(x,-M+22);q.quadraticCurveTo(x+u*2,-M+11,x+u*13,-M+8);q.stroke();q.lineCap='butt'}}
+function mvRunQ(q,id,top){const M=mvH(id),c=CRN[id],K=mvHC(),x0=c.x0-18,x1=c.x1+18;
+ for(const x of MVX[id]){lkBox(q,x-3.4,-2,6.8,4,M/OK-8,K[0],{r:1.4});q.fillStyle=K[1];q.fillRect(x-3.4,-7,6.8,3);for(const u of[-1,1]){q.strokeStyle=lkL(K[0],-.2);q.lineWidth=2.6;q.lineCap='round';q.beginPath();q.moveTo(x,-M+22);q.quadraticCurveTo(x+u*2,-M+11,x+u*13,-M+8);q.stroke();q.lineCap='butt'}}
  q.fillStyle=mvVG(q,-M-2,-M+7,lkL(K[0],.4),K[0],lkL(K[0],-.35));lkRR(q,x0,-M-2,x1-x0,8.6,1.6);q.fill();q.fillStyle='rgba(20,30,30,.2)';q.fillRect(x0+1,-M+1.4,x1-x0-2,.8);q.fillStyle=lkL(K[2],-.2);q.fillRect(x0+2,-M-3.4,x1-x0-4,2.2);q.fillStyle='rgba(255,255,255,.8)';q.fillRect(x0+2,-M-3.6,x1-x0-4,.8);for(const x of[x0,x1-5])lkBox(q,x,-2,5,4,9,K[1],{z:M/OK,r:1.4})}
 /* the beam: one steel section with a small carriage at each end. x 0 = its middle, y 0 = the far rail */
 function mvBeamQ(q,L){const K=mvHC(),y0=-12,y1=L-10,car=y=>{for(const u of[-1,1])mvWheel(q,u*8.4,y-3.4,4,1,'#c9d2cd');lkBox(q,-13,y-7,26,10,7,K[0],{z:6,r:3});q.fillStyle=K[1];q.fillRect(-11,y-4.6,22,1.6)};car(0);
@@ -268,9 +265,9 @@ function mvBeamQ(q,L){const K=mvHC(),y0=-12,y1=L-10,car=y=>{for(const u of[-1,1]
 function mvCranesEarly(){let any=0;ctx.beginPath();const R=(x,y,w,h)=>ctx.rect(x,y,w,h);
  for(const c of CRANES){if(!mvHas(c))continue;const d=c.d,[rt,rb]=crnRails(c.id,d),M=mvH(c.id),t=wgTier(),z=dpH(M/OK),ox=z*DPX,oy=z*DPY,x=c.x;
   if(DPK&&inView(x+ox,(rt+rb)/2+oy,(rb-rt)/2+60)){any=1;R(x+ox-5,rt+oy,10,rb-rt);R(x+ox-13,rt+oy-4,26,8);R(x+ox-13,rb+oy-4,26,8);R(x+ox-10,c.y+oy-7,20,14)}
-  for(const y of[rt,rb])if(y+20>VY0&&y-M-20<VY1&&d.x1+30>VX0&&d.x0-30<VX1){const top=y===rt,s=mvS('run'+c.id+t+(top?'t':'')+mvCut(c.id,top),d.x0-26,-M-16,d.x1+26,6,q=>mvRunQ(q,c.id,top));lkTall(y+1,null,()=>lkPut(s,0,y))}
+  for(const y of[rt,rb])if(y+20>VY0&&y-M-20<VY1&&d.x1+30>VX0&&d.x0-30<VX1){const top=y===rt,s=mvS('run'+c.id+t+(top?'t':''),d.x0-26,-M-16,d.x1+26,6,q=>mvRunQ(q,c.id,top));lkTall(y+1,null,()=>lkPut(s,0,y))}
   if(inView(x,(rt+rb)/2-M,(rb-rt)/2+60)){const u=Math.abs(P.x-x)<26&&P.y>rt-M&&P.y-44<rb-M+20?.5:1,a=mvAl[c.id]=mvAl[c.id]==null?u:mvAl[c.id]+clamp(u-mvAl[c.id],-.05,.05),s=mvS('beam'+c.id+t,-18,-24,18,rb-rt+14,q=>mvBeamQ(q,rb-rt));
-   lkTall(1e5+x*.001,null,()=>{/* the sheet hoist parks over the CLEAN ring: there its beam is only a hint, so the price can be read */const cut=c.id==='mag'?clamp((62-Math.abs(x-CLEANP.x))/8,0,1):0,yc=CLEANP.y+CLEANP.r,draw=(k,y0,y1)=>{g.save();if(y0!=null){g.beginPath();g.rect(x-50,y0,100,y1-y0);g.clip()}g.globalAlpha*=k;lkPut(s,x,rt-M);g.restore()};if(cut>0){draw(a*(1-.76*cut),rt-M-60,yc);draw(a,yc,rb+60)}else draw(a)})}}
+   lkTall(1e5+x*.001,null,()=>{g.save();g.globalAlpha*=a;lkPut(s,x,rt-M);g.restore()})}}
  if(any){ctx.fillStyle=dpLook().cr;ctx.fill()}}
 LK.drawSweeper=()=>{mvCranesEarly();mvSweep()};
 /* how high (screen) the gear is held when the hook is all the way down: in the hopper's mouth, over the bed, on the heap */
@@ -302,4 +299,4 @@ function mvCups(c,x,ry,hx,my,K,t){const n=c.pay?min(6,c.pay.length):0,yb=my-(n?7
  g.strokeStyle='#2f3c3e';g.lineWidth=1.2;g.beginPath();g.moveTo(c.x+7,c.y-mvH(id)-4);g.quadraticCurveTo(c.x+13,y-50,x-9,y-22);g.stroke();drawPerson(m,x,y,mv?Math.abs(Math.sin(T*8))*1.6:0,mv?Math.sin(T*8)*4:0,col);mvR(g,x-11.6,y-23,4.8,8,1.4,'#e8b23e');mvC(g,x-9.2,y-20.6,1,'#2f6a58');mvC(g,x-9.2,y-17.6,1,'#b5492f')}}
 
 /* =================================== SHADOWS OF WHAT STANDS STILL =================================== */
-DPG.push(A=>{if(!LOOK)return;for(const c of CRANES){if(!mvHas(c))continue;const z=mvH(c.id)/OK,d=c.d;for(const y of crnRails(c.id,d)){const top=y<d.y0,x1=mvCut(c.id,top)||d.x1+18,r=dpRect(d.x0-18,y-2,x1-d.x0+18,3,z);A([r,r.map(p=>[p[0]+.01,p[1]])]);for(const x of mvCols(c.id,top))A(dpBar(x,y,0,x,y,z,2.6))}}});
+DPG.push(A=>{if(!LOOK)return;for(const c of CRANES){if(!mvHas(c))continue;const z=mvH(c.id)/OK,d=c.d;for(const y of crnRails(c.id,d)){const x1=d.x1+18,r=dpRect(d.x0-18,y-2,x1-d.x0+18,3,z);A([r,r.map(p=>[p[0]+.01,p[1]])]);for(const x of MVX[c.id])A(dpBar(x,y,0,x,y,z,2.6))}}});

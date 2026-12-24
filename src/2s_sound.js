@@ -109,7 +109,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
     if(T-(AMB.ev.beat||-9)>=d){AMB.ev.beat=T;ambHit('thump',p,(c===2?.035:.06)*a,.05,c===2?210:130,1,'lowpass');ambHit('hstep',p,.012*a,.07,2600,.8,null,d*.45)}}}
   if(a>.03&&T-(AMB.ev.clink||-9)>(work?1.1:4)+2.4*hsh(floor(T*1.7))){AMB.ev.clink=T;ambClink(p,.02*a*(c===2?.6:1),1)}}
  /* --- cooling fans (wire-rod bed, Consteel off-gas fan) and the floor sweeper --- */
- if(B_('stel')&&stelRun())put('hiss',2900,150,lv('stelmor')?.7:.45,900,.9);
+ if(B_('stel')&&stelRun())put('hiss',POS.stel.x+200,POS.stel.y,lv('stelmor')?.7:.45,900,.9);
  if(CS())put('hiss',128,212,.35+.4*(CSB.gasK||0),700,.8);
  if(SWEEP.on&&SWEEP.z){put('hiss',SWEEP.x,SWEEP.y,.6,2600,.7);put('rumble',SWEEP.x,SWEEP.y,.3,200,.7)}
  /* --- eras 0–2: men with barrows (a quiet wheel on planks); later loaders and lifters with a soft motor --- */
@@ -120,7 +120,7 @@ function ambTick(c,tdt){const V=AMB.v,ac=AU.ac,t=ac.currentTime,e=era();
  {const veh=(v,x,y,R,idle)=>put('rumble',x,y,v.drive>0?.85:idle,c===2?200:110,R);
   veh(VEH.bil1,POS.truck1.x,POS.truck1.y+VEH.bil1.off+85,.9,.12);/* vertical truck: cab at +62…+108 */
   if(B_('stel'))veh(VEH.bil2,POS.truck2.x+VEH.bil2.off+120,POS.truck2.y,.9,.12);/* horizontal truck: cab at +94…+148 */
-  if(B_('tog')){const v=VEH.tog,lx=3955+v.off,y=POS.railY;/* locomotive 3900…4010, three wagons back to 3504 */veh(v,lx-200,y,1.3,.25);
+  if(B_('tog')){const v=VEH.tog,lx=WW-345+v.off,y=POS.railY;/* the locomotive; three wagons behind it */veh(v,lx-200,y,1.3,.25);
    if(c===0&&v.drive>0&&T-AMB.puff>.34){AMB.puff=T;const[a,p]=ambAt(lx,y,1.2);if(a>.03)ambHit('thump',p,.07*a,.09,950,.8,'bandpass')}
    else if(c===0&&v.drive<=0)put('hiss',lx,y,.25,2200,1)}
   if(B_('kai'))veh(VEH.kai,QX+370+VEH.kai.off,QY+180,1.4,.2);/* hull QX+60…+680, QY+120…+240 */
