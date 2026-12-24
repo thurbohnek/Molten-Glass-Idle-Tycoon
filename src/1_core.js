@@ -179,10 +179,13 @@ const TWINP={x:1180,y:1372};
    Plasma: ore-fines silo, the round reactor with its plasma torches, the steam condenser; H₂ and water pipes run up the plant fence
    (x −1600 / −1607) to the electrolyser hall. Electrowinning: dissolution tank, rectifier, the tank house (3 rows), the plate stacker.
    tap = where the plant fills the transfer car (track A, x −812). */
-const P5G={A:510,B:538,Y:2800,
- moe:{yx0:-196,yx1:-116,hx0:-106,hx1:434,hy0:2870,hy1:3088,cy0:2898,cy1:3044,pitch:45,o2:{x:467,y:2924,r:22},tapY:3080,fill:3084,tx:572,desk:{x:374,y:3146}},
- pls:{silo:{x:668,y:2954,r:36},R:{x:958,y:3009,r:84},cond:{x0:1098,y0:2884,x1:1208,y1:2964},stack:{x:1153,y:2876},tapY:3039,fill:3039,tx:1356},
+const P5G={A:510,B:538,Y:2776,
+ moe:{yx0:-196,yx1:-116,hx0:-106,hx1:434,hy0:2870,hy1:3088,cy0:2898,cy1:3044,pitch:45,o2:{x:467,y:2924,r:22},tapY:3080,fill:3084,tx:510,desk:{x:374,y:3146}},
+ pls:{silo:{x:668,y:2954,r:36},R:{x:958,y:3009,r:84},cond:{x0:1098,y0:2884,x1:1208,y1:2964},stack:{x:1153,y:2876},tapY:3039,fill:3039,tx:1300},
  ew:{leach:{x:1422,y:2934,r:40},rect:{x0:1367,y0:2994,x1:1462,y1:3084},hx0:1482,hx1:1992,hy0:2874,hy1:3110,stack:{x:2047,y:3084},fill:3084,tx:2140}};
+/* the pipes between the electrolyser and the submerged melter: hydrogen there, the water back. They follow the fence and the gangways */
+const PIPEH=[[-454,262],[-454,276],[-850,276],[-850,1120],[-276,1120],[-276,3224],[568,3224],[568,3049],[880,3049]],
+ PIPEW=[[1118,2884],[1118,2846],[560,2846],[560,3232],[-284,3232],[-284,1128],[-858,1128],[-858,284],[-846,284],[-846,240],[-816,240]];
 /* Consteel line (era 5), left → right along the spine: open charging section in the scrap yard (pan conveyor, loaded by the
    magnet crane) → dynamic seal → preheating tunnel (the off-gas leaves at its charging end, dx) → connecting car into the shell.
    The gas cleaning (drop-out box → bag filter → fan → stack) stands in the free strip above the scrap yard. */

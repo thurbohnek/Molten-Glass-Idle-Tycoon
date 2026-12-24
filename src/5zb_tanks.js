@@ -208,16 +208,25 @@ drawConvCharge=(f=>function(){if(!tbOn()||era()!==2)return f();const o=tbAs0;tbA
  if(!p.pour||!p.to)return;const ph=RM?.5:(T*1.1)%1,to=p.to,mx=p.x-34,my=p.y+8,a=ph<.45?.7-ph*1.2:-.35;
  lkTall(max(my+4,F.y+gkPF+5),null,()=>{const g=ctx;tbMan(gPer('tsh','r',0),mx,my,0,0,'#5f5346',false);g.save();g.translate(mx+7,my-18);g.rotate(a);SK.line(g,-4,0,24,0,GKC.wood2,2.6);SK.line(g,-4,-.7,24,-.7,'rgba(255,226,184,.4)',.8);g.fillStyle=gkV(g,-4,4,'#c2c9d0','#6b737c');lkRR(g,22,-4,11,8,2);g.fill();if(ph<.5)gkHeap(g,27,0,5,1.6,9,BATCH,2,8);g.restore();if(ph>=.42)batchFall(mx+36,my-26,to[0],to[1],.7)})}}
 
+/* the same wagon on the stretch where the track runs north: seen from its end, the tub is a long trough. go = the way it has rolled */
+function tbWagV(g,x,y,n,go){gkB('bwv'+n,x,y,[34,82,38,56],q=>{q.fillStyle='rgba(0,0,0,.32)';lkRR(q,-17,-44,42,96,8);q.fill();
+  for(const Y of[-30,30])for(const s of[-1,1]){const X=s*15-3;q.fillStyle='#121316';lkRR(q,X,Y-6,6,13,2.4);q.fill();q.fillStyle='rgba(190,198,206,.4)';q.fillRect(X+1.2,Y-4.6,1.2,10)}
+  lkBox(q,-13,-46,26,92,6,GKC.wood,{z:5,r:1.5,front:GKC.wood2});for(const Y of[-49,43])lkBox(q,-4,Y,8,6,5,GKC.iron2,{z:5,r:1.5});
+  lkBox(q,-20,-39,40,76,24,'#7f8891',{z:11,r:7,front:'#59616a'});const t=-39-35*OK;q.fillStyle='#1b1d21';lkRR(q,-16.5,t+3.5,33,69,6);q.fill();
+  if(n){q.save();lkRR(q,-16.5,t+3.5,33,69,6);q.clip();const k=q.createLinearGradient(-16,0,16,0);k.addColorStop(0,'#fbf7ec');k.addColorStop(.5,BATCH);k.addColorStop(1,BATCH2);q.fillStyle=k;lkRR(q,-6.5-n*2.4,t+10,13+n*4.8,62-(4-n)*4,6+n);q.fill();for(let i=0;i<26+n*14;i++){q.fillStyle=i%3?'rgba(150,134,100,.35)':'rgba(255,255,255,.8)';q.fillRect((hsh(i*3.1)-.5)*(11+n*4.4),t+12+hsh(i*5.7)*(54-(4-n)*4),1.3,1)}q.fillStyle='rgba(0,0,0,.3)';q.fillRect(-16.5,t+3.5,33,4);q.restore()}
+  q.strokeStyle='#c2c9d0';q.lineWidth=1.6;lkRR(q,-18.6,t+1.4,37.2,73.2,7);q.stroke();const yf=37-11*OK,H=24*OK;for(const X of[-12,0,12]){q.fillStyle='rgba(20,22,26,.55)';q.fillRect(X-1.4,yf-H+2,2.8,H-3);q.fillStyle='rgba(255,255,255,.2)';q.fillRect(X-1.4,yf-H+2,.8,H-3)}irRivL2(q,-15,yf-3,15,yf-3)},g);
+ /* the axles turn: a bright spoke passes the front of each wheel */
+ const p=(go/5.4)%PI;for(const Y of[-30,30])for(const s of[-1,1]){const h=Math.cos(p)*4.6;if(Math.sin(p)>0)SK.line(g,x+s*15-2.4,y+Y+h,x+s*15+2.4,y+Y+h,'rgba(200,208,214,.7)',1)}}
 /* ===== the batch wagons (eras 1–2): an iron tipping tub on a small wagon, on the track from the mixing room to the furnace hall ===== */
-{const T0=SK2.torpedo;SK2.torpedo=function(g,x,y,L,load,t,o){if(!tbMB&&!tbOn())return T0(g,x,y,L,load,t,o);o=o||{};const n=load>.02?1+Math.round(clamp(load,0,1)*3):0,ro=o.tilt||0;
+{const T0=SK2.torpedo;SK2.torpedo=function(g,x,y,L,load,t,o){if(!tbMB&&!tbOn())return T0(g,x,y,L,load,t,o);o=o||{};const n=load>.02?1+Math.round(clamp(load,0,1)*3):0,ro=o.tilt||0;if(o.v)return tbWagV(g,x,y,n,o.go||0);
  gkB('bwfr',x,y,[56,12,60,20],q=>{q.fillStyle='rgba(0,0,0,.32)';q.beginPath();q.ellipse(4,9,52,8,0,0,TAU);q.fill();lkBox(q,-46,-6,92,13,6,GKC.wood,{z:5,r:1.5,front:GKC.wood2});for(const s of[-1,1]){lkBox(q,s*50-4,-3,8,6,5,GKC.iron2,{z:5,r:1.5});q.fillStyle=gkH(q,s*28-7,s*28+7,'#8b9199','#34383e');q.beginPath();q.moveTo(s*28-7,1);q.lineTo(s*28-1.6,-17);q.lineTo(s*28+1.6,-17);q.lineTo(s*28+7,1);q.fill()}},g);
  for(const s of[-1,1]){const bx=x+s*29;gkB('bwwh',bx,y+6,[8,8,8,8],q=>{const r=q.createRadialGradient(-2,-2,1,0,0,6.4);r.addColorStop(0,'#8b929a');r.addColorStop(1,'#1f2226');q.fillStyle='#121316';q.beginPath();q.arc(0,0,6.6,0,TAU);q.fill();q.fillStyle=r;q.beginPath();q.arc(0,0,5.4,0,TAU);q.fill()},g);const p=x/5.4;SK.line(g,bx-Math.cos(p)*4.4,y+6-Math.sin(p)*4.4,bx+Math.cos(p)*4.4,y+6+Math.sin(p)*4.4,'rgba(18,19,22,.8)',1.3)}
  g.save();g.translate(x,y-16);g.rotate(ro*.42);gkB('bwtub'+n,0,0,[46,30,46,16],q=>{const h=14;q.fillStyle='#1b1d21';q.beginPath();q.ellipse(0,-h,41,9,0,0,TAU);q.fill();if(n)gkHeap(q,0,-h+2,37,6.4,6+n*6,BATCH,3,110);const P=()=>{q.beginPath();q.moveTo(-42,-h);q.quadraticCurveTo(0,-h+17,42,-h);q.quadraticCurveTo(38,h-2,22,h);q.quadraticCurveTo(0,h+3,-22,h);q.quadraticCurveTo(-38,h-2,-42,-h);q.closePath()};q.fillStyle=gkH(q,-42,42,'#5e666f','#a9b1ba','#6b737c','#30343a');P();q.fill();q.save();P();q.clip();q.fillStyle=gkV(q,-h,h+3,'rgba(255,255,255,.1)','rgba(0,0,0,.45)');q.fillRect(-44,-h,88,34);for(const X of[-20,0,20]){q.fillStyle='rgba(20,22,26,.6)';q.fillRect(X-1.6,-h,3.2,32);q.fillStyle='rgba(255,255,255,.2)';q.fillRect(X-1.6,-h,.8,32)}q.restore();q.strokeStyle='#c2c9d0';q.lineWidth=1.8;q.beginPath();q.moveTo(-42,-h);q.quadraticCurveTo(0,-h+17,42,-h);q.stroke();irRivL2(q,-30,2,30,6)},g);g.restore()}}
-{const D0=drawTorps;drawTorps=function(){if(!tbOn())return D0();G.torpPour=null;if(rjClosed()||!inView(220,700,700))return;
- for(const t of TORPS){const onA=t.st==='go'||t.st==='pour'||(t.st==='fill'&&fillQ()[0]===t&&Math.abs(t.x-POS.torpX0)<3),y=onA?POS.torpA:POS.torpB;if(!inView(t.x,y,90))continue;const k=t.load/max(1,torpCap()),pour=t.st==='pour'&&t.pouring;
-  SK2.torpedo(g,t.x,y,130,k,T,{tilt:pour?.7:0});if(pour)G.torpPour=[t.x+38,y-14];
-  if(t.load>.5){const s=tf(t.load)+' t';ctx.font=`800 10px ${FONT}`;const w=ctx.measureText(s).width+8;LBL.push({k:'tp'+t.i,x:t.x-w/2,y:y-52,w,h:15,pr:0,ax:t.x,f:(lx,ly)=>txt(s,lx+w/2,ly+7,10,C.ui,800,'center',3)})}}
- const tc=castTorp();if(tc&&RJ.tapping&&!RJ.overflow)batchFall(-112,668,tc.x,POS.torpA-18,1)}}
+{const D0=drawTorps;drawTorps=function(){if(!tbOn())return D0();G.torpPour=null;if(rjClosed())return;
+ for(const t of TORPS){const[tx,y,a]=tlOf(t),v=Math.abs(Math.sin(a))>.5;if(!inView(tx,y,90))continue;const k=t.load/max(1,torpCap()),pour=t.st==='pour'&&t.pouring;
+  dpB(tx-(v?20:48),y-(v?44:8),v?40:96,v?88:18,24);SK2.torpedo(g,tx,y,130,k,T,{tilt:pour?.7:0,v,go:t.x});if(pour)G.torpPour=[tx+38,y-14];
+  if(t.load>.5){const s=tf(t.load)+' t';ctx.font=`800 10px ${FONT}`;const w=ctx.measureText(s).width+8;LBL.push({k:'tp'+t.i,x:tx-w/2,y:y-(v?74:52),w,h:15,pr:0,ax:tx,f:(lx,ly)=>txt(s,lx+w/2,ly+7,10,C.ui,800,'center',3)})}}
+ const tc=castTorp();if(tc&&RJ.tapping&&!RJ.overflow){const p=tlPt(0,1);batchFall(372,1776,p[0],p[1]-18,1)}}}
 
 /* ===== supply plants in eras 1–2: limestone bins, the gas producer house, later more gas producers and the reversing valve ===== */
 const TBLP=[[972,134],[972,330],[640,330],[640,592]];/* the plank way from the limestone bins to the dog-house, between the pads */
@@ -312,14 +321,14 @@ function tbTowerLive(g,cx,cy,t,o,on,run){const G=tbTW,H=G.h*OK,top=G.yb-H,tt=RM?
  if(o.tapping)batchFall(35,G.yb-46,40,G.yb-3,1.1);
  if(on)SK.parts(4,.8,23,t,(f,a)=>{g.fillStyle=`rgba(236,230,214,${.2*(1-f)*min(1,f*6)*run})`;SK.circ(g,(a-.5)*58,G.yt-H+6-f*26,3+f*8);g.fill()});g.restore()}
 /* the rotary sand dryer: a fire at one end of a long turning drum; wet sand in, dry sand out */
-function tbDryer(on){const x=-372,y=212,tt=RM?0:T;gkB('dryer',x,y,[126,84,130,40],q=>{q.fillStyle='rgba(0,0,0,.28)';q.fillRect(-108,14,206,16);for(const X of[-58,46])gkBlock(q,X,2,20,24,12,{col:GKC.stone,s:5});lkCyl(q,-64,10,3,1,GKC.iron);
+function tbDryer(on){const x=112,y=1320,tt=RM?0:T;gkB('dryer',x,y,[126,84,130,40],q=>{q.fillStyle='rgba(0,0,0,.28)';q.fillRect(-108,14,206,16);for(const X of[-58,46])gkBlock(q,X,2,20,24,12,{col:GKC.stone,s:5});lkCyl(q,-64,10,3,1,GKC.iron);
   q.fillStyle=gkV(q,-19,16,'#6b5a4c','#cbb9a4','#8a7868','#3a2f27');lkRR(q,-74,-19,152,35,6);q.fill();for(const X of[-40,-14,12,38]){q.fillStyle='rgba(30,22,16,.35)';q.fillRect(X,-19,1,35);irRivL2(q,X-3,-14,X-3,4)}for(const X of[-56,50]){q.fillStyle=gkV(q,-21,18,'#8b929a','#33373d');q.fillRect(X,-21,8,39)}q.fillStyle=gkV(q,-21,18,'#e8c47a','#6e4c1c');q.fillRect(-7,-21,6,39);
   /* the brick firebox and chimney (west), the heap of dry sand (east) */gkStack(q,-98,-14,8,6,84,GKC.brick2,{hoops:[60],lit:1});gkBlock(q,-114,-18,40,42,40,{});gkWarm(q,-94,16,22,.6);gkArch(q,-94,23,14,16,.55,{e:3});lkCone(q,-66,-10,5,12,14,GKC.iron,{z:32,open:'#6e5a38'});gkHeap(q,94,17,22,9,26,'#dcca9a',5)});dpB(x-114,y-18,40,42,40);dpB(x-74,y-8,152,30,34);
  if(on){g.fillStyle='rgba(20,14,10,.35)';for(let i=0;i<6;i++){const a=((tt*1.2)+i/6*TAU)%TAU;if(Math.sin(a)>0)g.fillRect(x-46,y-1.5-Math.cos(a)*16-.8,94,1.6)}tbGlow(g,x-94,y+15,24,.6*tbFl(8),'255,150,60');batchFall(x+78,y+4,x+90,y+8,.6);SK.parts(3,.4,31,T,(q,a)=>{g.fillStyle=`rgba(110,104,98,${.3*(1-q)*min(1,q*6)})`;SK.circ(g,x-98+q*14,y-74-q*34+(a-.5)*5,3+q*9);g.fill()})}}
 {const D0=drawCowpers;drawCowpers=function(){if(FUT()||!rjEra())return D0();tbDryer(rjRun()>0&&!rjClosed())}}
 {const E0=SK2.elFurnace;SK2.elFurnace=function(g,x,y,t,o){if(FUT())return E0(g,x,y,t,o);tbTower(g,x,y,t,o||{})}}
 {const R0=drawRJ;drawRJ=function(){if(FUT()||rjGone())return R0();if(!rjEra()){if(era()===0)return R0();const o=tbAs0;tbAs0=1;try{return R0()}finally{tbAs0=o}}
- if(!inView(-368,570,560))return;const cl=rjClosed(),run=rjRun();drawOreTrain();drawCoke();drawCowpers();gkTower();gkRjChutes([RJX+40,RJY+tbTW.yb],cl);
+ if(!inView(116,1678,560))return;const cl=rjClosed(),run=rjRun();drawOreTrain();drawCoke();drawCowpers();gkTower();gkRjChutes([RJX+40,RJY+tbTW.yb],cl);
  tbTower(g,RJX,RJY,T,{run,tapping:RJ.tapping,closed:cl});
  /* the bucket elevator climbs from the skip to the bins under the roof */
  lkTall(RJY+tbTW.yb+1,null,()=>{const g=ctx,a=[POS.skip.x+36,POS.skip.y-50],b=[RJX-tbTW.w+4,RJY+tbTW.yb-tbTW.h*OK+6],mv=run>0&&S.rj.ore>0&&!cl,dx=b[0]-a[0],dy=b[1]-a[1];
@@ -342,10 +351,10 @@ const gkDome=(x,y,r,h,d)=>dpProf(x,y,[[0,r],[h,r],[h+d*.6,r*.8],[h+d,r*.3]]),gkH
 function gkCast(A){const e=era();if(FUT())return;
  /* the mixing room or the batch tower, water tower, soda sheds, washers or the dryer, the weigh beam */
  if(!rjGone()){const tw=rjEra(),n=lv('koks')?min(3,1+floor(lv('koks')/6)):0,c=lv('cowper')?min(4,1+floor(lv('cowper')/5)):0;
-  if(tw){gkHouse(A,RJX-tbTW.w,RJY-46,2*tbTW.w,92,150,30);A(dpBar(POS.skip.x+36,POS.skip.y-38,14,RJX-64,RJY+40,140,7));A(dpBox(-486,194,40,42,34));A(dpBox(-446,204,152,30,30));A(dpMound(-278,229,22,9,18))}
-  else{gkHouse(A,RJX-BH.w/2,RJY-BH.d/2,BH.w,BH.d,BH.h,36);if(c)for(let i=0;i<c;i++)A(dpBox(-501+i*70,220,62,32,22));else A(dpMound(-268,232,30,11,20));A(dpBox(POS.skip.x-30,POS.skip.y-76,58,33,10));A(dpCyl(POS.skip.x+35,POS.skip.y-69,3,70))}
-  A(dpCyl(-150,424,24,126));A(dpBox(-174,356,48,40,24));if(n)for(let i=0;i<n;i++)gkHouse(A,-714+i*52,192,48,42,50,20);else A(dpMound(-612,200,40,14,18));
-  A(dpBar(-197,608,10,-114,668,10,6));A(dpBar(-150,640,10,-40,640,10,5));if(tw){A(dpBar(-540,228,30,-540,640,30,6));A(dpBar(-540,640,30,-500,664,30,6))}}
+  if(tw){gkHouse(A,RJX-tbTW.w,RJY-46,2*tbTW.w,92,150,30);A(dpBar(POS.skip.x+36,POS.skip.y-38,14,RJX-64,RJY+40,140,7));A(dpBox(-2,1302,40,42,34));A(dpBox(38,1312,152,30,30));A(dpMound(206,1337,22,9,18))}
+  else{gkHouse(A,RJX-BH.w/2,RJY-BH.d/2,BH.w,BH.d,BH.h,36);if(c)for(let i=0;i<c;i++)A(dpBox(-17+i*70,1328,62,32,22));else A(dpMound(216,1340,30,11,20));A(dpBox(POS.skip.x-30,POS.skip.y-76,58,33,10));A(dpCyl(POS.skip.x+35,POS.skip.y-69,3,70))}
+  A(dpCyl(334,1532,24,126));A(dpBox(310,1464,48,40,24));if(n)for(let i=0;i<n;i++)gkHouse(A,-230+i*52,1300,48,42,50,20);else A(dpMound(-128,1308,40,14,18));
+  A(dpBar(287,1716,10,370,1776,10,6));A(dpBar(334,1748,10,444,1748,10,5));if(tw){A(dpBar(-56,1336,30,-56,1748,30,6));A(dpBar(-56,1748,30,-16,1772,30,6))}}
  for(const s of SRC){if(!s.yard||!s.open())continue;const q=gkYQ(s),k=q/16;if(q>1)A(dpMound(s.x,s.y+26+(1-k)*10,28+58*k,20+42*k,18+52*k))}
  if(e<3){const x=F.x,y=F.y;
   if(e===0){const r=convR()*1.28;A(gkDome(x,y+gkPF,r,gkPWH,gkPDH));A(dpCyl(x,y+gkPF,r*.24,142))}
@@ -360,7 +369,7 @@ DPG.push(gkCast);
 /* ===== smoke in the early eras: from the chimneys, thin black coal smoke – no rust-coloured fume ===== */
 {const P0=plume;plume=function(x,y,col,amt,h,n,life,wind){if(FUT()||era()>4)return P0(x,y,col,amt,h,n,life,wind);const e=era();
  if(e<3&&x===RJX&&y===RJY-250)return;/* the mixing room makes no smoke */
- if(e<3&&x===-640&&y===120)return;if(e<3&&x===POS.pit.x&&y===POS.pit.y-30)return P0(x-112,y-70,SMK.grey,amt*.35,160,n,life,wind);
+ if(e<3&&x===-156&&y===1228)return;if(e<3&&x===POS.pit.x&&y===POS.pit.y-30)return P0(x-112,y-70,SMK.grey,amt*.35,160,n,life,wind);
  if(e===0&&x===F.x&&y===F.y-90)return P0(x,y,SMK.black,amt*.6,h,n,life,wind);
  if(tbOn()&&x===F.x&&y===F.y-90)return P0(F.x+(e===1?88:62),F.y-(e===1?262:256),e===1?SMK.black:SMK.grey,amt*.6,h*.62,n,life,wind);
  return P0(x,y,col,amt,h,n,life,wind)}}

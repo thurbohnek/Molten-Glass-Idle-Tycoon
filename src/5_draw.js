@@ -428,7 +428,7 @@ function drawCowpers(){if(LOOK&&LK.drawCowpers&&!LKX.drawCowpers)return LK.drawC
  SK.pipe(g,[[-150,330],[-150,176],[-480,176]],5,'#55595f',T);
  if(n)SK.pipe(g,[[-490,226],[-214,226],[-214,470],[-262,486]],9,'#7a5a4a',T,{flow:on?'#ffb070':null,speed:30});
  for(let i=0;i<4;i++){const x=-470+i*70;if(i<n)SK2.cowper(g,x,240,T,i===act,on)}}
-function drawRJ(){if(LOOK&&LK.drawRJ&&!LKX.drawRJ)return LK.drawRJ();if(rjGone()||!inView(-368,570,560))return;if(FUT()&&futRJ())return;const cl=rjClosed(),run=rjRun(),el=rjEra();
+function drawRJ(){if(LOOK&&LK.drawRJ&&!LKX.drawRJ)return LK.drawRJ();if(rjGone()||!inView(116,1678,560))return;if(FUT()&&futRJ())return;const cl=rjClosed(),run=rjRun(),el=rjEra();
  drawOreTrain();drawCoke();drawCowpers();
  /* dust catcher + downcomer */
  SK2.cyl(g,-150,426,24,0,110,'#55595f','#9aa2ac',28);SK2.cap(g,-150,426-112*OK,22,'#6a7078');
@@ -1385,7 +1385,7 @@ function drawEmissions(){if(LOOK&&LK.drawEmissions&&!LKX.drawEmissions)return LK
  /* the steelworks: brown Bessemer smoke, black open-hearth smoke, red-brown LD fume, grey arc-furnace dust; none from 2040 */
  if(e<=7){const a=furnAct()*d*(e===0?1.3:1),col=e===0?SMK.brown:e===1?SMK.black:e===2?SMK.rust:e<=6?SMK.grey:SMK.light;plume(F.x,F.y-90,col,a,e<=2?520:340,e<=2?16:9,e<=2?6:7)}
  /* the ironworks: blast furnace top gas and coke ovens, while it runs */
- if(typeof rjRun==='function'&&rjRun()>0){const r=rjRun()*max(d,.3);plume(RJX,RJY-250,SMK.black,r,420,10,6.5);if(lv('koks'))plume(-640,120,SMK.black,r*1.1,380,9,5.5,40)}
+ if(typeof rjRun==='function'&&rjRun()>0){const r=rjRun()*max(d,.3);plume(RJX,RJY-250,SMK.black,r,420,10,6.5);if(lv('koks'))plume(-156,1228,SMK.black,r*1.1,380,9,5.5,40)}
  /* the reheating furnace's stack: soot early, faint later */
  if(B_('vv')&&NODE.gjv.cur)plume(2155,440,d>.5?SMK.black:SMK.grey,.8*d+.03,300,7,7);
  /* ingot pit: fumes while a ladle pours */
