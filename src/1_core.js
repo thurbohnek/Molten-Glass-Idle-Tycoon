@@ -457,7 +457,7 @@ const UPROW={
  blokk:{s:R_(1418,484,6,66),lw:62},
  strang:{s:R_(1346,1056,4,78),lw:74},
  salg1:{s:[...R_(1822,886,3,66),[1824,452],[1972,582],[1972,452]]/* second row: Nattskift, Renholdsavtale (beside the cleaning ring), Skiftleder */,lw:62},
- gjv:{s:[...R_(1356,1286,3,78),[1526,1666]],lw:74},
+ gjv:{s:[...R_(1408,1286,3,72),[1526,1666]],lw:68},
  vv:{s:R_(1652,1656,3,78),lw:74},
  tc:{s:[[2328,1246]],lw:74},
  stel:{s:R_(1652,1984,3,78),lw:74},
@@ -476,7 +476,7 @@ const UPROW={
 const HIREPOS={rj:{x:40,y:2040},skrap:{x:296,y:930},ovn:{x:600,y:930},blokk:{x:1346,y:484,lw:74},strang:{x:1354,y:690},vv:{x:1896,y:1656},tc:{x:2268,y:1646},stel:{x:1652,y:1878},nett:{x:2756,y:1390},kob:{x:2650,y:2322},dri:{x:-398,y:548},moe:{x:218,y:3172},pls:{x:1002,y:3174},ew:{x:1786,y:3174}};
 /* where an idle helper goes when automation has his route covered: a control desk in the station (and the crane cab) */
 const POSTS={rj:{x:-176,y:1668,crane:'malm'},skrap:{x:490,y:840,crane:'skrap'},ovn:{x:900,y:745},blokk:{x:1372,y:196},strang:{x:1700,y:628,crane:'mag'},
- vv:{x:1980,y:1678},tc:{x:2360,y:1540},stel:{x:1960,y:2004},nett:{x:2496,y:1440},kob:{x:2770,y:2160},dri:{x:-242,y:500},
+ vv:{x:1997,y:1678},tc:{x:2360,y:1540},stel:{x:1960,y:2004},nett:{x:2496,y:1440},kob:{x:2770,y:2160},dri:{x:-242,y:500},
  moe:{x:374,y:3146},pls:{x:1158,y:3148},ew:{x:1942,y:3148}};
 const TAPDESK={x:1018,y:520};
 /* the control room (arc-furnace eras): furnace, ladle-crane and caster desks; control-room / caster operators sit here */

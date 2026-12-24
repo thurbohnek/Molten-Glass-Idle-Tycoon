@@ -783,17 +783,21 @@ mkNode('kob',8,()=>kobRate(),it=>{it.tc=it.k==='tcore';prod(it,'bent')},()=>B_('
 mkNode('rob',8,()=>robRate(),it=>prod(it,'cage'),()=>lv('robot')>0);
 function wantCoil(){if(!B_('stel'))return false;if(S.mix==='vals')return true;if(S.mix==='arm')return false;G.mixN=(G.mixN||0)+1;return G.mixN%2===0}
 const ROLL={
- 'strang>gjv':[[1762,990],[1992,990],[1992,600],[2034,600]],
- 'gjv>vv':[[2276,600],[2318,600]],
- 'vv>stel':[[2604,560],[2604,150],[2622,150]],
- 'vv>tc':[[2888,600],[2930,600]],
- 'vv>kob':[[2888,690],[3148,690],[3148,840],[3172,840]],
- 'tc>kob':[[3126,600],[3148,600],[3148,840],[3172,840]],
- 'stel>nett':[[3092,150],[3148,150],[3148,330],[3172,330]],
- 'endl>rob':[[2770,1040],[3148,1040],[3148,1200],[3196,1200]]};
+ /* the sheet leaves the sorting tables, runs west under them, turns south at the transfer arms and goes into the lehr */
+ 'strang>gjv':[[1766,985],[1766,1106],[1350,1106],[1350,1416],[1389,1416]],
+ 'gjv>vv':[[1576,1416],[1618,1416]],
+ /* glass marbles roll down a trough to the hopper on the fibre hearth */
+ 'vv>stel':[[1938,1484],[1938,1822]],
+ 'vv>tc':[[2188,1416],[2230,1416]],
+ 'vv>kob':[[2188,1506],[2208,1506],[2208,1764],[2448,1764],[2448,2100],[2472,2100]],
+ 'tc>kob':[[2426,1416],[2448,1416],[2448,2100],[2472,2100]],
+ /* spools hang from an overhead rail (it crosses the table to the glazing shop) */
+ 'stel>nett':[[2392,1890],[2434,1890],[2434,1590],[2472,1590]],
+ 'endl>rob':[[2070,2148],[2448,2148],[2448,2460],[2496,2460]]};
 for(const k in ROLL){const p=ROLL[k];let L=0;for(let i=1;i<p.length;i++)L+=hyp(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);p.len=L}
-ROLLS.push([ROLL['strang>gjv'],()=>B_('vv')&&lv('varm')>0],[ROLL['gjv>vv'],()=>B_('vv')],[ROLL['vv>stel'],()=>B_('stel')],[ROLL['vv>tc'],()=>B_('tc')],
- [ROLL['endl>rob'],()=>lv('robot')>0],[ROLL['vv>kob'],()=>B_('kob')&&lv('rullkob')>0&&!B_('tc')],[ROLL['tc>kob'],()=>B_('kob')&&lv('rullkob')>0&&B_('tc')],[ROLL['stel>nett'],()=>B_('nett')&&lv('ktrans')>0]);
+/* third entry: the line paints its own floor part (5zd) */
+ROLLS.push([ROLL['strang>gjv'],()=>B_('vv')&&lv('varm')>0,f=>ldCorner(f)],[ROLL['gjv>vv'],()=>B_('vv')],[ROLL['vv>stel'],()=>B_('stel'),f=>ldTrough(f)],[ROLL['vv>tc'],()=>B_('tc')],
+ [ROLL['endl>rob'],()=>lv('robot')>0],[ROLL['vv>kob'],()=>B_('kob')&&lv('rullkob')>0&&!B_('tc')],[ROLL['tc>kob'],()=>B_('kob')&&lv('rullkob')>0&&B_('tc')],[ROLL['stel>nett'],()=>B_('nett')&&lv('ktrans')>0,f=>ldTrolFeet(f)]);
 const PILEOF={strang:'billet',vv:'rebar',tc:'tcore',stel:'coil',nett:'mesh',kob:'bent',rob:'cage'};
 /* automated next station (roller table / inline) or null */
 function nextOf(from,it){switch(from){
