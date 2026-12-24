@@ -59,7 +59,7 @@ const run=(W,sec,f)=>{for(let i=0;i<Math.round(sec/DT);i++){W.update(DT);if(f)f(
  W5.setLv('pass',1);const g1=W5.greenK(),v1=W5.val(it);ok(g1>1&&v1>v0,'the passport adds a green premium (×'+g1.toFixed(3)+')');
  W5.setLv('co2',3);ok(W5.co2t()<c5&&W5.greenK()>g1,'CO₂ capture lowers CO₂/t ('+W5.co2t().toFixed(2)+') and raises the premium (×'+W5.greenK().toFixed(3)+')');
  W5.setLv('endless',1);ok(W5.co2t()<c5-.27,'the endless line (no reheating furnace) lowers it too');
- W5.syncMenu();ok(/Furnace: /.test(global.document.getElementById('stats').innerHTML)&&/Green price: /.test(global.document.getElementById('stats').innerHTML)&&!/CO₂|steel/i.test(global.document.getElementById('stats').innerHTML),'the stats show the furnace and the green price, no CO₂ per tonne of the old metal');
+ W5.syncMenu();ok(/Furnace(: |<)/.test(global.document.getElementById('stats').innerHTML)&&/Green price(: |<)/.test(global.document.getElementById('stats').innerHTML)&&!/CO₂|steel/i.test(global.document.getElementById('stats').innerHTML),'the stats show the furnace and the green price, no CO₂ per tonne of the old metal');
  const pinfo=W5.infoFor({type:'pile',o:W5.SRCm.p_rebar});ok(pinfo&&/Green price ×\d/.test(pinfo.n),'the product bubble shows the green price: '+(pinfo&&pinfo.n))}
 
 /* ---------- 5. construction-site orders ---------- */
