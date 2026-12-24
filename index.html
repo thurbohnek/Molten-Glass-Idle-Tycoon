@@ -15434,14 +15434,16 @@ neCoil=function(x,y,s){lkPut(laS('ffcoil',-18,-28,22,20,q=>{q.fillStyle=FF_SH;rr
 /* rolls travel on electric carts along the edge of the works: to the harbour (era 11) or up into the terminal (era 12+) */
 nePath=function(c){const L=NEG.L,ch=L.chute,e=NEG.edge-6,t=c.t,mg=B_('mag');
  if(t<.8)return{x:lerp(c.x,ch,ease(t/.8)),y:L.y};if(t<1.6)return{x:ch,y:lerp(L.y,NEG.edge,ease((t-.8)/.8))};
- const v=mg?420:320,end=mg?NEG.hall.x0+40:WW+120,x=ch+(t-1.6)*v;if(x<end)return{x,y:NEG.edge,done:false};if(!mg)return{x:end,y:NEG.edge,done:true};
+ const v=mg?420:320,end=mg?NEG.hall.x0+40:WW+900,x=ch+(t-1.6)*v;if(x<end)return{x,y:NEG.edge,done:false};if(!mg)return{x:end,y:NEG.edge,done:true};
  const yy=NEG.edge-(x-end);return{x:end,y:max(NEG.hall.y1,yy),up:1,done:yy<=NEG.hall.y1}};
 /* a smooth pale road with a kerb and dashes of light set in it */
 function ffRoad(x0,x1,y,h){g.fillStyle='#8796a2';g.fillRect(x0,y-h,x1-x0,2*h+3);g.fillStyle='#a9b7c1';g.fillRect(x0,y-h+2,x1-x0,2*h-3);g.fillStyle='#f4f7f9';g.fillRect(x0,y-h,x1-x0,2.4);g.fillRect(x0,y+h-1.6,x1-x0,2.4);g.fillStyle='rgba(38,52,70,.18)';g.fillRect(x0,y-h+2.4,x1-x0,2.4);g.fillStyle='rgba(224,255,250,.9)';for(let x=Math.ceil(x0/36)*36;x<x1-14;x+=36)g.fillRect(x,y-1,16,2)}
-neDrawTrack=function(){if(!B_('strip'))return;const e=NEG.edge,x0=NEG.L.chute-20,mg=B_('mag'),x1=mg?NEG.hall.x0+54:WW;if(!inView((x0+x1)/2,e,(x1-x0)/2+140))return;
+neDrawTrack=function(){if(!B_('strip'))return;const e=NEG.edge,x0=NEG.L.chute-20,mg=B_('mag'),x1=mg?NEG.hall.x0+54:QX+20;if(!mg)ffSpan(QX-40,e,0);if(!inView((x0+x1)/2,e,(x1-x0)/2+140)&&(mg||VX1<QX-200))return;
  const a=max(VX0,x0),b=min(VX1,x1);if(b>a)ffRoad(a,b,e,12);
  if(mg&&inView(NEG.hall.x0+40,(NEG.hall.y1+e)/2,120)){const x=NEG.hall.x0+40,y=NEG.hall.y1;g.fillStyle='#f4f7f9';g.fillRect(x-16,y,32,e-y-10);g.fillStyle='#a9b7c1';g.fillRect(x-14,y,28,e-y+2);g.fillStyle='rgba(224,255,250,.9)';for(let k=y+6;k<e-10;k+=24)g.fillRect(x-1,k,2,12)}
- for(const c of NE.strip.coils){const p=nePath(c);if(!p.up&&(p.y<e-1||p.x<=NEG.L.chute+10)||!inView(p.x,p.y,40))continue;ffCart(p.x,p.y,p.up)}};
+ for(const c of NE.strip.coils){const p=nePath(c);if(!p.up&&(p.y<e-1||p.x<=NEG.L.chute+10)||!inView(p.x,p.y,40))continue;ffCart(p.x,p.y,p.up)}if(!mg)ffSpan(QX-40,e,1)};
+/* era 11: from the shore the rolls' road is a bridge, the same kind as the terminal's later one (f: 0 deck and piers, 1 the front parapet) */
+function ffSpan(x0,e,f){const E=WW+1400;if(!inView((x0+E)/2,e,(E-x0)/2+130))return;g.save();g.beginPath();g.rect(x0,e-140,E-x0,270);g.clip();for(let x=x0;x<E;x+=260)if(x<VX1+10&&x+260>VX0-10)lkPut(laS('ffbr'+f,0,-122,260,102,q=>ffBridgeP(q,f)),x,e);g.restore()}
 
 /* ===== era 12: the freight terminal ===== */
 /* trucks leave at road speed and keep their distance (the engine sent pods at tube speed) */
