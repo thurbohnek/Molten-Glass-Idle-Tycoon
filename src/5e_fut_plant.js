@@ -631,7 +631,7 @@ function futKok(){if(LOOK&&LK.futKok&&!LKX.futKok)return LK.futKok();const p=POS
    is closed, plays once per save (S.futRev) and is skipped by any tap; with reduced motion it is not played. Hook: one call at the end
    of draw() (5_draw.js). */
 const FREV={t0:-1,D:2.3};
-function futReveal(){if(!FUTOK||!FUT()||END.on||G.mode!=='play')return;
+function futReveal(){if(!FUTOK||!FUT()||G.mode!=='play')return;
  if(S.futRev!==1){if(ecT>0||G.modal||G.mapOn)return;S.futRev=1;if(!RM)FREV.t0=T}
  if(FREV.t0<0)return;const p=(T-FREV.t0)/FREV.D;if(p>=1||p<0){FREV.t0=-1;return}
  const W=cssW,H=cssH,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,sx=lerp(-.25*W,1.25*W,e),fade=p>.85?(1-p)/.15:1;

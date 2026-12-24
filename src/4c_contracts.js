@@ -45,9 +45,9 @@ const ctVisible=()=>{try{return !document.hidden}catch(e){return true}};
 const ctMenuOn=()=>{try{return menu.classList.contains('on')}catch(e){return false}};
 const ctBookOn=()=>typeof OB!=='undefined'&&OB.open;
 /* the player is here and playing */
-const ctActive=()=>ctVisible()&&G.mode==='play'&&!END.on&&CT.idle<CT_CFG.idle;
+const ctActive=()=>ctVisible()&&G.mode==='play'&&CT.idle<CT_CFG.idle;
 /* an offer may pop up now (nothing else on screen asks for attention) */
-const ctCalm=()=>ctActive()&&!G.mars&&!G.modal&&!G.mapOn&&!ctMenuOn()&&!ctBookOn()&&!(ecT>0)&&(S.heats>=2||S.pres.n>0);
+const ctCalm=()=>ctActive()&&!G.modal&&!G.mapOn&&!ctMenuOn()&&!ctBookOn()&&!(ecT>0)&&(S.heats>=2||S.pres.n>0);
 /* ---- sales window: tonnes per product key (and '@kai' = shipped by sea) in buckets of CT_CFG.bin s ---- */
 function ctSold(it,z){if(!it||!(it.t>0))return;const b=CT.b[CT.b.length-1],k=it.k;b[k]=(b[k]||0)+it.t;const sea=z&&(z.sell==='kai'||z.sell==='mag');/* (maglev freight takes over the export: a sea contract still running when it opens counts its shipments) */if(sea)b['@kai']=(b['@kai']||0)+it.t;
  const c=S.ct;if(c&&c.got<c.n&&(c.kind==='sea'?sea:c.k===k))c.got=min(c.n,c.got+it.t)}
@@ -86,10 +86,10 @@ function ctTick(dt){
  /* the sales window runs with the plant */
  CT.bt+=dt;CT.seen+=dt;if(CT.bt>=CT_CFG.bin){CT.bt=0;CT.b.push({});while(CT.b.length>CT_CFG.win/CT_CFG.bin+1)CT.b.shift()}
  const c=S.ct;
- if(c&&!END.on){c.left-=dt;if(c.st&&ctActive())S.ctNext=max(0,S.ctNext-dt);if(c.got>=c.n-1e-6)ctDone();else if(c.left<=0)ctFail()}
- else if(CT.offer){if(!G.modal&&!G.mars&&!ctMenuOn()&&!ctBookOn()&&!G.mapOn){CT.offer.ttl-=dt;if(CT.offer.ttl<=0){CT.offer=null;CT.card=null;ctNextGap();ctUI(1)}}}
+ if(c){c.left-=dt;if(c.st&&ctActive())S.ctNext=max(0,S.ctNext-dt);if(c.got>=c.n-1e-6)ctDone();else if(c.left<=0)ctFail()}
+ else if(CT.offer){if(!G.modal&&!ctMenuOn()&&!ctBookOn()&&!G.mapOn){CT.offer.ttl-=dt;if(CT.offer.ttl<=0){CT.offer=null;CT.card=null;ctNextGap();ctUI(1)}}}
  else if(!c&&ctActive()){S.ctNext-=dt;if(S.ctNext<=0&&ctCalm()){if(CT.seen<CT_CFG.warm||!ctOffer())S.ctNext=CT_CFG.retry}}
- if(CT.card==='done'&&!G.mars){CT.doneT-=dt;if(CT.doneT<=0){CT.card=null;ctUI(1)}}
+ if(CT.card==='done'){CT.doneT-=dt;if(CT.doneT<=0){CT.card=null;ctUI(1)}}
  CT.uiT-=dt;if(CT.uiT<=0)ctUI()}
 /* ---------- UI: offer card / reward card (one slip over the dock); the running order's progress is on the Orders button (5za) ---------- */
 const ctMmss=s=>{s=max(0,Math.ceil(s));return floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -101,7 +101,7 @@ function ctBuild(){if(CT.ui!==null)return CT.ui;CT.ui=false;try{const st=documen
   '#ctCard b{display:block;color:#1f3236;font-size:15px;font-weight:800;margin:3px 0 2px}#ctCard .cr{color:#8a5510;font-size:12.5px;font-weight:800}#ctCard .cr i{font-style:normal;color:#a4500f;white-space:nowrap}'+
   '#ctCard .cb{display:flex;gap:9px;margin-top:9px}#ctCard .cb button{flex:1;min-height:44px;border-radius:22px}#ctCard .ct{height:4px;border-radius:2px;background:rgba(31,50,54,.14);margin-top:9px;overflow:hidden}#ctCard .ct i{display:block;height:100%;background:#d9701c}'+
   '#ctCard.done b{font:700 27px/1.15 Georgia,serif;color:#9a5210;margin:3px 0}#ctCard.done small{display:block;color:#53686a;font-size:12px;font-weight:700}'+
-  '#stage.intro #ctCard,#stage.cine #ctCard{opacity:0!important;pointer-events:none!important}#stage.sheet #ctCard{visibility:hidden}'+
+  '#stage.intro #ctCard{opacity:0!important;pointer-events:none!important}#stage.sheet #ctCard{visibility:hidden}'+
   '@media (max-height:520px) and (min-width:560px){#ctCard{width:min(580px,calc(100% - var(--rl) - 28px));padding:11px 13px 9px}#ctCard.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}#ctCard .ct{grid-column:1/-1;margin-top:6px}#ctCard .cb{margin-top:0}#ctCard .cb button{min-width:94px}}';
  document.head.appendChild(st);
  const card=document.createElement('div');card.id='ctCard';card.setAttribute('role','status');card.setAttribute('aria-live','polite');
@@ -122,7 +122,7 @@ function ctLabelRect(){const e=ctCardOn();if(!e)return null;
  try{const c=cv.getBoundingClientRect(),r=e.getBoundingClientRect();if(!(r.height>0))return null;return{x:cam.x+(r.left-c.left-cssW/2)/zoom-4/zoom,y:cam.y+(r.top-c.top-cssH/2)/zoom-4/zoom,w:(r.width+8)/zoom,h:(r.height+8)/zoom,hud:1}}catch(e2){return null}}
 const ctFrom=o=>typeof obBuyerName==='function'&&obBuyerName(o.b)?obBuyerName(o.b)+': ':'';
 const ctDesc=o=>o.kind==='sea'?t_('Skip {0} t sjøveien innen {1} min',fmt(o.n),Math.round(o.dur/60)):o.kind==='rush'?t_('Hastejobb: {0} t {1} på {2} min',fmt(o.n),t_(PR[o.k].n).toLowerCase(),Math.round(o.dur/60)):t_('Lever {0} t {1} innen {2} min',fmt(o.n),t_(PR[o.k].n).toLowerCase(),Math.round(o.dur/60));
-function ctUI(now){CT.uiT=.25;const u=ctBuild();if(!u)return;const play=G.mode==='play'&&!END.on&&!G.mars;
+function ctUI(now){CT.uiT=.25;const u=ctBuild();if(!u)return;const play=G.mode==='play';
  /* the card */
  let h='',cls='';if(play&&!ctBookOn()&&CT.card==='offer'&&CT.offer){const o=CT.offer;
    cls='offer';h='<div class="cm"><div class="ch"><span>'+t_('Kontrakttilbud')+'</span><span>'+ctMmss(o.ttl)+'</span></div><b>'+ctFrom(o)+ctDesc(o)+'</b><div class="cr">'+t_('Belønning {0}',kr(o.cash))+' <i>+1\u00A0'+t_('omdømme')+'</i></div></div>'+

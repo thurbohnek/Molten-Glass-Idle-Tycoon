@@ -1,5 +1,5 @@
 /* What does a picture cost to draw? node tests/drawcost.js page.html outdir eras views [frames]
-   eras: 0,5,14,m (m = Mars) · views: near,far,mill,pan (the camera moves all the time). The page runs on a virtual clock with seeded randomness, so two builds show the
+   eras: 0,5,12 · views: near,far,mill,pan (the camera moves all the time). The page runs on a virtual clock with seeded randomness, so two builds show the
    same moment and their pictures can be compared pixel by pixel (tests/drawdiff.js). Counted on the 2D context, per picture:
    calls, images, pixels (device pixels on the screen canvas as a multiple of the screen; the box of each path, so an upper estimate),
    gradients made, shadowBlur, blend modes, clips, text, canvases painted. ms = real time in the picture's JavaScript, not the GPU. */
@@ -41,18 +41,17 @@ const COUNT=()=>{const PR=CanvasRenderingContext2D.prototype,O={},cv=[...documen
   return{calls:f(R.calls),img:f(b.drawImage||0),fills:f((b.fill||0)+(b.fillRect||0)),strokes:f(R.str),text:f(R.text),meas:f(b.measureText||0),over:x(R.px),overI:x(R.pxI),overF:x(R.pxF),overS:x(R.pxS),overB:x(R.pxB),sw:f(R.sw||0),grad:f((b.createLinearGradient||0)+(b.createRadialGradient||0)),gfill:f(R.gfill||0),blur:f(R.blur||0),clip:f(b.clip||0),save:f(b.save||0),gid:f(b.getImageData||0),offscr:f(R.offs||0),bakeOps:f(R.off),bakePx:x(R.offPx),cvs:R.cvs.size,upl:f(R.upl),uplPx:x(R.uplPx||0),newcv:f(R.newcv||0),
    gr:Object.entries(R.gr).map(([k,v])=>k+' '+f(v)).join(', '),fn:Object.entries(R.fn).map(([k,v])=>[k,f(v.n),x(v.px),f(v.off),x(v.b)]).sort((a,b)=>b[2]-a[2])}}}};
 const SETUP=e=>{const W=window.__smelt,S=W.S;S.moved=true;S.infoHint=1;S.introSeen=2;S.wn='x';if(W.G.mode==='intro')W.endIntro();S.rtSeen=new Proxy({},{get:()=>1,ownKeys:()=>[]});
- const mars=e==='m';if(mars&&!W.mrOpen)return false;W.toEra(mars?14:+e);S.money=1e30;S.endSeen=1;
+ W.toEra(+e);S.money=1e30;
  for(let i=0;i<3;i++){S.money=1e30;W.devMax()}W.G.modal&&W.closeModal();
- if(!mars){for(let i=0;i<30*90;i++){if(i%30===0){S.money=1e6;S.dust=S.dust}W.update(1/30)}W.G.modal&&W.closeModal()}
- else{for(let i=0;i<9&&!W.mrOpen();i++){S.money=1e30;W.devBuild();W.G.modal&&W.closeModal()}W.mrTravel(true);__step(400);const m=W.mrS();m.b=11;m.bank=5e4;m.rare=20;m.lv={mine:12,furn:14,pow:10,dome:12,drill:5,wat:6,green:8,gas:6,ln_ore:2,ln_fe:5,ln_ice:3};m.pop=240;m.ex={cliff:1};W.MR_.P.x=1250;W.MR_.P.y=1330}
+ for(let i=0;i<30*90;i++){if(i%30===0){S.money=1e6;S.dust=S.dust}W.update(1/30)}W.G.modal&&W.closeModal();
  S.money=1e6;return true};
-const VIEW=v=>{const W=window.__smelt,F=W.F;W.G.modal&&W.closeModal();W.G.free=true;W.G.fling=null;if(W.G.mars){W.setUZ(v==='far'?.45:1);W.cam.x=1250;W.cam.y=1330;return}
+const VIEW=v=>{const W=window.__smelt,F=W.F;W.G.modal&&W.closeModal();W.G.free=true;W.G.fling=null;
  if(v==='near'||v==='pan'){W.setUZ(1);W.cam.x=F.x;W.cam.y=F.y+60}else if(v==='far'){W.setUZ(.45);W.cam.x=F.x+250;W.cam.y=F.y+120}else{W.setUZ(1);W.cam.x=2350;W.cam.y=640}};
 (async()=>{const[page,out,er,vw,nf]=process.argv.slice(2),E=(er||'0,5').split(','),V=(vw||'near,far').split(','),N=+nf||20;fs.mkdirSync(out,{recursive:true});const LOOK=process.env.LOOK,b=await chromium.launch(),res={};
  for(const e of E){const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});const errs=[];p.on('pageerror',x=>errs.push(x.message));p.on('console',m=>m.type()==='error'&&!/vibrate|ERR_|net::/.test(m.text())&&errs.push(m.text().slice(0,200)));
   await p.addInitScript(SHIM);await p.goto('file://'+path.resolve(page));await p.waitForTimeout(500);await p.addStyleTag({content:'#eracard,#toast,#modal{display:none!important}'});await p.evaluate(()=>__step(30));
   const ok=await p.evaluate(SETUP,e);if(!ok){await p.close();continue}if(LOOK==='0')await p.evaluate(()=>window.__smelt.setLook&&window.__smelt.setLook(0));
-  for(const v of V){if(e==='m'&&v==='mill')continue;await p.evaluate(VIEW,v);await p.evaluate(v=>{window.__pan=v==='pan'},v);await p.evaluate(()=>__step(150));
+  for(const v of V){await p.evaluate(VIEW,v);await p.evaluate(v=>{window.__pan=v==='pan'},v);await p.evaluate(()=>__step(150));
    /* the pictures: five moments, half a second apart, before anything is wrapped */
    if(!process.env.NOPIC)for(let k=0;k<3;k++){const d=await p.evaluate(()=>{const c=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0];return c.toDataURL('image/png')});fs.writeFileSync(`${out}/e${e}_${v}_${k}.png`,Buffer.from(d.split(',')[1],'base64'));await p.evaluate(()=>__step(31))}
    const ms=await p.evaluate(()=>{const W=window.__smelt,a=[];for(let i=0;i<40;i++){const t=__rn();W.draw();a.push(__rn()-t)}a.sort((x,y)=>x-y);return+(a[20]).toFixed(2)});

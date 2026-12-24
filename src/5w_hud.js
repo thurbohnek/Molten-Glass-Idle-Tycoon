@@ -12,6 +12,7 @@ function hudBands(){HUDM.t=T;try{const s=stage.getBoundingClientRect(),R=i=>$(i)
   if(!(p.height>0))return;const fold=$('goal').classList.contains('fold'),low=[p,g,R('ord'),R('stat'),R('bxBtn'),R('statx')].reduce((m,r)=>r.height>0?max(m,r.bottom):m,0),ch=ctHudH(),cb=$('craneBtn').hidden?0:R('craneBtn').height;
   HUDM.top=(fold?p.bottom:max(p.bottom,g.bottom))-s.top+10;HUDM.it=low-s.top+10;HUDM.r=rail?s.right-d.left:0;
   const dk=rail?0:s.bottom-d.top;HUDM.bot=dk+8;HUDM.ib=(rail?8:dk+30)+(ch?ch+10:0);if(ch)HUDM.bot=max(HUDM.bot,HUDM.ib);
+  HUDM.box=[R('stat'),R('statx'),R('bxBtn'),R('ord'),R('craneBtn')].filter(r=>r.height>0&&r.width>0).map(r=>[r.left-s.left-3,r.top-s.top-3,r.width+6,r.height+6]);if(dk)HUDM.box.push([s.width/2-46,d.top-s.top-28,92,30]);
   hudVar('--cth',ch?ch+10+'px':'0px');hudVar('--lift',(ch?ch+10:0)+(cb?cb+10:0)+'px')}catch(e){}}
 /* the office or the order book is open: the ticket and the thermometer make room */
 function hudSheet(){stage.classList.toggle('sheet',menu.classList.contains('on')||typeof OB!=='undefined'&&!!OB.open);HUDM.t=-9}

@@ -51,7 +51,7 @@ function dbZoneRate(x,y){for(const z of ZONES){if(x>=z.x0&&x<z.x1&&y>=z.y0&&y<z.
 function dbHeat(x,y){if(FUT())return 0;let h=0;const S_=(sx,sy,R,k)=>{const d=hyp(x-sx,y-sy);if(d<R){const v=(1-d/R);h=max(h,v*v*k)}};
  try{S_(F.x,F.y,300,1);S_(POS.tapPad.x,POS.tapPad.y+60,170,.7);S_(POS.pit.x,POS.pit.y,200,.85);S_(POS.slagp.x,POS.slagp.y,140,.6);
   if(B_('lf'))S_(POS.lf.x,POS.lf.y,170,.7);if(B_('strang'))S_(1470,800,210,.6);if(B_('vv'))S_(POS.gjv.x,POS.gjv.y,230,.85);if(!rjClosed())S_(POS.rjF.x,POS.rjF.y,300,.9)}catch(e){}return min(1,h)}
-function dbWater(x,y){if(FUT())return 0;let w=0;try{if(B_('tc')&&x>=2916&&x<3140&&y>=316&&y<940)w=.8;for(const q of PUD){const d=hyp(x-q.x,y-q.y),R=q.r+110;if(d<R)w=max(w,(1-d/R)*1.1)}
+function dbWater(x,y){if(FUT())return 0;let w=0;try{if(B_('tc')&&inZone(ZN.tc,x,y))w=.8;for(const q of PUD){const d=hyp(x-q.x,y-q.y),R=q.r+110;if(d<R)w=max(w,(1-d/R)*1.1)}
   if(B_('strang'))w=max(w,.7*max(0,1-hyp(x-1500,y-900)/240))}catch(e){}return min(1,w)}
 function dbSample(o){const pts=[[.5,.5],[.15,.2],[.85,.2],[.15,.8],[.85,.8]],d=[0,0,0,0];let n=0;
  for(const[u,v]of pts){const c=gcell(o.wx+(u-.5)*o.w,o.wy+(v-.5)*o.h);if(c<0)continue;for(let k=0;k<4;k++)d[k]+=DU[k][c];n++}
@@ -248,7 +248,7 @@ function dbObj(g,x,y,w,h,r,cl,kind,p){if(DB.ok===null&&!dbInit())return;if(!DB.o
  let L=DB.recs.get(sk);if(!L){L=[];DB.recs.set(sk,L)}let o=null,bd=40;
  for(let i=0;i<L.length;i++){const q=L[i];if(q.f===DB.f&&!(at&&q.at))continue;const d=Math.abs(q.wx-wx)+Math.abs(q.wy-wy);if(d<bd){bd=d;o=q}}
  if(!o){if(L.length>24)return;const sd=drand(sk0+'@'+Math.round(wx/6)+','+Math.round(wy/6)),R=dbRng(sd*4294967296);
-  o={kind,p:p||null,at:!!at,ls,mill:wx>1316&&wx<3140&&wy>316&&wy<1236,seed:(sd*4294967296)|0,wx,wy,sx:wx,sy:wy,f:0,seen:0,nu:0,lvl:null,cv:null,w:ww,h:wh,r:r*ls,up,cls:cl,
+  o={kind,p:p||null,at:!!at,ls,mill:inZone(ZN.strang,wx,wy)||wx>1316&&wx<2440&&wy>1132&&wy<2344,seed:(sd*4294967296)|0,wx,wy,sx:wx,sy:wy,f:0,seen:0,nu:0,lvl:null,cv:null,w:ww,h:wh,r:r*ls,up,cls:cl,
    dv:.55+R()*.9,av:Math.pow(R(),.85)*1.15+.3,s:Math.max(1,Math.min(2.5,Math.sqrt(90000/(ww*wh))))};L.push(o)}
  o.seen=o.f===DB.f?o.seen:o.f===DB.f-1?o.seen+1:1;o.f=DB.f;o.wx=wx;o.wy=wy;DB.n++;
  if(o.seen<3)return;/* objects whose size flickers (bars, tweens) never settle: never baked */
