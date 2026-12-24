@@ -61,12 +61,11 @@ let W=fresh();
 {const V=H.boot(),K=r=>{V.S.rep=r;return V.ct.repK()};ok(Math.abs(K(0)-1)<1e-9&&Math.abs(K(1)-1.02)<1e-9&&Math.abs(K(20)-1.4)<1e-9,'rep 0/1/20 → ×1 / ×1.02 / ×1.4');
  ok(K(21)-K(20)<.02&&K(40)>K(30)&&K(40)<1.4+.02*20,'past 20 each point gives less (40 → ×'+K(40).toFixed(3)+')')}
 /* 10: new products from later eras work automatically (data-driven) */
-{const V=fresh(4);V.PR.lunar={n:'Månestål',p:40};V.ct.CT.seen=200;for(let i=0;i<10;i++)V.ct.ctSold({k:'lunar',t:500},V.TGm.bil1);ok(V.ct.ctProducts().some(p=>p.k==='lunar'),'a new product key (lunar) is offered once it sells');
+{const V=fresh(4);V.PR.lens={n:'Linseglass',p:40};V.ct.CT.seen=200;for(let i=0;i<10;i++)V.ct.ctSold({k:'lens',t:500},V.TGm.bil1);ok(V.ct.ctProducts().some(p=>p.k==='lens'),'a new product key (lens) is offered once it sells');
  V.ct.ctSold({k:'slag',t:1e6},V.TGm.slagp);ok(!V.ct.ctProducts().some(p=>p.k==='slag'),'slag is never a contract product')}
-/* 10b: the Phase 6 lines (5g neSell: coils, space steel, nickel steel) bypass sell(), but their sales reach the contracts too */
-{const V=fresh(14);run(V,150,true);const sold=['scoil','lsteel','feni'].filter(k=>V.ct.CT.b.some(b=>b[k]>0));
- ok(sold.length===3,'era 14: coil / space steel / nickel steel sales are seen by the contracts ('+sold.join(',')+')');
- V.S.ct={kind:'std',k:'feni',n:1e6,got:0,dur:600,left:600,cash:1};run(V,60,true);ok(V.S.ct&&V.S.ct.got>0,'a running nickel-steel contract counts the tugs\' deliveries ('+(V.S.ct&&V.S.ct.got)+' t)')}
+/* 10b: the ribbon line (5g neSell) bypasses sell(), but its sales reach the contracts too */
+{const V=fresh(12);run(V,150,true);ok(V.ct.CT.b.some(b=>b.scoil>0),'era 12: ribbon sales are seen by the contracts');
+ V.S.ct={kind:'std',k:'scoil',n:1e6,got:0,dur:600,left:600,cash:1};run(V,60,true);ok(V.S.ct&&V.S.ct.got>0,'a running ribbon contract counts the pods\' deliveries ('+(V.S.ct&&V.S.ct.got)+' t)')}
 /* 11: draws with the pill and card (no exceptions) */
 {let ex=0;try{W.ct.CT.offer={kind:'rush',k:'rebar',n:50,dur:180,cash:5,ttl:45};W.ct.ctUI(1);W.draw();W.ct.ctAccept();W.ct.ctUI(1);W.draw()}catch(e){ex++;console.log(e.stack)}ok(ex===0,'draw with offer / pill: no exceptions')}
 ok(H.errorsRef()===0,'no console errors');

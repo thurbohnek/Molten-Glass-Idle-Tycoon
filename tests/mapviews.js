@@ -5,7 +5,7 @@ const FILE=process.argv[2]||require('path').join(__dirname,'../index.html');
 const VIEWS=['simple','tiles','layout','line','width','load'];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:800}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto('file://'+FILE);await p.waitForTimeout(3000);try{await p.getByText('Start',{exact:true}).click({timeout:3000})}catch(e){}const bad=[];
- for(let e=0;e<=14;e++){await p.evaluate(([e])=>{const W=window.__smelt;if(W.G.mode!=='play')W.endIntro();W.toEra(e)},[e]);await p.waitForTimeout(1500);
+ for(let e=0;e<=12;e++){await p.evaluate(([e])=>{const W=window.__smelt;if(W.G.mode!=='play')W.endIntro();W.toEra(e)},[e]);await p.waitForTimeout(1500);
   await p.click('#mapBtn');await p.waitForTimeout(200);
   for(const v of VIEWS){await p.click(`#mViews [data-v="${v}"]`);await p.waitForTimeout(150);
    const r=await p.evaluate(([v])=>{const alt=document.getElementById('mapAlt'),sv=document.getElementById('mapSvg');return{alt:alt.hidden?0:alt.querySelectorAll('[data-id]').length,svg:document.getElementById('mapScroll').hidden?0:sv.querySelectorAll('.node').length,head:document.getElementById('mapHead').textContent.length,pressed:document.querySelector('#mViews [aria-pressed="true"]').dataset.v}},[v]);

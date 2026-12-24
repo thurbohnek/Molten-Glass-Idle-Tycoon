@@ -8,7 +8,7 @@ function mbSolids(u){const G2=mbGeo(u),M=MBU[u];if(!G2)return[];const{cx,cy}=G2;
  if(M.kind==='sm')return[{x:cx-148,y:cy-90,w:296,h:180}];
  return[{x:cx,y:cy,r:94},{x:cx-56,y:cy-128,w:112,h:44}]}
 /* the world is 1140 tall until the first old plant is mothballed (or the control room is needed); then 1560 */
-function setWorldH(){const h=spaceOn()?WHS:S.ph>=P5_PH?WHMAX:AUTO()||MBK.some(u=>S.mb&&S.mb[u])?WHM:WH0;if(h!==WH){WH=h;navDirty=true}/* Phase 5: the column under the Phase 4 plots grows down once the plasma plot is next */
+function setWorldH(){const h=S.ph>=P5_PH?WHMAX:AUTO()||MBK.some(u=>S.mb&&S.mb[u])?WHM:WH0;if(h!==WH){WH=h;navDirty=true}/* Phase 5: the column under the Phase 4 plots grows down once the plasma plot is next */
  /* Phase 4: the world grows to the left once the hydrogen plant is the next build */
  const xl=S.ph>=P4_PH?WX0:WXL0;if(xl!==WXL){WXL=xl;navDirty=true}}
 const FURN_SOL=()=>ET()==='hold'||ET()==='ind'?[{x:POS.F.x,y:POS.F.y,r:84}]:ET()==='sm'?[{x:688,y:416,w:226,h:370}]:ET()==='conv'?[{x:POS.F.x,y:POS.F.y+6,r:90},{x:POS.F.x-50,y:POS.F.y-136,w:100,h:70}]:[{x:POS.F.x,y:POS.F.y,r:98}];
@@ -50,7 +50,7 @@ function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
  if(B_('h2')&&mbSt('dri')!=='gone')SOLIDS.push(...P4SOL());if(B_('esf')&&mbSt('esf')!=='gone')SOLIDS.push(...ESFSOL());
  /* Phase 5: the cell hall, the plasma reactor, the tank house */
  SOLIDS.push(...P5SOL());
- /* Phase 6: the strip line, the spaceport, the control plots, the maglev terminal (5g_new_eras.js) */
+ /* Phase 6: the strip line, the maglev terminal (5g_new_eras.js) */
  SOLIDS.push(...neSolids());
  navDirty=true}
 /* the scrap yard is laid out per era (the Consteel line runs through it): pile 1, the hand-charging ring, the pad rows,
@@ -68,7 +68,7 @@ function eraLayout(){const L=CS()?LAY5:LAY0;if(layEra===era())return;layEra=era(
  for(const h of helpers)if(h.r==='skrap'&&h.state==='unload'&&h.tg===d){const[sx,sy]=slot(d,h.gi);h.x=sx;h.y=sy;h.vx=h.vy=0}}
 const NC=20,GW=Math.ceil((WW-WX0)/NC),GH=Math.ceil(WHMAX/NC);
 const BLK=new Uint8Array(GW*GH);let navDirty=true;let FIELDS={},nFields=0;const QUE=new Int32Array(GW*GH);
-function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16)||(WH>WHM&&!bandOn()&&x>OUTX-26&&y>WHM-26))return true;/* Phase 6: the Earth band opens; the space area below WHMAX is never walked */
+function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16)||(WH>WHM&&!bandOn()&&x>OUTX-26&&y>WHM-26))return true;/* Phase 6: the band below opens */
  for(const s of SOLIDS){if(s.r){if(hyp(x-s.x,y-s.y)<s.r+m)return true}else if(x>s.x-m&&x<s.x+s.w+m&&y>s.y-m&&y<s.y+s.h+m)return true}return false}
 function rebuildNav(){for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,12)?1:0;FIELDS={};nFields=0;navDirty=false}
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
@@ -1040,7 +1040,7 @@ function updPads(dt){let onPres=false;layoutPads();
  for(const d of PADS){if(!vis(d))continue;
   if(d.kind==='prestige'){if(near(P,d.x,d.y,34)){onPres=true;G.presT+=dt;if(G.presT>.7&&!G.modal&&!G.presShown){G.presShown=true;openPresModal()}}continue}
   if(!near(P,d.x,d.y,40)){d.lock=false}/* one purchase per visit: step off and back on, or tap the pad, for the next */
-  if(G.crane||G.mars/* he is away: no paying on the pad he left from */||!near(P,d.x,d.y,34)||hyp(P.vx,P.vy)>70||d.lock||goAway(d.x,d.y,34)){d.dw=0;continue}d.dw=(d.dw||0)+dt;
+  if(G.crane||!near(P,d.x,d.y,34)||hyp(P.vx,P.vy)>70||d.lock||goAway(d.x,d.y,34)){d.dw=0;continue}d.dw=(d.dw||0)+dt;
   if(d.kind==='restart'&&!restartOK(d.u)){if(d.dw>.3&&T-(G.rstHint||-9)>3){G.rstHint=T;ftext(t_('Låst – en senere ovn trenger den'),d.x,d.y-70,C.uidim)}continue}/* walking across a pad never pays; stop on it to buy */
   const key=paidKey(d),c0=cost(d);if(c0-(S.paid[key]||0)<=.5){buy(d);d.lock=true;continue}
   if(d.dw>.3&&S.money>.001){const c=cost(d),paid=S.paid[key]||0,need=c-paid;let amt=min(need,S.money,max(40,c*.85)*dt);if(need-amt<.5&&S.money>=need)amt=need;S.paid[key]=paid+amt;S.money-=amt;G.payAt=performance.now();
@@ -1048,7 +1048,7 @@ function updPads(dt){let onPres=false;layoutPads();
    if(S.paid[key]>=c-.01){buy(d);d.lock=true}}}
  if(!onPres){G.presT=0;G.presShown=false}
  /* switches flip only when you stop on them (walking across never flips) */
- for(const s of SW){const on=s.on(),inside=on&&near(P,s.x,s.y,30)&&!G.crane&&!G.mars;G.swT=G.swT||{};if(!inside){G.swT[s.id]=0;G.swIn[s.id]=false;continue}
+ for(const s of SW){const on=s.on(),inside=on&&near(P,s.x,s.y,30)&&!G.crane;G.swT=G.swT||{};if(!inside){G.swT[s.id]=0;G.swIn[s.id]=false;continue}
   if(hyp(P.vx,P.vy)<70)G.swT[s.id]+=dt;if(G.swT[s.id]>.35&&!G.swIn[s.id]){G.swIn[s.id]=true;flipSw(s.id,true)}}}
 const CASTN={auto:'Auto',blokk:'Blokk',strang:'Streng'},MIXN={arm:'Armering',begge:'Begge',vals:'Valstråd'};
 function flipSw(id,fx){if(id==='cast'){const o=['auto','blokk','strang'];S.cast=o[(o.indexOf(S.cast)+1)%3]}else if(id==='mix'){const o=['arm','begge','vals'];S.mix=o[(o.indexOf(S.mix)+1)%3]}else if(id==='drimix'){const o=[.3,.5,.7];S.drimix=o[(o.indexOf(S.drimix)+1)%3]}else if(id==='pgrade'){S.pgrade=S.pgrade==='bf'?'dr':'bf'}else{const k=id==='rjsw'?'rj':id;S.tg[k]=S.tg[k]?0:1}
@@ -1139,9 +1139,9 @@ const oseLim=()=>G.oseQ>3&&(lv('osekran')<UPm.osekran.max||CRm.ose.busy>.88);
 function bottlenecks(){const o=[];for(const z of ZONES){const s=status(z.id);if(s&&s.lv===2)o.push([z.id,s.t])}return o}
 
 /* ---------- prestige / reset ---------- */
-function doPrestige(){const g=presGain();if(g<1)return;const keep={...(S.mars?{mars:S.mars}:{}),/* the city on Mars lives on */mute:S.mute,ambOff:S.ambOff,vib:S.vib,moved:true,infoHint:S.infoHint,wn:S.wn,bxTip:S.bxTip/* (23.12) What's new and the 2× tip came again after every New Mill */,life:S.life,st:S.st,rep:S.rep|0/* contract reputation stays */,futRev:S.futRev/* the 2040 light sweep plays once per save, not again after New Mill */,pres:{pts:S.pres.pts+g,n:S.pres.n+1}};
+function doPrestige(){const g=presGain();if(g<1)return;const keep={mute:S.mute,ambOff:S.ambOff,vib:S.vib,moved:true,infoHint:S.infoHint,wn:S.wn,bxTip:S.bxTip/* (23.12) What's new and the 2× tip came again after every New Mill */,life:S.life,st:S.st,rep:S.rep|0/* contract reputation stays */,futRev:S.futRev/* the 2040 light sweep plays once per save, not again after New Mill */,pres:{pts:S.pres.pts+g,n:S.pres.n+1}};
  S=Object.assign(freshS(),keep);initRun();grimeReset();save();kitEv('prestige',{works:S.pres.n+1,gain:g});KIT_ERA=era();toast(t_('Nytt verk! Inntekt ×{0}',L1(gm())),true);confetti(P.x,P.y-30,70);sfx('mile');if(typeof adMoment==='function')adMoment('newworks',3000)}
-function doReset(){/* (23.12) reset from Mars: home first (the new game used to go on on Mars), and nothing of the old city is remembered */if(G.mars)mrSwap(false);avReset();Object.assign(MR_,{tr:null,left:null,back:null,homeEv:[],awayEv:[],ep:null,storm:null,dusty:false,told:0});
+function doReset(){
  const keep={mute:S.mute,ambOff:S.ambOff,vib:S.vib,infoHint:S.infoHint,wn:S.wn,bxTip:S.bxTip/* seen once is seen: What's new and the 2× tip do not come again */};S=Object.assign(freshS(),keep);initRun();grimeReset();save();kitEv('reset',{});KIT_ERA=era();toast(t_('Nytt spill startet'));/* a reset is a new game: show the start card */showStart()}
 
 /* ---------- useful-work check (idle stats) ---------- */

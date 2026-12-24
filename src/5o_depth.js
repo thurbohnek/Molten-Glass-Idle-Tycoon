@@ -1,4 +1,4 @@
-/* ================= 5o_depth – depth and light for the whole works (22.12, Ørjan: "the look of the Moon, everywhere") =================
+/* ================= 5o_depth – depth and light for the whole works =================
    One light for everything: high windows to the left and a little behind the viewer's top edge, so every shadow falls to the RIGHT and
    slightly DOWN. Purely visual: no positions, hit areas, solids, saves or economy are read back from here.
    Three layers:
