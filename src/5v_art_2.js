@@ -4,6 +4,9 @@
    and light are drawn live. One scene keeps its layers at a time; they are freed by another scene, by GA_FREE or after a few idle seconds.
    Light from the upper left. Everything is inside one function, so no name leaks out to the other files. */
 var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[];
+/* painting ahead in steps (5u: gpMade): while .on, the layer functions of the four 5v files stop the scene with throw GA_STEP after a layer
+   that ended later than .end. What is painted stays, so the next call goes on from there. */
+var GA_STEP=GA_STEP||{on:0,end:0};
 (()=>{'use strict';
 /* ---------- tools ---------- */
 const PI=Math.PI,TAU=PI*2,min=Math.min,max=Math.max,sin=Math.sin,cos=Math.cos,flo=Math.floor,rnd0=Math.round;
@@ -24,23 +27,24 @@ const rb=(q,c,x,y,w,h,r)=>{r=max(0,min(r,w/2,h/2));q.fillStyle=c;q.beginPath();q
 const cv=(w,h)=>{const e=document.createElement('canvas');e.width=max(1,Math.ceil(w));e.height=max(1,Math.ceil(h));return e};
 /* soft round light or puff, from a sprite per colour */
 const SP=new Map();const glow=(q,x,y,rx,ry,c,a)=>{if(a<.012||rx<.1)return;let s=SP.get(c);if(!s){if(SP.size>60)SP.clear();s=cv(64,64);const k=s.getContext('2d');k.fillStyle=rg(k,32,32,32,0,ra(c,1),.25,ra(c,.62),.55,ra(c,.2),1,ra(c,0));k.fillRect(0,0,64,64);SP.set(c,s)}const g0=q.globalAlpha;q.globalAlpha=g0*min(1,a);q.drawImage(s,x-rx,y-ry,rx*2,ry*2);q.globalAlpha=g0};
-const PU=new Map();const puff=(q,x,y,rx,ry,c,a)=>{let s=PU.get(c);if(!s){if(PU.size>40)PU.clear();s=cv(96,96);const k=s.getContext('2d');k.fillStyle=rg(k,48,48,48,0,ra(c,1),.6,ra(c,.94),.8,ra(c,.6),1,ra(c,0));k.fillRect(0,0,96,96);PU.set(c,s)}const g0=q.globalAlpha;q.globalAlpha=g0*min(1,a);q.drawImage(s,x-rx,y-ry,rx*2,ry*2);q.globalAlpha=g0};
+const PU=new Map(),puClear=()=>{for(const s of PU.values())s.width=s.height=0;PU.clear()};const puff=(q,x,y,rx,ry,c,a)=>{let s=PU.get(c);if(!s){if(PU.size>90)puClear();s=cv(96,96);const k=s.getContext('2d');k.fillStyle=rg(k,48,48,48,0,ra(c,1),.6,ra(c,.94),.8,ra(c,.6),1,ra(c,0));k.fillRect(0,0,96,96);PU.set(c,s)}const g0=q.globalAlpha;q.globalAlpha=g0*min(1,a);q.drawImage(s,x-rx,y-ry,rx*2,ry*2);q.globalAlpha=g0};
 const add=(q,f)=>{const o=q.globalCompositeOperation;q.globalCompositeOperation='lighter';f();q.globalCompositeOperation=o};
 /* the layers of the scene on show */
-let L={id:'',w:0,h:0,m:new Map(),at:0},D=2,TM=0;
+let LS=[],L={id:'',w:0,h:0,d:2,m:new Map(),at:0},D=2,TM=0;/* LS: the scenes that keep their layers, two big or three small ones, L the one that is drawn */
 const now=()=>typeof performance!=='undefined'?performance.now():0;
-function free(){for(const l of L.m.values())l.e.width=l.e.height=1;L.m.clear();L.id='';SP.clear();PU.clear();if(GRN){GRN.width=1;GRN=null}if(TM){clearTimeout(TM);TM=0}}
-function idle(){TM=0;if(!L.id)return;if(now()-L.at>5000)free();else TM=setTimeout(idle,3000)}
+const freeL=s=>{for(const l of s.m.values())l.e.width=l.e.height=1;s.m.clear();s.id=''};
+function free(){for(const s of LS)freeL(s);LS=[];SP.clear();puClear();if(GRN){GRN.width=1;GRN=null}if(TM){clearTimeout(TM);TM=0}}
+function idle(){TM=0;const n=now();LS=LS.filter(s=>n-s.at<5000||(freeL(s),false));if(LS.length)TM=setTimeout(idle,3000);else free()}
 GA_FREE.push(free);
-function begin(id,q,w,h){const m=q.getTransform?q.getTransform():{a:2,b:0},d=cl(Math.ceil((Math.hypot(m.a,m.b)||1)*2-.05)/2,1,2.5);/* a slow zoom keeps its layers */if(L.id!==id||L.w!==w||L.h!==h||D<d*.8||D>d*1.7){free();D=d;L.id=id;L.w=w;L.h=h}L.at=now();if(!TM)TM=setTimeout(idle,3000)}
+function begin(id,q,w,h){const m=q.getTransform?q.getTransform():{a:2,b:0},d=cl(Math.ceil((Math.hypot(m.a,m.b)||1)*2-.05)/2,1,2);/* a slow zoom keeps its layers */let s=LS.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d>=d*.8&&e.d<=d*1.7);if(!s){const big=w*h*d*d>5.5e5,n=big?1:2;LS.sort((a,b)=>b.at-a.at);LS=LS.filter((e,i)=>i<n&&(big||!e.big)||(freeL(e),false));LS.push(s={id,w,h,d,big,m:new Map(),at:0})}L=s;D=s.d;L.at=now();if(!TM)TM=setTimeout(idle,3000)}
 /* a baked layer (x,y,w,h = the patch it covers); painted again only when its key changes */
-function lay(q,n,key,fn,x,y,w,h){let l=L.m.get(n);if(l&&(l.e.width!==max(1,Math.ceil(w*D))||l.e.height!==max(1,Math.ceil(h*D)))){l.e.width=l.e.height=1;l=null}if(!l){l={e:cv(w*D,h*D),k:null};L.m.set(n,l)}if(l.k!==key){l.k=key;const g=l.e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,l.e.width,l.e.height);g.setTransform(D,0,0,D,-x*D,-y*D);g.save();fn(g);g.restore()}if(q)q.drawImage(l.e,x,y,w,h);return l.e}
+function lay(q,n,key,fn,x,y,w,h){let l=L.m.get(n);if(l&&(l.e.width!==max(1,Math.ceil(w*D))||l.e.height!==max(1,Math.ceil(h*D)))){l.e.width=l.e.height=1;l=null}if(!l){l={e:cv(w*D,h*D),k:null};L.m.set(n,l)}if(l.k!==key){if(l.bad)l.e.width=l.e.width;l.bad=1;l.k=null;const g=l.e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,l.e.width,l.e.height);g.setTransform(D,0,0,D,-x*D,-y*D);g.save();fn(g);g.restore();l.k=key;l.bad=0;if(GA_STEP.on&&performance.now()>GA_STEP.end)throw GA_STEP}if(q)q.drawImage(l.e,x,y,w,h);return l.e}
 /* canvas grain and loose brush strokes, so no surface is a bare gradient */
 let GRN=null;function grain(q,w,h,a,op){if(!GRN){GRN=cv(256,256);const g=GRN.getContext('2d'),r=rng(77);for(let i=0;i<14000;i++){g.fillStyle=r()<.5?'rgba(255,248,230,.5)':'rgba(20,18,50,.5)';const s=.6+r()*.8;g.fillRect(r()*256,r()*256,s*(1+r()*1.5),s)}}q.save();q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation=op||'source-atop';q.globalAlpha=a*.55;q.fillStyle=q.createPattern(GRN,'repeat');q.fillRect(0,0,w*D+2,h*D+2);q.restore()}
 function brush(q,x,y,w,h,n,cs,a,len,th,ang,sd){const r=rng(sd||5);q.save();q.lineCap='round';for(let i=0;i<n;i++){const X=x+r()*w,Y=y+r()*h,l=len*(.4+r()),b=(ang||0)+(r()-.5)*.25;q.globalAlpha=a*(.3+r()*.7);q.strokeStyle=cs[flo(r()*cs.length)];q.lineWidth=th*(.4+r());q.beginPath();q.moveTo(X-cos(b)*l/2,Y-sin(b)*l/2);q.quadraticCurveTo(X,Y+(r()-.5)*th*2,X+cos(b)*l/2,Y+sin(b)*l/2);q.stroke()}q.restore()}
 /* one heap of cloud: shade below, light on the upper left, a flat foot */
 function cloud(q,x,y,w,h,lt,md,dk,a,r){const p=[],hp=[];for(let i=0;i<4;i++)hp.push([r()*1.5-.75,.45+r()*.55,.22+r()*.22]);for(let i=0;i<70;i++){const u=r()*2-1;let top=.18*(1-u*u);for(const m of hp)top=max(top,m[1]*Math.exp(-Math.pow((u-m[0])/m[2],2)));const R=h*(.07+.13*r()*(.35+top));p.push([x+u*w*.5,y-Math.pow(r(),.75)*max(0,h*top-R),R])}p.sort((m,n)=>m[1]-n[1]);q.save();q.globalAlpha=a;
- for(const c of p){const d=c1((c[1]-y+h*.6)/h/.7);puff(q,c[0]+c[2]*.2,c[1]+c[2]*.25,c[2]*1.5,c[2]*1.2,mx(md,dk,.25+.75*d),.42);puff(q,c[0]-c[2]*.12,c[1]-c[2]*.12,c[2]*1.25,c[2]*1.05,mx(lt,mx(md,dk,.45),d),.75);glow(q,c[0]-c[2]*.35,c[1]-c[2]*.5,c[2]*1.1,c[2]*.8,lt,.75*(1-d*.8))}
+ for(const c of p){const d=rnd0(c1((c[1]-y+h*.6)/h/.7)*20)/20;/* (few colours: each is a sprite of its own) */puff(q,c[0]+c[2]*.2,c[1]+c[2]*.25,c[2]*1.5,c[2]*1.2,mx(md,dk,.25+.75*d),.42);puff(q,c[0]-c[2]*.12,c[1]-c[2]*.12,c[2]*1.25,c[2]*1.05,mx(lt,mx(md,dk,.45),d),.75);glow(q,c[0]-c[2]*.35,c[1]-c[2]*.5,c[2]*1.1,c[2]*.8,lt,.75*(1-d*.8))}
  q.globalAlpha=a*.75;for(let i=0;i<10;i++){const u=r()*2-1;glow(q,x+u*w*.6,y+h*.03,h*(.5+r()*.7),h*.09,mx(md,dk,.4),.8)}q.restore()}
 /* a strip of clouds that can be laid end to end */
 function clouds(q,w,h,n,s,lt,md,dk,a,sd){const r=rng(sd);for(let i=0;i<n;i++){const v=(i+.5)/n,x=((i*.618+r()*.12)%1)*w,y=h*(.14+.8*v),k=(1.15-.75*v)*s*(.6+r()*.7),sd2=1+flo(r()*1e6);for(const o of[-w,0,w])if(x+o+k*2>0&&x+o-k*2<w)cloud(q,x+o,y,k*2.3,k*.62*(1-.35*v),lt,md,dk,a*(1-.35*v),rng(sd2))}}

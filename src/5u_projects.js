@@ -216,6 +216,12 @@ function gpHolder(q,p,w,h,st,t){const T0=GPT[p.era],s=q.createLinearGradient(0,0
  const k=min(w/116,h*.72/104);q.save();q.translate(w/2,h*.86);q.fillStyle='rgba(20,34,36,.26)';q.beginPath();q.ellipse(6*k,1*k,50*k,7*k,0,0,TAU);q.fill();q.scale(k,k);gpModel(q,p.id,st,'real',st<5);q.restore()}
 const GPERR={};
 function gpScene(q,id,w,h,st,t){const p=GPM[id],f=typeof GA==='object'&&GA&&GA[id];if(typeof f==='function'&&!GPERR[id]){q.save();try{f(q,w,h,clamp(st,0,5),t);q.restore();return}catch(e){GPERR[id]=1;console.error(e);q.restore()}}q.save();try{gpHolder(q,p,w,h,st,t)}catch(e){}q.restore()}
+/* paints the layers of a scene ahead, ms at a time, on a canvas nobody sees; true when the scene can be shown without a long wait. sc = the
+   scale it will be drawn at. Asked again for a scene that was shown within the last second it says yes at once. */
+const GPR={cv:null,q:null,m:new Map(),n:0};
+function gpMade(id,w,h,st,t,sc,ms){const f=typeof GA==='object'&&GA&&GA[id];if(typeof f!=='function'||GPERR[id]||typeof GA_STEP==='undefined')return true;const k=[id,w,h,sc,Math.round(st*200)].join(),n0=performance.now();if(n0-(GPR.m.get(k)||-1e9)<1000){GPR.m.set(k,n0);return true}
+ if(!GPR.cv){GPR.cv=document.createElement('canvas');GPR.q=GPR.cv.getContext('2d')}const q=GPR.q;if(!q)return true;GPR.cv.width=GPR.cv.height=1;q.setTransform(sc,0,0,sc,0,0);GA_STEP.on=1;GA_STEP.end=n0+(ms||8);let ok=true;
+ try{f(q,w,h,clamp(st,0,5),t)}catch(e){ok=e!==GA_STEP||++GPR.n>80}GA_STEP.on=0;if(ok){GPR.n=0;if(GPR.m.size>40)GPR.m.clear();GPR.m.set(k,performance.now())}return ok}
 const gpT=()=>RM?12:performance.now()/1000;
 const gpEase=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
 
@@ -321,10 +327,12 @@ function gpDo(a,id,n){if(a==='x')gpClose();else if(a==='back')gpPage('roll');els
 function gpOpen(id){if(!gpBuild()||G.mode!=='play')return false;if(GPS.S!==S)gpLoad();hideInfo();if(ctMenuOn())openMenu(false);if(G.mapOn)openMap(false);if(typeof obOpen==='function')obOpen(false);J.on=false;G.go=null;if(!GPU.on){GPU.on=true;GPU.ui.classList.add('on');stage.classList.add('gpon')}G.modal=G.modal||gpClose;S.gps.tip|=1;gpPage(id&&GPM[id]?'site':'roll',id);return true}
 function gpClose(){if(!GPU.on)return;GPU.on=false;GPS.cine=null;GPU.film=null;GPU.ui.classList.remove('on');stage.classList.remove('gpon');GPU.ui.innerHTML='';GPU.rows=[];GPU.pg='';if(G.modal===gpClose)G.modal=null;gpFree();try{cv.focus({preventScroll:true})}catch(e){}}
 /* the painted scenes keep layers of their own: let them go with the page */
-function gpFree(){try{if(typeof GA_FREE!=='undefined')for(const f of GA_FREE)f()}catch(e){}}
+function gpFree(){GPR.m.clear();GPR.n=0;try{if(typeof GA_FREE!=='undefined')for(const f of GA_FREE)f()}catch(e){}}
 function gpPage(pg,id){GPU.pg=pg;if(id)GPU.id=id;GPU.sel=null;GPS.k='';GPU.W=0;gpLay()}
 const gpCv=(q0,w,h,x,y,D)=>{q0.width=Math.round(w*D);q0.height=Math.round(h*D);const s=q0.style;s.width=w+'px';s.height=h+'px';s.left=x+'px';s.top=y+'px'};
-const gpD=()=>min(2,window.devicePixelRatio||1);
+/* the pictures follow the quality the phone has shown it can keep up with (5q); GPU.lo = steps down because these pages themselves were slow */
+const gpD=()=>min(qCap(),[2,1.6,1.3][GPU.lo|0],window.devicePixelRatio||1);
+function gpPace(){const n=performance.now(),d=n-(GPU.tp||0);GPU.tp=n;if(d>400||QSV.on||GPS.cine||GPU.pg==='film')return;GPU.pn=(GPU.pn|0)+1;if(d>46)GPU.ps=(GPU.ps|0)+1;if(GPU.pn<90)return;const s=GPU.ps|0;GPU.pn=GPU.ps=0;if(s>45&&(GPU.lo|0)<2){GPU.lo=(GPU.lo|0)+1;for(const r of GPU.rows){r.sz=0;r.kb=r.kp=''}if(GPU.pg==='site'&&!GPS.cine&&GPU.big){const c=GPU.big;c.width=c.height=1;GPU.rz=1}}}
 /* build the page for the size of the screen */
 function gpLay(){const u=GPU.ui,r=stage.getBoundingClientRect(),W=Math.round(r.width),H=Math.round(r.height);if(!u||W===GPU.W&&H===GPU.H)return;GPU.W=W;GPU.H=H;GPS.k='';u.innerHTML='';u.classList.toggle('wide',W>=560);GPU.rows=[];if(GPU.pg==='roll')gpLayRoll(u,W,H);else if(GPU.pg==='site')gpLaySite(u,W,H);else gpLayFilm(u,W,H)}
 function gpLayRoll(u,W,H){const wide=W>=560,w=wide?min(820,W-56):W-16,rh=wide?270:366;
@@ -371,13 +379,13 @@ function gpRowPic(r,t){const o=gpIsOpen(r.p.id),M=10,D=gpD();if(!r.sz){r.sz=1;gp
  if(!o){q.save();gpShape(q,r.p.fr,M,M,r.pw,r.ph);q.clip();q.fillStyle='rgba(247,238,214,.78)';q.fillRect(M,M,r.pw,r.ph);const k=min(r.pw/140,r.ph/130);q.translate(M+r.pw/2,M+r.ph*.84);q.scale(k,k);q.globalAlpha=.9;gpModel(q,r.p.id,0,'wood',1);q.restore()}
  gpFrame(q,r.p,M,M,r.pw,r.ph,!o)}
 /* called in the place of the world's picture while the page is open */
-function gpDraw(){gpLay();const t=gpT();if(!G.modal)G.modal=gpClose;if(GPU.pg==='film')return gpFilmDraw(t);gpWords();
+function gpDraw(){gpLay();gpPace();const t=gpT();if(!G.modal)G.modal=gpClose;if(GPU.pg==='film')return gpFilmDraw(t);gpWords();
  if(GPU.pg==='roll'){const y0=GPU.sc.scrollTop-60,y1=y0+GPU.H+60,vis=GPU.rows.filter((r,i)=>{const y=26+i*r.h;return y+r.h>y0&&y<y1});let nb=0;for(const r of vis){if(gpRowPaper(r)){r.kp='';if(++nb>2)break}}
-  for(const r of vis){const k=[gpIsOpen(r.p.id),Math.round(gpFrac(r.p.id)*50)].join();if(r.kp!==k){r.kp=k;gpRowPic(r,t);if(r.n==null){r.n=1}return}}
+  for(const r of vis){const k=[gpIsOpen(r.p.id),Math.round(gpFrac(r.p.id)*50)].join();if(r.kp!==k){if(!gpMade(r.p.id,r.pw,r.ph,gpIsOpen(r.p.id)?gpFrac(r.p.id):0,t,gpD()))return;r.kp=k;gpRowPic(r,t);if(r.n==null){r.n=1}return}}
   /* free what is far away */
   for(const r of GPU.rows)if(r.sz&&vis.indexOf(r)<0&&Math.abs(GPU.rows.indexOf(r)-GPU.rows.indexOf(vis[0]))>4){r.pc.width=r.bg.width=1;r.sz=0;r.kb=r.kp=''}
-  if(!RM){const op=vis.filter(r=>gpIsOpen(r.p.id));if(op.length)gpRowPic(op[GPU.hot++%op.length],t)}return}
- const q=GPU.big.getContext('2d'),D=gpD();if(GPS.cine)return gpCineDraw(q,D,t);const k=GPU.id+Math.round(gpFrac(GPU.id)*100)+GPU.W;if(RM&&GPU.kbig===k&&GPU.big.kd===k)return;GPU.kbig=k;GPU.big.kd=k;q.setTransform(D,0,0,D,0,0);const w=GPU.big.width/D,h=GPU.big.height/D,o=gpIsOpen(GPU.id);gpScene(q,GPU.id,w,h,o?gpFrac(GPU.id):0,t);
+  if(!RM){const op=vis.filter(r=>gpIsOpen(r.p.id));if(op.length){const r=op[GPU.hot++%op.length];if(gpMade(r.p.id,r.pw,r.ph,gpFrac(r.p.id),t,gpD()))gpRowPic(r,t)}}return}
+ const q=GPU.big.getContext('2d'),D=gpD();if(GPS.cine)return gpCineDraw(q,D,t);const k=GPU.id+Math.round(gpFrac(GPU.id)*100)+GPU.W;if(RM&&GPU.kbig===k&&GPU.big.kd===k)return;if(GPU.rz){GPU.rz=0;gpCv(GPU.big,GPU.land?GPU.cw:GPU.W,GPU.land?GPU.H:GPU.ch+22,0,0,D)}const w=GPU.big.width/D,h=GPU.big.height/D,o=gpIsOpen(GPU.id);if(!gpMade(GPU.id,w,h,o?gpFrac(GPU.id):0,t,D)){if(!GPU.big.kd)GPU.big.style.opacity=0;return}if(!GPU.big.kd){GPU.big.style.transition='opacity .25s';GPU.big.style.opacity=1}GPU.kbig=k;GPU.big.kd=k;q.setTransform(D,0,0,D,0,0);gpScene(q,GPU.id,w,h,o?gpFrac(GPU.id):0,t);
  if(!o){q.fillStyle='rgba(247,238,214,.6)';q.fillRect(0,0,w,h)}const g=q.createLinearGradient(0,h*.6,0,h);g.addColorStop(0,'rgba(14,24,26,0)');g.addColorStop(1,'rgba(14,24,26,.66)');q.fillStyle=g;q.fillRect(0,h*.6,w,h*.4)}
 
 /* ----- a stage goes up ----- */
@@ -388,7 +396,7 @@ function gpCineCap(){const c=GPS.cine,p=GPM[c.id];GPU.ov.innerHTML='<small>'+p.n
 function gpCineTap(){const c=GPS.cine;if(!c)return;if(!c.end){c.t0=-1e6;return}GPS.cine=null;if(c.whole&&c.id==='city'){gpFilm();return}GPU.W=0;GPU.sel=null;GPS.k='';gpLay()}
 /* bright four-point stars on the new glass */
 function gpStar(q,x,y,r,a){if(a<=0)return;q.save();q.globalAlpha=a;q.translate(x,y);const g=q.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.2,'rgba(255,240,190,.45)');g.addColorStop(1,'rgba(255,240,190,0)');q.fillStyle=g;q.beginPath();q.arc(0,0,r,0,TAU);q.fill();q.fillStyle='#fff';for(let i=0;i<2;i++){q.beginPath();q.moveTo(-r*1.5,0);q.quadraticCurveTo(0,0,0,-r*.12);q.quadraticCurveTo(0,0,r*1.5,0);q.quadraticCurveTo(0,0,0,r*.12);q.quadraticCurveTo(0,0,-r*1.5,0);q.fill();q.rotate(PI/2)}q.restore()}
-function gpCineDraw(q,D,t){const c=GPS.cine,w=GPU.big.width/D,h=GPU.big.height/D,u=RM?1:clamp((gpClock()-c.t0)/GPCI.dur,0,1),e=gpEase(clamp(u*1.12,0,1));q.setTransform(D,0,0,D,0,0);q.save();const z=1.1-.1*e;q.translate(w/2,h*.55);q.scale(z,z);q.translate(-w/2,-h*.55);gpScene(q,c.id,w,h,c.from+e,t);q.restore();
+function gpCineDraw(q,D,t){const c=GPS.cine,w=GPU.big.width/D,h=GPU.big.height/D;/* both stages are made ready before the clock starts */if(!c.rd&&!RM&&c.t0>0){if(!gpMade(c.id,w,h,min(5,c.from+.5),t,D*1.05,12)){c.t0=gpClock();return}c.rd=1;c.t0=gpClock()}const u=RM?1:clamp((gpClock()-c.t0)/GPCI.dur,0,1),e=gpEase(clamp(u*1.12,0,1));q.setTransform(D,0,0,D,0,0);q.save();const z=1.1-.1*e;q.translate(w/2,h*.55);q.scale(z,z);q.translate(-w/2,-h*.55);gpScene(q,c.id,w,h,c.from+e,t);q.restore();
  if(!RM&&u>.05){for(let i=0;i<18;i++){const a=.08+.8*hsh(i*3.3+c.from),k=(u-a)/.14;if(k>0&&k<1)gpStar(q,w*(.18+.64*hsh(i*7.1+c.from)),h*(.22+.5*hsh(i*5.9)),9+15*hsh(i),Math.sin(k*PI)*.9)}
   /* a band of light crosses the finished work */const s=(u-.8)/.2;if(s>0&&s<1){const x=lerp(-w*.4,w*1.4,s),g=q.createLinearGradient(x-w*.18,0,x+w*.18,h*.12);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,252,232,.4)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.fillRect(0,0,w,h)}}
  if(u>=1&&!c.end){c.end=1;sfx('coin');GPU.ov.classList.add('on')}}
@@ -397,10 +405,11 @@ function gpCineDraw(q,D,t){const c=GPS.cine,w=GPU.big.width/D,h=GPU.big.height/D
 /* over every project the player has built, 1885 → 2070, while one long day turns to night and the glass lights up */
 const GPF={in:4,tot:44,lo:3.4,hi:7,out:5.5};
 function gpFilm(){if(!GPU.on&&!gpOpen())return false;GPS.cine=null;const sh=GPL.filter(p=>gpSt(p.id).s>0).map(p=>p.id);if(!sh.length)return false;const d=clamp(GPF.tot/sh.length,GPF.lo,GPF.hi);GPU.film={t0:0,rd:0,sh,d,end:GPF.in+d*sh.length,card:0,cap:-2,L:{}};GPU.pg='film';GPU.W=0;gpLay();if(!S.gps.end){S.gps.end=1;try{kitEv('ending',{min:Math.round((S.st.play||0)/60),works:(S.pres&&S.pres.n||0)+1})}catch(e){}save()}sfx('mile');return true}
-function gpLayFilm(u,W,H){u.innerHTML='<div class="site" style="background:#0d1618"><canvas class="big"></canvas><div class="ov on" style="transition:opacity .5s"></div><button class="skip" type="button" data-a="fout">To the end</button><div class="fin"></div></div>';GPU.big=u.querySelector('.big');GPU.ov=u.querySelector('.ov');GPU.fin=u.querySelector('.fin');gpCv(GPU.big,W,H,0,0,min(gpD(),W*H>5e5?1.5:2));GPU.film.cap=-2;GPU.film.L={};GPU.film.rd=0;if(GPU.film.card){GPU.film.card=0;gpFilmCard()}}
+function gpLayFilm(u,W,H){u.innerHTML='<div class="site" style="background:#0d1618"><canvas class="big"></canvas><div class="ov on" style="transition:opacity .5s"></div><button class="skip" type="button" data-a="fout">To the end</button><div class="fin"></div></div>';GPU.big=u.querySelector('.big');GPU.ov=u.querySelector('.ov');GPU.fin=u.querySelector('.fin');gpCv(GPU.big,W,H,0,0,min(gpD(),W*H>5e5?1.5:2));GPU.film.cap=-2;GPU.film.L={};GPU.film.rd=GPU.film.go=0;GPU.film.A=null;if(GPU.film.card){GPU.film.card=0;gpFilmCard()}}
+const gpHalf=(id,w,h,st,t)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*.5);c.height=Math.ceil(h*.5);const q=c.getContext('2d');q.scale(.5,.5);gpScene(q,id,w,h,st,t);return c};
 /* what glows at night: only what the works has added (the scene minus the empty site), warm */
-function gpLit(id,w,h,st,t){const F=GPU.film;if(F.L[id])return F.L[id];const k=.5,cw=Math.ceil(w*k),ch=Math.ceil(h*k),mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c},A=mk(cw,ch),B=mk(cw,ch),a=A.getContext('2d'),b=B.getContext('2d');
- a.scale(k,k);gpScene(a,id,w,h,st,t);b.scale(k,k);gpScene(b,id,w,h,0,t);let dk=0;try{const I=a.getImageData(0,0,cw,ch),J=b.getImageData(0,0,cw,ch),X=I.data,Y=J.data;let sum=0;
+function gpLit(id,w,h,st,t,A){const F=GPU.film;if(F.L[id])return F.L[id];const k=.5,cw=Math.ceil(w*k),ch=Math.ceil(h*k),mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c};A=A||gpHalf(id,w,h,st,t);const B=mk(cw,ch),a=A.getContext('2d'),b=B.getContext('2d');
+ b.scale(k,k);gpScene(b,id,w,h,0,t);let dk=0;try{const I=a.getImageData(0,0,cw,ch),J=b.getImageData(0,0,cw,ch),X=I.data,Y=J.data;let sum=0;
   for(let i=0;i<X.length;i+=4){const l=X[i]*.3+X[i+1]*.59+X[i+2]*.11,d=(Math.abs(X[i]-Y[i])+Math.abs(X[i+1]-Y[i+1])+Math.abs(X[i+2]-Y[i+2]))/3,m=clamp((d-22)/50,0,1)*l/255;sum+=l;Y[i]=255*m;Y[i+1]=205*m;Y[i+2]=124*m;Y[i+3]=255}
   b.putImageData(J,0,0);/* some pictures are painted as evening already: those need no night of ours */dk=clamp((128-sum/(X.length/4))/38,0,1)}catch(e){b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,cw,ch)}
  const C1=mk(Math.ceil(cw/10),Math.ceil(ch/10)),c=C1.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(B,0,0,C1.width,C1.height);A.width=A.height=1;return F.L[id]={B,C1,dk}}
@@ -413,11 +422,13 @@ function gpShot(q,id,w,h,t,u,n,dir){const st=gpSt(id).s,z=1.16+.1*(dir>0?u:1-u),
 /* first the glow of every picture is made ready, one each frame, behind the title */
 function gpFilmLoad(F,t){const q=GPU.big.getContext('2d'),W=GPU.W,H=GPU.H,D=GPU.big.width/W,n=F.sh.length;if(F.cap!==-1){F.cap=-1;GPU.ov.innerHTML=gpFilmTitle(F)}q.setTransform(D,0,0,D,0,0);const g=q.createRadialGradient(W/2,H*.42,4,W/2,H*.42,max(W,H)*.6);g.addColorStop(0,'#2c4a48');g.addColorStop(1,'#0d1618');q.fillStyle=g;q.fillRect(0,0,W,H);
  const s=min(W*.8,520)/n;for(let i=0;i<n;i++){const x=W/2+(i-n/2)*s+s*.08,y=H*.42-s*.9,k=i<=F.rd;q.fillStyle=k?'#ffc56e':'rgba(255,255,255,.1)';if(k){q.shadowColor='#ff9a35';q.shadowBlur=14}lkRR(q,x,y,s*.84,s*1.8,s*.4);q.fill();q.shadowBlur=0;if(k){q.fillStyle='rgba(255,255,255,.6)';lkRR(q,x+s*.14,y+s*.3,s*.12,s*1.1,s*.06);q.fill()}}
- const id=F.sh[F.rd];try{gpLit(id,W,H,gpSt(id).s,t)}catch(e){console.error(e)}F.rd++;if(F.rd>=n)F.t0=gpClock()}
+ /* a few ms a frame: the scene, then its empty site, last the first picture of the film */if(F.rd>=n){if(gpMade(F.sh[0],W,H,gpSt(F.sh[0]).s,t,D*1.2,12)){F.go=1;F.t0=gpClock()}return}
+ const id=F.sh[F.rd],st=gpSt(id).s;try{if(!F.A){if(!gpMade(id,W,H,st,t,.5,12))return;F.A=gpHalf(id,W,H,st,t);return}if(!gpMade(id,W,H,0,t,.5,12))return;const A=F.A;F.A=null;gpLit(id,W,H,st,t,A)}catch(e){console.error(e)}F.rd++}
 const gpFilmTitle=F=>'<small>'+GPM[F.sh[0]].yr+' – '+GPM[F.sh[F.sh.length-1]].yr+'</small><b class="h">What the glass became</b><p>One long day, over everything the works has built</p>';
-function gpFilmDraw(t){const F=GPU.film;if(!F)return gpPage('roll');if(F.rd<F.sh.length)return gpFilmLoad(F,t);const el=gpClock()-F.t0,q=GPU.big.getContext('2d'),W=GPU.W,H=GPU.H,D=GPU.big.width/W,n=F.sh.length;q.setTransform(D,0,0,D,0,0);
+function gpFilmDraw(t){const F=GPU.film;if(!F)return gpPage('roll');if(!F.go&&F.rd<=F.sh.length)return gpFilmLoad(F,t);const el=gpClock()-F.t0,q=GPU.big.getContext('2d'),W=GPU.W,H=GPU.H,D=GPU.big.width/W,n=F.sh.length;q.setTransform(D,0,0,D,0,0);
  const x=clamp((el-GPF.in)/F.d,0,n-.001),i=F.card?n-1:floor(x),u=F.card?.5+.5*Math.sin((el-F.end)*.06):x-i,ng=k=>n===1?1:k/(n-1)*1.02,night=F.card?1:clamp(ng(x),0,1);
  gpShot(q,F.sh[i],W,H,t,i===0&&el<GPF.in?0:u,F.card?1:clamp(ng(i+u*.6),0,1),i%2?-1:1);
+ if(!F.card&&i<n-1)gpMade(F.sh[i+1],W,H,gpSt(F.sh[i+1]).s,t,D*1.2,6);/* made ready while this one is shown */
  /* the next picture slides in like a pane of glass being set, along the slant of the works */
  const sw=.85/F.d;if(!F.card&&i<n-1&&u>1-sw){const k=gpEase((u-1+sw)/sw);if(RM){q.save();q.globalAlpha=k;gpShot(q,F.sh[i+1],W,H,t,0,clamp(ng(i+1),0,1),i%2?1:-1);q.restore()}else{const sl=W*VSL,y=lerp(H+20,-sl-20,k);q.save();q.beginPath();q.moveTo(0,y);q.lineTo(W,y+sl);q.lineTo(W,H+sl+60);q.lineTo(0,H+sl+60);q.closePath();q.save();q.clip();gpShot(q,F.sh[i+1],W,H,t,0,clamp(ng(i+1),0,1),i%2?1:-1);q.restore();const g=q.createLinearGradient(0,y,-VSL*18,y+44);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.12,'rgba(170,240,228,.75)');g.addColorStop(.3,'rgba(255,255,255,.28)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.beginPath();q.moveTo(0,y);q.lineTo(W,y+sl);q.lineTo(W,y+sl+46);q.lineTo(0,y+46);q.fill();q.restore()}}
  if(el<.9&&!F.card){q.fillStyle='rgba(13,22,24,'+(1-el/.9)+')';q.fillRect(0,0,W,H)}if(F.card){q.fillStyle='rgba(8,14,20,.2)';q.fillRect(0,0,W,H)}

@@ -72,7 +72,11 @@ const NC=20,GW=Math.ceil((WW-WX0)/NC),GH=Math.ceil(WHMAX/NC);
 const BLK=new Uint8Array(GW*GH);let navDirty=true;let FIELDS={},nFields=0;const QUE=new Int32Array(GW*GH);
 function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16))return true;/* Phase 6: the Earth band opens */
  for(const s of SOLIDS){if(s.r){if(hyp(x-s.x,y-s.y)<s.r+m)return true}else if(x>s.x-m&&x<s.x+s.w+m&&y>s.y-m&&y<s.y+s.h+m)return true}return false}
-function rebuildNav(){for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,12)?1:0;FIELDS={};nFields=0;navDirty=false}
+/* same answer as asking blockedPt for every cell, but each thing is only held against the cells round it */
+function rebuildNav(){const A=SOLIDS,m=12;SOLIDS=[];for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,m)?1:0;SOLIDS=A;
+ for(const s of A){const r=s.r?s.r+m:0,x0=s.r?s.x-r:s.x-m,x1=s.r?s.x+r:s.x+s.w+m,y0=s.r?s.y-r:s.y-m,y1=s.r?s.y+r:s.y+s.h+m;
+  for(let j=max(0,floor(y0/NC-1)),J=min(GH-1,Math.ceil(y1/NC));j<=J;j++)for(let i=max(0,floor((x0-WX0)/NC-1)),I=min(GW-1,Math.ceil((x1-WX0)/NC));i<=I;i++){const x=WX0+i*NC+NC/2,y=j*NC+NC/2;if(s.r?hyp(x-s.x,y-s.y)<r:x>x0&&x<x1&&y>y0&&y<y1)BLK[j*GW+i]=1}}
+ FIELDS={};nFields=0;navDirty=false}
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
 function field(tx,ty){if(navDirty)rebuildNav();const key=(tx|0)+','+(ty|0);let f=FIELDS[key];if(f)return f;
  if(nFields>200){FIELDS={};nFields=0}

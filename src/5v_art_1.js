@@ -3,7 +3,7 @@
    How it works: skies and backgrounds are painted once per whole stage and cross-faded; the building itself is painted again only when
    st has moved a step (ST steps per stage), and then laid in the light of the hour. People, steam, beams and glints are drawn live.
    One large picture is kept at a time (small ones together); GA_FREE or a few idle seconds frees them. */
-var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[];
+var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[],GA_STEP=GA_STEP||{on:0,end:0};
 (()=>{
 const {sin,cos,abs,min,max,floor:fl,ceil,sqrt,hypot,round,pow}=Math,PI=Math.PI,TAU=PI*2,ST=120,
  cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,lp=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pr=(a,b,x)=>cl((x-a)/(b-a)),
@@ -95,10 +95,10 @@ function scaff(q,x0,x1,y0,y1,dx,dy,c,wd){const n=max(1,round((x1-x0)/dx)),m=max(
 let SC=[],tm=0;const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),freeC=e=>{e.c.width=e.c.height=0},freeS=s=>{for(const k in s.m)freeC(s.m[k]);s.m={}};
 GA_FREE.push(()=>{for(const s of SC)freeS(s);SC=[]});
 function sweep(){tm=0;const n=now();SC=SC.filter(s=>n-s.at<5000||(freeS(s),false));if(SC.length)tm=setTimeout(sweep,2500)}
-function open(id,q,w,h){let a=1;try{const m=q.getTransform();a=hypot(m.a,m.b)}catch(e){}let d=cl(round(a*2)/2,1,2.5);d=min(d,sqrt(2.9e6/(w*h)));let s=SC.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d===d);if(!s){const big=w*h*d*d>2.5e5;SC=SC.filter(e=>!big&&!e.big&&SC.length<6||(freeS(e),false));SC.push(s={id,w,h,d,big,m:{},G:null})}s.at=now();if(!tm)tm=setTimeout(sweep,2500);return s}
+function open(id,q,w,h){let a=1;try{const m=q.getTransform();a=hypot(m.a,m.b)}catch(e){}let d=cl(Math.ceil(a*2-.1)/2,1,2);d=min(d,sqrt(2.9e6/(w*h)));let s=SC.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d>=d*.8&&e.d<=d*1.7);if(!s){const big=w*h*d*d>5.5e5,N=big?1:3;SC.sort((a,b)=>b.at-a.at);SC=SC.filter((e,i)=>i<N&&(big||!e.big)||(freeS(e),false));/* two big ones (a change in the film) or four small */SC.push(s={id,w,h,d,big,m:{},G:null})}s.at=now();if(!tm)tm=setTimeout(sweep,2500);return s}
 /* a canvas of its own (n), painted by f when its key k changes; o: w,h,d of its own */
-function lay(s,n,k,f,o){let e=s.m[n];if(e&&e.k===k)return e;const w=o&&o.w||s.w,h=o&&o.h||s.h,d=s.d*(o&&o.d||1),W=ceil(w*d),Hh=ceil(h*d);if(!e){e=s.m[n]={c:document.createElement('canvas')};e.q=e.c.getContext('2d')}if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}
- e.k=k;e.w=w;e.h=h;e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.q.save();f(e.q);e.q.restore();return e}
+function lay(s,n,k,f,o){let e=s.m[n];if(e&&e.k===k)return e;const w=o&&o.w||s.w,h=o&&o.h||s.h,d=s.d*(o&&o.d||1),W=ceil(w*d),Hh=ceil(h*d);if(!e){e=s.m[n]={c:document.createElement('canvas')};e.q=e.c.getContext('2d')}if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{if(e.bad)e.c.width=W;e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}
+ e.k=null;e.bad=1;e.w=w;e.h=h;e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.q.save();f(e.q);e.q.restore();e.k=k;e.bad=0;if(n!=='raw'&&GA_STEP.on&&performance.now()>GA_STEP.end)throw GA_STEP;return e}
 const put=(q,e,a,x,y)=>{if(a!=null){if(a<.004)return;const A=q.globalAlpha;q.globalAlpha=A*min(1,a);q.drawImage(e.c,x||0,y||0,e.w,e.h);q.globalAlpha=A}else q.drawImage(e.c,x||0,y||0,e.w,e.h)};
 /* a layer that belongs to whole stages: this one, and the next one coming through; the others are let go */
 function fade(q,s,nm,n,f,fn){for(const k in s.m)if(k.startsWith(nm+'#')){const i=+k.slice(nm.length+1);if(i!==n&&i!==n+1){freeC(s.m[k]);delete s.m[k]}}put(q,lay(s,nm+'#'+n,1,g=>fn(g,n)));if(f>.002)put(q,lay(s,nm+'#'+(n+1),1,g=>fn(g,n+1)),sm(0,1,f))}

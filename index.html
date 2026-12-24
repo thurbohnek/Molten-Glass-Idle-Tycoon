@@ -267,7 +267,7 @@ canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
 /* the bench: a gather of hot glass on the end of a blowpipe */
 .dk.mid .kn{flex:none;width:66px;height:66px;color:#6d2408;background:radial-gradient(circle at 33% 25%,#fff 0 6%,rgba(255,255,255,0) 15%),radial-gradient(ellipse 34% 16% at 60% 84%,rgba(255,236,170,.85),rgba(255,236,170,0)),radial-gradient(circle at 44% 40%,#fff0b8,#ffc558 34%,#f08426 66%,#b8420f 96%);box-shadow:0 0 0 2.5px #f8e6b8,0 0 20px rgba(255,150,50,.62),0 5px 9px rgba(4,16,18,.5),inset 0 -5px 9px rgba(140,40,0,.45)}
 .dk.mid .kn svg{width:40px;height:40px}.dk.mid .kn::before{content:"";position:absolute;left:51px;top:-7px;width:27px;height:6px;border-radius:3px;background:linear-gradient(#f0e6cf,#a89a7c 45%,#5c5140);transform:rotate(-42deg);transform-origin:0 50%;z-index:-1;box-shadow:0 2px 3px rgba(4,16,18,.4)}
-.dk.mid.hot .kn{animation:hot 2.6s ease-in-out infinite}@keyframes hot{50%{box-shadow:0 0 0 2.5px #fff3cf,0 0 30px rgba(255,170,70,.95),0 5px 9px rgba(4,16,18,.5),inset 0 -5px 9px rgba(140,40,0,.3)}}
+/* only the opacity of a ready glow moves: a moving box-shadow is painted anew on every frame. It breathes a while, then stays half lit */.dk.mid .kn::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;pointer-events:none;box-shadow:0 0 0 2.5px #fff3cf,0 0 30px rgba(255,170,70,.95)}.dk.mid.hot .kn::after{opacity:.25;animation:hot 2.6s ease-in-out 10}@keyframes hot{0%,100%{opacity:.25}50%{opacity:1}}
 .bdg{position:absolute;right:-6px;top:-5px;box-sizing:border-box;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:linear-gradient(#cf5338,#a83320);color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 0 0 2px #fbf3dc,0 2px 4px rgba(4,16,18,.45)}.bdg[hidden]{display:none}.bdg.dot{min-width:13px;width:13px;height:13px;padding:0;right:-2px;top:-2px}.mid .bdg{right:0;top:1px}#mapBtn:not(.bad) .bdg,#menuBtn:not(.new) .bdg{display:none}
 /* an order that runs: a ring round the button fills up */
 .dk .kn.run{background:radial-gradient(circle at 34% 24%,#fff 0 9%,rgba(255,255,255,0) 20%),radial-gradient(circle,#fbf5e4 0 55%,transparent 57%),conic-gradient(#f08a2a var(--p,0%),#b9b08f 0)}#dock .dk.late{color:#ffb59f}
@@ -2574,7 +2574,11 @@ const NC=20,GW=Math.ceil((WW-WX0)/NC),GH=Math.ceil(WHMAX/NC);
 const BLK=new Uint8Array(GW*GH);let navDirty=true;let FIELDS={},nFields=0;const QUE=new Int32Array(GW*GH);
 function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16))return true;/* Phase 6: the Earth band opens */
  for(const s of SOLIDS){if(s.r){if(hyp(x-s.x,y-s.y)<s.r+m)return true}else if(x>s.x-m&&x<s.x+s.w+m&&y>s.y-m&&y<s.y+s.h+m)return true}return false}
-function rebuildNav(){for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,12)?1:0;FIELDS={};nFields=0;navDirty=false}
+/* same answer as asking blockedPt for every cell, but each thing is only held against the cells round it */
+function rebuildNav(){const A=SOLIDS,m=12;SOLIDS=[];for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,m)?1:0;SOLIDS=A;
+ for(const s of A){const r=s.r?s.r+m:0,x0=s.r?s.x-r:s.x-m,x1=s.r?s.x+r:s.x+s.w+m,y0=s.r?s.y-r:s.y-m,y1=s.r?s.y+r:s.y+s.h+m;
+  for(let j=max(0,floor(y0/NC-1)),J=min(GH-1,Math.ceil(y1/NC));j<=J;j++)for(let i=max(0,floor((x0-WX0)/NC-1)),I=min(GW-1,Math.ceil((x1-WX0)/NC));i<=I;i++){const x=WX0+i*NC+NC/2,y=j*NC+NC/2;if(s.r?hyp(x-s.x,y-s.y)<r:x>x0&&x<x1&&y>y0&&y<y1)BLK[j*GW+i]=1}}
+ FIELDS={};nFields=0;navDirty=false}
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
 function field(tx,ty){if(navDirty)rebuildNav();const key=(tx|0)+','+(ty|0);let f=FIELDS[key];if(f)return f;
  if(nFields>200){FIELDS={};nFields=0}
@@ -12627,8 +12631,8 @@ function mcHopper(){const cx=POS.drop.x,cy=POS.drop.y,f=clamp(S.chg/chgCap(),0,1
  lkPut(lkCache('mcHp3',100,110,50,60,q=>{const c='#6f8678';for(const a of[-31,25])lkBox(q,a,22,6,6,18,'#4b5a51',{r:1});lkBox(q,-34,-28,68,54,24,c,{r:3,z:8});const Y=-28-32*OK;/* funnel */const P=(a,k)=>{q.fillStyle=lkL(c,k);q.beginPath();a.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.fill()},x0=-29,x1=29,y0=Y+5,y1=Y+49,u=13,v0=Y+22,v1=Y+37;P([[x0,y0],[x1,y0],[u,v0],[-u,v0]],-.3);P([[x0,y0],[-u,v0],[-u,v1],[x0,y1]],-.5);P([[x1,y0],[u,v0],[u,v1],[x1,y1]],.05);P([[x0,y1],[-u,v1],[u,v1],[x1,y1]],.2);q.fillStyle='#14181a';q.fillRect(-u,v0,2*u,v1-v0);eaHaz(q,-33,21-8*OK-7,66,4)}),cx,cy);
  const R=.4+.6*f;if(f>0){g.save();g.beginPath();g.rect(cx-29,cy-43,58,44);g.clip();g.fillStyle='#7d9a8c';SK.ell(g,cx,cy-19,28*R,20*R);g.fill();for(let i=0,n=Math.round(50*f)+3;i<n;i++){const a=hsh(i*3.1)*TAU,r=Math.sqrt(hsh(i*5.3));mcShard(g,cx+Math.cos(a)*r*27*R,cy-19+Math.sin(a)*r*19*R-(1-r)*7*f,3+2.2*hsh(i),i)}g.restore()}}
 /* the layer on the long belt: the engine keeps the tonnes in cells along it; cullet first, batch on top of it after the batch chute */
-function mcLayer(xa,xb,y,w,batch){const cap=csCap(),sp=5,pos=CSB.pos,o=((pos%sp)+sp)%sp,k0=floor(pos/sp),n=Math.ceil((xb-xa)/sp)+1,rc=era()>=6?1.4:1;
- for(let i=0;i<n;i++){const x=xa+i*sp+o;if(x>xb)break;const d=clamp(CSB.m[csI(x)]/cap,0,1),j=i-k0;if(d<.015)continue;
+function mcLayer(xa,xb,y,w,batch){const cap=csCap(),sp=5,pos=CSB.pos,o=((pos%sp)+sp)%sp,k0=floor(pos/sp),n=Math.ceil((xb-xa)/sp)+1,rc=era()>=6?1.4:1;if(y+60<VY0||y-60>VY1)return;
+ for(let i=0;i<n;i++){const x=xa+i*sp+o;if(x>xb)break;if(x<VX0-8||x>VX1+8)continue;const d=clamp(CSB.m[csI(x)]/cap,0,1),j=i-k0;if(d<.015)continue;
   if(batch){const h=w*(.3+.16*d)*(.9+.2*hsh(j*3.3));g.fillStyle='#b9a888';SK.ell(g,x+1,y+1.6,4.4,h);g.fill();g.fillStyle=hsh(j*2.2)>.5?'#f6f0e2':'#e8dfca';SK.ell(g,x,y,4.2,h);g.fill()}
   for(let l=0;l<(batch?2*rc:4);l++){if(hsh(j*3.17+l*11.3)>d*1.15*(batch?.7*rc:1))continue;mcShard(g,x+hsh(j+l)*3,y+((l+.5)/(batch?2*rc:4)-.5+(hsh(j*1.7+l)-.5)*.2)*w*.82,2.1+2*hsh(j*5+l),j*4+l)}}}
 function mcLongBelt(){const C=CSG,y=C.y,xEnd=664,st='#6f8fa0';
@@ -14590,7 +14594,7 @@ flowPulse=function(){FLOW.chk-=1/60;if(FLOW.chk<=0){FLOW.chk=1;if(flowKey()!==FL
 for(const k in DF_PLATE)DF_PLATE[k]=0;
 /* (called by the floor job, 5q, when the new floor's mask is ready)
    the colours the dust is painted with: a little darker than the floor it lies on */
-function dfTone(){const t=wgTier(),D=t===0?[[120,108,86],[44,38,32],[150,130,94],[104,86,62]]:t===1?[[150,140,120],[74,68,60],[176,158,122],[128,112,92]]:[[168,164,148],[128,130,124],[190,180,152],[156,148,130]];for(let i=0;i<4;i++)for(let j=0;j<3;j++)DFC[i][j]=D[i][j];DF.atl=null}
+function dfTone(){const t=wgTier(),D=t===0?[[120,108,86],[44,38,32],[150,130,94],[104,86,62]]:t===1?[[150,140,120],[74,68,60],[176,158,122],[128,112,92]]:[[168,164,148],[128,130,124],[190,180,152],[156,148,130]];let n=0;for(let i=0;i<4;i++)for(let j=0;j<3;j++)if(DFC[i][j]!==D[i][j]){DFC[i][j]=D[i][j];n=1}if(n)DF.atl=null}
 /* no oil, no rust: both stamps are left empty */
 {const DA0=dfAtlas;dfAtlas=function(){const A=DA0();for(const L of[A.oil,A.rust])for(const c of L)c.width=c.width;return A}}
 /* how strongly the floor dirt shows (hook in 5j): cleaner by the era, and softer on a light floor */
@@ -15776,6 +15780,9 @@ DPG.push(A=>{if(FUT()){const p=POS.y1;for(const[dx,dy]of STSI)A(dpCyl(p.x+dx,p.y
    and light are drawn live. One scene keeps its layers at a time; they are freed by another scene, by GA_FREE or after a few idle seconds.
    Light from the upper left. Everything is inside one function, so no name leaks out to the other files. */
 var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[];
+/* painting ahead in steps (5u: gpMade): while .on, the layer functions of the four 5v files stop the scene with throw GA_STEP after a layer
+   that ended later than .end. What is painted stays, so the next call goes on from there. */
+var GA_STEP=GA_STEP||{on:0,end:0};
 (()=>{'use strict';
 /* ---------- tools ---------- */
 const PI=Math.PI,TAU=PI*2,min=Math.min,max=Math.max,sin=Math.sin,cos=Math.cos,flo=Math.floor,rnd0=Math.round;
@@ -15796,23 +15803,24 @@ const rb=(q,c,x,y,w,h,r)=>{r=max(0,min(r,w/2,h/2));q.fillStyle=c;q.beginPath();q
 const cv=(w,h)=>{const e=document.createElement('canvas');e.width=max(1,Math.ceil(w));e.height=max(1,Math.ceil(h));return e};
 /* soft round light or puff, from a sprite per colour */
 const SP=new Map();const glow=(q,x,y,rx,ry,c,a)=>{if(a<.012||rx<.1)return;let s=SP.get(c);if(!s){if(SP.size>60)SP.clear();s=cv(64,64);const k=s.getContext('2d');k.fillStyle=rg(k,32,32,32,0,ra(c,1),.25,ra(c,.62),.55,ra(c,.2),1,ra(c,0));k.fillRect(0,0,64,64);SP.set(c,s)}const g0=q.globalAlpha;q.globalAlpha=g0*min(1,a);q.drawImage(s,x-rx,y-ry,rx*2,ry*2);q.globalAlpha=g0};
-const PU=new Map();const puff=(q,x,y,rx,ry,c,a)=>{let s=PU.get(c);if(!s){if(PU.size>40)PU.clear();s=cv(96,96);const k=s.getContext('2d');k.fillStyle=rg(k,48,48,48,0,ra(c,1),.6,ra(c,.94),.8,ra(c,.6),1,ra(c,0));k.fillRect(0,0,96,96);PU.set(c,s)}const g0=q.globalAlpha;q.globalAlpha=g0*min(1,a);q.drawImage(s,x-rx,y-ry,rx*2,ry*2);q.globalAlpha=g0};
+const PU=new Map(),puClear=()=>{for(const s of PU.values())s.width=s.height=0;PU.clear()};const puff=(q,x,y,rx,ry,c,a)=>{let s=PU.get(c);if(!s){if(PU.size>90)puClear();s=cv(96,96);const k=s.getContext('2d');k.fillStyle=rg(k,48,48,48,0,ra(c,1),.6,ra(c,.94),.8,ra(c,.6),1,ra(c,0));k.fillRect(0,0,96,96);PU.set(c,s)}const g0=q.globalAlpha;q.globalAlpha=g0*min(1,a);q.drawImage(s,x-rx,y-ry,rx*2,ry*2);q.globalAlpha=g0};
 const add=(q,f)=>{const o=q.globalCompositeOperation;q.globalCompositeOperation='lighter';f();q.globalCompositeOperation=o};
 /* the layers of the scene on show */
-let L={id:'',w:0,h:0,m:new Map(),at:0},D=2,TM=0;
+let LS=[],L={id:'',w:0,h:0,d:2,m:new Map(),at:0},D=2,TM=0;/* LS: the scenes that keep their layers, two big or three small ones, L the one that is drawn */
 const now=()=>typeof performance!=='undefined'?performance.now():0;
-function free(){for(const l of L.m.values())l.e.width=l.e.height=1;L.m.clear();L.id='';SP.clear();PU.clear();if(GRN){GRN.width=1;GRN=null}if(TM){clearTimeout(TM);TM=0}}
-function idle(){TM=0;if(!L.id)return;if(now()-L.at>5000)free();else TM=setTimeout(idle,3000)}
+const freeL=s=>{for(const l of s.m.values())l.e.width=l.e.height=1;s.m.clear();s.id=''};
+function free(){for(const s of LS)freeL(s);LS=[];SP.clear();puClear();if(GRN){GRN.width=1;GRN=null}if(TM){clearTimeout(TM);TM=0}}
+function idle(){TM=0;const n=now();LS=LS.filter(s=>n-s.at<5000||(freeL(s),false));if(LS.length)TM=setTimeout(idle,3000);else free()}
 GA_FREE.push(free);
-function begin(id,q,w,h){const m=q.getTransform?q.getTransform():{a:2,b:0},d=cl(Math.ceil((Math.hypot(m.a,m.b)||1)*2-.05)/2,1,2.5);/* a slow zoom keeps its layers */if(L.id!==id||L.w!==w||L.h!==h||D<d*.8||D>d*1.7){free();D=d;L.id=id;L.w=w;L.h=h}L.at=now();if(!TM)TM=setTimeout(idle,3000)}
+function begin(id,q,w,h){const m=q.getTransform?q.getTransform():{a:2,b:0},d=cl(Math.ceil((Math.hypot(m.a,m.b)||1)*2-.05)/2,1,2);/* a slow zoom keeps its layers */let s=LS.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d>=d*.8&&e.d<=d*1.7);if(!s){const big=w*h*d*d>5.5e5,n=big?1:2;LS.sort((a,b)=>b.at-a.at);LS=LS.filter((e,i)=>i<n&&(big||!e.big)||(freeL(e),false));LS.push(s={id,w,h,d,big,m:new Map(),at:0})}L=s;D=s.d;L.at=now();if(!TM)TM=setTimeout(idle,3000)}
 /* a baked layer (x,y,w,h = the patch it covers); painted again only when its key changes */
-function lay(q,n,key,fn,x,y,w,h){let l=L.m.get(n);if(l&&(l.e.width!==max(1,Math.ceil(w*D))||l.e.height!==max(1,Math.ceil(h*D)))){l.e.width=l.e.height=1;l=null}if(!l){l={e:cv(w*D,h*D),k:null};L.m.set(n,l)}if(l.k!==key){l.k=key;const g=l.e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,l.e.width,l.e.height);g.setTransform(D,0,0,D,-x*D,-y*D);g.save();fn(g);g.restore()}if(q)q.drawImage(l.e,x,y,w,h);return l.e}
+function lay(q,n,key,fn,x,y,w,h){let l=L.m.get(n);if(l&&(l.e.width!==max(1,Math.ceil(w*D))||l.e.height!==max(1,Math.ceil(h*D)))){l.e.width=l.e.height=1;l=null}if(!l){l={e:cv(w*D,h*D),k:null};L.m.set(n,l)}if(l.k!==key){if(l.bad)l.e.width=l.e.width;l.bad=1;l.k=null;const g=l.e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,l.e.width,l.e.height);g.setTransform(D,0,0,D,-x*D,-y*D);g.save();fn(g);g.restore();l.k=key;l.bad=0;if(GA_STEP.on&&performance.now()>GA_STEP.end)throw GA_STEP}if(q)q.drawImage(l.e,x,y,w,h);return l.e}
 /* canvas grain and loose brush strokes, so no surface is a bare gradient */
 let GRN=null;function grain(q,w,h,a,op){if(!GRN){GRN=cv(256,256);const g=GRN.getContext('2d'),r=rng(77);for(let i=0;i<14000;i++){g.fillStyle=r()<.5?'rgba(255,248,230,.5)':'rgba(20,18,50,.5)';const s=.6+r()*.8;g.fillRect(r()*256,r()*256,s*(1+r()*1.5),s)}}q.save();q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation=op||'source-atop';q.globalAlpha=a*.55;q.fillStyle=q.createPattern(GRN,'repeat');q.fillRect(0,0,w*D+2,h*D+2);q.restore()}
 function brush(q,x,y,w,h,n,cs,a,len,th,ang,sd){const r=rng(sd||5);q.save();q.lineCap='round';for(let i=0;i<n;i++){const X=x+r()*w,Y=y+r()*h,l=len*(.4+r()),b=(ang||0)+(r()-.5)*.25;q.globalAlpha=a*(.3+r()*.7);q.strokeStyle=cs[flo(r()*cs.length)];q.lineWidth=th*(.4+r());q.beginPath();q.moveTo(X-cos(b)*l/2,Y-sin(b)*l/2);q.quadraticCurveTo(X,Y+(r()-.5)*th*2,X+cos(b)*l/2,Y+sin(b)*l/2);q.stroke()}q.restore()}
 /* one heap of cloud: shade below, light on the upper left, a flat foot */
 function cloud(q,x,y,w,h,lt,md,dk,a,r){const p=[],hp=[];for(let i=0;i<4;i++)hp.push([r()*1.5-.75,.45+r()*.55,.22+r()*.22]);for(let i=0;i<70;i++){const u=r()*2-1;let top=.18*(1-u*u);for(const m of hp)top=max(top,m[1]*Math.exp(-Math.pow((u-m[0])/m[2],2)));const R=h*(.07+.13*r()*(.35+top));p.push([x+u*w*.5,y-Math.pow(r(),.75)*max(0,h*top-R),R])}p.sort((m,n)=>m[1]-n[1]);q.save();q.globalAlpha=a;
- for(const c of p){const d=c1((c[1]-y+h*.6)/h/.7);puff(q,c[0]+c[2]*.2,c[1]+c[2]*.25,c[2]*1.5,c[2]*1.2,mx(md,dk,.25+.75*d),.42);puff(q,c[0]-c[2]*.12,c[1]-c[2]*.12,c[2]*1.25,c[2]*1.05,mx(lt,mx(md,dk,.45),d),.75);glow(q,c[0]-c[2]*.35,c[1]-c[2]*.5,c[2]*1.1,c[2]*.8,lt,.75*(1-d*.8))}
+ for(const c of p){const d=rnd0(c1((c[1]-y+h*.6)/h/.7)*20)/20;/* (few colours: each is a sprite of its own) */puff(q,c[0]+c[2]*.2,c[1]+c[2]*.25,c[2]*1.5,c[2]*1.2,mx(md,dk,.25+.75*d),.42);puff(q,c[0]-c[2]*.12,c[1]-c[2]*.12,c[2]*1.25,c[2]*1.05,mx(lt,mx(md,dk,.45),d),.75);glow(q,c[0]-c[2]*.35,c[1]-c[2]*.5,c[2]*1.1,c[2]*.8,lt,.75*(1-d*.8))}
  q.globalAlpha=a*.75;for(let i=0;i<10;i++){const u=r()*2-1;glow(q,x+u*w*.6,y+h*.03,h*(.5+r()*.7),h*.09,mx(md,dk,.4),.8)}q.restore()}
 /* a strip of clouds that can be laid end to end */
 function clouds(q,w,h,n,s,lt,md,dk,a,sd){const r=rng(sd);for(let i=0;i<n;i++){const v=(i+.5)/n,x=((i*.618+r()*.12)%1)*w,y=h*(.14+.8*v),k=(1.15-.75*v)*s*(.6+r()*.7),sd2=1+flo(r()*1e6);for(const o of[-w,0,w])if(x+o+k*2>0&&x+o-k*2<w)cloud(q,x+o,y,k*2.3,k*.62*(1-.35*v),lt,md,dk,a*(1-.35*v),rng(sd2))}}
@@ -16218,7 +16226,7 @@ GA_ICO.cable=(q,s)=>med(q,s,['#081a3e','#12507a','#1d86a0'],()=>{q.save();q.tran
    in a turning dome on a desert mountain. city (2070): a whole city under linked glass domes by the sea – the finale.
    GA.<id>(q,w,h,st,t): st 0…5, whole = finished stages, fraction = the one that grows. Finished stages are painted once into canvases
    (stage n and n+1); the picture between them is n with n+1 let through a growing opening. Light, people and machines are drawn live. */
-var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[];
+var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[],GA_STEP=GA_STEP||{on:0,end:0};
 var g4Free=(()=>{
 const PI=Math.PI,TT=PI*2,{sin,cos,floor,ceil,abs,sqrt,min,max,exp,pow,hypot,round}=Math;
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,k)=>a+(b-a)*k,
@@ -16248,14 +16256,16 @@ function brush(q,W,H_,d,o){let im;const iw=ceil(W*d),ih=ceil(H_*d);try{im=q.getI
 let GRN=null;function grain(q,W,H_,a){if(!GRN){GRN=document.createElement('canvas');GRN.width=GRN.height=160;const z=GRN.getContext('2d'),m=z.createImageData(160,160),r=seed(5);for(let i=0;i<m.data.length;i+=4){const v=r()<.5?0:255;m.data[i]=m.data[i+1]=m.data[i+2]=v;m.data[i+3]=r()*46}z.putImageData(m,0,0)}
  q.save();q.globalCompositeOperation='source-atop';q.globalAlpha=a;q.fillStyle=q.createPattern(GRN,'repeat');q.fillRect(0,0,W,H_);q.restore()}
 /* ---------- caches: only for the picture that is shown ---------- */
-const K={id:'',L:{},m:{},at:0};let tm=0;
-function free(){for(const k in K.L){K.L[k].c.width=K.L[k].c.height=0}K.L={};K.m={};K.id=''}
+const K={id:'',L:{},m:{},at:0};let tm=0,KS=[];/* KS: the scenes that keep their canvases, two big or three small ones; K = the one that is drawn */
+const freeK=s=>{for(const k in s.L)s.L[k].c.width=s.L[k].c.height=0;s.L={};s.m={}};
+function free(){for(const s of KS)freeK(s);KS=[];K.L={};K.m={};K.id=''}
 const now=()=>Date.now();
-function open(id,q,w,h){const m=q.getTransform?q.getTransform():{a:1,b:0},d=cl(round(hypot(m.a,m.b)*4)/4,1,2.5),k=id+'|'+w+'|'+h+'|'+d;if(k!==K.id){free();K.id=k}K.d=d;K.w=w;K.h=h;K.at=now();
- if(!tm)tm=setInterval(()=>{if(now()-K.at>15000){free();clearInterval(tm);tm=0}},5000);return d}
+function open(id,q,w,h){const m=q.getTransform?q.getTransform():{a:1,b:0},d=cl(ceil(hypot(m.a,m.b)*4-.1)/4,1,2),k=id+'|'+w+'|'+h;let s=KS.find(e=>e.id===k&&e.d>=d*.8&&e.d<=d*1.7);if(!s){const big=w*h*d*d>5.5e5,n=big?1:2;KS.sort((a,b)=>b.at-a.at);KS=KS.filter((e,i)=>i<n&&(big||!e.big)||(freeK(e),false));KS.push(s={id:k,d,big,L:{},m:{},at:0})}
+ K.id=k;K.L=s.L;K.m=s.m;K.d=s.d;K.w=w;K.h=h;K.at=s.at=now();
+ if(!tm)tm=setInterval(()=>{const n=now();KS=KS.filter(s=>n-s.at<8000||(freeK(s),false));if(!KS.length){free();clearInterval(tm);tm=0}},4000);return s.d}
 /* a canvas of its own, painted by f when its key changes */
 function lay(n,key,f,o){o=o||{};let e=K.L[n];if(e&&e.k===key)return e;const w=o.w||K.w,h=o.h||K.h,d=(o.d||1)*K.d;if(!e){e=K.L[n]={c:document.createElement('canvas')};e.q=e.c.getContext('2d')}
- const W=ceil(w*d),Hh=ceil(h*d);if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.k=key;e.w=w;e.h=h;e.d=d;e.q.save();f(e.q,d);e.q.restore();return e}
+ const W=ceil(w*d),Hh=ceil(h*d);if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{if(e.bad)e.c.width=W;e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.k=null;e.bad=1;e.w=w;e.h=h;e.d=d;e.q.save();f(e.q,d);e.q.restore();e.k=key;e.bad=0;if(GA_STEP.on&&performance.now()>GA_STEP.end)throw GA_STEP;return e}
 const drop=n=>{const e=K.L[n];if(e){e.c.width=e.c.height=0;delete K.L[n]}};
 const put=(q,e,a,x,y)=>{if(a!=null){if(a<.004)return;q.globalAlpha=min(1,a)}q.drawImage(e.c,x||0,y||0,e.w,e.h);if(a!=null)q.globalAlpha=1};
 /* stage n and n+1 of a layer, the next one let through clip(q,f); then the light of the hour is laid over it */
@@ -16504,7 +16514,7 @@ function sDome(q,G,st,th,L,nt,t){const{cx,yc,R,u}=G,k=.115,wo=.52*R,rho=sqrt(R*R
   if(st>2.35)sTel(q,G,st,th,L,nt,t);q.restore();
   /* 3. the shell in two halves, with the gap between */const sh=(s)=>{const b=Math.atan2(rho,s*wo*cos(th));q.moveTo(cx+s*R,yc);q.arc(cx,yc,R,s<0?PI:0,-b,s>0);for(let i=0;i<=14;i++){const p=E(s,lp(PI/2,a0,i/14));q.lineTo(p[0],p[1])}};q.beginPath();{/* both halves and the sill in one outline */const b0=Math.atan2(rho,-wo*cos(th)),b1=Math.atan2(rho,wo*cos(th));q.moveTo(cx-R,yc);q.arc(cx,yc,R,PI,TT-b0,false);for(let i=0;i<=14;i++){const p=E(-1,lp(PI/2,a0,i/14));q.lineTo(p[0],p[1])}for(let i=0;i<=8;i++){const x=lp(-wo,wo,i/8),z=sqrt(max(0,rho*cos(a0)*rho*cos(a0)+wo*wo-x*x)),X_=x*cos(th)+z*sin(th);q.lineTo(cx+X_,yc-rho*sin(a0)+k*z)}for(let i=14;i>=0;i--){const p=E(1,lp(PI/2,a0,i/14));q.lineTo(p[0],p[1])}q.arc(cx,yc,R,TT-b1,TT,false);q.ellipse(cx,yc,R,k*R,0,0,PI);q.closePath()}
   q.save();q.fillStyle=rg(q,cx-.42*R,yc-.62*R,1.75*R,[0,D('#ffffff')],[.28,D('#eef1f4')],[.6,D('#a9b4c8')],[1,D('#4d5878')]);q.fill();q.clip();
-  const dl=TT/30,dp=PI/2/8;for(let i=0;i<30;i++){const la=i*dl+th;if(cos(la+dl/2)<-.05)continue;for(let j=0;j<8;j++){const v=hs(i*7+j*3.3);if(v>.35&&v<.7)continue;const a=P(la,j*dp),b=P(la+dl,j*dp),c=P(la+dl,j*dp+dp),e=P(la,j*dp+dp);q.fillStyle=v<.5?'rgba(255,255,255,.13)':'rgba(24,34,70,.09)';pl(q,[a,b,c,e]);q.fill()}}
+  const dl=TT/30,dp=PI/2/8;for(const lt of[1,0]){/* all light plates in one fill, all dark ones in another */q.beginPath();for(let i=0;i<30;i++){const la=i*dl+th;if(cos(la+dl/2)<-.05)continue;for(let j=0;j<8;j++){const v=hs(i*7+j*3.3);if(lt?v>.35:v<.7)continue;const a=P(la,j*dp),b=P(la+dl,j*dp),c=P(la+dl,j*dp+dp),e=P(la,j*dp+dp);q.moveTo(a[0],a[1]);q.lineTo(b[0],b[1]);q.lineTo(c[0],c[1]);q.lineTo(e[0],e[1]);q.closePath()}}q.fillStyle=lt?'rgba(255,255,255,.13)':'rgba(24,34,70,.09)';q.fill()}
   const seams=(c,lw,dx)=>{q.strokeStyle=c;q.lineWidth=lw;q.beginPath();for(let i=0;i<30;i++){const la=i*dl+th;if(cos(la)<0)continue;for(let j=0;j<=8;j++){const p=P(la,j*dp);j?q.lineTo(p[0]+dx,p[1]+dx):q.moveTo(p[0]+dx,p[1]+dx)}}for(let j=1;j<8;j++){const c2=cos(j*dp)*R,y=yc-R*sin(j*dp);q.moveTo(cx+c2+dx,y+dx);q.ellipse(cx+dx,y+dx,c2,k*c2,0,0,PI)}q.stroke()};seams(D('#ffffff',.6),.8*u,.7*u);seams(D('#5a6788',.55),.7*u,0);
   q.restore();
   /* 4. the two great doors, slid aside, and the bright edges of the gap */for(const s of[-1,1]){const dw=.17*R,I=[],O=[];for(let i=0;i<=16;i++){const a=lp(PI/2+.06,a0*.75,i/16),p=E(s,a),x2=wo+dw,r2=sqrt(max(0,R*R*1.05-x2*x2)),z=r2*cos(a),y=r2*sin(a);I.push([cx+(p[0]-cx)*1.012,yc+(p[1]-yc)*1.012]);O.push([cx+s*x2*cos(th)+z*sin(th),yc-y+k*(z*cos(th)-s*x2*sin(th))])}pl(q,[...I,...O.reverse()]);q.fillStyle=lg(q,I[0][0],topY,I[8][0]+s*dw,yc,[0,D(s<0?'#ffffff':'#e8ecf2')],[.5,D(s<0?'#d5dce6':'#a3aec4')],[1,D(s<0?'#8b97b2':'#5e6a8a')]);q.fill();q.strokeStyle=D('#54607f',.7);q.lineWidth=.8*u;q.stroke();for(let i=2;i<16;i+=2){const o=O[16-i];ln(q,I[i][0],I[i][1],o[0],o[1],D('#66738f',.45),.7*u)}q.strokeStyle=nt>.4?'rgba(255,206,140,.95)':D('#ffffff',.95);q.lineWidth=1.5*u;pl(q,I,1);q.stroke()}
@@ -16678,7 +16688,7 @@ return free;})();
    How it works: every whole stage is painted once into an offscreen canvas. While a stage grows, the next stage's picture shows through a
    growing mask (panes, rings, terraces), the light of the day is laid over both, and the result is kept until st has moved a little.
    Per frame there are only a few blits plus what moves. Canvases are freed when the scene is left. */
-var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[];
+var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[],GA_STEP=GA_STEP||{on:0,end:0};
 (()=>{
 const M=Math,PI=M.PI,TAU=PI*2,sin=M.sin,cos=M.cos,abs=M.abs,min=M.min,max=M.max,fl=M.floor,hyp=M.hypot,
  cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,lp=(a,b,t)=>a+(b-a)*t,sm=t=>{t=cl(t);return t*t*(3-2*t)},
@@ -16745,23 +16755,26 @@ const add=(q,f)=>{q.save();q.globalCompositeOperation='lighter';f();q.restore()}
 function star(q,x,y,r,a,n=.1){if(a<=.01)return;q.save();q.globalAlpha*=min(1,a);q.fillStyle='#fffdf0';q.beginPath();for(let i=0;i<8;i++){const g=i*PI/4,R=i&1?r*n:r*(i%4?.62:1);q.lineTo(x+sin(g)*R,y-cos(g)*R)}q.closePath();q.fill();q.restore()}
 /* ---------- the cache ---------- */
 let SC=[],tm=0;const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
-const freeC=c=>{c.width=c.height=0},freeS=s=>{for(const c of s.m.values())freeC(c);s.m.clear();if(s.tmp)freeC(s.tmp),s.tmp=0;s.Q=-1};
+const freeC=c=>{c.width=c.height=0},freeS=s=>{for(const c of s.m.values())freeC(c);s.m.clear();if(s.tmp)freeC(s.tmp),s.tmp=0;s.Q=-1;s.fl=undefined};
 GA_FREE.push(()=>{for(const s of SC)freeS(s);SC=[]});
 function sweep(){tm=0;const n=now();SC=SC.filter(s=>n-s.at<4000||(freeS(s),false));if(SC.length)tm=setTimeout(sweep,2500)}
-function scene(id,q,w,h){let a=1;try{const m=q.getTransform();a=hyp(m.a,m.b)}catch(e){}let d=cl(a,1,2.5);d=min(d,M.sqrt(2.7e6/(w*h)));d=M.round(d*20)/20;w=M.round(w);h=M.round(h);let s=SC.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d===d);if(!s){for(const e of SC)freeS(e);SC=[s={id,w,h,d,m:new Map,Q:-1,L:D[id].mk(w,h)}];}s.at=now();if(!tm)tm=setTimeout(sweep,2500);return s}
+function scene(id,q,w,h){let a=1;try{const m=q.getTransform();a=hyp(m.a,m.b)}catch(e){}let d=cl(M.ceil(a*2-.1)/2,1,2);d=min(d,M.sqrt(2.7e6/(w*h)));w=M.round(w);h=M.round(h);let s=SC.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d>=d*.8&&e.d<=d*1.7);if(!s){const big=w*h*d*d>5.5e5,n=big?1:2;SC.sort((a,b)=>b.at-a.at);SC=SC.filter((e,i)=>i<n&&(big||!e.big)||(freeS(e),false));/* two big ones (a change in the film) or three small */SC.push(s={id,w,h,d,big,m:new Map,Q:-1,L:D[id].mk(w,h)})}s.at=now();if(!tm)tm=setTimeout(sweep,2500);return s}
 const mkC=s=>{const c=document.createElement('canvas');c.width=M.ceil(s.w*s.d);c.height=M.ceil(s.h*s.d);return c},g2=(s,c)=>{const g=c.getContext('2d');g.setTransform(s.d,0,0,s.d,0,0);return g};
-function lay(s,k,fn){let c=s.m.get(k);if(!c){c=mkC(s);s.m.set(k,c);const g=g2(s,c);fn(g)}return c}
+function lay(s,k,fn){let c=s.m.get(k);if(!c){c=mkC(s);const g=g2(s,c);fn(g);s.m.set(k,c);step()}return c}
+const step=()=>{if(GA_STEP.on&&performance.now()>GA_STEP.end)throw GA_STEP};
 const put=(s,g,c)=>g.drawImage(c,0,0,s.w,s.h);
 /* one layer (site / fore / refl) for the stage st: this stage, the next one through its mask, the light of the hour, the lamps */
-function flat(s,nm,o,S,f,md,mir){const L=s.L,D_=D[s.id],pic=(k,n)=>lay(s,nm+k+n,g=>{L.m=mir?-1:1;o[k](g,L,n);L.m=1});let c=s.m.get('F'+nm);if(!c){c=mkC(s);s.m.set('F'+nm,c)}if(!s.tmp)s.tmp=mkC(s);
+function flat(s,nm,o,S,f,md,mir){const L=s.L,D_=D[s.id],pic=(k,n)=>lay(s,nm+k+n,g=>{L.m=mir?-1:1;o[k](g,L,n);L.m=1});let c=s.m.get('F'+nm);if(!c){c=mkC(s);s.m.set('F'+nm,c)}if(!s.tmp)s.tmp=mkC(s);if(s.fl===undefined||s.flQ!==s.Qn){s.fl={};s.flQ=s.Qn}if(s.fl[nm])return;if(s.bad){s.tmp.width=s.tmp.width;c.width=c.width}s.bad=1;
  const A=g2(s,s.tmp),B=g2(s,c);for(const g of[A,B]){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,s.w,s.h)}
  const both=(k,g)=>{const fd=f>0&&o.fade===S;if(fd)g.globalAlpha=1-f;put(s,g,pic(k,S));if(f>0){g.save();if(fd)g.globalAlpha=f;else{g.beginPath();L.m=mir?-1:1;o.mask(g,L,S,f);L.m=1;g.clip();g.clearRect(0,0,s.w,s.h)}g.globalCompositeOperation='lighter';put(s,g,pic(k,S+1));g.restore();g.globalAlpha=1}if(o.grow){L.m=mir?-1:1;o.grow(g,L,S+f,k==='lamp'?1:0);L.m=1}};
  both('pic',A);put(s,B,s.tmp);B.globalCompositeOperation='multiply';B.fillStyle=lin(B,0,0,0,s.h,[0,md.t],[1,md.b]);B.fillRect(0,0,s.w,s.h);B.globalCompositeOperation='destination-in';put(s,B,s.tmp);
- if(o.lamp&&md.l>.01){A.clearRect(0,0,s.w,s.h);both('lamp',A);B.globalCompositeOperation='lighter';B.globalAlpha=md.l;put(s,B,s.tmp)}}
+ if(o.lamp&&md.l>.01){A.clearRect(0,0,s.w,s.h);both('lamp',A);B.globalCompositeOperation='lighter';B.globalAlpha=md.l;put(s,B,s.tmp)}s.bad=0;s.fl[nm]=1;step()}
 function run(id,q,w,h,st,t){st=cl(+st||0,0,5);t=+t||0;const s=scene(id,q,w,h),D_=D[id],L=s.L,Q=M.round(st*200),kx=w/s.w,ky=h/s.h;
  const S=min(5,fl(Q/200+1e-6)),f=S>4?0:Q/200-S,a=D_.mood[S],b=D_.mood[min(5,S+1)],fm=sm(f),md={t:mx(a.t,b.t,fm),b:mx(a.b,b.b,fm),l:lp(a.l,b.l,fm)};
- if(Q!==s.Q){s.Q=Q;for(const[k,c]of s.m){const n=+k.slice(-1);if(k[0]!=='F'&&k[0]!=='_'&&n!==S&&!(n===S+1&&f>0)){freeC(c);s.m.delete(k)}}
-  for(const n in D_.lay)flat(s,n,D_.lay[n],S,f,n==='fore'?{t:mx(md.t,'#ffe6c8',.34),b:mx(md.b,'#ffe0c0',.34),l:md.l}:md,n==='refl')}
+ L.m=1;TC=c=>rg(c);const N=now();
+ /* the stages by themselves are only needed while the building grows: let go when it has stood still for a while */if(Q===s.Q&&s.tmp&&N-s.qt>4000){for(const[k,c]of s.m)if(k[0]!=='F'&&k.slice(0,3)!=='sky'){freeC(c);s.m.delete(k)}freeC(s.tmp);s.tmp=0}
+ if(Q!==s.Q){s.Qn=Q;s.qt=N;for(const[k,c]of s.m){const n=+k.slice(-1);if(k[0]!=='F'&&k[0]!=='_'&&n!==S&&!(n===S+1&&f>0)){freeC(c);s.m.delete(k)}}
+  for(const n in D_.lay)flat(s,n,D_.lay[n],S,f,n==='fore'?{t:mx(md.t,'#ffe6c8',.34),b:mx(md.b,'#ffe0c0',.34),l:md.l}:md,n==='refl');s.Q=Q}
  const m=mx(md.t,md.b,.7),mm=new Map;TC=c=>{const k=typeof c==='string'?c:c.join();let v=mm.get(k);if(!v){const e=hx(c);mm.set(k,v=`rgb(${e[0]*m[0]/255|0},${e[1]*m[1]/255|0},${e[2]*m[2]/255|0})`)}return v};L.md=md;
  q.save();q.beginPath();q.rect(0,0,w,h);q.clip();q.scale(kx,ky);
  put(s,q,lay(s,'sky'+S,g=>D_.sky(g,L,S)));if(f>0){q.globalAlpha=fm;put(s,q,lay(s,'sky'+(S+1),g=>D_.sky(g,L,S+1)));q.globalAlpha=1}
@@ -17491,6 +17504,12 @@ function gpHolder(q,p,w,h,st,t){const T0=GPT[p.era],s=q.createLinearGradient(0,0
  const k=min(w/116,h*.72/104);q.save();q.translate(w/2,h*.86);q.fillStyle='rgba(20,34,36,.26)';q.beginPath();q.ellipse(6*k,1*k,50*k,7*k,0,0,TAU);q.fill();q.scale(k,k);gpModel(q,p.id,st,'real',st<5);q.restore()}
 const GPERR={};
 function gpScene(q,id,w,h,st,t){const p=GPM[id],f=typeof GA==='object'&&GA&&GA[id];if(typeof f==='function'&&!GPERR[id]){q.save();try{f(q,w,h,clamp(st,0,5),t);q.restore();return}catch(e){GPERR[id]=1;console.error(e);q.restore()}}q.save();try{gpHolder(q,p,w,h,st,t)}catch(e){}q.restore()}
+/* paints the layers of a scene ahead, ms at a time, on a canvas nobody sees; true when the scene can be shown without a long wait. sc = the
+   scale it will be drawn at. Asked again for a scene that was shown within the last second it says yes at once. */
+const GPR={cv:null,q:null,m:new Map(),n:0};
+function gpMade(id,w,h,st,t,sc,ms){const f=typeof GA==='object'&&GA&&GA[id];if(typeof f!=='function'||GPERR[id]||typeof GA_STEP==='undefined')return true;const k=[id,w,h,sc,Math.round(st*200)].join(),n0=performance.now();if(n0-(GPR.m.get(k)||-1e9)<1000){GPR.m.set(k,n0);return true}
+ if(!GPR.cv){GPR.cv=document.createElement('canvas');GPR.q=GPR.cv.getContext('2d')}const q=GPR.q;if(!q)return true;GPR.cv.width=GPR.cv.height=1;q.setTransform(sc,0,0,sc,0,0);GA_STEP.on=1;GA_STEP.end=n0+(ms||8);let ok=true;
+ try{f(q,w,h,clamp(st,0,5),t)}catch(e){ok=e!==GA_STEP||++GPR.n>80}GA_STEP.on=0;if(ok){GPR.n=0;if(GPR.m.size>40)GPR.m.clear();GPR.m.set(k,performance.now())}return ok}
 const gpT=()=>RM?12:performance.now()/1000;
 const gpEase=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
 
@@ -17596,10 +17615,12 @@ function gpDo(a,id,n){if(a==='x')gpClose();else if(a==='back')gpPage('roll');els
 function gpOpen(id){if(!gpBuild()||G.mode!=='play')return false;if(GPS.S!==S)gpLoad();hideInfo();if(ctMenuOn())openMenu(false);if(G.mapOn)openMap(false);if(typeof obOpen==='function')obOpen(false);J.on=false;G.go=null;if(!GPU.on){GPU.on=true;GPU.ui.classList.add('on');stage.classList.add('gpon')}G.modal=G.modal||gpClose;S.gps.tip|=1;gpPage(id&&GPM[id]?'site':'roll',id);return true}
 function gpClose(){if(!GPU.on)return;GPU.on=false;GPS.cine=null;GPU.film=null;GPU.ui.classList.remove('on');stage.classList.remove('gpon');GPU.ui.innerHTML='';GPU.rows=[];GPU.pg='';if(G.modal===gpClose)G.modal=null;gpFree();try{cv.focus({preventScroll:true})}catch(e){}}
 /* the painted scenes keep layers of their own: let them go with the page */
-function gpFree(){try{if(typeof GA_FREE!=='undefined')for(const f of GA_FREE)f()}catch(e){}}
+function gpFree(){GPR.m.clear();GPR.n=0;try{if(typeof GA_FREE!=='undefined')for(const f of GA_FREE)f()}catch(e){}}
 function gpPage(pg,id){GPU.pg=pg;if(id)GPU.id=id;GPU.sel=null;GPS.k='';GPU.W=0;gpLay()}
 const gpCv=(q0,w,h,x,y,D)=>{q0.width=Math.round(w*D);q0.height=Math.round(h*D);const s=q0.style;s.width=w+'px';s.height=h+'px';s.left=x+'px';s.top=y+'px'};
-const gpD=()=>min(2,window.devicePixelRatio||1);
+/* the pictures follow the quality the phone has shown it can keep up with (5q); GPU.lo = steps down because these pages themselves were slow */
+const gpD=()=>min(qCap(),[2,1.6,1.3][GPU.lo|0],window.devicePixelRatio||1);
+function gpPace(){const n=performance.now(),d=n-(GPU.tp||0);GPU.tp=n;if(d>400||QSV.on||GPS.cine||GPU.pg==='film')return;GPU.pn=(GPU.pn|0)+1;if(d>46)GPU.ps=(GPU.ps|0)+1;if(GPU.pn<90)return;const s=GPU.ps|0;GPU.pn=GPU.ps=0;if(s>45&&(GPU.lo|0)<2){GPU.lo=(GPU.lo|0)+1;for(const r of GPU.rows){r.sz=0;r.kb=r.kp=''}if(GPU.pg==='site'&&!GPS.cine&&GPU.big){const c=GPU.big;c.width=c.height=1;GPU.rz=1}}}
 /* build the page for the size of the screen */
 function gpLay(){const u=GPU.ui,r=stage.getBoundingClientRect(),W=Math.round(r.width),H=Math.round(r.height);if(!u||W===GPU.W&&H===GPU.H)return;GPU.W=W;GPU.H=H;GPS.k='';u.innerHTML='';u.classList.toggle('wide',W>=560);GPU.rows=[];if(GPU.pg==='roll')gpLayRoll(u,W,H);else if(GPU.pg==='site')gpLaySite(u,W,H);else gpLayFilm(u,W,H)}
 function gpLayRoll(u,W,H){const wide=W>=560,w=wide?min(820,W-56):W-16,rh=wide?270:366;
@@ -17646,13 +17667,13 @@ function gpRowPic(r,t){const o=gpIsOpen(r.p.id),M=10,D=gpD();if(!r.sz){r.sz=1;gp
  if(!o){q.save();gpShape(q,r.p.fr,M,M,r.pw,r.ph);q.clip();q.fillStyle='rgba(247,238,214,.78)';q.fillRect(M,M,r.pw,r.ph);const k=min(r.pw/140,r.ph/130);q.translate(M+r.pw/2,M+r.ph*.84);q.scale(k,k);q.globalAlpha=.9;gpModel(q,r.p.id,0,'wood',1);q.restore()}
  gpFrame(q,r.p,M,M,r.pw,r.ph,!o)}
 /* called in the place of the world's picture while the page is open */
-function gpDraw(){gpLay();const t=gpT();if(!G.modal)G.modal=gpClose;if(GPU.pg==='film')return gpFilmDraw(t);gpWords();
+function gpDraw(){gpLay();gpPace();const t=gpT();if(!G.modal)G.modal=gpClose;if(GPU.pg==='film')return gpFilmDraw(t);gpWords();
  if(GPU.pg==='roll'){const y0=GPU.sc.scrollTop-60,y1=y0+GPU.H+60,vis=GPU.rows.filter((r,i)=>{const y=26+i*r.h;return y+r.h>y0&&y<y1});let nb=0;for(const r of vis){if(gpRowPaper(r)){r.kp='';if(++nb>2)break}}
-  for(const r of vis){const k=[gpIsOpen(r.p.id),Math.round(gpFrac(r.p.id)*50)].join();if(r.kp!==k){r.kp=k;gpRowPic(r,t);if(r.n==null){r.n=1}return}}
+  for(const r of vis){const k=[gpIsOpen(r.p.id),Math.round(gpFrac(r.p.id)*50)].join();if(r.kp!==k){if(!gpMade(r.p.id,r.pw,r.ph,gpIsOpen(r.p.id)?gpFrac(r.p.id):0,t,gpD()))return;r.kp=k;gpRowPic(r,t);if(r.n==null){r.n=1}return}}
   /* free what is far away */
   for(const r of GPU.rows)if(r.sz&&vis.indexOf(r)<0&&Math.abs(GPU.rows.indexOf(r)-GPU.rows.indexOf(vis[0]))>4){r.pc.width=r.bg.width=1;r.sz=0;r.kb=r.kp=''}
-  if(!RM){const op=vis.filter(r=>gpIsOpen(r.p.id));if(op.length)gpRowPic(op[GPU.hot++%op.length],t)}return}
- const q=GPU.big.getContext('2d'),D=gpD();if(GPS.cine)return gpCineDraw(q,D,t);const k=GPU.id+Math.round(gpFrac(GPU.id)*100)+GPU.W;if(RM&&GPU.kbig===k&&GPU.big.kd===k)return;GPU.kbig=k;GPU.big.kd=k;q.setTransform(D,0,0,D,0,0);const w=GPU.big.width/D,h=GPU.big.height/D,o=gpIsOpen(GPU.id);gpScene(q,GPU.id,w,h,o?gpFrac(GPU.id):0,t);
+  if(!RM){const op=vis.filter(r=>gpIsOpen(r.p.id));if(op.length){const r=op[GPU.hot++%op.length];if(gpMade(r.p.id,r.pw,r.ph,gpFrac(r.p.id),t,gpD()))gpRowPic(r,t)}}return}
+ const q=GPU.big.getContext('2d'),D=gpD();if(GPS.cine)return gpCineDraw(q,D,t);const k=GPU.id+Math.round(gpFrac(GPU.id)*100)+GPU.W;if(RM&&GPU.kbig===k&&GPU.big.kd===k)return;if(GPU.rz){GPU.rz=0;gpCv(GPU.big,GPU.land?GPU.cw:GPU.W,GPU.land?GPU.H:GPU.ch+22,0,0,D)}const w=GPU.big.width/D,h=GPU.big.height/D,o=gpIsOpen(GPU.id);if(!gpMade(GPU.id,w,h,o?gpFrac(GPU.id):0,t,D)){if(!GPU.big.kd)GPU.big.style.opacity=0;return}if(!GPU.big.kd){GPU.big.style.transition='opacity .25s';GPU.big.style.opacity=1}GPU.kbig=k;GPU.big.kd=k;q.setTransform(D,0,0,D,0,0);gpScene(q,GPU.id,w,h,o?gpFrac(GPU.id):0,t);
  if(!o){q.fillStyle='rgba(247,238,214,.6)';q.fillRect(0,0,w,h)}const g=q.createLinearGradient(0,h*.6,0,h);g.addColorStop(0,'rgba(14,24,26,0)');g.addColorStop(1,'rgba(14,24,26,.66)');q.fillStyle=g;q.fillRect(0,h*.6,w,h*.4)}
 
 /* ----- a stage goes up ----- */
@@ -17663,7 +17684,7 @@ function gpCineCap(){const c=GPS.cine,p=GPM[c.id];GPU.ov.innerHTML='<small>'+p.n
 function gpCineTap(){const c=GPS.cine;if(!c)return;if(!c.end){c.t0=-1e6;return}GPS.cine=null;if(c.whole&&c.id==='city'){gpFilm();return}GPU.W=0;GPU.sel=null;GPS.k='';gpLay()}
 /* bright four-point stars on the new glass */
 function gpStar(q,x,y,r,a){if(a<=0)return;q.save();q.globalAlpha=a;q.translate(x,y);const g=q.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.2,'rgba(255,240,190,.45)');g.addColorStop(1,'rgba(255,240,190,0)');q.fillStyle=g;q.beginPath();q.arc(0,0,r,0,TAU);q.fill();q.fillStyle='#fff';for(let i=0;i<2;i++){q.beginPath();q.moveTo(-r*1.5,0);q.quadraticCurveTo(0,0,0,-r*.12);q.quadraticCurveTo(0,0,r*1.5,0);q.quadraticCurveTo(0,0,0,r*.12);q.quadraticCurveTo(0,0,-r*1.5,0);q.fill();q.rotate(PI/2)}q.restore()}
-function gpCineDraw(q,D,t){const c=GPS.cine,w=GPU.big.width/D,h=GPU.big.height/D,u=RM?1:clamp((gpClock()-c.t0)/GPCI.dur,0,1),e=gpEase(clamp(u*1.12,0,1));q.setTransform(D,0,0,D,0,0);q.save();const z=1.1-.1*e;q.translate(w/2,h*.55);q.scale(z,z);q.translate(-w/2,-h*.55);gpScene(q,c.id,w,h,c.from+e,t);q.restore();
+function gpCineDraw(q,D,t){const c=GPS.cine,w=GPU.big.width/D,h=GPU.big.height/D;/* both stages are made ready before the clock starts */if(!c.rd&&!RM&&c.t0>0){if(!gpMade(c.id,w,h,min(5,c.from+.5),t,D*1.05,12)){c.t0=gpClock();return}c.rd=1;c.t0=gpClock()}const u=RM?1:clamp((gpClock()-c.t0)/GPCI.dur,0,1),e=gpEase(clamp(u*1.12,0,1));q.setTransform(D,0,0,D,0,0);q.save();const z=1.1-.1*e;q.translate(w/2,h*.55);q.scale(z,z);q.translate(-w/2,-h*.55);gpScene(q,c.id,w,h,c.from+e,t);q.restore();
  if(!RM&&u>.05){for(let i=0;i<18;i++){const a=.08+.8*hsh(i*3.3+c.from),k=(u-a)/.14;if(k>0&&k<1)gpStar(q,w*(.18+.64*hsh(i*7.1+c.from)),h*(.22+.5*hsh(i*5.9)),9+15*hsh(i),Math.sin(k*PI)*.9)}
   /* a band of light crosses the finished work */const s=(u-.8)/.2;if(s>0&&s<1){const x=lerp(-w*.4,w*1.4,s),g=q.createLinearGradient(x-w*.18,0,x+w*.18,h*.12);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,252,232,.4)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.fillRect(0,0,w,h)}}
  if(u>=1&&!c.end){c.end=1;sfx('coin');GPU.ov.classList.add('on')}}
@@ -17672,10 +17693,11 @@ function gpCineDraw(q,D,t){const c=GPS.cine,w=GPU.big.width/D,h=GPU.big.height/D
 /* over every project the player has built, 1885 → 2070, while one long day turns to night and the glass lights up */
 const GPF={in:4,tot:44,lo:3.4,hi:7,out:5.5};
 function gpFilm(){if(!GPU.on&&!gpOpen())return false;GPS.cine=null;const sh=GPL.filter(p=>gpSt(p.id).s>0).map(p=>p.id);if(!sh.length)return false;const d=clamp(GPF.tot/sh.length,GPF.lo,GPF.hi);GPU.film={t0:0,rd:0,sh,d,end:GPF.in+d*sh.length,card:0,cap:-2,L:{}};GPU.pg='film';GPU.W=0;gpLay();if(!S.gps.end){S.gps.end=1;try{kitEv('ending',{min:Math.round((S.st.play||0)/60),works:(S.pres&&S.pres.n||0)+1})}catch(e){}save()}sfx('mile');return true}
-function gpLayFilm(u,W,H){u.innerHTML='<div class="site" style="background:#0d1618"><canvas class="big"></canvas><div class="ov on" style="transition:opacity .5s"></div><button class="skip" type="button" data-a="fout">To the end</button><div class="fin"></div></div>';GPU.big=u.querySelector('.big');GPU.ov=u.querySelector('.ov');GPU.fin=u.querySelector('.fin');gpCv(GPU.big,W,H,0,0,min(gpD(),W*H>5e5?1.5:2));GPU.film.cap=-2;GPU.film.L={};GPU.film.rd=0;if(GPU.film.card){GPU.film.card=0;gpFilmCard()}}
+function gpLayFilm(u,W,H){u.innerHTML='<div class="site" style="background:#0d1618"><canvas class="big"></canvas><div class="ov on" style="transition:opacity .5s"></div><button class="skip" type="button" data-a="fout">To the end</button><div class="fin"></div></div>';GPU.big=u.querySelector('.big');GPU.ov=u.querySelector('.ov');GPU.fin=u.querySelector('.fin');gpCv(GPU.big,W,H,0,0,min(gpD(),W*H>5e5?1.5:2));GPU.film.cap=-2;GPU.film.L={};GPU.film.rd=GPU.film.go=0;GPU.film.A=null;if(GPU.film.card){GPU.film.card=0;gpFilmCard()}}
+const gpHalf=(id,w,h,st,t)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*.5);c.height=Math.ceil(h*.5);const q=c.getContext('2d');q.scale(.5,.5);gpScene(q,id,w,h,st,t);return c};
 /* what glows at night: only what the works has added (the scene minus the empty site), warm */
-function gpLit(id,w,h,st,t){const F=GPU.film;if(F.L[id])return F.L[id];const k=.5,cw=Math.ceil(w*k),ch=Math.ceil(h*k),mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c},A=mk(cw,ch),B=mk(cw,ch),a=A.getContext('2d'),b=B.getContext('2d');
- a.scale(k,k);gpScene(a,id,w,h,st,t);b.scale(k,k);gpScene(b,id,w,h,0,t);let dk=0;try{const I=a.getImageData(0,0,cw,ch),J=b.getImageData(0,0,cw,ch),X=I.data,Y=J.data;let sum=0;
+function gpLit(id,w,h,st,t,A){const F=GPU.film;if(F.L[id])return F.L[id];const k=.5,cw=Math.ceil(w*k),ch=Math.ceil(h*k),mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c};A=A||gpHalf(id,w,h,st,t);const B=mk(cw,ch),a=A.getContext('2d'),b=B.getContext('2d');
+ b.scale(k,k);gpScene(b,id,w,h,0,t);let dk=0;try{const I=a.getImageData(0,0,cw,ch),J=b.getImageData(0,0,cw,ch),X=I.data,Y=J.data;let sum=0;
   for(let i=0;i<X.length;i+=4){const l=X[i]*.3+X[i+1]*.59+X[i+2]*.11,d=(Math.abs(X[i]-Y[i])+Math.abs(X[i+1]-Y[i+1])+Math.abs(X[i+2]-Y[i+2]))/3,m=clamp((d-22)/50,0,1)*l/255;sum+=l;Y[i]=255*m;Y[i+1]=205*m;Y[i+2]=124*m;Y[i+3]=255}
   b.putImageData(J,0,0);/* some pictures are painted as evening already: those need no night of ours */dk=clamp((128-sum/(X.length/4))/38,0,1)}catch(e){b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,cw,ch)}
  const C1=mk(Math.ceil(cw/10),Math.ceil(ch/10)),c=C1.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(B,0,0,C1.width,C1.height);A.width=A.height=1;return F.L[id]={B,C1,dk}}
@@ -17688,11 +17710,13 @@ function gpShot(q,id,w,h,t,u,n,dir){const st=gpSt(id).s,z=1.16+.1*(dir>0?u:1-u),
 /* first the glow of every picture is made ready, one each frame, behind the title */
 function gpFilmLoad(F,t){const q=GPU.big.getContext('2d'),W=GPU.W,H=GPU.H,D=GPU.big.width/W,n=F.sh.length;if(F.cap!==-1){F.cap=-1;GPU.ov.innerHTML=gpFilmTitle(F)}q.setTransform(D,0,0,D,0,0);const g=q.createRadialGradient(W/2,H*.42,4,W/2,H*.42,max(W,H)*.6);g.addColorStop(0,'#2c4a48');g.addColorStop(1,'#0d1618');q.fillStyle=g;q.fillRect(0,0,W,H);
  const s=min(W*.8,520)/n;for(let i=0;i<n;i++){const x=W/2+(i-n/2)*s+s*.08,y=H*.42-s*.9,k=i<=F.rd;q.fillStyle=k?'#ffc56e':'rgba(255,255,255,.1)';if(k){q.shadowColor='#ff9a35';q.shadowBlur=14}lkRR(q,x,y,s*.84,s*1.8,s*.4);q.fill();q.shadowBlur=0;if(k){q.fillStyle='rgba(255,255,255,.6)';lkRR(q,x+s*.14,y+s*.3,s*.12,s*1.1,s*.06);q.fill()}}
- const id=F.sh[F.rd];try{gpLit(id,W,H,gpSt(id).s,t)}catch(e){console.error(e)}F.rd++;if(F.rd>=n)F.t0=gpClock()}
+ /* a few ms a frame: the scene, then its empty site, last the first picture of the film */if(F.rd>=n){if(gpMade(F.sh[0],W,H,gpSt(F.sh[0]).s,t,D*1.2,12)){F.go=1;F.t0=gpClock()}return}
+ const id=F.sh[F.rd],st=gpSt(id).s;try{if(!F.A){if(!gpMade(id,W,H,st,t,.5,12))return;F.A=gpHalf(id,W,H,st,t);return}if(!gpMade(id,W,H,0,t,.5,12))return;const A=F.A;F.A=null;gpLit(id,W,H,st,t,A)}catch(e){console.error(e)}F.rd++}
 const gpFilmTitle=F=>'<small>'+GPM[F.sh[0]].yr+' – '+GPM[F.sh[F.sh.length-1]].yr+'</small><b class="h">What the glass became</b><p>One long day, over everything the works has built</p>';
-function gpFilmDraw(t){const F=GPU.film;if(!F)return gpPage('roll');if(F.rd<F.sh.length)return gpFilmLoad(F,t);const el=gpClock()-F.t0,q=GPU.big.getContext('2d'),W=GPU.W,H=GPU.H,D=GPU.big.width/W,n=F.sh.length;q.setTransform(D,0,0,D,0,0);
+function gpFilmDraw(t){const F=GPU.film;if(!F)return gpPage('roll');if(!F.go&&F.rd<=F.sh.length)return gpFilmLoad(F,t);const el=gpClock()-F.t0,q=GPU.big.getContext('2d'),W=GPU.W,H=GPU.H,D=GPU.big.width/W,n=F.sh.length;q.setTransform(D,0,0,D,0,0);
  const x=clamp((el-GPF.in)/F.d,0,n-.001),i=F.card?n-1:floor(x),u=F.card?.5+.5*Math.sin((el-F.end)*.06):x-i,ng=k=>n===1?1:k/(n-1)*1.02,night=F.card?1:clamp(ng(x),0,1);
  gpShot(q,F.sh[i],W,H,t,i===0&&el<GPF.in?0:u,F.card?1:clamp(ng(i+u*.6),0,1),i%2?-1:1);
+ if(!F.card&&i<n-1)gpMade(F.sh[i+1],W,H,gpSt(F.sh[i+1]).s,t,D*1.2,6);/* made ready while this one is shown */
  /* the next picture slides in like a pane of glass being set, along the slant of the works */
  const sw=.85/F.d;if(!F.card&&i<n-1&&u>1-sw){const k=gpEase((u-1+sw)/sw);if(RM){q.save();q.globalAlpha=k;gpShot(q,F.sh[i+1],W,H,t,0,clamp(ng(i+1),0,1),i%2?1:-1);q.restore()}else{const sl=W*VSL,y=lerp(H+20,-sl-20,k);q.save();q.beginPath();q.moveTo(0,y);q.lineTo(W,y+sl);q.lineTo(W,H+sl+60);q.lineTo(0,H+sl+60);q.closePath();q.save();q.clip();gpShot(q,F.sh[i+1],W,H,t,0,clamp(ng(i+1),0,1),i%2?1:-1);q.restore();const g=q.createLinearGradient(0,y,-VSL*18,y+44);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.12,'rgba(170,240,228,.75)');g.addColorStop(.3,'rgba(255,255,255,.28)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.beginPath();q.moveTo(0,y);q.lineTo(W,y+sl);q.lineTo(W,y+sl+46);q.lineTo(0,y+46);q.fill();q.restore()}}
  if(el<.9&&!F.card){q.fillStyle='rgba(13,22,24,'+(1-el/.9)+')';q.fillRect(0,0,W,H)}if(F.card){q.fillStyle='rgba(8,14,20,.2)';q.fillRect(0,0,W,H)}
@@ -18934,7 +18958,7 @@ function plGo(z){openMap(false);if(z){mvGoZone(z);sfx('tick',300)}}
    How it works: skies and backgrounds are painted once per whole stage and cross-faded; the building itself is painted again only when
    st has moved a step (ST steps per stage), and then laid in the light of the hour. People, steam, beams and glints are drawn live.
    One large picture is kept at a time (small ones together); GA_FREE or a few idle seconds frees them. */
-var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[];
+var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[],GA_STEP=GA_STEP||{on:0,end:0};
 (()=>{
 const {sin,cos,abs,min,max,floor:fl,ceil,sqrt,hypot,round,pow}=Math,PI=Math.PI,TAU=PI*2,ST=120,
  cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,lp=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pr=(a,b,x)=>cl((x-a)/(b-a)),
@@ -19026,10 +19050,10 @@ function scaff(q,x0,x1,y0,y1,dx,dy,c,wd){const n=max(1,round((x1-x0)/dx)),m=max(
 let SC=[],tm=0;const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),freeC=e=>{e.c.width=e.c.height=0},freeS=s=>{for(const k in s.m)freeC(s.m[k]);s.m={}};
 GA_FREE.push(()=>{for(const s of SC)freeS(s);SC=[]});
 function sweep(){tm=0;const n=now();SC=SC.filter(s=>n-s.at<5000||(freeS(s),false));if(SC.length)tm=setTimeout(sweep,2500)}
-function open(id,q,w,h){let a=1;try{const m=q.getTransform();a=hypot(m.a,m.b)}catch(e){}let d=cl(round(a*2)/2,1,2.5);d=min(d,sqrt(2.9e6/(w*h)));let s=SC.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d===d);if(!s){const big=w*h*d*d>2.5e5;SC=SC.filter(e=>!big&&!e.big&&SC.length<6||(freeS(e),false));SC.push(s={id,w,h,d,big,m:{},G:null})}s.at=now();if(!tm)tm=setTimeout(sweep,2500);return s}
+function open(id,q,w,h){let a=1;try{const m=q.getTransform();a=hypot(m.a,m.b)}catch(e){}let d=cl(Math.ceil(a*2-.1)/2,1,2);d=min(d,sqrt(2.9e6/(w*h)));let s=SC.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d>=d*.8&&e.d<=d*1.7);if(!s){const big=w*h*d*d>5.5e5,N=big?1:3;SC.sort((a,b)=>b.at-a.at);SC=SC.filter((e,i)=>i<N&&(big||!e.big)||(freeS(e),false));/* two big ones (a change in the film) or four small */SC.push(s={id,w,h,d,big,m:{},G:null})}s.at=now();if(!tm)tm=setTimeout(sweep,2500);return s}
 /* a canvas of its own (n), painted by f when its key k changes; o: w,h,d of its own */
-function lay(s,n,k,f,o){let e=s.m[n];if(e&&e.k===k)return e;const w=o&&o.w||s.w,h=o&&o.h||s.h,d=s.d*(o&&o.d||1),W=ceil(w*d),Hh=ceil(h*d);if(!e){e=s.m[n]={c:document.createElement('canvas')};e.q=e.c.getContext('2d')}if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}
- e.k=k;e.w=w;e.h=h;e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.q.save();f(e.q);e.q.restore();return e}
+function lay(s,n,k,f,o){let e=s.m[n];if(e&&e.k===k)return e;const w=o&&o.w||s.w,h=o&&o.h||s.h,d=s.d*(o&&o.d||1),W=ceil(w*d),Hh=ceil(h*d);if(!e){e=s.m[n]={c:document.createElement('canvas')};e.q=e.c.getContext('2d')}if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{if(e.bad)e.c.width=W;e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}
+ e.k=null;e.bad=1;e.w=w;e.h=h;e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.q.save();f(e.q);e.q.restore();e.k=k;e.bad=0;if(n!=='raw'&&GA_STEP.on&&performance.now()>GA_STEP.end)throw GA_STEP;return e}
 const put=(q,e,a,x,y)=>{if(a!=null){if(a<.004)return;const A=q.globalAlpha;q.globalAlpha=A*min(1,a);q.drawImage(e.c,x||0,y||0,e.w,e.h);q.globalAlpha=A}else q.drawImage(e.c,x||0,y||0,e.w,e.h)};
 /* a layer that belongs to whole stages: this one, and the next one coming through; the others are let go */
 function fade(q,s,nm,n,f,fn){for(const k in s.m)if(k.startsWith(nm+'#')){const i=+k.slice(nm.length+1);if(i!==n&&i!==n+1){freeC(s.m[k]);delete s.m[k]}}put(q,lay(s,nm+'#'+n,1,g=>fn(g,n)));if(f>.002)put(q,lay(s,nm+'#'+(n+1),1,g=>fn(g,n+1)),sm(0,1,f))}
@@ -19770,15 +19794,17 @@ const REST_MS=6000,GAP30=1000/30-2;
 for(const ev of['pointerdown','pointermove','keydown','wheel','touchstart'])addEventListener(ev,()=>{lastIn=performance.now()},{capture:true,passive:true});
 /* (23.12, Ørjan: it lagged while a pad filled up) waiting on a pad that is being paid is not resting: the 30 fps step came right then */
 const camBusy=()=>!!(G.fling||J.on||G.go||P.moving||keys.l||keys.r||keys.u||keys.d);
-function frameGap(now){if(QSV.on)return GAP30;if(G.mode!=='play')return QL.hi?5:1000/60-2;if(G.modal||G.mapOn||G.adBusy||menu.classList.contains('on'))return GAP30;
+function frameGap(now){if(QSV.on)return GAP30;if(G.mode!=='play')return QL.hi?5:1000/60-2;if(G.modal||G.mapOn||G.adBusy||OB.open||menu.classList.contains('on'))return GAP30;
  const full=now-(G.payAt||-1e9)<=2500||camBusy();if(!full&&now-lastIn>REST_MS)return GAP30;return QL.hi&&(full||now-lastIn<2500)?5:1000/60-2}
 /* at 30 fps the next picture is asked for by a timer, not on every refresh of the screen: a 120 Hz screen would wake the processor three times
    for nothing. The timer ends well before the refresh that is wanted (33 ms at 60, 90 and 120 Hz) */
+/* the menu or the order book covers a phone's screen but for a narrow rim: there every third picture (10 a second) is enough, the works itself goes on */
+const behind=()=>cssW<600&&cssH>cssW&&!G.modal&&(menu.classList.contains('on')||OB.open)&&(G.skip=((G.skip|0)+1)%3)!==0;
 const askFrame=()=>requestAnimationFrame(frame);
 function nextFrame(now,gap){const w=gap>30?now+22-performance.now():0;if(w>3){QL.raf=0;/* (the screen's speed is only measured when every refresh is seen) */setTimeout(askFrame,w)}else askFrame()}
 function frame(now){qRaf(now);let gap=GAP30;try{gap=frameGap(now)}catch(e){console.error(e)}const iv=now-last;if(iv<gap){askFrame();return}nextFrame(now,gap);const dt=min(.05,max(0,iv/1000));last=now;const t0=performance.now();let busy=!!FLJ.g;
  try{if(G.mode==='intro'){flPump(9);if(kitIntroOn()){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=C.bg;ctx.fillRect(0,0,cssW,cssH)}else{G.introT+=dt;drawIntro();if(G.introT>=1.6)endIntro()}busy=true}
-  else{if(!G.dbgPause&&dt>0)update(dt);if(!G.mapOn){draw();G.drawN=(G.drawN||0)+1}else busy=true}}catch(err){console.error(err)}
+  else{if(!G.dbgPause&&dt>0)update(dt);if(!G.mapOn){if(!behind()){draw();G.drawN=(G.drawN||0)+1}}else busy=true}}catch(err){console.error(err)}
  const js=performance.now()-t0;qFrame(iv,js,busy||gap>30||G.modal||G.dbgPause||iv>30&&frame.g>30||QL.hi&&gap>QL.per+1);frame.g=gap;qMeter(now,js,iv)}
 askFrame();
 /* test hook (harmless in production) */

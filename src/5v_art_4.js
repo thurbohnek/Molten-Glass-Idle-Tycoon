@@ -3,7 +3,7 @@
    in a turning dome on a desert mountain. city (2070): a whole city under linked glass domes by the sea – the finale.
    GA.<id>(q,w,h,st,t): st 0…5, whole = finished stages, fraction = the one that grows. Finished stages are painted once into canvases
    (stage n and n+1); the picture between them is n with n+1 let through a growing opening. Light, people and machines are drawn live. */
-var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[];
+var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[],GA_STEP=GA_STEP||{on:0,end:0};
 var g4Free=(()=>{
 const PI=Math.PI,TT=PI*2,{sin,cos,floor,ceil,abs,sqrt,min,max,exp,pow,hypot,round}=Math;
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,k)=>a+(b-a)*k,
@@ -33,14 +33,16 @@ function brush(q,W,H_,d,o){let im;const iw=ceil(W*d),ih=ceil(H_*d);try{im=q.getI
 let GRN=null;function grain(q,W,H_,a){if(!GRN){GRN=document.createElement('canvas');GRN.width=GRN.height=160;const z=GRN.getContext('2d'),m=z.createImageData(160,160),r=seed(5);for(let i=0;i<m.data.length;i+=4){const v=r()<.5?0:255;m.data[i]=m.data[i+1]=m.data[i+2]=v;m.data[i+3]=r()*46}z.putImageData(m,0,0)}
  q.save();q.globalCompositeOperation='source-atop';q.globalAlpha=a;q.fillStyle=q.createPattern(GRN,'repeat');q.fillRect(0,0,W,H_);q.restore()}
 /* ---------- caches: only for the picture that is shown ---------- */
-const K={id:'',L:{},m:{},at:0};let tm=0;
-function free(){for(const k in K.L){K.L[k].c.width=K.L[k].c.height=0}K.L={};K.m={};K.id=''}
+const K={id:'',L:{},m:{},at:0};let tm=0,KS=[];/* KS: the scenes that keep their canvases, two big or three small ones; K = the one that is drawn */
+const freeK=s=>{for(const k in s.L)s.L[k].c.width=s.L[k].c.height=0;s.L={};s.m={}};
+function free(){for(const s of KS)freeK(s);KS=[];K.L={};K.m={};K.id=''}
 const now=()=>Date.now();
-function open(id,q,w,h){const m=q.getTransform?q.getTransform():{a:1,b:0},d=cl(round(hypot(m.a,m.b)*4)/4,1,2.5),k=id+'|'+w+'|'+h+'|'+d;if(k!==K.id){free();K.id=k}K.d=d;K.w=w;K.h=h;K.at=now();
- if(!tm)tm=setInterval(()=>{if(now()-K.at>15000){free();clearInterval(tm);tm=0}},5000);return d}
+function open(id,q,w,h){const m=q.getTransform?q.getTransform():{a:1,b:0},d=cl(ceil(hypot(m.a,m.b)*4-.1)/4,1,2),k=id+'|'+w+'|'+h;let s=KS.find(e=>e.id===k&&e.d>=d*.8&&e.d<=d*1.7);if(!s){const big=w*h*d*d>5.5e5,n=big?1:2;KS.sort((a,b)=>b.at-a.at);KS=KS.filter((e,i)=>i<n&&(big||!e.big)||(freeK(e),false));KS.push(s={id:k,d,big,L:{},m:{},at:0})}
+ K.id=k;K.L=s.L;K.m=s.m;K.d=s.d;K.w=w;K.h=h;K.at=s.at=now();
+ if(!tm)tm=setInterval(()=>{const n=now();KS=KS.filter(s=>n-s.at<8000||(freeK(s),false));if(!KS.length){free();clearInterval(tm);tm=0}},4000);return s.d}
 /* a canvas of its own, painted by f when its key changes */
 function lay(n,key,f,o){o=o||{};let e=K.L[n];if(e&&e.k===key)return e;const w=o.w||K.w,h=o.h||K.h,d=(o.d||1)*K.d;if(!e){e=K.L[n]={c:document.createElement('canvas')};e.q=e.c.getContext('2d')}
- const W=ceil(w*d),Hh=ceil(h*d);if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.k=key;e.w=w;e.h=h;e.d=d;e.q.save();f(e.q,d);e.q.restore();return e}
+ const W=ceil(w*d),Hh=ceil(h*d);if(e.c.width!==W||e.c.height!==Hh){e.c.width=W;e.c.height=Hh}else{if(e.bad)e.c.width=W;e.q.setTransform(1,0,0,1,0,0);e.q.clearRect(0,0,W,Hh)}e.q.setTransform(d,0,0,d,0,0);e.q.globalAlpha=1;e.q.globalCompositeOperation='source-over';e.k=null;e.bad=1;e.w=w;e.h=h;e.d=d;e.q.save();f(e.q,d);e.q.restore();e.k=key;e.bad=0;if(GA_STEP.on&&performance.now()>GA_STEP.end)throw GA_STEP;return e}
 const drop=n=>{const e=K.L[n];if(e){e.c.width=e.c.height=0;delete K.L[n]}};
 const put=(q,e,a,x,y)=>{if(a!=null){if(a<.004)return;q.globalAlpha=min(1,a)}q.drawImage(e.c,x||0,y||0,e.w,e.h);if(a!=null)q.globalAlpha=1};
 /* stage n and n+1 of a layer, the next one let through clip(q,f); then the light of the hour is laid over it */
@@ -289,7 +291,7 @@ function sDome(q,G,st,th,L,nt,t){const{cx,yc,R,u}=G,k=.115,wo=.52*R,rho=sqrt(R*R
   if(st>2.35)sTel(q,G,st,th,L,nt,t);q.restore();
   /* 3. the shell in two halves, with the gap between */const sh=(s)=>{const b=Math.atan2(rho,s*wo*cos(th));q.moveTo(cx+s*R,yc);q.arc(cx,yc,R,s<0?PI:0,-b,s>0);for(let i=0;i<=14;i++){const p=E(s,lp(PI/2,a0,i/14));q.lineTo(p[0],p[1])}};q.beginPath();{/* both halves and the sill in one outline */const b0=Math.atan2(rho,-wo*cos(th)),b1=Math.atan2(rho,wo*cos(th));q.moveTo(cx-R,yc);q.arc(cx,yc,R,PI,TT-b0,false);for(let i=0;i<=14;i++){const p=E(-1,lp(PI/2,a0,i/14));q.lineTo(p[0],p[1])}for(let i=0;i<=8;i++){const x=lp(-wo,wo,i/8),z=sqrt(max(0,rho*cos(a0)*rho*cos(a0)+wo*wo-x*x)),X_=x*cos(th)+z*sin(th);q.lineTo(cx+X_,yc-rho*sin(a0)+k*z)}for(let i=14;i>=0;i--){const p=E(1,lp(PI/2,a0,i/14));q.lineTo(p[0],p[1])}q.arc(cx,yc,R,TT-b1,TT,false);q.ellipse(cx,yc,R,k*R,0,0,PI);q.closePath()}
   q.save();q.fillStyle=rg(q,cx-.42*R,yc-.62*R,1.75*R,[0,D('#ffffff')],[.28,D('#eef1f4')],[.6,D('#a9b4c8')],[1,D('#4d5878')]);q.fill();q.clip();
-  const dl=TT/30,dp=PI/2/8;for(let i=0;i<30;i++){const la=i*dl+th;if(cos(la+dl/2)<-.05)continue;for(let j=0;j<8;j++){const v=hs(i*7+j*3.3);if(v>.35&&v<.7)continue;const a=P(la,j*dp),b=P(la+dl,j*dp),c=P(la+dl,j*dp+dp),e=P(la,j*dp+dp);q.fillStyle=v<.5?'rgba(255,255,255,.13)':'rgba(24,34,70,.09)';pl(q,[a,b,c,e]);q.fill()}}
+  const dl=TT/30,dp=PI/2/8;for(const lt of[1,0]){/* all light plates in one fill, all dark ones in another */q.beginPath();for(let i=0;i<30;i++){const la=i*dl+th;if(cos(la+dl/2)<-.05)continue;for(let j=0;j<8;j++){const v=hs(i*7+j*3.3);if(lt?v>.35:v<.7)continue;const a=P(la,j*dp),b=P(la+dl,j*dp),c=P(la+dl,j*dp+dp),e=P(la,j*dp+dp);q.moveTo(a[0],a[1]);q.lineTo(b[0],b[1]);q.lineTo(c[0],c[1]);q.lineTo(e[0],e[1]);q.closePath()}}q.fillStyle=lt?'rgba(255,255,255,.13)':'rgba(24,34,70,.09)';q.fill()}
   const seams=(c,lw,dx)=>{q.strokeStyle=c;q.lineWidth=lw;q.beginPath();for(let i=0;i<30;i++){const la=i*dl+th;if(cos(la)<0)continue;for(let j=0;j<=8;j++){const p=P(la,j*dp);j?q.lineTo(p[0]+dx,p[1]+dx):q.moveTo(p[0]+dx,p[1]+dx)}}for(let j=1;j<8;j++){const c2=cos(j*dp)*R,y=yc-R*sin(j*dp);q.moveTo(cx+c2+dx,y+dx);q.ellipse(cx+dx,y+dx,c2,k*c2,0,0,PI)}q.stroke()};seams(D('#ffffff',.6),.8*u,.7*u);seams(D('#5a6788',.55),.7*u,0);
   q.restore();
   /* 4. the two great doors, slid aside, and the bright edges of the gap */for(const s of[-1,1]){const dw=.17*R,I=[],O=[];for(let i=0;i<=16;i++){const a=lp(PI/2+.06,a0*.75,i/16),p=E(s,a),x2=wo+dw,r2=sqrt(max(0,R*R*1.05-x2*x2)),z=r2*cos(a),y=r2*sin(a);I.push([cx+(p[0]-cx)*1.012,yc+(p[1]-yc)*1.012]);O.push([cx+s*x2*cos(th)+z*sin(th),yc-y+k*(z*cos(th)-s*x2*sin(th))])}pl(q,[...I,...O.reverse()]);q.fillStyle=lg(q,I[0][0],topY,I[8][0]+s*dw,yc,[0,D(s<0?'#ffffff':'#e8ecf2')],[.5,D(s<0?'#d5dce6':'#a3aec4')],[1,D(s<0?'#8b97b2':'#5e6a8a')]);q.fill();q.strokeStyle=D('#54607f',.7);q.lineWidth=.8*u;q.stroke();for(let i=2;i<16;i+=2){const o=O[16-i];ln(q,I[i][0],I[i][1],o[0],o[1],D('#66738f',.45),.7*u)}q.strokeStyle=nt>.4?'rgba(255,206,140,.95)':D('#ffffff',.95);q.lineWidth=1.5*u;pl(q,I,1);q.stroke()}

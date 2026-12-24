@@ -3,7 +3,7 @@
    How it works: every whole stage is painted once into an offscreen canvas. While a stage grows, the next stage's picture shows through a
    growing mask (panes, rings, terraces), the light of the day is laid over both, and the result is kept until st has moved a little.
    Per frame there are only a few blits plus what moves. Canvases are freed when the scene is left. */
-var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[];
+var GA=GA||{},GA_ICO=GA_ICO||{},GA_FREE=GA_FREE||[],GA_STEP=GA_STEP||{on:0,end:0};
 (()=>{
 const M=Math,PI=M.PI,TAU=PI*2,sin=M.sin,cos=M.cos,abs=M.abs,min=M.min,max=M.max,fl=M.floor,hyp=M.hypot,
  cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,lp=(a,b,t)=>a+(b-a)*t,sm=t=>{t=cl(t);return t*t*(3-2*t)},
@@ -70,23 +70,26 @@ const add=(q,f)=>{q.save();q.globalCompositeOperation='lighter';f();q.restore()}
 function star(q,x,y,r,a,n=.1){if(a<=.01)return;q.save();q.globalAlpha*=min(1,a);q.fillStyle='#fffdf0';q.beginPath();for(let i=0;i<8;i++){const g=i*PI/4,R=i&1?r*n:r*(i%4?.62:1);q.lineTo(x+sin(g)*R,y-cos(g)*R)}q.closePath();q.fill();q.restore()}
 /* ---------- the cache ---------- */
 let SC=[],tm=0;const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
-const freeC=c=>{c.width=c.height=0},freeS=s=>{for(const c of s.m.values())freeC(c);s.m.clear();if(s.tmp)freeC(s.tmp),s.tmp=0;s.Q=-1};
+const freeC=c=>{c.width=c.height=0},freeS=s=>{for(const c of s.m.values())freeC(c);s.m.clear();if(s.tmp)freeC(s.tmp),s.tmp=0;s.Q=-1;s.fl=undefined};
 GA_FREE.push(()=>{for(const s of SC)freeS(s);SC=[]});
 function sweep(){tm=0;const n=now();SC=SC.filter(s=>n-s.at<4000||(freeS(s),false));if(SC.length)tm=setTimeout(sweep,2500)}
-function scene(id,q,w,h){let a=1;try{const m=q.getTransform();a=hyp(m.a,m.b)}catch(e){}let d=cl(a,1,2.5);d=min(d,M.sqrt(2.7e6/(w*h)));d=M.round(d*20)/20;w=M.round(w);h=M.round(h);let s=SC.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d===d);if(!s){for(const e of SC)freeS(e);SC=[s={id,w,h,d,m:new Map,Q:-1,L:D[id].mk(w,h)}];}s.at=now();if(!tm)tm=setTimeout(sweep,2500);return s}
+function scene(id,q,w,h){let a=1;try{const m=q.getTransform();a=hyp(m.a,m.b)}catch(e){}let d=cl(M.ceil(a*2-.1)/2,1,2);d=min(d,M.sqrt(2.7e6/(w*h)));w=M.round(w);h=M.round(h);let s=SC.find(e=>e.id===id&&e.w===w&&e.h===h&&e.d>=d*.8&&e.d<=d*1.7);if(!s){const big=w*h*d*d>5.5e5,n=big?1:2;SC.sort((a,b)=>b.at-a.at);SC=SC.filter((e,i)=>i<n&&(big||!e.big)||(freeS(e),false));/* two big ones (a change in the film) or three small */SC.push(s={id,w,h,d,big,m:new Map,Q:-1,L:D[id].mk(w,h)})}s.at=now();if(!tm)tm=setTimeout(sweep,2500);return s}
 const mkC=s=>{const c=document.createElement('canvas');c.width=M.ceil(s.w*s.d);c.height=M.ceil(s.h*s.d);return c},g2=(s,c)=>{const g=c.getContext('2d');g.setTransform(s.d,0,0,s.d,0,0);return g};
-function lay(s,k,fn){let c=s.m.get(k);if(!c){c=mkC(s);s.m.set(k,c);const g=g2(s,c);fn(g)}return c}
+function lay(s,k,fn){let c=s.m.get(k);if(!c){c=mkC(s);const g=g2(s,c);fn(g);s.m.set(k,c);step()}return c}
+const step=()=>{if(GA_STEP.on&&performance.now()>GA_STEP.end)throw GA_STEP};
 const put=(s,g,c)=>g.drawImage(c,0,0,s.w,s.h);
 /* one layer (site / fore / refl) for the stage st: this stage, the next one through its mask, the light of the hour, the lamps */
-function flat(s,nm,o,S,f,md,mir){const L=s.L,D_=D[s.id],pic=(k,n)=>lay(s,nm+k+n,g=>{L.m=mir?-1:1;o[k](g,L,n);L.m=1});let c=s.m.get('F'+nm);if(!c){c=mkC(s);s.m.set('F'+nm,c)}if(!s.tmp)s.tmp=mkC(s);
+function flat(s,nm,o,S,f,md,mir){const L=s.L,D_=D[s.id],pic=(k,n)=>lay(s,nm+k+n,g=>{L.m=mir?-1:1;o[k](g,L,n);L.m=1});let c=s.m.get('F'+nm);if(!c){c=mkC(s);s.m.set('F'+nm,c)}if(!s.tmp)s.tmp=mkC(s);if(s.fl===undefined||s.flQ!==s.Qn){s.fl={};s.flQ=s.Qn}if(s.fl[nm])return;if(s.bad){s.tmp.width=s.tmp.width;c.width=c.width}s.bad=1;
  const A=g2(s,s.tmp),B=g2(s,c);for(const g of[A,B]){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,s.w,s.h)}
  const both=(k,g)=>{const fd=f>0&&o.fade===S;if(fd)g.globalAlpha=1-f;put(s,g,pic(k,S));if(f>0){g.save();if(fd)g.globalAlpha=f;else{g.beginPath();L.m=mir?-1:1;o.mask(g,L,S,f);L.m=1;g.clip();g.clearRect(0,0,s.w,s.h)}g.globalCompositeOperation='lighter';put(s,g,pic(k,S+1));g.restore();g.globalAlpha=1}if(o.grow){L.m=mir?-1:1;o.grow(g,L,S+f,k==='lamp'?1:0);L.m=1}};
  both('pic',A);put(s,B,s.tmp);B.globalCompositeOperation='multiply';B.fillStyle=lin(B,0,0,0,s.h,[0,md.t],[1,md.b]);B.fillRect(0,0,s.w,s.h);B.globalCompositeOperation='destination-in';put(s,B,s.tmp);
- if(o.lamp&&md.l>.01){A.clearRect(0,0,s.w,s.h);both('lamp',A);B.globalCompositeOperation='lighter';B.globalAlpha=md.l;put(s,B,s.tmp)}}
+ if(o.lamp&&md.l>.01){A.clearRect(0,0,s.w,s.h);both('lamp',A);B.globalCompositeOperation='lighter';B.globalAlpha=md.l;put(s,B,s.tmp)}s.bad=0;s.fl[nm]=1;step()}
 function run(id,q,w,h,st,t){st=cl(+st||0,0,5);t=+t||0;const s=scene(id,q,w,h),D_=D[id],L=s.L,Q=M.round(st*200),kx=w/s.w,ky=h/s.h;
  const S=min(5,fl(Q/200+1e-6)),f=S>4?0:Q/200-S,a=D_.mood[S],b=D_.mood[min(5,S+1)],fm=sm(f),md={t:mx(a.t,b.t,fm),b:mx(a.b,b.b,fm),l:lp(a.l,b.l,fm)};
- if(Q!==s.Q){s.Q=Q;for(const[k,c]of s.m){const n=+k.slice(-1);if(k[0]!=='F'&&k[0]!=='_'&&n!==S&&!(n===S+1&&f>0)){freeC(c);s.m.delete(k)}}
-  for(const n in D_.lay)flat(s,n,D_.lay[n],S,f,n==='fore'?{t:mx(md.t,'#ffe6c8',.34),b:mx(md.b,'#ffe0c0',.34),l:md.l}:md,n==='refl')}
+ L.m=1;TC=c=>rg(c);const N=now();
+ /* the stages by themselves are only needed while the building grows: let go when it has stood still for a while */if(Q===s.Q&&s.tmp&&N-s.qt>4000){for(const[k,c]of s.m)if(k[0]!=='F'&&k.slice(0,3)!=='sky'){freeC(c);s.m.delete(k)}freeC(s.tmp);s.tmp=0}
+ if(Q!==s.Q){s.Qn=Q;s.qt=N;for(const[k,c]of s.m){const n=+k.slice(-1);if(k[0]!=='F'&&k[0]!=='_'&&n!==S&&!(n===S+1&&f>0)){freeC(c);s.m.delete(k)}}
+  for(const n in D_.lay)flat(s,n,D_.lay[n],S,f,n==='fore'?{t:mx(md.t,'#ffe6c8',.34),b:mx(md.b,'#ffe0c0',.34),l:md.l}:md,n==='refl');s.Q=Q}
  const m=mx(md.t,md.b,.7),mm=new Map;TC=c=>{const k=typeof c==='string'?c:c.join();let v=mm.get(k);if(!v){const e=hx(c);mm.set(k,v=`rgb(${e[0]*m[0]/255|0},${e[1]*m[1]/255|0},${e[2]*m[2]/255|0})`)}return v};L.md=md;
  q.save();q.beginPath();q.rect(0,0,w,h);q.clip();q.scale(kx,ky);
  put(s,q,lay(s,'sky'+S,g=>D_.sky(g,L,S)));if(f>0){q.globalAlpha=fm;put(s,q,lay(s,'sky'+(S+1),g=>D_.sky(g,L,S+1)));q.globalAlpha=1}

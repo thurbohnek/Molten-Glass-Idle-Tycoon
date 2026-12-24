@@ -27,7 +27,7 @@ flowPulse=function(){FLOW.chk-=1/60;if(FLOW.chk<=0){FLOW.chk=1;if(flowKey()!==FL
 for(const k in DF_PLATE)DF_PLATE[k]=0;
 /* (called by the floor job, 5q, when the new floor's mask is ready)
    the colours the dust is painted with: a little darker than the floor it lies on */
-function dfTone(){const t=wgTier(),D=t===0?[[120,108,86],[44,38,32],[150,130,94],[104,86,62]]:t===1?[[150,140,120],[74,68,60],[176,158,122],[128,112,92]]:[[168,164,148],[128,130,124],[190,180,152],[156,148,130]];for(let i=0;i<4;i++)for(let j=0;j<3;j++)DFC[i][j]=D[i][j];DF.atl=null}
+function dfTone(){const t=wgTier(),D=t===0?[[120,108,86],[44,38,32],[150,130,94],[104,86,62]]:t===1?[[150,140,120],[74,68,60],[176,158,122],[128,112,92]]:[[168,164,148],[128,130,124],[190,180,152],[156,148,130]];let n=0;for(let i=0;i<4;i++)for(let j=0;j<3;j++)if(DFC[i][j]!==D[i][j]){DFC[i][j]=D[i][j];n=1}if(n)DF.atl=null}
 /* no oil, no rust: both stamps are left empty */
 {const DA0=dfAtlas;dfAtlas=function(){const A=DA0();for(const L of[A.oil,A.rust])for(const c of L)c.width=c.width;return A}}
 /* how strongly the floor dirt shows (hook in 5j): cleaner by the era, and softer on a light floor */
