@@ -2572,7 +2572,11 @@ const NC=20,GW=Math.ceil((WW-WX0)/NC),GH=Math.ceil(WHMAX/NC);
 const BLK=new Uint8Array(GW*GH);let navDirty=true;let FIELDS={},nFields=0;const QUE=new Int32Array(GW*GH);
 function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16))return true;/* Phase 6: the Earth band opens */
  for(const s of SOLIDS){if(s.r){if(hyp(x-s.x,y-s.y)<s.r+m)return true}else if(x>s.x-m&&x<s.x+s.w+m&&y>s.y-m&&y<s.y+s.h+m)return true}return false}
-function rebuildNav(){for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,12)?1:0;FIELDS={};nFields=0;navDirty=false}
+/* same answer as asking blockedPt for every cell, but each thing is only held against the cells round it */
+function rebuildNav(){const A=SOLIDS,m=12;SOLIDS=[];for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,m)?1:0;SOLIDS=A;
+ for(const s of A){const r=s.r?s.r+m:0,x0=s.r?s.x-r:s.x-m,x1=s.r?s.x+r:s.x+s.w+m,y0=s.r?s.y-r:s.y-m,y1=s.r?s.y+r:s.y+s.h+m;
+  for(let j=max(0,floor(y0/NC-1)),J=min(GH-1,Math.ceil(y1/NC));j<=J;j++)for(let i=max(0,floor((x0-WX0)/NC-1)),I=min(GW-1,Math.ceil((x1-WX0)/NC));i<=I;i++){const x=WX0+i*NC+NC/2,y=j*NC+NC/2;if(s.r?hyp(x-s.x,y-s.y)<r:x>x0&&x<x1&&y>y0&&y<y1)BLK[j*GW+i]=1}}
+ FIELDS={};nFields=0;navDirty=false}
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
 function field(tx,ty){if(navDirty)rebuildNav();const key=(tx|0)+','+(ty|0);let f=FIELDS[key];if(f)return f;
  if(nFields>200){FIELDS={};nFields=0}
@@ -14594,7 +14598,7 @@ flowPulse=function(){FLOW.chk-=1/60;if(FLOW.chk<=0){FLOW.chk=1;if(flowKey()!==FL
 for(const k in DF_PLATE)DF_PLATE[k]=0;
 /* (called by the floor job, 5q, when the new floor's mask is ready)
    the colours the dust is painted with: a little darker than the floor it lies on */
-function dfTone(){const t=wgTier(),D=t===0?[[120,108,86],[44,38,32],[150,130,94],[104,86,62]]:t===1?[[150,140,120],[74,68,60],[176,158,122],[128,112,92]]:[[168,164,148],[128,130,124],[190,180,152],[156,148,130]];for(let i=0;i<4;i++)for(let j=0;j<3;j++)DFC[i][j]=D[i][j];DF.atl=null}
+function dfTone(){const t=wgTier(),D=t===0?[[120,108,86],[44,38,32],[150,130,94],[104,86,62]]:t===1?[[150,140,120],[74,68,60],[176,158,122],[128,112,92]]:[[168,164,148],[128,130,124],[190,180,152],[156,148,130]];let n=0;for(let i=0;i<4;i++)for(let j=0;j<3;j++)if(DFC[i][j]!==D[i][j]){DFC[i][j]=D[i][j];n=1}if(n)DF.atl=null}
 /* no oil, no rust: both stamps are left empty */
 {const DA0=dfAtlas;dfAtlas=function(){const A=DA0();for(const L of[A.oil,A.rust])for(const c of L)c.width=c.width;return A}}
 /* how strongly the floor dirt shows (hook in 5j): cleaner by the era, and softer on a light floor */
@@ -16465,7 +16469,7 @@ function sDome(q,G,st,th,L,nt,t){const{cx,yc,R,u}=G,k=.115,wo=.52*R,rho=sqrt(R*R
   if(st>2.35)sTel(q,G,st,th,L,nt,t);q.restore();
   /* 3. the shell in two halves, with the gap between */const sh=(s)=>{const b=Math.atan2(rho,s*wo*cos(th));q.moveTo(cx+s*R,yc);q.arc(cx,yc,R,s<0?PI:0,-b,s>0);for(let i=0;i<=14;i++){const p=E(s,lp(PI/2,a0,i/14));q.lineTo(p[0],p[1])}};q.beginPath();{/* both halves and the sill in one outline */const b0=Math.atan2(rho,-wo*cos(th)),b1=Math.atan2(rho,wo*cos(th));q.moveTo(cx-R,yc);q.arc(cx,yc,R,PI,TT-b0,false);for(let i=0;i<=14;i++){const p=E(-1,lp(PI/2,a0,i/14));q.lineTo(p[0],p[1])}for(let i=0;i<=8;i++){const x=lp(-wo,wo,i/8),z=sqrt(max(0,rho*cos(a0)*rho*cos(a0)+wo*wo-x*x)),X_=x*cos(th)+z*sin(th);q.lineTo(cx+X_,yc-rho*sin(a0)+k*z)}for(let i=14;i>=0;i--){const p=E(1,lp(PI/2,a0,i/14));q.lineTo(p[0],p[1])}q.arc(cx,yc,R,TT-b1,TT,false);q.ellipse(cx,yc,R,k*R,0,0,PI);q.closePath()}
   q.save();q.fillStyle=rg(q,cx-.42*R,yc-.62*R,1.75*R,[0,D('#ffffff')],[.28,D('#eef1f4')],[.6,D('#a9b4c8')],[1,D('#4d5878')]);q.fill();q.clip();
-  const dl=TT/30,dp=PI/2/8;for(let i=0;i<30;i++){const la=i*dl+th;if(cos(la+dl/2)<-.05)continue;for(let j=0;j<8;j++){const v=hs(i*7+j*3.3);if(v>.35&&v<.7)continue;const a=P(la,j*dp),b=P(la+dl,j*dp),c=P(la+dl,j*dp+dp),e=P(la,j*dp+dp);q.fillStyle=v<.5?'rgba(255,255,255,.13)':'rgba(24,34,70,.09)';pl(q,[a,b,c,e]);q.fill()}}
+  const dl=TT/30,dp=PI/2/8;for(const lt of[1,0]){/* all light plates in one fill, all dark ones in another */q.beginPath();for(let i=0;i<30;i++){const la=i*dl+th;if(cos(la+dl/2)<-.05)continue;for(let j=0;j<8;j++){const v=hs(i*7+j*3.3);if(lt?v>.35:v<.7)continue;const a=P(la,j*dp),b=P(la+dl,j*dp),c=P(la+dl,j*dp+dp),e=P(la,j*dp+dp);q.moveTo(a[0],a[1]);q.lineTo(b[0],b[1]);q.lineTo(c[0],c[1]);q.lineTo(e[0],e[1]);q.closePath()}}q.fillStyle=lt?'rgba(255,255,255,.13)':'rgba(24,34,70,.09)';q.fill()}
   const seams=(c,lw,dx)=>{q.strokeStyle=c;q.lineWidth=lw;q.beginPath();for(let i=0;i<30;i++){const la=i*dl+th;if(cos(la)<0)continue;for(let j=0;j<=8;j++){const p=P(la,j*dp);j?q.lineTo(p[0]+dx,p[1]+dx):q.moveTo(p[0]+dx,p[1]+dx)}}for(let j=1;j<8;j++){const c2=cos(j*dp)*R,y=yc-R*sin(j*dp);q.moveTo(cx+c2+dx,y+dx);q.ellipse(cx+dx,y+dx,c2,k*c2,0,0,PI)}q.stroke()};seams(D('#ffffff',.6),.8*u,.7*u);seams(D('#5a6788',.55),.7*u,0);
   q.restore();
   /* 4. the two great doors, slid aside, and the bright edges of the gap */for(const s of[-1,1]){const dw=.17*R,I=[],O=[];for(let i=0;i<=16;i++){const a=lp(PI/2+.06,a0*.75,i/16),p=E(s,a),x2=wo+dw,r2=sqrt(max(0,R*R*1.05-x2*x2)),z=r2*cos(a),y=r2*sin(a);I.push([cx+(p[0]-cx)*1.012,yc+(p[1]-yc)*1.012]);O.push([cx+s*x2*cos(th)+z*sin(th),yc-y+k*(z*cos(th)-s*x2*sin(th))])}pl(q,[...I,...O.reverse()]);q.fillStyle=lg(q,I[0][0],topY,I[8][0]+s*dw,yc,[0,D(s<0?'#ffffff':'#e8ecf2')],[.5,D(s<0?'#d5dce6':'#a3aec4')],[1,D(s<0?'#8b97b2':'#5e6a8a')]);q.fill();q.strokeStyle=D('#54607f',.7);q.lineWidth=.8*u;q.stroke();for(let i=2;i<16;i+=2){const o=O[16-i];ln(q,I[i][0],I[i][1],o[0],o[1],D('#66738f',.45),.7*u)}q.strokeStyle=nt>.4?'rgba(255,206,140,.95)':D('#ffffff',.95);q.lineWidth=1.5*u;pl(q,I,1);q.stroke()}
@@ -19685,15 +19689,17 @@ const REST_MS=6000,GAP30=1000/30-2;
 for(const ev of['pointerdown','pointermove','keydown','wheel','touchstart'])addEventListener(ev,()=>{lastIn=performance.now()},{capture:true,passive:true});
 /* (23.12, Ørjan: it lagged while a pad filled up) waiting on a pad that is being paid is not resting: the 30 fps step came right then */
 const camBusy=()=>!!(G.fling||J.on||G.go||P.moving||keys.l||keys.r||keys.u||keys.d);
-function frameGap(now){if(QSV.on)return GAP30;if(G.mode!=='play')return QL.hi?5:1000/60-2;if(G.modal||G.mapOn||G.adBusy||menu.classList.contains('on'))return GAP30;
+function frameGap(now){if(QSV.on)return GAP30;if(G.mode!=='play')return QL.hi?5:1000/60-2;if(G.modal||G.mapOn||G.adBusy||OB.open||menu.classList.contains('on'))return GAP30;
  const full=now-(G.payAt||-1e9)<=2500||camBusy();if(!full&&now-lastIn>REST_MS)return GAP30;return QL.hi&&(full||now-lastIn<2500)?5:1000/60-2}
 /* at 30 fps the next picture is asked for by a timer, not on every refresh of the screen: a 120 Hz screen would wake the processor three times
    for nothing. The timer ends well before the refresh that is wanted (33 ms at 60, 90 and 120 Hz) */
+/* the menu or the order book covers a phone's screen but for a narrow rim: there every third picture (10 a second) is enough, the works itself goes on */
+const behind=()=>cssW<600&&cssH>cssW&&!G.modal&&(menu.classList.contains('on')||OB.open)&&(G.skip=((G.skip|0)+1)%3)!==0;
 const askFrame=()=>requestAnimationFrame(frame);
 function nextFrame(now,gap){const w=gap>30?now+22-performance.now():0;if(w>3){QL.raf=0;/* (the screen's speed is only measured when every refresh is seen) */setTimeout(askFrame,w)}else askFrame()}
 function frame(now){qRaf(now);let gap=GAP30;try{gap=frameGap(now)}catch(e){console.error(e)}const iv=now-last;if(iv<gap){askFrame();return}nextFrame(now,gap);const dt=min(.05,max(0,iv/1000));last=now;const t0=performance.now();let busy=!!FLJ.g;
  try{if(G.mode==='intro'){flPump(9);if(kitIntroOn()){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=C.bg;ctx.fillRect(0,0,cssW,cssH)}else{G.introT+=dt;drawIntro();if(G.introT>=1.6)endIntro()}busy=true}
-  else{if(!G.dbgPause&&dt>0)update(dt);if(!G.mapOn){draw();G.drawN=(G.drawN||0)+1}else busy=true}}catch(err){console.error(err)}
+  else{if(!G.dbgPause&&dt>0)update(dt);if(!G.mapOn){if(!behind()){draw();G.drawN=(G.drawN||0)+1}}else busy=true}}catch(err){console.error(err)}
  const js=performance.now()-t0;qFrame(iv,js,busy||gap>30||G.modal||G.dbgPause||iv>30&&frame.g>30||QL.hi&&gap>QL.per+1);frame.g=gap;qMeter(now,js,iv)}
 askFrame();
 /* test hook (harmless in production) */

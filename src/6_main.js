@@ -119,15 +119,17 @@ const REST_MS=6000,GAP30=1000/30-2;
 for(const ev of['pointerdown','pointermove','keydown','wheel','touchstart'])addEventListener(ev,()=>{lastIn=performance.now()},{capture:true,passive:true});
 /* (23.12, Ørjan: it lagged while a pad filled up) waiting on a pad that is being paid is not resting: the 30 fps step came right then */
 const camBusy=()=>!!(G.fling||J.on||G.go||P.moving||keys.l||keys.r||keys.u||keys.d);
-function frameGap(now){if(QSV.on)return GAP30;if(G.mode!=='play')return QL.hi?5:1000/60-2;if(G.modal||G.mapOn||G.adBusy||menu.classList.contains('on'))return GAP30;
+function frameGap(now){if(QSV.on)return GAP30;if(G.mode!=='play')return QL.hi?5:1000/60-2;if(G.modal||G.mapOn||G.adBusy||OB.open||menu.classList.contains('on'))return GAP30;
  const full=now-(G.payAt||-1e9)<=2500||camBusy();if(!full&&now-lastIn>REST_MS)return GAP30;return QL.hi&&(full||now-lastIn<2500)?5:1000/60-2}
 /* at 30 fps the next picture is asked for by a timer, not on every refresh of the screen: a 120 Hz screen would wake the processor three times
    for nothing. The timer ends well before the refresh that is wanted (33 ms at 60, 90 and 120 Hz) */
+/* the menu or the order book covers a phone's screen but for a narrow rim: there every third picture (10 a second) is enough, the works itself goes on */
+const behind=()=>cssW<600&&cssH>cssW&&!G.modal&&(menu.classList.contains('on')||OB.open)&&(G.skip=((G.skip|0)+1)%3)!==0;
 const askFrame=()=>requestAnimationFrame(frame);
 function nextFrame(now,gap){const w=gap>30?now+22-performance.now():0;if(w>3){QL.raf=0;/* (the screen's speed is only measured when every refresh is seen) */setTimeout(askFrame,w)}else askFrame()}
 function frame(now){qRaf(now);let gap=GAP30;try{gap=frameGap(now)}catch(e){console.error(e)}const iv=now-last;if(iv<gap){askFrame();return}nextFrame(now,gap);const dt=min(.05,max(0,iv/1000));last=now;const t0=performance.now();let busy=!!FLJ.g;
  try{if(G.mode==='intro'){flPump(9);if(kitIntroOn()){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=C.bg;ctx.fillRect(0,0,cssW,cssH)}else{G.introT+=dt;drawIntro();if(G.introT>=1.6)endIntro()}busy=true}
-  else{if(!G.dbgPause&&dt>0)update(dt);if(!G.mapOn){draw();G.drawN=(G.drawN||0)+1}else busy=true}}catch(err){console.error(err)}
+  else{if(!G.dbgPause&&dt>0)update(dt);if(!G.mapOn){if(!behind()){draw();G.drawN=(G.drawN||0)+1}}else busy=true}}catch(err){console.error(err)}
  const js=performance.now()-t0;qFrame(iv,js,busy||gap>30||G.modal||G.dbgPause||iv>30&&frame.g>30||QL.hi&&gap>QL.per+1);frame.g=gap;qMeter(now,js,iv)}
 askFrame();
 /* test hook (harmless in production) */
