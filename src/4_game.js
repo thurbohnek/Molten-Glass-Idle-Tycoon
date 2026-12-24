@@ -79,7 +79,8 @@ function update(dt){
  if(G.fling){const f=G.fling;if(G.mapOn||G.modal||G.crane||!G.free)G.fling=null;else{const k=Math.exp(-dt*(f.k||1.5));cam.x+=f.vx*dt;cam.y+=f.vy*dt;f.vx*=k;f.vy*=k;if(Math.hypot(f.vx,f.vy)*zoom<18)G.fling=null}}
  const fx0=cam.x,fy0=cam.y;
  {cam.x=vw>=WW-WXL?(WW+WXL)/2:clamp(cam.x,WXL+vw/2-40,WW-vw/2+40+HUDM.r/zoom);/* when the whole height fits between the top and bottom bars, the works sits still in the middle of them (no up/down play) */
- const ht=HUDM.top/zoom,hb2=HUDM.bot/zoom;cam.y=vh-ht-hb2>=WH?WH/2+(hb2-ht)/2:vh>=WH+pt+pb?WH/2+(pb-pt)/2:clamp(cam.y,vh/2-pt,WH-vh/2+pb);}
+ /* the ground is slanted: at the left edge of the picture it lies sl higher than in the middle, at the right edge sl lower. So the camera may go that much further, and every corner can be reached */
+ const ht=HUDM.top/zoom,hb2=HUDM.bot/zoom,sl=VSL*min(vw,WW-WXL)/2,H=WH+2*sl;cam.y=vh-ht-hb2>=H?WH/2+(hb2-ht)/2:vh>=H+pt+pb?WH/2+(pb-pt)/2:clamp(cam.y,vh/2-pt-sl,WH-vh/2+pb+sl);}
  if(UZ<uzMin()-.002)setUZ(UZ)
  if(G.fling){if(cam.x!==fx0)G.fling.vx=0;if(cam.y!==fy0)G.fling.vy=0}
  shake=max(0,shake-dt*10);shx=shake?rnd(-shake,shake):0;shy=shake?rnd(-shake,shake):0;

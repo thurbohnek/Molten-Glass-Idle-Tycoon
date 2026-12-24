@@ -46,7 +46,7 @@ const SETUP=e=>{const W=window.__smelt,S=W.S;S.moved=true;S.infoHint=1;S.introSe
  for(let i=0;i<30*90;i++){if(i%30===0){S.money=1e6;S.dust=S.dust}W.update(1/30)}W.G.modal&&W.closeModal();
  S.money=1e6;return true};
 const VIEW=v=>{const W=window.__smelt,F=W.F;W.G.modal&&W.closeModal();W.G.free=true;W.G.fling=null;
- if(v==='near'||v==='pan'){W.setUZ(1);W.cam.x=F.x;W.cam.y=F.y+60}else if(v==='far'){W.setUZ(.45);W.cam.x=F.x+250;W.cam.y=F.y+120}else{W.setUZ(1);W.cam.x=2350;W.cam.y=640}};
+ if(v==='near'||v==='pan'){W.setUZ(1);W.cam.x=F.x;W.cam.y=F.y+60}else if(v==='far'){W.setUZ(.45);W.cam.x=F.x+250;W.cam.y=F.y+120}else{W.setUZ(1);W.cam.x=2000;W.cam.y=1416}};
 (async()=>{const[page,out,er,vw,nf]=process.argv.slice(2),E=(er||'0,5').split(','),V=(vw||'near,far').split(','),N=+nf||20;fs.mkdirSync(out,{recursive:true});const LOOK=process.env.LOOK,b=await chromium.launch(),res={};
  for(const e of E){const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});const errs=[];p.on('pageerror',x=>errs.push(x.message));p.on('console',m=>m.type()==='error'&&!/vibrate|ERR_|net::/.test(m.text())&&errs.push(m.text().slice(0,200)));
   await p.addInitScript(SHIM);await p.goto('file://'+path.resolve(page));await p.waitForTimeout(500);await p.addStyleTag({content:'#eracard,#toast,#modal{display:none!important}'});await p.evaluate(()=>__step(30));

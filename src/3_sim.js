@@ -12,7 +12,7 @@ function setWorldH(){const h=bandOn()?WHMAX:S.ph>=P5R_PH?WHR:AUTO()||MBK.some(u=
  /* Phase 4: the world grows to the left once the hydrogen plant is the next build */
  const xl=S.ph>=P4_PH?WX0:WXL0;if(xl!==WXL){WXL=xl;navDirty=true}}
 const FURN_SOL=()=>ET()==='hold'||ET()==='ind'?[{x:POS.F.x,y:POS.F.y,r:84}]:ET()==='sm'?[{x:688,y:416,w:226,h:370}]:ET()==='conv'?[{x:POS.F.x,y:POS.F.y+6,r:90},{x:POS.F.x-50,y:POS.F.y-136,w:100,h:70}]:[{x:POS.F.x,y:POS.F.y,r:98}];
-function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();
+function rebuildSolids(){eraLayout();SOLIDS=FURN_SOL().slice();if(typeof GLOK!=='undefined'&&GLOK)SOLIDS.push(...glSolids());/* ponds and houses of the land (5p_land) */
  /* the ladle car track (tap position + the two parking spots) and the hot-metal transfer ladle are not walked across */
  SOLIDS.push({x:POS.tap.x-28,y:POS.tap.y-32,w:56,h:POS.park[1].y+30-(POS.tap.y-32)});
  /* with the ladle furnace: the ladle-car track (a fenced trench with hazard edges) from the tap past the ladle furnace; the
@@ -70,7 +70,7 @@ function eraLayout(){const L=CS()?LAY5:LAY0;if(layEra===era())return;layEra=era(
  for(const h of helpers)if(h.r==='skrap'&&h.state==='unload'&&h.tg===d){const[sx,sy]=slot(d,h.gi);h.x=sx;h.y=sy;h.vx=h.vy=0}}
 const NC=20,GW=Math.ceil((WW-WX0)/NC),GH=Math.ceil(WHMAX/NC);
 const BLK=new Uint8Array(GW*GH);let navDirty=true;let FIELDS={},nFields=0;const QUE=new Int32Array(GW*GH);
-function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16)||(y>WHR-26&&x>1552+300&&x<2200))return true;/* Phase 6: the Earth band opens */
+function blockedPt(x,y,m){if(x<WXL+26||y<26||x>WW-26||y>min(WH,WHMAX)-26||(x>QX-16&&y>QY-16))return true;/* Phase 6: the Earth band opens */
  for(const s of SOLIDS){if(s.r){if(hyp(x-s.x,y-s.y)<s.r+m)return true}else if(x>s.x-m&&x<s.x+s.w+m&&y>s.y-m&&y<s.y+s.h+m)return true}return false}
 function rebuildNav(){for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)BLK[j*GW+i]=blockedPt(WX0+i*NC+NC/2,j*NC+NC/2,12)?1:0;FIELDS={};nFields=0;navDirty=false}
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
@@ -109,9 +109,7 @@ function collide(a){
  for(const s of SOLIDS){if(s.r){const dx=a.x-s.x,dy=a.y-s.y,d=hyp(dx,dy),m=s.r+14;if(d<m){if(d<.01){a.y=s.y+m}else{a.x=s.x+dx/d*m;a.y=s.y+dy/d*m}}}
   else{const nx=clamp(a.x,s.x,s.x+s.w),ny=clamp(a.y,s.y,s.y+s.h),dx=a.x-nx,dy=a.y-ny,d=hyp(dx,dy);if(d<14){if(d>.01){a.x=nx+dx/d*14;a.y=ny+dy/d*14}else{const l=a.x-s.x,r=s.x+s.w-a.x,t=a.y-s.y,b=s.y+s.h-a.y,m=min(l,r,t,b);if(m===l)a.x=s.x-14;else if(m===r)a.x=s.x+s.w+14;else if(m===t)a.y=s.y-14;else a.y=s.y+s.h+14}}}}
  a.x=clamp(a.x,WXL+30,WW-30);a.y=clamp(a.y,30,min(WH,WHMAX)-30);
- if(a.x>QX-22&&a.y>QY-22){if(a.x-(QX-22)<a.y-(QY-22))a.x=QX-22;else a.y=QY-22}
- /* Phase 5: the L-shaped world – only the plot column reaches below 1560 */
- if(WH>WHM&&!bandOn()&&a.x>OUTX-30&&a.y>WHM-30){if(a.x-(OUTX-30)<a.y-(WHM-30))a.x=OUTX-30;else a.y=WHM-30}}
+ if(a.x>QX-22&&a.y>QY-22){if(a.x-(QX-22)<a.y-(QY-22))a.x=QX-22;else a.y=QY-22}}
 const near=(a,x,y,r)=>hyp(a.x-x,a.y-y)<r;
 const stackKinds=a=>{const o=[],seen={};for(let i=a.stack.length-1;i>=0;i--){const it=a.stack[i];if(!seen[it.k]){seen[it.k]=1;o.push(it)}}return o};
 
