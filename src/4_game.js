@@ -479,7 +479,7 @@ function endKeys(){const cx=(WW+WXL)/2,wAll=(WW-WXL)*1.04;
   /* Phase 6: each shot sits in the middle of its era's caption (era i is shown from i·END_ERA s; the shots used to run ~2.5 s
      ahead: the Moon under 'Maglev freight'): the tank house (2050), the strip line (2060), the maglev terminal (2070),
      the Moon base (2085) and the asteroid refinery (2100) */
-  {t:10.5*END_ERA,x:-1220,y:2170,w:1500},{t:11.5*END_ERA,x:150,y:2100,w:1700},{t:12.5*END_ERA,x:3000,y:2120,w:1700},{t:13.5*END_ERA,x:-250,y:2900,w:2100},{t:14.5*END_ERA,x:2950,y:2930,w:2000},{t:END_DUR,x:cx,y:null,w:wAll}]}
+  {t:10.5*END_ERA,x:-1220,y:2170,w:1500},{t:11.5*END_ERA,x:150,y:2100,w:1700},{t:12.5*END_ERA,x:2640,y:3400,w:1700},{t:13.5*END_ERA,x:-250,y:2900,w:2100},{t:14.5*END_ERA,x:2950,y:2930,w:2000},{t:END_DUR,x:cx,y:null,w:wAll}]}
 function endCam(){const k=END.k;if(!k)return;let i=0;while(i<k.length-2&&END.t>=k[i+1].t)i++;const a=k[i],b=k[i+1];
  const u=clamp((END.t-a.t)/(b.t-a.t),0,1),e=u*u*(3-2*u),w=a.w*Math.pow(b.w/a.w,e);zoom=cssW/w;
  /* the last shot shows the whole works high in the picture, with the summary card under it */

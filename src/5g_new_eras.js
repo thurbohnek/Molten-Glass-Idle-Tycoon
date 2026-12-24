@@ -149,7 +149,7 @@ function neUpd(dt){if(!NE_ON||!(dt>0))return;const N=S.ne;
  /* the pictures move on */
  for(let i=SL.coils.length-1;i>=0;i--){const c=SL.coils[i];c.t+=dt;const p=nePath(c);if(p.done){SL.coils.splice(i,1);if(B_('mag'))nePod(1)}}
  for(let i=NE.flights.length-1;i>=0;i--){const f=NE.flights[i];f.t+=dt;if(f.t>=f.d){NE.flights.splice(i,1);if(f.pr){const P0=NEG.pad;const[sx,sy]=ws(P0.x,P0.y);if(sx>-40&&sx<cssW+40&&sy>-40&&sy<cssH+40)ftext('+'+kr(f.pr),P0.x,P0.y-90,C.uidim)}if(!Pt.ev)Pt.ev={k:'down',t:0}}}
- for(let i=NE.pods.length-1;i>=0;i--){const p=NE.pods[i];p.x+=p.v*dt;if(p.x>WW+200)NE.pods.splice(i,1)}}
+ for(let i=NE.pods.length-1;i>=0;i--){const p=NE.pods[i];p.x+=p.v*dt;if(p.x>WW+1500)NE.pods.splice(i,1)}}
 /* called from updEW right after the plates grow: the strip line's plate robot takes its share first */
 function neFeed(dt){if(!NE_ON||!B_('strip'))return;const N=S.ne,f=min(S.p5.cath,40*dt,max(0,MAGCAP-N.mag));if(f>0){S.p5.cath-=f;N.mag+=f;rec('f:ew>strip',f)}}
 /* a coil's way: coiler → chute → (rail car / feeder tube) along Earth's edge → the sea (era 11) or the terminal (era 12+) */
