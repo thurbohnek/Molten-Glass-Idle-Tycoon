@@ -24,10 +24,11 @@ function byCrusher(P,X,y0,y1,l,run){const ym=(y0+y1)/2,t=RM||!run?0:T,f=Math.rou
  ldB('byd',mx-8,my-26,mx+mw+12,my+26,(q,P)=>{ldLie(q,mx+3,mx+mw-3,my,15,P.f?'#cfd8df':P.k===2?'#b5c2cb':'#8fa79b',{face:1})});g.fillStyle='rgba(12,22,24,.75)';const ph=(t*.8)%1;g.beginPath();for(let c=0;c<3;c++)for(let i=0;i<5;i++)for(let j=0;j<5;j++){const a=((j+ph)/5)*PI,yy=my-Math.cos(a)*13,xx=mx+8+c*21+i*3.5,R=.7+c*.45;g.moveTo(xx+R,yy);g.ellipse(xx,yy,R,max(.2,R*Math.sin(a)),0,0,TAU)}g.fill();
  ldB('byr',mx-8,my-26,mx+mw+12,my+26,(q,P)=>{for(const x of[mx+3,mx+mw/3,mx+mw*2/3,mx+mw-6])ldLie(q,x,x+3,my,15.8,P.d)});
  if(run&&!RM){g.fillStyle='#d5ebe6';for(let c=0;c<3;c++)for(let k=0;k<3;k++){const q=(T*1.4+k/3+c*.2)%1;g.fillRect(mx+8+c*24+k*4,my+16+q*18,1.4,1.8)}}}
-function byHeat(P,X,y0,y1,l,arc){const ym=(y0+y1)/2,on=arc>0,WB=min(WH,WHM)-12,hx=X.x0+38,hw=92,lk=Math.round(min(1,l/10)*10)/10,hot=P.f?'#f0a878':'#c8683c',cold=P.f?'#8fc4ea':'#5a9ac0';
- ldB('byh'+lk,X.x0-8,y0-34,X.x1+10,WB+8,(q,P)=>{bySlab(q,P,X,y0,y1);
+function byHeat(P,X,y0,y1,l,arc){const ym=(y0+y1)/2,on=arc>0,WB=ZN.byp.y1+16,hx=X.x0+38,hw=92,lk=Math.round(min(1,l/10)*10)/10,hot=P.f?'#f0a878':'#c8683c',cold=P.f?'#8fc4ea':'#5a9ac0';
+ ldB('byh'+lk,X.x0-8,y0-34,X.x1+14,WB+24,(q,P)=>{bySlab(q,P,X,y0,y1);
   /* exhaust gas in from the furnace side: wide lagged duct */ldLie(q,X.x0-2,hx+6,ym-20,9,P.f?'#dfe6eb':P.k===2?'#c9d1d6':'#9a9488',{b:[[X.x0+8,3,'#7d7a72'],[X.x0+26,3,'#7d7a72']]});
   /* hot water out to the homes, cool water back */for(const[py,vx,c]of[[ym+2,X.x1-14,hot],[ym+26,X.x1-34,cold]])lkPipe(q,[[hx+hw-4,py,0],[vx,py,0],[vx,WB,0]],6.5,c);
+  /* they go underground in a concrete chamber outside the wall */{const x=X.x1-46,y=WB-6;q.fillStyle='rgba(20,28,24,.28)';q.fillRect(x+3,y+4,48,19);lkBox(q,x,y,46,18,9,P.f?'#eef2f3':'#b9beb8',{r:2});q.fillStyle='#3a4446';lkRR(q,x+6,y-6.4,34,11,1.6);q.fill();q.fillStyle=lkL(P.a,.1);lkRR(q,x+7,y-5.6,15,9.4,1.2);q.fill();lkRR(q,x+24,y-5.6,15,9.4,1.2);q.fill()}
   /* boiler: tube bundle behind an open side, and a steam drum on top */ldBx(q,P,hx,ym+14,hw,24,62,P.b,{r:5,ac:P.a,riv:9});q.fillStyle='#120e0c';lkRR(q,hx+7,ym-14,hw-14,40,4);q.fill();q.fillStyle='rgba(255,255,255,.3)';q.fillRect(hx+9,ym+26,hw-18,1);
   for(const x of[hx+16,hx+hw-24])ldBx(q,P,x,ym-38,9,7,7,P.f?P.r:P.d,{r:1.5});ldLie(q,hx+9,hx+hw-11,ym-49,9.5,P.f?'#eef2f5':P.k===2?'#c9d1d6':P.t,{face:1,b:[[hx+24,3,P.d],[hx+hw-32,3,P.d]]});lkPipe(q,[[hx+50,ym-58,0],[hx+50,ym-66,0]],4,P.r);
   ldGau(q,hx+hw-15,ym-26,5.4,lk);

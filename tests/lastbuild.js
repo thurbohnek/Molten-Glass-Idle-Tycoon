@@ -7,7 +7,7 @@ const run=(W,s)=>{for(let i=0;i<s/DT;i++){if(W.G.modal)W.closeModal();W.update(D
 const goal=W=>{W.hud();const g=W.phaseGoal();return g&&g.m||''};
 delete global.gpOpen;
 {const W=fresh();W.toEra(12);ok(W.S.ph===W.BUILDS.length&&!W.nextBuild(),'era 12: every build is done');let ex=0;try{run(W,90);W.draw();W.hud();W.syncMenu()}catch(e){ex++;console.log(e.stack)}
- ok(!ex&&W.S.st.steelT>0,'the works run on ('+Math.round(W.S.st.steelT)+' t cast)');ok(!/city/i.test(goal(W)),'without the projects: no city goal ("'+goal(W)+'")');
+ ok(!ex&&W.S.st.steelT>0,'the works run on ('+Math.round(W.S.st.steelT)+' t cast)');ok(/city/i.test(goal(W)),'the last goal is the city ("'+goal(W)+'")');
  let n=0;global.gpOpen=()=>n++;ok(/city under glass/i.test(goal(W))&&W.phaseGoal().gp==='city'&&W.phaseGoal().p===0,'with the projects: the goal is the city');
  W.S.gp={city:{s:2}};ok(W.phaseGoal().p===.4,'its progress follows the steps');W.S.gp.city.s=5;ok(!/city/i.test(goal(W)),'gone when the city is finished');
  W.S.gp={};W.S.gp.city=null;ok(/city/i.test(goal(W)),'a damaged field counts as not started');delete W.S.gp;delete global.gpOpen}

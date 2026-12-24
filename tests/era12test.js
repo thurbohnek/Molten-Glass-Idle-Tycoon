@@ -12,7 +12,7 @@ const reach=(W,x,y)=>{W.rebuildNav();const f=W.field(W.START.x,W.START.y),NC=20,
 let ex=0;const drawOK=W=>{try{W.draw()}catch(e){ex++;if(ex<3)console.log(e.stack)}};
 /* 1. the builds unlock in order, each on its own plot in the Earth band, bought by standing on the pad */
 {const W=fresh();W.toEra(10);maxAll(W);run(W,5);
- ok(W.bandOn()&&!W.blockedPt(200,1900,14)&&W.blockedPt(200,2390,0),'after the induction furnace the Earth band is walkable; Earth\'s edge is not');
+ ok(W.bandOn()&&!W.blockedPt(200,1900,14)&&W.blockedPt(200,W.WH-10,0),'in era 10 the south land is walkable; its edge is not');
  const want=[['strip',11],['eroll',11],['mag',12]];
  for(const[id,e]of want){const b=W.nextBuild();ok(b&&b.id===id,'next build: '+id+(b?' ('+b.id+')':''));if(!b||b.id!==id)break;
   const z=W.ZN[b.z];ok(W.vis(W.PAD.build)&&W.inZone(z,W.PAD.build.x,W.PAD.build.y,26)&&reach(W,W.PAD.build.x,W.PAD.build.y),'  its pad stands on its plot '+z.id+' and can be walked to');
@@ -40,7 +40,7 @@ for(const[tag,lvs,zone,want,ids]of[['belt caster',{bspd:0},'strip','Flaskehals: 
   ok(W.upAvail(u)&&W.vis(d)&&W.inZone(W.ZN[u.st],d.x,d.y,26)&&reach(W,d.x,d.y)&&!W.blockedPt(d.x,d.y,4)&&W.upSub(u)&&!/undefined|NaN/.test(W.upSub(u)),'pad '+id+' on '+u.st+': '+W.padName(d)+' · '+W.upSub(u))}}
 /* 5. save / load keeps the eras and the buffers; a pre-Phase 6 save loads with defaults */
 {const W=fresh();W.toEra(12);maxAll(W);run(W,60);W.S.ne.mag=77;W.save();const W2=H.boot();
- ok(W2.era()===12&&W2.WH===2400&&W2.S.ne.mag>70&&W2.B_('mag'),'save/load keeps era 12 and the strip magazine');const h=W2.S.st.soldK.scoil||0;run(W2,60);drawOK(W2);ok((W2.S.st.soldK.scoil||0)>h,'runs on after the reload')}
+ ok(W2.era()===12&&W2.WH>4000&&W2.S.ne.mag>70&&W2.B_('mag'),'save/load keeps era 12 and the strip magazine');const h=W2.S.st.soldK.scoil||0;run(W2,60);drawOK(W2);ok((W2.S.st.soldK.scoil||0)>h,'runs on after the reload')}
 /* a save of an older version, two eras further on, with the fields and builds that are gone */
 {const W=fresh();W.toEra(12);maxAll(W);W.save();const raw=JSON.parse(H.store.get('glass.save6'));raw.ph=W.BUILDS.length+4;for(const b of['lpad','moon','ast','smir'])raw.b[b]=1;for(const u of['lcad','mpow','atug'])raw.lv[u]=5;
  raw.paid['b:smir']=7;raw.endSeen=1;raw.mars={b:11,ark:{sec:12,fly:{k:3}},P:{x:1,y:2}};Object.assign(raw.ne,{reg:5,iron:9,ship:{t:2}});raw.st.soldK.lsteel=4;raw.st.soldK.feni=4;H.store.set('glass.save6',JSON.stringify(raw));
@@ -48,7 +48,7 @@ for(const[tag,lvs,zone,want,ids]of[['belt caster',{bspd:0},'strip','Flaskehals: 
  ok(!('mars' in S)&&!('endSeen' in S)&&!S.b.lpad&&!S.b.smir&&!('lcad' in S.lv)&&!S.paid['b:smir']&&!('reg' in S.ne)&&!('ship' in S.ne),'its old fields, builds and upgrades are dropped');
  const e0=S.earned;run(W2,60);drawOK(W2);W2.syncMenu();W2.hud();ok(S.earned>e0&&isFinite(S.money),'it runs and earns')}
 {H.store.clear();const W=H.boot();W.S.heats=99;W.toEra(10);const raw=JSON.parse(JSON.stringify(W.S));delete raw.ne;H.store.set('glass.save6',JSON.stringify(raw));const W2=H.boot();
- ok(W2.era()===10&&W2.S.ne&&W2.S.ne.mag===0&&W2.nextBuild().id==='strip'&&W2.WH===2400,'a 2050 save without Phase 6 state loads; next build: strip casting')}
+ ok(W2.era()===10&&W2.S.ne&&W2.S.ne.mag===0&&W2.nextBuild().id==='strip'&&W2.WH>4000,'a 2050 save without Phase 6 state loads; next build: strip casting')}
 /* 6. late-game money past $1T gets its own suffixes (it used to read "$1000000T") */
 {const W=H.boot(),k=[[5.5e14,'$550T'],[1e15,'$1Qa'],[2.5e18,'$2.5Qi'],[1e21,'$1Sx'],[1.5e40,'$1.5e40'],[Infinity,'$∞']].filter(([v,s])=>W.kr(v)!==s);ok(!k.length,'money format past $1T: '+(k.length?k.map(([v,s])=>v+' → '+W.kr(v)+' (want '+s+')').join(', '):'T, Qa, Qi, Sx … then e-notation'))}
 ok(ex===0,'drawing every era without errors');
