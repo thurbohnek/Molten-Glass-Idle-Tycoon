@@ -683,14 +683,14 @@ drawEW=leGel;
 
 /* ===== eras 8–12: supply, control room, plants laid down ===== */
 /* the supply strip: booster transformer, oxygen plant, batch silos, on the solids of the old supply plants */
-LK.futSupply=()=>{const a=lv('kull')?1:0,b=lv('o2')?1:0,c=lv('kalk')?1:0,run=F.arc>0||F.bath>.5,any=a+b+c;if(!inView(830,110,260))return true;
- laHC('fs'+a+b+c,604,-10,1060,200,run?1:0,(q,h)=>{
-  /* a cable duct set in the floor */q.fillStyle='#a9b6c2';rr(622,178,400,11,5,q);q.fill();q.fillStyle='#e9eef2';rr(622,176,400,10,5,q);q.fill();q.fillStyle=h?FPAL.c:'#b9c6d1';q.fillRect(628,180,388,1.6);
+LK.futSupply=()=>{const DX=800,a=lv('kull')?1:0,b=lv('o2')?1:0,c=lv('kalk')?1:0,run=F.arc>0||F.bath>.5,any=a+b+c;if(!inView(830,150,300))return true;
+ laHC('fs'+a+b+c,604,-10,1060,310,run?1:0,(q,h)=>{
+  /* a cable duct set in the floor, from the plants to the furnace hall's wall */const X1=c?1012:DX+6;for(const[o,y]of[['#a9b6c2',2],['#e9eef2',0]]){q.fillStyle=o;rr(DX-5,176+y,10,124-y,4,q);q.fill();rr(690,176+y,X1-690,10,5,q);q.fill()}q.fillStyle=h?FPAL.c:'#b9c6d1';q.fillRect(696,180,X1-702,1.6);q.fillRect(DX-.8,180,1.6,118);
   if(a){laBox(q,668,76,94,92,48,{r:7,ac:'#f2b84b'});q.fillStyle='#8d99a6';for(let i=0;i<13;i++){rr(675+i*6.4,126,4,28,1.6,q);q.fill()}q.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<13;i++)q.fillRect(675+i*6.4,126,1.2,28);for(let i=0;i<3;i++){const X=690+i*25;mzCyl(q,X,58,5,14,['#ffffff','#c9b8a6','#7a5a44'],.4);q.fillStyle='#c98a4a';circ(X,43,2.8,q);q.fill()}lkPipe(q,[[715,166],[715,180]],6,'#c98a4a')}
   if(b){/* the air is split in the cold tower; oxygen waits in the round tanks */laBox(q,790,96,44,58,72,{r:6,ac:'#4f9ee0'});q.strokeStyle='rgba(80,100,115,.25)';q.lineWidth=1.2;q.beginPath();for(let y=98;y<150;y+=16){q.moveTo(791,y);q.lineTo(833,y)}q.stroke();q.font=`800 14px ${FONT}`;q.textAlign='center';q.textBaseline='middle';q.fillStyle='#2f6fa8';q.fillText('O₂',812,118);for(let i=0;i<2;i++)leCan(q,858+i*36,134,17,62,'#f3f6f8',{bands:[[8,6,'#4f9ee0',.6],[78,6,'#4f9ee0',.6]],dome:14});lkPipe(q,[[834,140],[905,150]],5,'#8fc0ea');lkPipe(q,[[812,154],[812,180]],6,'#8fc0ea')}
   if(c){for(let i=0;i<2;i++){const X=958+i*46;leCan(q,X,104,20,60,'#f3f3ec',{bands:[[6,6,'#2fb58c',.6]],dome:12});leGauge(q,X,62,36);q.fillStyle=i?LEG[2]:BATCH;rr(X-2.2,70,4.4,28,2,q);q.fill()}laBox(q,932,112,104,16,8,{r:4})}
   if(!any)for(let i=0;i<3;i++){/* nothing standing: low cable pits with lids */const X=680+i*110;laBox(q,X,96,80,54,6,{r:8});q.fillStyle='#b9c6d1';for(let k=0;k<5;k++){rr(X+10,98+k*8,60,4,2,q);q.fill()}}});
- if(run&&!RM){g.fillStyle='#fff';g.fillRect(626+(T*120)%370,179.6,24,2.4)}return true};
+ if(run&&!RM){const u=(T*120)%200;g.fillStyle='#fff';if(u<84)g.fillRect(696+u,179.6,24,2.4);else g.fillRect(DX-1.2,182+u-84,2.4,min(24,298-182-u+84))}return true};
 /* the control room: low glass walls, a dark mimic wall along the north side with the plant drawn in light */
 LK.futCR=()=>{const b=CRB,w=b.x1-b.x0,h=b.y1-b.y0;if(!inView((b.x0+b.x1)/2,(b.y0+b.y1)/2,200))return true;
  lkPut(laS('fc',b.x0-6,b.y0-34,b.x1+6,b.y1+8,q=>{const k=q.createLinearGradient(b.x0,b.y0,b.x1,b.y1);k.addColorStop(0,'#eef4f7');k.addColorStop(1,'#cddae2');q.fillStyle=k;rr(b.x0,b.y0,w,h,10,q);q.fill();q.strokeStyle='rgba(120,150,170,.22)';q.lineWidth=1;q.beginPath();for(let x=b.x0+32;x<b.x1-4;x+=32){q.moveTo(x,b.y0+20);q.lineTo(x,b.y1-6)}for(let y=b.y0+42;y<b.y1-4;y+=32){q.moveTo(b.x0+4,y);q.lineTo(b.x1-4,y)}q.stroke();
